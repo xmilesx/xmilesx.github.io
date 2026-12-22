@@ -36,6 +36,7 @@ a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
 .fig .hot{fill:var(--red);stroke:var(--red)}
 .fig .hotT{fill:#fff;font-weight:600}
 .fig .wire{fill:none;stroke:var(--ink);stroke-width:1.5}
+.fig .ahd{fill:var(--ink)}
 .fig .wireR{fill:none;stroke:var(--red);stroke-width:1.5;stroke-dasharray:4 4}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px 40px;margin-top:32px}
 .n{font:800 15px "IBM Plex Sans Condensed",sans-serif;color:var(--red);margin-bottom:8px}
@@ -166,7 +167,7 @@ function draw(){
   }else{
     const step=(H-64)/8;N={};["me","cos","res","list","rev","run","jobs","chk","board"].forEach((k,i)=>N[k]=[cx,34+i*step]);
   }
-  const lab={me:["Miles","one point of contact",1],cos:["Chief of Staff","answers from files, logs decisions",0],res:["Research","what exists, sources, buyer reviews",0],list:["Change list","proposed changes wait here",0],rev:["Reviewer","approves or sends back",0],run:["Scheduled build run","4:30 AM and 8:30 PM",0],jobs:["Jobs","writing, building, files, pages",0],chk:["Final check","nothing ships unchecked",1],board:["Team Board","everything finished, in one place",0]};
+  const lab={me:["Miles","one point of contact",1],cos:["Chief of Staff","answers from files, logs decisions",0],res:["Research first","what exists, sources, buyer reviews",0],list:["Change list","proposed changes wait here",0],rev:["Reviewer","approves or sends back",0],run:["Scheduled build run","4:30 AM and 8:30 PM",0],jobs:["Jobs","writing, building, files, pages",0],chk:["Final check","nothing ships unchecked",1],board:["Team Board","everything finished, in one place",0]};
   const order=["me","cos","res","list","rev","run","jobs","chk","board"];
   let w="";
   for(let i=0;i<order.length-1;i++){
@@ -175,7 +176,7 @@ function draw(){
     if(narrow)d=`M${a[0]} ${a[1]+bh/2}L${b[0]} ${b[1]-bh/2}`;
     else if(Math.abs(a[1]-b[1])<5)d=`M${a[0]+(b[0]>a[0]?bw/2:-bw/2)} ${a[1]}L${b[0]+(b[0]>a[0]?-bw/2:bw/2)} ${b[1]}`;
     else d=`M${a[0]} ${a[1]+bh/2}C${a[0]} ${(a[1]+b[1])/2} ${b[0]} ${(a[1]+b[1])/2} ${b[0]} ${b[1]-bh/2}`;
-    w+=`<path class="wire draw" d="${d}"/>`;
+    w+=`<path class="wire draw" marker-end="url(#ah)" d="${d}"/>`;
   }
   const bd=N.board,me=N.me;
   let b="";
@@ -184,7 +185,7 @@ function draw(){
     `<text x="${x}" y="${y-3}" text-anchor="middle" class="${hot?"hotT":""}">${esc(L[0])}</text>`+
     `<text x="${x}" y="${y+15}" text-anchor="middle" class="sub" style="${hot?"fill:#fff;opacity:.85":""}">${esc(L[1])}</text>`});
   s.setAttribute("viewBox",`0 0 ${W} ${H}`);
-  s.innerHTML=w+b;
+  s.innerHTML=`<defs><marker id="ah" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs>`+w+b;
   s.querySelectorAll(".draw").forEach(p=>{try{p.style.setProperty("--len",Math.ceil(p.getTotalLength()))}catch(e){}});
 }
 const ro=new ResizeObserver(draw);ro.observe(s);
