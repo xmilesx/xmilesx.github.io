@@ -162,17 +162,18 @@ nav.toc .scroll{scrollbar-width:none;display:flex;gap:0;max-width:1240px;margin:
 nav.toc a{flex:none;display:flex;gap:8px;align-items:baseline;padding:12px 16px 12px 0;margin-right:16px;text-decoration:none;font-weight:500;min-height:44px}
 nav.toc a span{font:500 12px var(--mono);color:var(--sig)}
 @media(min-width:900px){nav.toc{position:sticky;top:0}}
-@media(min-width:900px){nav.toc .scroll{flex-wrap:wrap}nav.toc a{padding-top:8px;padding-bottom:8px;min-height:38px}html{scroll-padding-top:104px}}
+@media(min-width:900px){nav.toc .scroll{flex-wrap:wrap}nav.toc a{padding-top:8px;padding-bottom:8px;min-height:38px;padding-right:10px;margin-right:12px}html{scroll-padding-top:104px}}
 </style>
 <div class="strip"><span>Miles Gray · Work file <b>MG-01</b></span><span>2026</span></div>
 <nav class="toc" aria-label="Sections"><div class="scroll">
 <a href="#systems"><span>S-1</span>Superlative Data Synthesis AI</a>
 <a href="#territory"><span>T-1</span>Sample territory sales plan</a>
-<a href="#construction"><span>C-1</span>BBCDC</a>
-<a href="#sgr"><span>G-1</span>Smith Golden Rule</a>
-<a href="#events"><span>E-1</span>Events and brand</a>
+<a href="#construction"><span>C-1</span>BBCDC Construction</a>
+<a href="#permitting"><span>P-1</span>Permitting and compliance</a>
+<a href="#sgr"><span>G-1</span>Smith Golden Rule: CPG</a>
+<a href="#events"><span>E-1</span>Millennial Mindshare</a>
 <a href="#civic"><span>V-1</span>Culture and civic</a>
-<a href="work/data-centers/index.html"><span>D-1</span>Data centers</a>
+<a href="work/data-centers/index.html"><span>D-1</span>Data centers and compute</a>
 <a href="#about"><span>B-1</span>About</a>
 <a href="#contact"><span>K-1</span>Contact</a>
 </div></nav>
@@ -221,11 +222,12 @@ nav.toc a span{font:500 12px var(--mono);color:var(--sig)}
 <table class="idx"><thead><tr><th>Sheet</th><th>Contents</th></tr></thead><tbody>
 <tr><td><a href="#systems">S-1</a></td><td>Superlative Data Synthesis AI: my multi-agent system, the products and tools it built, and the specs behind them</td></tr>
 <tr><td><a href="#territory">T-1</a></td><td>Sample territory sales plan, built from public records: 825 stores, ranked and mapped</td></tr>
-<tr><td><a href="#construction">C-1</a></td><td>BBCDC: construction documents from real jobs, and the AI tools I built to run them</td></tr>
-<tr><td><a href="#sgr">G-1</a></td><td>Smith Golden Rule: a consumer brand past $1M in sales in one quarter</td></tr>
-<tr><td><a href="#events">E-1</a></td><td>Events and brand: Sun Drop at the Billboard Music Awards, DC at SXSW, the White House, DC Beer Week and my venues</td></tr>
+<tr><td><a href="#construction">C-1</a></td><td>BBCDC Construction &amp; General Contractors: real job documents and the AI tools I built to run them</td></tr>
+<tr><td><a href="#permitting">P-1</a></td><td>Permitting and compliance: how I take a job through DC and Maryland review as the licensed general contractor</td></tr>
+<tr><td><a href="#sgr">G-1</a></td><td>Smith Golden Rule: CPG brand and international trade, past $1M in sales in one quarter</td></tr>
+<tr><td><a href="#events">E-1</a></td><td>Millennial Mindshare: events, brand activations and partnerships, plus the venues I built</td></tr>
 <tr><td><a href="#civic">V-1</a></td><td>Culture, community and civic engagement, with the press on me and the places I built</td></tr>
-<tr><td><a href="work/data-centers/index.html">D-1</a></td><td>Data centers and the substrate: how they get built, read by a builder, and the tension with the communities around them</td></tr>
+<tr><td><a href="work/data-centers/index.html">D-1</a></td><td>Data centers and compute: how they get built, what limits them, and the communities around them</td></tr>
 <tr><td><a href="#about">B-1</a></td><td>Background, education and licenses</td></tr>
 </tbody></table>
 </div>
@@ -516,7 +518,7 @@ td b{font-weight:600}
 <tr><td><b>Choosing a military branch</b></td><td><a href="work/branch-comparer/index.html">Branch comparer</a></td></tr>
 </tbody></table>
 <div class="gap"></div>
-<p class="bt">Data centers and the substrate</p>
+<p class="bt">Data centers and compute: how they get built, what limits them, and the communities around them</p>
 <p>How data centers work and get built, read by a builder: a 2017 note of mine read back in 2026, my v.2 thesis that power binds first, memory bandwidth next and compute has no ceiling, the physical stack from grid to rack, the build sequence, and the tension between buildouts and the communities around them. I have not built or worked on a data center; the page sets each build stage beside the smaller-scale version from my own jobs. <a href="work/data-centers/index.html">Open the section</a></p>
 <p class="src">Research, not investment advice.</p>
 <div class="gap"></div>
@@ -632,9 +634,9 @@ td b{font-weight:600}
 .srcs li::before{content:"↗ ";color:var(--sig)}
 @media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.gwr{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band sheet" id="construction" data-mo-step="BBCDC"><div class="in">
-<div class="sh"><span class="code">C-1</span><h2 data-mo-words="scroll">BBCDC: construction documents from real jobs, and the AI tools I built to run them</h2>
-<p>I founded BBCDC Construction &amp; General Contractors in 2016: a tech and AI-led design-build construction management firm, licensed in DC, doing residential, light commercial, commercial and retail work in DC and Maryland. Projects ran from $400K to $2M+. I sold the contracts myself, ran five to six projects at once, built the schedules and kept the logs, and rolled out Procore and Buildertrend to the team with success measures. The documents below come from real jobs with names removed; the plans are marked as plans.</p></div>
+<section class="band sheet" id="construction" data-mo-step="BBCDC Construction"><div class="in">
+<div class="sh"><span class="code">C-1</span><h2 data-mo-words="scroll">BBCDC Construction &amp; General Contractors: real job documents and the AI tools I built to run them</h2>
+<p>I founded BBCDC Construction &amp; General Contractors in 2016: a tech and AI-led design-build construction management firm, licensed in DC, doing residential, light commercial, commercial and retail work in DC and Maryland. Projects ran from $400K to $2M+. I sold the contracts myself, ran five to six projects at once, built the schedules and kept the logs, and rolled out Procore and Buildertrend to the team with success measures. The documents below come from real jobs with names removed; the plans are marked as plans. How I take these jobs through DC and Maryland review is on <a href="#permitting">P-1</a>.</p></div>
 <div class="bblead"><figure><img src="img/bbcdc-storefront-fitout.webp" width="720" height="900" loading="lazy" alt="BBCDC crew on a retail storefront fit-out"><figcaption>Storefront fit-out for a large national department store.</figcaption></figure>
 <div class="bbr">
 <div class="facts">
@@ -705,8 +707,69 @@ td b{font-weight:600}
 .case figure img{display:block;width:100%;height:auto;border:1px solid var(--line)}
 .case figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 </style>
-<section class="band sheet" id="sgr" data-mo-step="Smith Golden Rule"><div class="in">
-<div class="sh"><span class="code">G-1</span><h2 data-mo-words="scroll">Smith Golden Rule: a consumer brand past $1M in sales in one quarter</h2>
+<style>
+.pc-two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.pc-steps td:first-child{font:600 18px var(--cond);color:var(--sig);width:44px}
+.pc-notes .card h3{font-size:21px}
+@media(max-width:860px){.pc-two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sheet" id="permitting" data-mo-step="Permitting and compliance"><div class="in">
+<div class="sh"><span class="code">P-1</span><h2 data-mo-words="scroll">Permitting and compliance: how I take a job through DC and Maryland review as the licensed general contractor</h2>
+<p>At BBCDC I prepared, filed and expedited the permits myself in DC and in Maryland, and passed the inspections in both under my own contractor license. That meant building permits for alterations, new construction and razes; electrical, plumbing and mechanical permits; zoning and historic preservation review; and public space and right-of-way permits. The firm specialized in historic renovation, basement underpinning and structural work, and in DC one job of that kind can need sign-off from several agencies before any digging starts.</p></div>
+<div class="facts">
+<div><b>DC and MD</b><span>permits filed and inspections passed under my own license</span></div>
+<div><b>13</b><span>inspections in one job's baseline critical-path schedule, 2024</span></div>
+<div><b>$400K to $2M+</b><span>projects taken from zoning check through closeout</span></div>
+<div><b>2</b><span>DC government bodies I served on, 2016 and 2017</span></div>
+</div>
+<div class="pc-two">
+<div>
+<p class="bt">How I take a job through review</p>
+<p class="lead2">I start before the bid. I check the zone, any historic district, the lot and its permit history, because those set which reviews the job will go through. If the design goes past a zoning limit, that gets settled before the owner pays for full drawings.</p>
+<p class="lead2">Each review then goes into the critical-path schedule as its own line with a duration, and each inspection as its own task, so the owner sees what drives the dates before signing. Through construction I coordinate the MEP and structural work with the architects, engineers and inspectors, schedule the inspections, and keep the drawing, RFI and submittal logs myself until closeout.</p>
+<p class="lead2">My Maryland jobs ran the same way under my own license: I pulled the permits and passed the inspections. On site I wrote the method statements, job hazard analyses and site safety plans, and I am an EPA Lead-Safe (RRP) certified renovator.</p>
+</div>
+<div>
+<p class="bt">Community and government review</p>
+<p class="lead2">I presented projects to Advisory Neighborhood Commissions, neighbors and community meetings, and handled community opposition to projects. I have also briefed elected officials and run listening sessions and town halls.</p>
+<p class="lead2">Mayor Muriel Bowser appointed me to her Working Group on Jobs, Wages and Benefits in 2016, and I helped shape its recommendations. The DC Council confirmed me to the DC Commission on the Arts and Humanities in 2017. Sources for both are in <a href="#civic">V-1</a>.</p>
+</div>
+</div>
+<div class="gap"></div>
+<p class="bt">The DC review list, in order</p>
+<p class="lead2">The order I run a DC renovation through review. Doing these out of order is what causes most holds: paying for full drawings before zoning is clear, or filing before the neighbors have been notified.</p>
+<table class="stack pc-steps"><thead><tr><th>Step</th><th>Review</th><th>Who</th><th>What I do</th></tr></thead><tbody>
+<tr><td>1</td><td><b>Lot lookup</b></td><td>Me, before design</td><td>Pull the zone, historic district and lot area from PropertyQuest and the permit history from DOB's records.</td></tr>
+<tr><td>2</td><td><b>Zoning</b></td><td>Board of Zoning Adjustment, if the job needs relief</td><td>Check lot occupancy, rear yard, height and unit count against the zone. Anything over goes to the BZA before full drawings.</td></tr>
+<tr><td>3</td><td><b>Historic preservation</b></td><td>Historic Preservation Office, or the Review Board for sizable additions</td><td>Send HPO photos and a sketch early. Board cases start with concept review.</td></tr>
+<tr><td>4</td><td><b>Neighbor notification</b></td><td>Adjoining owners, through DOB</td><td>For underpinning, excavation or structural work near the lot line, the letters and access forms go out before the application.</td></tr>
+<tr><td>5</td><td><b>Building permit</b></td><td>Department of Buildings plan review, in ProjectDox</td><td>File through the Permit Wizard with drawings and the checklist, and pay the 50% filing fee. The permit issues when every discipline and outside agency signs off.</td></tr>
+<tr><td>6</td><td><b>Trade permits</b></td><td>Department of Buildings</td><td>Electrical, plumbing and mechanical permits for the trade work.</td></tr>
+<tr><td>7</td><td><b>Erosion and stormwater</b></td><td>Department of Energy and Environment</td><td>An erosion and sediment control plan when the job disturbs 50 sq ft of soil or more; a stormwater plan at 5,000 sq ft.</td></tr>
+<tr><td>8</td><td><b>Public space</b></td><td>District Department of Transportation</td><td>A separate permit for a dumpster, scaffold, water or sewer tap, or curb cut on the sidewalk, street or alley.</td></tr>
+<tr><td>9</td><td><b>Pre-construction inspection</b></td><td>Department of Energy and Environment</td><td>Get the perimeter controls inspected before any other digging.</td></tr>
+<tr><td>10</td><td><b>Inspections to closeout</b></td><td>DOB inspectors</td><td>Each inspection is a task in the schedule, booked and passed before the work it covers is closed in.</td></tr>
+</tbody></table>
+<p class="src">Steps and thresholds from DOB, DOEE, DDOT and Office of Planning guidance as of 2026, with each source linked in the C-2 playbook. Check the current rules before you file.</p>
+<div class="gap"></div>
+<p class="bt">Field notes from BBCDC jobs</p>
+<div class="cards pc-notes">
+<div class="card"><h3>Permit time is a schedule line</h3><p>On renovations from $400K to $700K, permit and inspection time was often the biggest risk to the schedule. On one rowhouse job of about $700K, with a rear addition, a raised attic and a two-unit conversion, my baseline carried 13 inspections across 242 working days.</p></div>
+<div class="card"><h3>A sub saying no permit isn't a permit answer</h3><p>On one basement job, the slab and waterproofing bid said no permit was required. A new slab on soil plus an interior drain trench puts well over 50 sq ft of soil in play, which triggers DOEE's erosion control rule.</p></div>
+<div class="card"><h3>Fire protection goes on the owner report</h3><p>On that same rowhouse job, the weekly owner report listed five decisions the owner had to make. One was a sprinkler determination that could add $40K to $50K or more.</p></div>
+<div class="card"><h3>When the foundation design changed</h3><p>On that job the helical piers failed in 2026 and the foundation was redesigned, with deeper underpinning. I reconciled the foundation subcontractor's change order line by line to show the owner that the lower total was not a saving (<a href="#construction">C-1</a>).</p></div>
+<div class="card"><h3>Commercial fit-outs add the landlord</h3><p>On tenant fit-outs, including storefront work for a large national department store, I also got the landlord approvals the work needed.</p></div>
+<div class="card"><h3>Neighbor notification is notice, not a veto</h3><p>DOB says the notification informs adjoining owners and isn't a tool to reject, hold or delay legal work. Under 12A DCMR 3307.2.2, underpinning can be done from your own premises even if the footing extends onto the neighbor's.</p></div>
+</div>
+<div class="gap"></div>
+<div class="cards">
+<div class="card"><span class="code">C-2 · Interactive</span><h3>DC Permit Playbook</h3><p>Tick what a rowhouse job involves and see every review it will go through, in order, with the RF-1 zone's five numbers, more field notes and every source.</p><a class="go" href="work/dc-permit-playbook.html">Open the playbook</a></div>
+<div class="card"><span class="code">Tool</span><h3>DC permit path finder</h3><p>One of the six contractor tools I built from my written playbooks: tick what a job involves and get every permit and review it likely needs, in order, each linked to its agency page.</p><a class="go" href="work/contractor-tools/permits.html">Open the path finder</a></div>
+</div>
+</div></section>
+
+<section class="band sheet" id="sgr" data-mo-step="Smith Golden Rule: CPG"><div class="in">
+<div class="sh"><span class="code">G-1</span><h2 data-mo-words="scroll">Smith Golden Rule: CPG brand and international trade, past $1M in sales in one quarter</h2>
 <p>Smith Golden Rule was my consumer products brand and international trade business, from 2020 to 2023. I built the brand past $1M in sales in one quarter (2020). It sold across clients, including cross-border commerce into Canada; the largest client was a publicly traded food and personal-care company. I set up a distribution deal, brokered international chemical deals, and led a team of 10 with a yearly marketing budget of about $150K.</p>
 <p>I have a discerning eye for design. I led the brand design and hired the team that executed it: the identity, packaging, merch and campaigns below. I managed the designers and creative staff who produced it.</p>
 <p>The same eye shows in the places I built: Thrillist named Smith Commons one of the 21 best-designed restaurants in America (<a href="#thrillist">see the clip</a>).</p></div>
@@ -746,8 +809,8 @@ td b{font-weight:600}
 <p class="src">Figures from my records. The Atlas Brew Works cans and pennants are design concepts.</p>
 </div></section>
 
-<section class="band sheet" id="events" data-mo-step="Events and brand"><div class="in">
-<div class="sh"><span class="code">E-1</span><h2 data-mo-words="scroll">Events and brand: launches, festivals and the venues I built</h2>
+<section class="band sheet" id="events" data-mo-step="Millennial Mindshare"><div class="in">
+<div class="sh"><span class="code">E-1</span><h2 data-mo-words="scroll">Millennial Mindshare: events, brand activations and partnerships, plus the venues I built</h2>
 <p>From 2012 to 2020 I ran Millennial Mindshare, a brand marketing and live events agency, and along the way I opened two venues of my own. Each case gives the goal, what I did and the result, then links the press or public record. Where the record shows the event but not my part in it, the case says my role rests on my own records.</p></div>
 
 <div class="mo-tabs" data-mo-tabs><div class="mo-tabbar"><div class="mo-tablist" role="tablist" aria-label="Event and brand case studies"><button type="button" role="tab" id="mo-tab-0" class="mo-tab" aria-selected="true">Sun Drop at the Billboard Music Awards</button><button type="button" role="tab" id="mo-tab-1" class="mo-tab" aria-selected="false" tabindex="-1">Washington, DC at SXSW</button><button type="button" role="tab" id="mo-tab-2" class="mo-tab" aria-selected="false" tabindex="-1">South by South Lawn</button><button type="button" role="tab" id="mo-tab-3" class="mo-tab" aria-selected="false" tabindex="-1">Landmark Music Festival</button><button type="button" role="tab" id="mo-tab-4" class="mo-tab" aria-selected="false" tabindex="-1">DC Beer Week</button><button type="button" role="tab" id="mo-tab-5" class="mo-tab" aria-selected="false" tabindex="-1">Smith Public Trust</button><button type="button" role="tab" id="mo-tab-6" class="mo-tab" aria-selected="false" tabindex="-1">Smith Commons</button><span class="mo-tabmark" aria-hidden="true"></span></div><div class="mo-tabnav"><span class="mo-count"><b>01</b> / 07</span><button type="button" class="mo-prev" aria-label="Previous case">&lsaquo;</button><button type="button" class="mo-next" aria-label="Next case">&rsaquo;</button></div></div></div>
@@ -992,7 +1055,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 
 <footer class="band" style="padding-block:22px"><div class="in"><span>Miles Gray · Washington, DC · <a href="https://github.com/xmilesx">github.com/xmilesx</a></span><span>2026. Figures are from linked sources or my own records, as marked.</span></div></footer>
 
-<div class="mo-bar" role="navigation" aria-label="Reading progress"><span class="mo-count" aria-hidden="true"><b>00</b> / 08</span><span class="mo-name" aria-hidden="true">Overview</span><div class="mo-route"><a href="#systems" aria-label="Sheet 1: Superlative Data Synthesis AI"><i></i></a><a href="#territory" aria-label="Sheet 2: Sample territory sales plan"><i></i></a><a href="#construction" aria-label="Sheet 3: BBCDC"><i></i></a><a href="#sgr" aria-label="Sheet 4: Smith Golden Rule"><i></i></a><a href="#events" aria-label="Sheet 5: Events and brand"><i></i></a><a href="#civic" aria-label="Sheet 6: Culture and civic"><i></i></a><a href="#about" aria-label="Sheet 7: About"><i></i></a><a href="#contact" aria-label="Sheet 8: Contact"><i></i></a><span class="mo-dot" aria-hidden="true"></span></div><button type="button" class="mo-skip" aria-pressed="false">Skip motion</button></div>
+<div class="mo-bar" role="navigation" aria-label="Reading progress"><span class="mo-count" aria-hidden="true"><b>00</b> / 09</span><span class="mo-name" aria-hidden="true">Overview</span><div class="mo-route"><a href="#systems" aria-label="Sheet 1: Superlative Data Synthesis AI"><i></i></a><a href="#territory" aria-label="Sheet 2: Sample territory sales plan"><i></i></a><a href="#construction" aria-label="Sheet 3: BBCDC Construction"><i></i></a><a href="#permitting" aria-label="Sheet 4: Permitting and compliance"><i></i></a><a href="#sgr" aria-label="Sheet 5: Smith Golden Rule: CPG"><i></i></a><a href="#events" aria-label="Sheet 6: Millennial Mindshare"><i></i></a><a href="#civic" aria-label="Sheet 7: Culture and civic"><i></i></a><a href="#about" aria-label="Sheet 8: About"><i></i></a><a href="#contact" aria-label="Sheet 9: Contact"><i></i></a><span class="mo-dot" aria-hidden="true"></span></div><button type="button" class="mo-skip" aria-pressed="false">Skip motion</button></div>
 <script>
 {
 const seg=[["Corner and convenience stores",322],["Bottle and liquor shops",234],["Gas station stores",102],["Grocery, chain",60],["Restaurant-markets",41],["Grocery, independent",34],["Specialty markets",32]];

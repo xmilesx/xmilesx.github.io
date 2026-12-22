@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Data centers and the substrate · Miles Gray</title>
+<title>Data centers and compute: how they get built, what limits them, and the communities around them · Miles Gray</title>
 <meta name="description" content="How data centers work and get built, read by a licensed general contractor: a 2017 note read back in 2026, the v.2 thesis that power binds first, memory bandwidth next and compute has no ceiling, the physical stack from grid to rack, the build sequence, and the tension between buildouts and the communities around them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -41,12 +41,13 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 </style>
 </head>
 <body>
-<div class="strip"><a href="../../index.html">Miles Gray · Work file <b>MG-01</b></a><span>Sheet set D · Data centers and the substrate · 2026</span></div>
+<div class="strip"><a href="../../index.html">Miles Gray · Work file <b>MG-01</b></a><span>Sheet set D · Data centers and compute · 2026</span></div>
 
 <!-- D-1 Opening -->
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
 .hero h1{font-size:clamp(42px,6.6vw,84px);font-weight:700;letter-spacing:-.01em;max-width:13ch}
+.hero h1 .h1s{display:block;font:600 clamp(20px,2.2vw,28px)/1.25 var(--cond);letter-spacing:0;max-width:30ch;margin-top:14px}
 .hero .lede{font-size:clamp(17px,1.6vw,19px);max-width:56ch;margin-top:22px}
 .unit{border:1px solid var(--ink);background:var(--plate);padding:16px 18px}
 .unit .eq{font:600 clamp(24px,3vw,34px)/1.15 var(--cond);margin:6px 0 10px}
@@ -60,7 +61,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 <header class="band" id="top"><div class="in hero">
 <div>
 <span class="code">D-1 · Sheet set index</span>
-<h1>Data centers and the substrate</h1>
+<h1>Data centers and compute: <span class="h1s">how they get built, what limits them, and the communities around them</span></h1>
 <p class="lede">I spent ten years getting buildings permitted, built and inspected in Washington, DC and Maryland. Since 2017 I have also been tracking where electricity goes and what it turns into. Read with both, a data center is a building that turns electrons into tokens, and its hard parts are ones a builder knows: land, power, permits, equipment that arrives last, and the neighbors.</p>
 </div>
 <div>
