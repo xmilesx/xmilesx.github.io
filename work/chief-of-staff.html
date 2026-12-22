@@ -28,7 +28,7 @@ a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
 .sq{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:10px;vertical-align:1px}
 .lede{color:var(--mute);font-size:17px;max-width:62ch}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
-.fig{position:relative;min-height:460px}
+.fig{position:relative;min-height:540px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:500 13px "IBM Plex Sans",sans-serif;fill:var(--ink)}
 .fig .sub{fill:var(--mute);font-size:11.5px}
@@ -57,8 +57,8 @@ td:first-child{font-weight:600;width:28%}
 .close{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
 .pull{font:700 clamp(22px,2.4vw,28px)/1.25 "IBM Plex Sans Condensed",sans-serif;text-wrap:balance}
 .foot{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:14px;color:var(--mute)}
-@media(max-width:900px){.hero,.split,.close{grid-template-columns:minmax(0,1fr)}.fig{min-height:520px}}
-@media(max-width:600px){.slot{grid-template-columns:minmax(0,1fr);gap:4px}.fig{min-height:620px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;width:auto}}
+@media(max-width:900px){.hero,.split,.close{grid-template-columns:minmax(0,1fr)}.fig{min-height:560px}}
+@media(max-width:600px){.slot{grid-template-columns:minmax(0,1fr);gap:4px}.fig{min-height:740px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;width:auto}}
 @media(prefers-reduced-motion:no-preference){.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:d 1.4s ease forwards}@keyframes d{to{stroke-dashoffset:0}}}
 </style>
 </head>
@@ -69,7 +69,7 @@ td:first-child{font-weight:600;width:28%}
     <h1>One person, one point of contact, a staff of agents behind it</h1>
     <p class="lede" style="margin-top:20px">I built an agent system inside Claude that runs a digital product business and my own daily operations. I talk to one chat, the Chief of Staff. Behind it, other agents build, review, budget and deliver on a fixed schedule, and nothing ships until a separate reviewer has checked it.</p>
   </div>
-  <div class="fig" id="fig"><svg id="sys" role="img" aria-label="System diagram: Miles talks only to the Chief of Staff, which writes changes to a change list. A Reviewer approves them, the scheduled build run applies them, jobs produce work, a final check passes it, and it lands on the Team Board where Miles sees it."></svg></div>
+  <div class="fig" id="fig"><svg id="sys" role="img" aria-label="System diagram: Miles talks only to the Chief of Staff. Research comes first: what already exists, the sources and buyer reviews. The Chief of Staff then writes changes to a change list. A Reviewer approves them, the scheduled build run applies them, jobs produce work, a final check passes it, and it lands on the Team Board where Miles sees it."></svg></div>
 </div></header>
 
 <section class="band rule"><div class="wrap">
@@ -161,13 +161,13 @@ function draw(){
   let N;
   if(!narrow){
     const L=W*.04+bw/2,R=W-W*.04-bw/2;
-    N={me:[cx,40],cos:[cx,140],list:[L,250],rev:[R,250],run:[R,355],jobs:[L,355],chk:[cx,H-60],board:[cx,H-60]};
-    N.chk=[L,H-50];N.board=[R,H-50];
+    const y=i=>36+i*(H-72)/5;
+    N={me:[cx,y(0)],cos:[cx,y(1)],res:[cx,y(2)],list:[L,y(3)],rev:[R,y(3)],run:[R,y(4)],jobs:[L,y(4)],chk:[L,y(5)],board:[R,y(5)]};
   }else{
-    const step=(H-60)/7;N={};["me","cos","list","rev","run","jobs","chk","board"].forEach((k,i)=>N[k]=[cx,34+i*step]);
+    const step=(H-64)/8;N={};["me","cos","res","list","rev","run","jobs","chk","board"].forEach((k,i)=>N[k]=[cx,34+i*step]);
   }
-  const lab={me:["Miles","one point of contact",1],cos:["Chief of Staff","answers from files, logs decisions",0],list:["Change list","proposed changes wait here",0],rev:["Reviewer","approves or sends back",0],run:["Scheduled build run","4:30 AM and 8:30 PM",0],jobs:["Jobs","research, writing, files, pages",0],chk:["Final check","nothing ships unchecked",1],board:["Team Board","everything finished, in one place",0]};
-  const order=["me","cos","list","rev","run","jobs","chk","board"];
+  const lab={me:["Miles","one point of contact",1],cos:["Chief of Staff","answers from files, logs decisions",0],res:["Research","what exists, sources, buyer reviews",0],list:["Change list","proposed changes wait here",0],rev:["Reviewer","approves or sends back",0],run:["Scheduled build run","4:30 AM and 8:30 PM",0],jobs:["Jobs","writing, building, files, pages",0],chk:["Final check","nothing ships unchecked",1],board:["Team Board","everything finished, in one place",0]};
+  const order=["me","cos","res","list","rev","run","jobs","chk","board"];
   let w="";
   for(let i=0;i<order.length-1;i++){
     const a=N[order[i]],b=N[order[i+1]];
