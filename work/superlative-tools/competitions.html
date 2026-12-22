@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competition Finder</title>
+<meta name="description" content="A Superlative* contest finder. A parent picks a state and a child's grade, and the page lists the contests that child can enter, national and in-state, grouped by subject such as math, science, writing and the arts, each linked to its organizer.">
+<link rel="preload" href="assets/fonts/sg-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/tools.css">
+<script>document.documentElement.className='js'</script>
+<!-- motion-kit:head --><script>/* motion kit: head. Sets html.js (tabs, progress bar) and html.mo (motion, only without reduced motion). If the end script has not run in 4 s, both come off so nothing stays hidden. */
+(function(d,w){var r=d.documentElement;r.classList.add('js');try{if(!w.matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('mo')}catch(e){}
+w.MO={split:function(el){if(!el||el.dataset.moSplit)return;el.dataset.moSplit=1;var t=d.createTreeWalker(el,4),n=[],x;while(x=t.nextNode())n.push(x);n.forEach(function(tn){var parts=tn.nodeValue.split(/(\s+)/),f=d.createDocumentFragment();parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p))f.appendChild(d.createTextNode(p));else{var s=d.createElement('span');s.className='w';s.textContent=p;f.appendChild(s)}});tn.parentNode.replaceChild(f,tn)})}};
+setTimeout(function(){if(!w.MO_OK)r.classList.remove('js','mo')},4000)})(document,window)</script>
+<style>/* motion kit: styles. Spec Sheet tokens: --bg --plate --ink --mute --line --sig --cond --mono. Transform and opacity only. 200-600 ms. */
+:root{--mo-ease:cubic-bezier(.2,.7,.2,1);--mo-in:520ms;--mo-faint:.16}
+/* word reveal: faint to ink */
+html.mo [data-mo-words]:not([data-mo-split]){opacity:var(--mo-faint)}
+html.mo [data-mo-words] .w{opacity:var(--mo-faint);transition:opacity 380ms var(--mo-ease)}
+html.mo [data-mo-words] .w.on{opacity:1}
+/* enter once: fade and slide 14px */
+html.mo .mo-rv{opacity:0;transform:translateY(14px);transition:opacity var(--mo-in) var(--mo-ease),transform var(--mo-in) var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo .mo-rv.mo-on{opacity:1;transform:none}
+/* bars grow from the left */
+html.mo [data-mo-bars] .t i{transform:scaleX(0);transform-origin:left center;transition:transform 600ms var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo [data-mo-bars].mo-on .t i{transform:none}
+html.mo [data-mo-bars] .st{opacity:0;transform:translateX(-12px);transition:opacity 480ms var(--mo-ease),transform 480ms var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo [data-mo-bars].mo-on .st{opacity:1;transform:none}
+/* map: lines, then dots in a ripple */
+html.mo [data-mo-map] .wd{opacity:0;transition:opacity 500ms var(--mo-ease)}
+html.mo [data-mo-map] .dt circle{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity 320ms var(--mo-ease),transform 320ms var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo [data-mo-map].mo-on .wd,html.mo [data-mo-map].mo-on .dt circle{opacity:1;transform:none}
+/* skip: everything shown, nothing moves */
+html.mo-skip .w,html.mo-skip .mo-rv,html.mo-skip [data-mo-words],html.mo-skip [data-mo-bars] .t i,html.mo-skip [data-mo-bars] .st,html.mo-skip [data-mo-map] .wd,html.mo-skip [data-mo-map] .dt circle{opacity:1!important;transform:none!important;transition:none!important}
+
+/* tabs: a list without JS, a tabbed panel with it */
+.mo-tabs{display:none}
+html.js .mo-tabs{display:block;border-top:1px solid var(--ink)}
+html.js .mo-tabs:not(.ready) ~ article.case ~ article.case{display:none}
+html.js article.case[hidden]{display:none}
+html.js article.case[hidden=until-found]{display:block;padding:0;border:0;margin:0}
+.mo-tabbar{display:flex;align-items:stretch;justify-content:space-between;gap:12px}
+.mo-tablist{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.mo-tablist::-webkit-scrollbar{display:none}
+.mo-tab{flex:none;display:flex;gap:8px;align-items:baseline;min-height:48px;padding:12px 0;margin-right:22px;background:none;border:0;color:var(--mute);font:600 16.5px/1.2 var(--cond);cursor:pointer;text-align:left}
+.mo-tab span{font:500 12px var(--mono);color:var(--mute)}
+.mo-tab[aria-selected=true]{color:var(--ink)}
+.mo-tab[aria-selected=true] span{color:var(--sig)}
+.mo-tab:hover{color:var(--ink)}
+.mo-tabmark{position:absolute;left:0;bottom:0;width:100px;height:2px;background:var(--sig);transform-origin:left center;pointer-events:none;transition:transform 380ms var(--mo-ease)}
+.mo-tabnav{flex:none;display:flex;align-items:center;gap:6px}
+.mo-tabnav .mo-prev{margin-left:auto}
+.mo-count{font:600 16px var(--cond);color:var(--mute);white-space:nowrap;min-width:5.5ch}
+.mo-count b{color:var(--ink);font-weight:600}
+.mo-tabnav button{width:44px;height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:500 18px/1 var(--sans);cursor:pointer}
+.mo-tabnav button:hover{background:var(--ink);color:var(--bg)}
+html.mo .case.mo-enter{animation:mo-panel 360ms var(--mo-ease)}
+@keyframes mo-panel{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:600px){.mo-tabbar{flex-direction:column-reverse;gap:0}.mo-tabnav{justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}}
+
+/* reading progress: fixed hairline route along the bottom, one segment per sheet */
+.mo-bar{display:none}
+html.js body{padding-bottom:44px}
+html.js .mo-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;height:44px;align-items:center;gap:14px;padding:0 max(5vw,16px);background:var(--bg);border-top:1px solid var(--line)}
+.mo-bar .mo-count{min-width:5.5ch}
+.mo-bar .mo-name{font:500 14px var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:11em;flex:none}
+.mo-route{position:relative;flex:1 1 auto;display:flex;gap:4px;height:44px;align-items:center}
+.mo-route a{flex:1 1 0;display:flex;align-items:center;height:100%}
+.mo-route a i{display:block;width:100%;height:1px;background:var(--line);overflow:hidden;position:relative}
+.mo-route a i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left center}
+.mo-route a:focus-visible{outline-offset:-6px}
+.mo-dot{position:absolute;left:0;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--sig);border-radius:50%;pointer-events:none;transform:translateX(var(--x,0px));will-change:transform}
+.mo-skip{flex:none;min-height:32px;padding:0 12px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:500 14px var(--sans);cursor:pointer}
+.mo-skip:hover,.mo-skip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html:not(.mo):not(.mo-skip) .mo-skip{display:none}
+@media(max-width:600px){html.js .mo-bar{gap:10px}.mo-bar .mo-name{display:none}.mo-skip{padding:0 8px}}
+@media print{.mo-bar,.mo-tabs{display:none!important}html.js body{padding-bottom:0}article.case[hidden]{display:grid!important}}
+</style><style>html.js body{padding-bottom:0}[data-mo-words] span.w{display:inline!important;max-width:none!important;margin:0!important;padding:0!important;grid-template-columns:none!important;width:auto!important}:root{--mo-in:520ms}</style><!-- /motion-kit:head -->
+</head>
+<body>
+<div class="draft" role="note"><b>Demo.</b> A working model built from the Superlative* data files. Nothing here is for sale yet.</div>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Superlative* tools">Superlative<sup>*</sup></a>
+<nav aria-label="Tools" id="nav"><button class="menu" type="button" aria-expanded="false" aria-controls="navlist" hidden>Menu</button><ul id="navlist"><li><a href="index.html">All tools</a></li><li><a href="path-finder.html">The Path Finder</a></li><li><a href="science-path.html">Science Path Checker</a></li><li><a href="readiness-check.html">Readiness Check</a></li><li><a href="competitions.html" aria-current="page">Competition Finder</a></li><li><a href="map-maker.html">Map Maker: DC</a></li></ul></nav>
+</div></header>
+<main>
+
+<section class="wrap tool-hero">
+<div>
+<div class="mast"><span class="mark">Superlative<sup>*</sup></span><div class="flag" id="flag" aria-hidden="true"><span style="flex:1;background:#B22234"></span><span style="flex:1;background:#FFFFFF"></span><span style="flex:1;background:#3C3B6E"></span></div><span class="ed" id="ed">51 STATE EDITIONS</span></div>
+<h1 data-mo-words="load" data-mo-site>Competition Finder</h1>
+<p class="lede">Enter your child's grade and state. The finder lists the contests on the Superlative* Competition Sheets that a child in that grade can enter, grouped by subject, with a link to each organizer.</p>
+</div>
+<div class="ctl">
+<div class="row2">
+<div class="f"><label for="st">State</label><select id="st"></select></div>
+<div class="f"><label for="gr">Grade this school year</label><select id="gr"><option value="-1">Pre-K</option><option value="0">Kindergarten</option><option value="1">1st grade</option><option value="2">2nd grade</option><option value="3">3rd grade</option><option value="4">4th grade</option><option value="5">5th grade</option><option value="6">6th grade</option><option value="7">7th grade</option><option value="8">8th grade</option><option value="9">9th grade</option><option value="10">10th grade</option><option value="11">11th grade</option><option value="12">12th grade</option></select></div>
+</div>
+<div class="f" style="margin-top:4px"><span class="sm" style="font-weight:700;display:block;margin-bottom:6px" id="sublab">Subject</span><div class="chips" id="subs" role="group" aria-labelledby="sublab"></div></div>
+</div>
+</section>
+
+<section class="wrap out" aria-live="polite">
+<div id="head"></div>
+<div id="groups"></div>
+<p class="src" id="src"></p>
+</section>
+
+</main>
+<footer><div class="wrap">
+<div><a class="logo" href="index.html">Superlative<sup>*</sup></a>
+<p>One map of the schools, programs, tests and rules in your state, from birth through high school.</p></div>
+<div><h3 class="sm">Tools</h3><ul class="sm"><li><a href="path-finder.html">The Path Finder</a></li><li><a href="science-path.html">Science Path Checker</a></li><li><a href="readiness-check.html">Readiness Check</a></li><li><a href="competitions.html">Competition Finder</a></li><li><a href="map-maker.html">Map Maker: DC</a></li><li><a href="../superlative-site/index.html">Superlative* site</a></li></ul></div>
+<div><p class="sm">Superlative* is independent and is not affiliated with or endorsed by any state education agency, school system or program it names.</p></div>
+</div></footer>
+
+<script src="assets/nav.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k) { try { return localStorage.getItem('cf_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('cf_' + k, v); } catch (e) {} } };
+const GNAME = g => g === -1 ? 'pre-K' : g === 0 ? 'kindergarten' : (g + (g === 1 ? 'st' : g === 2 ? 'nd' : g === 3 ? 'rd' : 'th')) + ' grade';
+let STATES = {}, C = null, sub = 'All', last = [];
+
+function theme(st) {
+  const x = STATES[st], r = document.documentElement.style;
+  r.setProperty('--acc', x.fill); r.setProperty('--act', x.act);
+  $('flag').innerHTML = x.flag.map(f => `<span style="flex:${f[0]};background:${f[1]}"></span>`).join('');
+  $('ed').textContent = x.ed;
+}
+
+// A row: [discipline, name, url, kind (g grades | a ages), lo, hi, label, note-or-state_kind]
+// Ages: a child in grade g is usually g+5 or g+6 years old during the school year.
+const fits = (r, g) => r[3] === 'g' ? r[4] <= g && g <= r[5] : r[4] <= g + 6 && g + 5 <= r[5];
+const width = r => (r[3] === 'g' ? 0 : 100) + (r[5] - r[4]);
+
+function run() {
+  const st = $('st').value, g = +$('gr').value;
+  store.set('state', st); store.set('grade', g); theme(st);
+  const S = STATES[st];
+  const state = (C.state[st] || []).filter(r => fits(r, g)).map(r => ({ r, s: true }));
+  const nat = C.national.filter(r => fits(r, g)).map(r => ({ r, s: false }));
+  const all = state.concat(nat);
+  const by = {};
+  for (const x of all) (by[x.r[0]] = by[x.r[0]] || []).push(x);
+  const discs = C.disciplines.filter(d => by[d]);
+  $('subs').innerHTML = ['All'].concat(discs).map(d => `<button type="button" class="chip" aria-pressed="${d === sub}" data-d="${esc(d)}">${d === 'All' ? 'All subjects' : esc(d)} <span style="font-weight:500;margin-left:6px;opacity:.75">${d === 'All' ? all.length : by[d].length}</span></button>`).join('');
+  if (sub !== 'All' && !by[sub]) sub = 'All';
+  $('subs').querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === sub));
+  $('head').innerHTML = `<div class="stbadge"><svg viewBox="${S.vb}" fill="currentColor" aria-hidden="true">${S.svg}</svg><div><b>${all.length} contests for a ${GNAME(g)} student in ${esc(S.name)}</b><small>${esc(S.ed)}</small></div></div>
+  <div class="counts" style="margin-top:18px"><div><b>${state.length}</b><span>${esc(S.name)} lines: a contest held only in the state, or the state round of a national one</span></div><div><b>${nat.length}</b><span>national contests, open in every state</span></div></div>`;
+  last = [];
+  $('groups').innerHTML = (sub === 'All' ? discs : [sub]).map(d => {
+    const xs = by[d].sort((a, b) => (b.s - a.s) || (width(a.r) - width(b.r)) || a.r[1].localeCompare(b.r[1]));
+    return `<div class="grp2"><h3>${esc(d)} <span>${xs.length}</span></h3><ul class="clist">` + xs.map(({ r, s }) => {
+      const note = !s && r[7] ? r[7] : '';
+      last.push({ Subject: d, Contest: r[1], Link: r[2], 'Who can enter': r[6], Scope: s ? S.name : 'National', Note: note });
+      return `<li><span>${s ? `<span class="stag" title="${esc(S.name)}">${esc(st)}</span>` : ''}<a href="${esc(r[2])}">${esc(r[1])}</a></span><span class="g">${esc(r[6])}</span>${note ? `<small>${esc(note)}</small>` : ''}</li>`;
+    }).join('') + '</ul></div>';
+  }).join('') || `<p class="empty">No contest on the sheets lists ${GNAME(g)} for ${esc(S.name)}.</p>`;
+  $('src').textContent = `From the Superlative* National Competition Sheet and the ${S.name} Competition Sheet. Grades and ages are as each organizer's page states them, and a contest whose page gives neither is left off, as on the printed sheets. Contests set by age are shown when a ${GNAME(g)} student's usual age (${g + 5} or ${g + 6}) falls in the range. Click a name to open the organizer's own page for dates and rules.`;
+}
+
+$('st').addEventListener('change', run);
+$('gr').addEventListener('change', run);
+$('subs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; sub = b.dataset.d; run(); });
+addEventListener('claude:export', e => e.detail.setRows('#groups', last));
+
+Promise.all([fetch('data/states.json').then(r => r.json()), fetch('data/competitions.json').then(r => r.json())]).then(([s, c]) => {
+  STATES = s; C = c;
+  $('st').innerHTML = Object.entries(s).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('');
+  const st = store.get('state'), g = store.get('grade');
+  $('st').value = STATES[st] ? st : 'DC';
+  $('gr').value = g !== null && g >= -1 && g <= 12 ? g : '6';
+  run();
+}).catch(() => { $('groups').innerHTML = '<p class="empty">The contest list did not load. Reload the page to load it again.</p>'; });
+}
+</script>
+<!-- motion-kit:end --><script>/* motion kit: end script. Reads data attributes:
+   [data-mo-words="load"|"scroll"]  words go faint to ink (load: timed; scroll: as the line rises through the view)
+   [data-mo-step="Name"]            a section that gets a segment on the progress route
+   [data-mo-bars]                   chart rows: .t i bars grow, .st stacks slide in
+   [data-mo-map] + data-mo-cx/cy    svg map: .wd lines fade, .dt circles ripple out from cx,cy
+   [data-mo-tabs]                   tab bar for the article.case siblings that follow it
+   MO.reveal(selector)              elements that fade and slide in once */
+(function(d,w){
+var r=d.documentElement;
+if(!r.classList.contains('js'))return; /* failsafe already fired: leave the page static */
+w.MO_OK=true;
+var motion=r.classList.contains('mo');
+var skip=function(){return r.classList.contains('mo-skip')};
+var $$=function(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))};
+var raf=w.requestAnimationFrame.bind(w);
+
+/* 1. words */
+var scrollLines=[];
+$$('[data-mo-words]').forEach(function(el){
+  MO.split(el);
+  var ws=$$('.w',el);
+  if(!motion){ws.forEach(function(x){x.classList.add('on')});return}
+  if(el.dataset.moWords==='load'){
+    var base=+(el.dataset.moDelay||0);
+    ws.forEach(function(x,i){x.style.transitionDelay=(base+i*45)+'ms'});
+    raf(function(){raf(function(){ws.forEach(function(x){x.classList.add('on')})})});
+  } else scrollLines.push({el:el,ws:ws,lit:0});
+});
+function scrub(vh){
+  scrollLines=scrollLines.filter(function(L){
+    var t=L.el.getBoundingClientRect().top;
+    var p=Math.min(1,Math.max(0,(vh*0.92-t)/(vh*0.42)));
+    var k=Math.round(p*L.ws.length);
+    for(var i=L.lit;i<k;i++)L.ws[i].classList.add('on');
+    L.lit=Math.max(L.lit,k);
+    return L.lit<L.ws.length; /* once lit, stays lit */
+  });
+}
+
+/* 2. enter once */
+var io=('IntersectionObserver' in w)&&motion?new IntersectionObserver(function(es){
+  var n=0;
+  es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;
+    if(!el.style.getPropertyValue('--mo-d'))el.style.setProperty('--mo-d',Math.min(n++,4)*70+'ms');
+    el.classList.add('mo-on');io.unobserve(el)});
+},{rootMargin:'0px 0px -8% 0px',threshold:0.01}):null;
+MO.reveal=function(sel){$$(sel).forEach(function(el){if(!io)return;el.classList.add('mo-rv');io.observe(el)})};
+MO.watch=function(el){if(io)io.observe(el);else el.classList.add('mo-on')};
+
+/* 3. charts and map */
+$$('[data-mo-bars]').forEach(function(el){
+  $$('.t i,.st',el).forEach(function(b,i){b.style.setProperty('--mo-d',i*45+'ms')});MO.watch(el)});
+$$('[data-mo-map]').forEach(function(el){
+  if(!motion)return;
+  var cx=+el.dataset.moCx||0,cy=+el.dataset.moCy||0,cs=$$('.dt circle',el),max=1;
+  var ds=cs.map(function(c){var dx=c.cx.baseVal.value-cx,dy=c.cy.baseVal.value-cy,v=Math.sqrt(dx*dx+dy*dy);if(v>max)max=v;return v});
+  cs.forEach(function(c,i){c.style.setProperty('--mo-d',(250+ds[i]/max*750).toFixed(0)+'ms')});
+  MO.watch(el);
+});
+
+/* 4. tabs */
+$$('[data-mo-tabs]').forEach(function(box){
+  var UF='onbeforematch' in d.body,panels=[],s=box.nextElementSibling;
+  while(s){if(s.matches('article.case'))panels.push(s);s=s.nextElementSibling}
+  var tabs=$$('[role=tab]',box),list=box.querySelector('[role=tablist]'),mark=box.querySelector('.mo-tabmark'),cnt=box.querySelector('.mo-count b'),cur=0;
+  if(!panels.length||panels.length!==tabs.length){box.style.display='none';return}
+  panels.forEach(function(p,i){var id=p.id||('mo-case-'+i);p.id=id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',tabs[i].id);p.tabIndex=0;tabs[i].setAttribute('aria-controls',id);
+    p.addEventListener('beforematch',function(){show(i,false)})});
+  function place(){var t=tabs[cur];mark.style.transform='translateX('+t.offsetLeft+'px) scaleX('+t.offsetWidth/100+')'}
+  function show(i,focus){
+    i=(i+tabs.length)%tabs.length;cur=i;
+    tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+    panels.forEach(function(p,j){if(j===i){p.removeAttribute('hidden');if(motion&&!skip()){p.classList.remove('mo-enter');void p.offsetWidth;p.classList.add('mo-enter')}}else p.setAttribute('hidden',UF?'until-found':'')});
+    cnt.textContent=(i<9?'0':'')+(i+1);place();
+    var t=tabs[i],L=list.scrollLeft,W=list.clientWidth;
+    if(t.offsetLeft<L||t.offsetLeft+t.offsetWidth>L+W)list.scrollTo({left:t.offsetLeft-16,behavior:motion&&!skip()?'smooth':'auto'});
+    if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i,false)});
+    t.addEventListener('keydown',function(e){var k=e.key;
+      if(k==='ArrowRight'||k==='ArrowLeft'||k==='Home'||k==='End'){e.preventDefault();show(k==='Home'?0:k==='End'?tabs.length-1:cur+(k==='ArrowRight'?1:-1),true)}})});
+  box.querySelector('.mo-prev').addEventListener('click',function(){show(cur-1,false)});
+  box.querySelector('.mo-next').addEventListener('click',function(){show(cur+1,false)});
+  mark.style.transition='none';show(0,false);
+  panels[0].classList.remove('mo-enter');box.classList.add('ready');
+  raf(function(){place();raf(function(){mark.style.transition=''})});
+  w.addEventListener('resize',place);
+  if(d.fonts&&d.fonts.ready)d.fonts.ready.then(place);
+});
+
+/* 5. progress route */
+var bar=d.querySelector('.mo-bar'),steps=$$('[data-mo-step]'),segs=bar?$$('.mo-route a i',bar):[],dot=bar&&bar.querySelector('.mo-dot'),route=bar&&bar.querySelector('.mo-route'),bnum=bar&&bar.querySelector('.mo-count b'),bname=bar&&bar.querySelector('.mo-name'),last=-2;
+function progress(vh){
+  if(!bar||!steps.length)return;
+  var y=vh*0.35,idx=-1,p=0;
+  for(var i=0;i<steps.length;i++){var b=steps[i].getBoundingClientRect();if(b.top<=y){idx=i;p=Math.min(1,(y-b.top)/Math.max(1,b.height))}}
+  var atEnd=w.innerHeight+w.scrollY>=d.documentElement.scrollHeight-4;
+  if(atEnd){idx=steps.length-1;p=1}
+  segs.forEach(function(s,i){s.style.setProperty('--p',i<idx?1:i===idx?p.toFixed(3):0)});
+  var li=$$('a',route),pos=0;
+  if(idx>=0){var a=li[idx];pos=a.offsetLeft+a.offsetWidth*p}
+  dot.style.setProperty('--x',pos.toFixed(1)+'px');
+  if(idx!==last){last=idx;bnum.textContent=idx<0?'00':((idx<9?'0':'')+(idx+1));bname.textContent=idx<0?'Overview':steps[idx].dataset.moStep}
+}
+
+/* 6. one scroll loop */
+var ticking=false;
+function frame(){ticking=false;var vh=w.innerHeight;scrub(vh);progress(vh)}
+function req(){if(!ticking){ticking=true;raf(frame)}}
+w.addEventListener('scroll',req,{passive:true});w.addEventListener('resize',req);
+frame();
+
+/* 7. skip */
+var sk=d.querySelector('.mo-skip');
+if(sk)sk.addEventListener('click',function(){
+  var on=sk.getAttribute('aria-pressed')!=='true';sk.setAttribute('aria-pressed',on);
+  if(on){r.classList.add('mo-skip');$$('.w').forEach(function(x){x.classList.add('on')});scrollLines=[];$$('.mo-rv,[data-mo-bars],[data-mo-map]').forEach(function(x){x.classList.add('mo-on')})}
+  else r.classList.remove('mo-skip');
+});
+})(document,window);
+</script><script>window.MO_OK&&!document.querySelector('.tool-hero')&&MO.reveal('.hero .kick,.hero .lede,.hero .btns,table.path tbody tr,.hero figcaption,.tools>.t,.src');</script><!-- /motion-kit:end -->
+</body>
+</html>

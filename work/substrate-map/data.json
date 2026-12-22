@@ -1,0 +1,4789 @@
+{
+  "asOf": "2026",
+  "thesis": [
+    "Power binds first.",
+    "Memory binds next.",
+    "Compute has no ceiling."
+  ],
+  "layers": [
+    {
+      "id": "-0.5",
+      "name": "Design / EDA",
+      "axis": "compute",
+      "members": [
+        "synopsys",
+        "cadence",
+        "siemenseda",
+        "arm",
+        "sifive",
+        "tenstorrent"
+      ],
+      "note": "Every advanced chip routes through certified EDA flows."
+    },
+    {
+      "id": "0",
+      "name": "Fabrication equipment",
+      "axis": "compute",
+      "members": [
+        "asml",
+        "lamresearch",
+        "appliedmaterials",
+        "kla",
+        "tokyoelectron",
+        "besi"
+      ],
+      "note": ""
+    },
+    {
+      "id": "0.5",
+      "name": "Materials / substrates",
+      "axis": "compute",
+      "members": [
+        "ajinomoto",
+        "ibiden",
+        "unimicron",
+        "shinko",
+        "nanya",
+        "shinetsu",
+        "sumco",
+        "globalwafers",
+        "siltronic",
+        "jsr",
+        "tok",
+        "merck",
+        "dupont",
+        "entegris",
+        "airliquide",
+        "linde",
+        "corning"
+      ],
+      "note": "Qualification rigidity rivals packaging."
+    },
+    {
+      "id": "1",
+      "name": "Foundry",
+      "axis": "compute",
+      "members": [
+        "tsmc",
+        "intel",
+        "samsung"
+      ],
+      "note": ""
+    },
+    {
+      "id": "1.5",
+      "name": "Advanced packaging",
+      "axis": "memory",
+      "members": [
+        "tsmc",
+        "ase",
+        "amkor",
+        "spil"
+      ],
+      "note": "ABF dependent; logic and memory fused."
+    },
+    {
+      "id": "2a",
+      "name": "Memory",
+      "axis": "memory",
+      "members": [
+        "micron",
+        "sandisk",
+        "skhynix",
+        "samsung",
+        "kioxia"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2a-ii",
+      "name": "Memory interconnect",
+      "axis": "memory",
+      "members": [
+        "asteralabs",
+        "credo",
+        "marvell"
+      ],
+      "note": "CXL, pooled memory, retimers."
+    },
+    {
+      "id": "2b",
+      "name": "Compute",
+      "axis": "compute",
+      "members": [
+        "nvidia",
+        "amd",
+        "broadcom",
+        "marvell",
+        "qualcomm",
+        "apple",
+        "arm",
+        "hyperscaler-b",
+        "hyperscaler-c",
+        "microsoft",
+        "meta"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2c",
+      "name": "Storage",
+      "axis": "memory",
+      "members": [
+        "seagate",
+        "westerndigital",
+        "sandisk",
+        "kioxia"
+      ],
+      "note": ""
+    },
+    {
+      "id": "3",
+      "name": "Interconnect / photonics",
+      "axis": "memory",
+      "members": [
+        "coherent",
+        "lumentum",
+        "broadcom",
+        "marvell",
+        "arista",
+        "cisco",
+        "innolight",
+        "eoptolink",
+        "siliconmotion",
+        "rambus",
+        "ayar",
+        "lightmatter",
+        "corning"
+      ],
+      "note": ""
+    },
+    {
+      "id": "3.25",
+      "name": "Physical interconnect",
+      "axis": "memory",
+      "members": [
+        "amphenol",
+        "teconnectivity",
+        "fabrinet",
+        "corning"
+      ],
+      "note": "Connectors, copper DAC cabling, fiber, NICs, optical assembly."
+    },
+    {
+      "id": "3.5",
+      "name": "Perception / sensing",
+      "axis": "compute",
+      "members": [
+        "sony",
+        "onsemi",
+        "stmicro",
+        "mobileye",
+        "ambarella"
+      ],
+      "note": ""
+    },
+    {
+      "id": "4a",
+      "name": "Power generation",
+      "axis": "power",
+      "members": [
+        "bloomenergy",
+        "gevernova",
+        "oklo",
+        "tesla"
+      ],
+      "note": ""
+    },
+    {
+      "id": "4a-ii",
+      "name": "Power-conversion silicon",
+      "axis": "power",
+      "members": [
+        "infineon",
+        "onsemi",
+        "stmicro",
+        "wolfspeed",
+        "navitas",
+        "powerintegrations",
+        "texasinstruments"
+      ],
+      "note": ""
+    },
+    {
+      "id": "4a-iii",
+      "name": "Grid / transmission",
+      "axis": "power",
+      "members": [
+        "hitachienergy",
+        "siemensenergy",
+        "abb",
+        "schneider",
+        "quantaservices",
+        "nvent",
+        "hubbell",
+        "eaton"
+      ],
+      "note": "Transformers, switchgear, interconnect; multi-year lead times."
+    },
+    {
+      "id": "4b",
+      "name": "Power storage / thermal / cooling",
+      "axis": "power",
+      "members": [
+        "tesla",
+        "vertiv",
+        "eaton",
+        "schneider",
+        "ecolab",
+        "boyd",
+        "delta",
+        "asetek",
+        "liquidstack",
+        "submer",
+        "modine"
+      ],
+      "note": ""
+    },
+    {
+      "id": "4.5",
+      "name": "System / rack integration",
+      "axis": "power",
+      "members": [
+        "foxconn",
+        "quantacomp",
+        "wistron",
+        "wiwynn",
+        "inventec",
+        "supermicro",
+        "dell",
+        "hpe",
+        "lenovo"
+      ],
+      "note": "Chips into deployable liquid-cooled racks."
+    },
+    {
+      "id": "5",
+      "name": "Orchestration / OS",
+      "axis": "compute",
+      "members": [
+        "apple",
+        "hyperscaler-b",
+        "microsoft",
+        "hyperscaler-c",
+        "meta",
+        "lab-a",
+        "lab-b",
+        "mistral",
+        "zhipu",
+        "deepseek",
+        "moonshot",
+        "alibaba",
+        "minimax"
+      ],
+      "note": ""
+    },
+    {
+      "id": "5.5",
+      "name": "Data / MLOps",
+      "axis": "memory",
+      "members": [
+        "snowflake",
+        "dataops-co",
+        "oracle",
+        "mongodb",
+        "confluent",
+        "dataml-co",
+        "hyperscaler-b",
+        "hyperscaler-c",
+        "microsoft"
+      ],
+      "note": "Feeds the model its data."
+    },
+    {
+      "id": "6",
+      "name": "Applications / devices",
+      "axis": "compute",
+      "members": [
+        "tesla",
+        "apple",
+        "hyperscaler-b",
+        "hyperscaler-c",
+        "meta"
+      ],
+      "note": ""
+    }
+  ],
+  "pools": [
+    {
+      "id": "0",
+      "name": "Design chokepoint",
+      "types": [
+        "lock-in"
+      ],
+      "qual": "",
+      "note": "Every advanced chip routes through certified EDA flows; mostly subscription, near-100% retention; deeper lock-in than CUDA.",
+      "members": [
+        "synopsys",
+        "cadence",
+        "siemenseda"
+      ],
+      "rank": 0
+    },
+    {
+      "id": "1",
+      "name": "Demand chokepoint",
+      "types": [
+        "lock-in"
+      ],
+      "qual": "",
+      "note": "CUDA-locked, compounding; bypass paths exist but unbeaten.",
+      "members": [
+        "nvidia"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "2",
+      "name": "Make chokepoint",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "",
+      "note": "Dominant advanced-logic fab.",
+      "members": [
+        "tsmc"
+      ],
+      "rank": 2
+    },
+    {
+      "id": "2.25",
+      "name": "Materials / substrate chokepoint",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "hidden",
+      "note": "Qualification rigidity rivals packaging.",
+      "members": [
+        "ajinomoto",
+        "ibiden",
+        "unimicron",
+        "shinetsu",
+        "sumco",
+        "entegris",
+        "jsr",
+        "tok"
+      ],
+      "rank": 3
+    },
+    {
+      "id": "2.5",
+      "name": "Package chokepoint",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "",
+      "note": "Where logic meets memory; Nvidia holds about half of 2026 CoWoS (reported ~53%). TSMC CoWoS capacity estimated at 120,000 to 140,000 wafers a month in 2026 (TrendForce).",
+      "members": [
+        "tsmc",
+        "ase",
+        "amkor",
+        "besi"
+      ],
+      "rank": 4
+    },
+    {
+      "id": "3",
+      "name": "Build chokepoint",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "",
+      "note": "Lithography, etch, deposition, metrology.",
+      "members": [
+        "asml",
+        "lamresearch",
+        "appliedmaterials",
+        "kla"
+      ],
+      "rank": 5
+    },
+    {
+      "id": "4",
+      "name": "Capital chokepoint",
+      "types": [
+        "flow"
+      ],
+      "qual": "",
+      "note": "The spend originates here.",
+      "members": [
+        "microsoft",
+        "hyperscaler-b",
+        "apple",
+        "hyperscaler-c",
+        "meta"
+      ],
+      "rank": 6
+    },
+    {
+      "id": "5a",
+      "name": "Feed chokepoint",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "cyclical",
+      "note": "HBM and DRAM; the memory wall.",
+      "members": [
+        "skhynix",
+        "micron",
+        "samsung"
+      ],
+      "rank": 7
+    },
+    {
+      "id": "5a-ii",
+      "name": "Memory interconnect",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "",
+      "note": "CXL and pooled memory.",
+      "members": [
+        "asteralabs",
+        "credo",
+        "marvell",
+        "montage"
+      ],
+      "rank": 8
+    },
+    {
+      "id": "5b",
+      "name": "Storage chokepoint",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "near-duopoly",
+      "note": "HDD duopoly plus NAND now contracted.",
+      "members": [
+        "seagate",
+        "westerndigital",
+        "sandisk"
+      ],
+      "rank": 9
+    },
+    {
+      "id": "6",
+      "name": "Interconnect / optical",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "",
+      "note": "Switching, custom silicon, lasers, transceiver volume.",
+      "members": [
+        "broadcom",
+        "marvell",
+        "coherent",
+        "lumentum",
+        "arista",
+        "innolight",
+        "eoptolink"
+      ],
+      "rank": 10
+    },
+    {
+      "id": "6.25",
+      "name": "Physical interconnect",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "hidden",
+      "note": "Connectors, copper cabling, fiber, optical assembly; the copper to optical battleground.",
+      "members": [
+        "amphenol",
+        "teconnectivity",
+        "fabrinet",
+        "corning"
+      ],
+      "rank": 11
+    },
+    {
+      "id": "6.5",
+      "name": "Power-conversion silicon",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "",
+      "note": "GaN and SiC.",
+      "members": [
+        "infineon",
+        "onsemi",
+        "stmicro",
+        "wolfspeed",
+        "navitas",
+        "powerintegrations",
+        "texasinstruments"
+      ],
+      "rank": 12
+    },
+    {
+      "id": "7a",
+      "name": "Power: generation",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "binding",
+      "note": "The bottom rung that already binds.",
+      "members": [
+        "bloomenergy",
+        "gevernova",
+        "oklo",
+        "tesla"
+      ],
+      "rank": 13
+    },
+    {
+      "id": "7b",
+      "name": "Power: grid / transformers",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "binding",
+      "note": "2 to 5 year lead times; arguably harder to route around than CoWoS.",
+      "members": [
+        "hitachienergy",
+        "siemensenergy",
+        "abb",
+        "eaton",
+        "schneider",
+        "quantaservices",
+        "nvent",
+        "hubbell"
+      ],
+      "rank": 14
+    },
+    {
+      "id": "7c",
+      "name": "Power: cooling",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "binding",
+      "note": "Liquid and immersion cooling for dense racks.",
+      "members": [
+        "vertiv",
+        "ecolab",
+        "boyd",
+        "delta",
+        "asetek",
+        "liquidstack",
+        "submer",
+        "modine"
+      ],
+      "rank": 15
+    },
+    {
+      "id": "7.5",
+      "name": "Sensing",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "scarcity-ish",
+      "note": "Image sensors and perception SoCs.",
+      "members": [
+        "sony",
+        "onsemi",
+        "stmicro",
+        "mobileye",
+        "ambarella"
+      ],
+      "rank": 16
+    },
+    {
+      "id": "7.75",
+      "name": "System / rack integration",
+      "types": [
+        "scarcity"
+      ],
+      "qual": "low margin, high complexity",
+      "note": "Turns GPUs into deployable racks; the physical middlemen.",
+      "members": [
+        "foxconn",
+        "quantacomp",
+        "wistron",
+        "wiwynn",
+        "supermicro",
+        "dell",
+        "hpe"
+      ],
+      "rank": 17
+    },
+    {
+      "id": "8",
+      "name": "Orchestration",
+      "types": [
+        "contested"
+      ],
+      "qual": "not a chokepoint",
+      "note": "Heavy substitution plus open-weight commoditization: a capital furnace, not a moat. The durable pool is the context and data layer beneath, not the model.",
+      "members": [
+        "lab-a",
+        "lab-b",
+        "hyperscaler-b",
+        "meta",
+        "nvidia",
+        "mistral",
+        "zhipu",
+        "deepseek",
+        "moonshot",
+        "alibaba",
+        "minimax"
+      ],
+      "rank": 18
+    },
+    {
+      "id": "9",
+      "name": "Data / lock-in",
+      "types": [
+        "lock-in"
+      ],
+      "qual": "data gravity",
+      "note": "Data gravity.",
+      "members": [
+        "snowflake",
+        "dataops-co",
+        "oracle",
+        "mongodb",
+        "confluent",
+        "dataml-co"
+      ],
+      "rank": 19
+    }
+  ],
+  "themes": [
+    {
+      "n": 1,
+      "name": "Cognition",
+      "sub": "the thinking machine",
+      "primary": "C",
+      "arch": "HAL → the droids → the Culture Minds → the Matrix",
+      "read": "Compute is population-scaled, not capability-capped: the ceiling is how many minds, real or simulated, we choose to run.",
+      "layers": [
+        "2b",
+        "5"
+      ],
+      "real": "Datacenter AI accelerators: Nvidia and AMD GPUs plus custom ASICs from the hyperscalers, such as Microsoft's Maia and Meta's MTIA. Each Rubin GPU pairs 50 PFLOPS of sparse NVFP4 inference with 288 GB of HBM4.",
+      "breaks": "Inference share migrating to custom ASICs compresses Nvidia's pricing power; an AI capex digestion pause hits the merchant names first.",
+      "src": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/",
+      "names": [
+        "nvidia",
+        "amd",
+        "broadcom",
+        "marvell",
+        "hyperscaler-b",
+        "hyperscaler-c",
+        "microsoft",
+        "meta",
+        "intel"
+      ],
+      "steps": [
+        {
+          "h": "near",
+          "text": "One model answering, then agents that plan and act",
+          "a": {
+            "n": 4,
+            "c": 2.8,
+            "m": 3.5,
+            "p": 1.8,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "Social-rating / behavior scoring",
+                3,
+                4,
+                2,
+                "near"
+              ],
+              [
+                "Predictive ad / recommendation engine",
+                3,
+                4,
+                2,
+                "near"
+              ],
+              [
+                "Conversational assistant AI",
+                3,
+                3,
+                2,
+                "near"
+              ],
+              [
+                "Smart home / ambient assistant",
+                2,
+                3,
+                1,
+                "near"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "mid",
+          "text": "A world full of embodied agents, each its own compute socket",
+          "a": {
+            "n": 10,
+            "c": 3.5,
+            "m": 3.5,
+            "p": 2.5,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "HAL 9000",
+                4,
+                4,
+                3,
+                "mid"
+              ],
+              [
+                "VIKI",
+                4,
+                4,
+                3,
+                "mid"
+              ],
+              [
+                "Mike / HOLMES IV",
+                4,
+                4,
+                3,
+                "mid"
+              ],
+              [
+                "WOPR / Colossus / Proteus",
+                4,
+                3,
+                3,
+                "mid"
+              ],
+              [
+                "Adaptive AI tutor",
+                4,
+                4,
+                2,
+                "mid"
+              ],
+              [
+                "GERTY",
+                3,
+                4,
+                2,
+                "mid"
+              ],
+              [
+                "Auto-pilot ship AI",
+                3,
+                3,
+                3,
+                "mid"
+              ],
+              [
+                "MU/TH/UR 6000",
+                3,
+                3,
+                2,
+                "mid"
+              ],
+              [
+                "Marvin / Holly / Orac",
+                3,
+                3,
+                2,
+                "mid"
+              ],
+              [
+                "Exocomps",
+                3,
+                3,
+                2,
+                "mid"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "far",
+          "text": "Minds that improve themselves, then a model of a whole society, then a simulated world",
+          "a": {
+            "n": 46,
+            "c": 4.7,
+            "m": 4.6,
+            "p": 3.8,
+            "tri": 32,
+            "exo": 11,
+            "v": [
+              [
+                "Cosmic AC",
+                5,
+                5,
+                5,
+                "exotic"
+              ],
+              [
+                "Infinite Fun Space",
+                5,
+                5,
+                5,
+                "exotic"
+              ],
+              [
+                "Reapers",
+                5,
+                5,
+                5,
+                "far"
+              ],
+              [
+                "Will Caster upload",
+                5,
+                5,
+                5,
+                "far"
+              ],
+              [
+                "Sobornost guberniya",
+                5,
+                5,
+                5,
+                "far"
+              ],
+              [
+                "Culture Minds",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "The TechnoCore",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "AM",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "Rehoboam",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "Samantha post-singularity",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "The Machine / Samaritan",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "Solaris",
+                5,
+                5,
+                4,
+                "exotic"
+              ],
+              [
+                "Uploaded Intelligence",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "Polises",
+                5,
+                5,
+                4,
+                "exotic"
+              ],
+              [
+                "Deterministic spacetime simulation",
+                5,
+                5,
+                4,
+                "exotic"
+              ],
+              [
+                "Ancestor / civilization simulation",
+                5,
+                5,
+                4,
+                "exotic"
+              ],
+              [
+                "Psychohistory",
+                5,
+                5,
+                4,
+                "exotic"
+              ],
+              [
+                "The Thunderhead",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "Excession",
+                5,
+                4,
+                5,
+                "exotic"
+              ],
+              [
+                "The Borg collective",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "Skippy / ancient elder AI",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "Ancestor-sim ethics engine",
+                5,
+                5,
+                4,
+                "exotic"
+              ],
+              [
+                "MMAcevedo / Lena",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "Gogols",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "Crystal Nights",
+                5,
+                5,
+                4,
+                "exotic"
+              ],
+              [
+                "The Entity",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "Wintermute / Neuromancer",
+                5,
+                4,
+                4,
+                "far"
+              ],
+              [
+                "Skynet",
+                5,
+                4,
+                4,
+                "far"
+              ],
+              [
+                "Copies in the 'dust' / Autoverse",
+                5,
+                5,
+                3,
+                "exotic"
+              ],
+              [
+                "Jupiter brain",
+                5,
+                4,
+                4,
+                "far"
+              ],
+              [
+                "Ultron / Vision",
+                5,
+                4,
+                4,
+                "far"
+              ],
+              [
+                "Multivac",
+                5,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "The Forge / the Cradle",
+                4,
+                5,
+                3,
+                "far"
+              ],
+              [
+                "Project 2501 / Puppet Master",
+                5,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "The Cradle",
+                4,
+                5,
+                3,
+                "far"
+              ],
+              [
+                "Conjoiner hive-mind + drives",
+                4,
+                4,
+                4,
+                "far"
+              ],
+              [
+                "Basestar Hybrid",
+                4,
+                4,
+                4,
+                "far"
+              ],
+              [
+                "Mr. House",
+                4,
+                5,
+                3,
+                "far"
+              ],
+              [
+                "PreCrime precognition system",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "Agent Smith",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "Cortana",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "The Geth",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "GLaDOS / SHODAN",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "Moriarty",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "EDI / Legion / 343 Guilty Spark",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "The Oracle / The Architect",
+                4,
+                4,
+                3,
+                "far"
+              ]
+            ]
+          },
+          "named": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Memory",
+      "sub": "storage of self",
+      "primary": "M",
+      "arch": "The cortical stack → Joi → an uploaded mind",
+      "read": "The sharpest one, already visible in the real market: the memory wall, HBM contracted years forward. Memory bandwidth is the load-bearing substrate.",
+      "layers": [
+        "2a",
+        "2a-ii",
+        "1.5",
+        "2c"
+      ],
+      "real": "The memory complex: HBM, DRAM, NAND, CXL pooled memory, and the MRAM and ReRAM frontier. A 2026 TrendForce forecast had conventional DRAM contract prices up 90 to 95% in one quarter, NAND up 55 to 60%.",
+      "breaks": "Memory is deeply cyclical. My paper names a post-2026 HBM and DRAM correction, as new capacity lands, as the most-cited risk.",
+      "src": "https://www.trendforce.com/presscenter/news/20260202-12911.html",
+      "names": [
+        "skhynix",
+        "samsung",
+        "micron",
+        "asteralabs",
+        "marvell",
+        "montage"
+      ],
+      "steps": [
+        {
+          "h": "near",
+          "text": "Context, then a lifetime logged",
+          "a": {
+            "n": 2,
+            "c": 2.5,
+            "m": 4.5,
+            "p": 1.5,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "Total life-logging surveillance",
+                3,
+                5,
+                2,
+                "near"
+              ],
+              [
+                "Lifelogging memory 'grain'",
+                2,
+                4,
+                1,
+                "near"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "mid",
+          "text": "A personality stored as model plus state",
+          "a": {
+            "n": 3,
+            "c": 2.7,
+            "m": 3.7,
+            "p": 1.7,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "AI reconstruction of the dead",
+                3,
+                4,
+                2,
+                "mid"
+              ],
+              [
+                "Continuum CMR",
+                3,
+                4,
+                2,
+                "mid"
+              ],
+              [
+                "Severance chip",
+                2,
+                3,
+                1,
+                "mid"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "far",
+          "text": "A mind that's running, not archived: the demand flips from how much you can hold to how fast you can read and rewrite it",
+          "a": {
+            "n": 25,
+            "c": 3.2,
+            "m": 4.7,
+            "p": 2.5,
+            "tri": 2,
+            "exo": 2,
+            "v": [
+              [
+                "Quantum archaeology",
+                5,
+                5,
+                5,
+                "exotic"
+              ],
+              [
+                "Mind uploading",
+                5,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "San Junipero",
+                4,
+                5,
+                3,
+                "far"
+              ],
+              [
+                "Diaspar central memory banks",
+                4,
+                5,
+                3,
+                "far"
+              ],
+              [
+                "Aleph",
+                4,
+                5,
+                3,
+                "far"
+              ],
+              [
+                "Alpha / beta-level simulation",
+                4,
+                5,
+                3,
+                "far"
+              ],
+              [
+                "The Animus",
+                4,
+                5,
+                3,
+                "far"
+              ],
+              [
+                "Resleeving",
+                3,
+                5,
+                3,
+                "far"
+              ],
+              [
+                "Consciousness 'cookie' / clone",
+                4,
+                5,
+                2,
+                "far"
+              ],
+              [
+                "Memory-implant fabrication",
+                4,
+                5,
+                2,
+                "far"
+              ],
+              [
+                "Consciousness transfer to engineered body",
+                3,
+                5,
+                3,
+                "far"
+              ],
+              [
+                "Cloud-saved consciousness",
+                4,
+                5,
+                2,
+                "far"
+              ],
+              [
+                "Zoe-A avatar that becomes a Cylon mind",
+                4,
+                5,
+                2,
+                "far"
+              ],
+              [
+                "Cortical stack",
+                3,
+                5,
+                2,
+                "far"
+              ],
+              [
+                "Self-backup + redundant resurrection",
+                2,
+                5,
+                3,
+                "far"
+              ],
+              [
+                "Remote backups / multiplexed selves",
+                2,
+                5,
+                2,
+                "far"
+              ],
+              [
+                "Implanted false memories",
+                3,
+                4,
+                2,
+                "far"
+              ],
+              [
+                "Cyberbrain memory + ghost-hacking",
+                3,
+                4,
+                2,
+                "far"
+              ],
+              [
+                "Encyclopedia Galactica / Galactic Library",
+                2,
+                5,
+                2,
+                "far"
+              ],
+              [
+                "Cruciform resurrection",
+                2,
+                4,
+                3,
+                "exotic"
+              ],
+              [
+                "Exomemory",
+                2,
+                5,
+                2,
+                "far"
+              ],
+              [
+                "Half-life / cold-pac",
+                2,
+                4,
+                2,
+                "far"
+              ],
+              [
+                "Lacuna targeted memory erasure Eternal Sunshine of the Spotless Mind",
+                3,
+                3,
+                2,
+                "far"
+              ],
+              [
+                "Consciousness in another body / Black Mirror, 'Black object                               Museum','White Christmas'",
+                2,
+                4,
+                2,
+                "far"
+              ],
+              [
+                "Construct / ROM personality",
+                2,
+                4,
+                1,
+                "far"
+              ]
+            ]
+          },
+          "named": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Interconnect",
+      "sub": "the network becomes the computer",
+      "primary": "M",
+      "arch": "The ansible, the farcaster",
+      "read": "A superintelligence isn't one chip, it's a cluster lashed together, and the lashing is its own constraint.",
+      "layers": [
+        "3",
+        "3.25",
+        "2a-ii"
+      ],
+      "real": "The fabric that lashes accelerators into one machine: switch and networking silicon, optical interconnect, co-packaged optics. Mordor puts optical interconnect at about $18.8B in 2026, $33.3B by 2031.",
+      "breaks": "Co-packaged optics is early and integration-heavy; accelerator vendors can bundle their own fabric (NVLink-style lock-in).",
+      "src": "https://www.mordorintelligence.com/industry-reports/optical-interconnect-market",
+      "names": [
+        "broadcom",
+        "marvell",
+        "asteralabs",
+        "credo",
+        "coherent",
+        "lumentum",
+        "arista"
+      ],
+      "steps": [
+        {
+          "h": "near",
+          "text": "Copper and optics between chips",
+          "a": {
+            "n": 3,
+            "c": 2.0,
+            "m": 2.0,
+            "p": 1.3,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "Cyberspace 'the matrix'",
+                3,
+                3,
+                2,
+                "near"
+              ],
+              [
+                "Hand terminal / ubiquitous mesh",
+                2,
+                2,
+                1,
+                "near"
+              ],
+              [
+                "Combadge / personal comm mesh",
+                1,
+                1,
+                1,
+                "near"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "mid",
+          "text": "Light moves onto the package itself",
+          "a": null,
+          "named": false
+        },
+        {
+          "h": "far",
+          "text": "Near-zero-latency fabric binding a cluster the size of a building, a planet, a star",
+          "a": {
+            "n": 7,
+            "c": 3.1,
+            "m": 3.0,
+            "p": 3.6,
+            "tri": 1,
+            "exo": 6,
+            "v": [
+              [
+                "Farcaster network",
+                4,
+                4,
+                4,
+                "exotic"
+              ],
+              [
+                "Quantum-entangled comms",
+                5,
+                3,
+                3,
+                "exotic"
+              ],
+              [
+                "Ring gates / slow zone",
+                3,
+                3,
+                5,
+                "exotic"
+              ],
+              [
+                "Tesseract / gravity-as-data channel",
+                3,
+                3,
+                5,
+                "exotic"
+              ],
+              [
+                "Needlecast",
+                3,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "Dark-forest deterrence broadcast The Three-Body Problem",
+                2,
+                2,
+                3,
+                "exotic"
+              ],
+              [
+                "Ansible",
+                2,
+                2,
+                2,
+                "exotic"
+              ]
+            ]
+          },
+          "named": false
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Immersion",
+      "sub": "the simulated world",
+      "primary": "C",
+      "arch": "The holodeck, the OASIS, the Matrix",
+      "read": "Spikes rendering, memory and power at once.",
+      "layers": [
+        "2b",
+        "2a",
+        "4a"
+      ],
+      "real": "High-end GPUs, mixed-reality SoCs and the rendering and streaming stack. Rendering is a memory-traffic problem before it is a FLOPS problem.",
+      "breaks": "Consumer VR and AR adoption has repeatedly underdelivered; my paper counts this theme as a demand option, not a near-term driver.",
+      "src": "",
+      "names": [
+        "nvidia",
+        "amd",
+        "qualcomm",
+        "skhynix",
+        "samsung",
+        "micron",
+        "apple",
+        "meta"
+      ],
+      "steps": [
+        {
+          "h": "near",
+          "text": "Headset and cloud rendering",
+          "a": {
+            "n": 1,
+            "c": 3.0,
+            "m": 3.0,
+            "p": 2.0,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "Metaverse",
+                3,
+                3,
+                2,
+                "near"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "mid",
+          "text": "Persistent shared worlds, every user a multiplier on bandwidth",
+          "a": {
+            "n": 1,
+            "c": 3.0,
+            "m": 3.0,
+            "p": 2.0,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "Holoband VR",
+                3,
+                3,
+                2,
+                "mid"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "far",
+          "text": "A live populated simulation indistinguishable from real",
+          "a": {
+            "n": 7,
+            "c": 4.1,
+            "m": 4.1,
+            "p": 3.1,
+            "tri": 2,
+            "exo": 2,
+            "v": [
+              [
+                "The Matrix",
+                5,
+                5,
+                5,
+                "exotic"
+              ],
+              [
+                "Holodeck",
+                5,
+                4,
+                5,
+                "exotic"
+              ],
+              [
+                "Full-dive VR rig",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "The Grid",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "Better Than Life / total-immersion VR",
+                4,
+                4,
+                2,
+                "far"
+              ],
+              [
+                "NerveGear / full-dive",
+                4,
+                4,
+                2,
+                "far"
+              ],
+              [
+                "Simstim / SQUID experience record-replay",
+                3,
+                4,
+                2,
+                "far"
+              ]
+            ]
+          },
+          "named": true
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Embodiment",
+      "sub": "the machine that walks",
+      "primary": "P",
+      "arch": "Replicants, hosts, Data",
+      "read": "Every body becomes a recurring socket for compute, memory and power, billions of them.",
+      "layers": [
+        "2b",
+        "4a-ii",
+        "3.5",
+        "6"
+      ],
+      "real": "Edge AI SoCs, robotics processors and automotive compute running inference under tight power budgets. Mordor sizes edge AI chips at $4.44B in 2026, $11.5B by 2031 (21% a year); ASICs held about 37% in 2025.",
+      "breaks": "Humanoid timelines may disappoint; edge AI is fragmented with thin margins outside a few IP and SoC leaders.",
+      "src": "https://www.mordorintelligence.com/industry-reports/edge-artificia-intelligence-chips-market",
+      "names": [
+        "qualcomm",
+        "nvidia",
+        "arm",
+        "ambarella",
+        "onsemi",
+        "nxp",
+        "renesas",
+        "brainchip",
+        "intel",
+        "ibm"
+      ],
+      "steps": [
+        {
+          "h": "near",
+          "text": "Industrial and automotive edge inference",
+          "a": {
+            "n": 4,
+            "c": 2.5,
+            "m": 2.0,
+            "p": 2.0,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "Autonomous taxi",
+                3,
+                2,
+                2,
+                "near"
+              ],
+              [
+                "'Metalhead' robotic hunter dog",
+                3,
+                2,
+                2,
+                "near"
+              ],
+              [
+                "Drone swarms",
+                2,
+                2,
+                2,
+                "near"
+              ],
+              [
+                "Sentry gun / autonomous weapon",
+                2,
+                2,
+                2,
+                "near"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "mid",
+          "text": "General-purpose humanoids off the factory floor",
+          "a": {
+            "n": 11,
+            "c": 3.2,
+            "m": 2.9,
+            "p": 2.5,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "TARS / CASE",
+                4,
+                3,
+                3,
+                "mid"
+              ],
+              [
+                "Droids",
+                3,
+                4,
+                2,
+                "mid"
+              ],
+              [
+                "Powered armor / exosuit",
+                3,
+                2,
+                4,
+                "mid"
+              ],
+              [
+                "KITT",
+                3,
+                3,
+                3,
+                "mid"
+              ],
+              [
+                "M3GAN",
+                4,
+                3,
+                2,
+                "mid"
+              ],
+              [
+                "Klara",
+                3,
+                3,
+                2,
+                "mid"
+              ],
+              [
+                "Baymax",
+                3,
+                3,
+                2,
+                "mid"
+              ],
+              [
+                "Sonny / NS-5",
+                3,
+                3,
+                2,
+                "mid"
+              ],
+              [
+                "Johnny 5 / Number 5",
+                3,
+                3,
+                2,
+                "mid"
+              ],
+              [
+                "ED-209",
+                3,
+                2,
+                3,
+                "mid"
+              ],
+              [
+                "Robby the Robot",
+                3,
+                3,
+                2,
+                "mid"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "far",
+          "text": "Indistinguishable embodied agents",
+          "a": {
+            "n": 20,
+            "c": 3.8,
+            "m": 3.5,
+            "p": 3.1,
+            "tri": 3,
+            "exo": 0,
+            "v": [
+              [
+                "A-gate / T-gate",
+                4,
+                5,
+                4,
+                "far"
+              ],
+              [
+                "Pacific Rim Drift",
+                4,
+                4,
+                4,
+                "far"
+              ],
+              [
+                "EVA neural-sync pilot link",
+                4,
+                4,
+                4,
+                "far"
+              ],
+              [
+                "Ava",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "Westworld hosts",
+                4,
+                5,
+                2,
+                "far"
+              ],
+              [
+                "Data",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "Tachikoma",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "Chappie",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "Culture drone",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "Replicants",
+                4,
+                4,
+                2,
+                "far"
+              ],
+              [
+                "Terminator T-800 endoskeleton",
+                4,
+                3,
+                3,
+                "far"
+              ],
+              [
+                "Surrogates",
+                4,
+                3,
+                3,
+                "far"
+              ],
+              [
+                "Avatar link",
+                4,
+                3,
+                3,
+                "far"
+              ],
+              [
+                "The Peripheral",
+                4,
+                3,
+                3,
+                "far"
+              ],
+              [
+                "Connor / Detroit androids",
+                4,
+                4,
+                2,
+                "far"
+              ],
+              [
+                "Cybernetic prosthetic full-body Ghost in the Shell",
+                3,
+                3,
+                3,
+                "far"
+              ],
+              [
+                "Gort",
+                3,
+                2,
+                4,
+                "far"
+              ],
+              [
+                "Culture knife-missile / smart munition",
+                3,
+                2,
+                4,
+                "far"
+              ],
+              [
+                "Maschinenmensch",
+                3,
+                2,
+                3,
+                "far"
+              ],
+              [
+                "Sentinels",
+                3,
+                2,
+                3,
+                "far"
+              ]
+            ]
+          },
+          "named": false
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "name": "Perception",
+      "sub": "the machine that sees",
+      "primary": "C",
+      "arch": "Person of Interest, Minority Report",
+      "read": "Sensing demand becomes a function of how much of reality is watched.",
+      "layers": [
+        "3.5"
+      ],
+      "real": "CMOS image sensors, LiDAR and the lasers that drive it, radar, and the sensor-fusion processors behind ADAS and robotics.",
+      "breaks": "Autonomous-vehicle timelines slip repeatedly; LiDAR has been a graveyard of over-funded entrants.",
+      "src": "",
+      "names": [
+        "sony",
+        "onsemi",
+        "stmicro",
+        "lumentum",
+        "coherent",
+        "mobileye",
+        "ambarella"
+      ],
+      "steps": [
+        {
+          "h": "near",
+          "text": "Sensors multiplying: cameras, lidar, radar, fusion",
+          "a": {
+            "n": 2,
+            "c": 3.0,
+            "m": 2.5,
+            "p": 2.0,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "Gait and face recognition",
+                3,
+                3,
+                2,
+                "near"
+              ],
+              [
+                "LiDAR / depth perception",
+                3,
+                2,
+                2,
+                "near"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "mid",
+          "text": "Pervasive ambient sensing across fleets and rooms",
+          "a": {
+            "n": 7,
+            "c": 2.9,
+            "m": 2.4,
+            "p": 1.9,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "Deflector / sensor array",
+                3,
+                3,
+                3,
+                "mid"
+              ],
+              [
+                "Smart dust / localizer mesh",
+                3,
+                3,
+                2,
+                "mid"
+              ],
+              [
+                "Arkangel parental implant",
+                3,
+                3,
+                2,
+                "mid"
+              ],
+              [
+                "Tricorder",
+                3,
+                2,
+                2,
+                "mid"
+              ],
+              [
+                "Multispectral combat vision",
+                3,
+                2,
+                2,
+                "mid"
+              ],
+              [
+                "Esper photo analysis",
+                3,
+                2,
+                1,
+                "mid"
+              ],
+              [
+                "Voight-Kampff empathy test",
+                2,
+                2,
+                1,
+                "mid"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "far",
+          "text": "Total environmental perception, the input layer for a population-scale prediction engine",
+          "a": {
+            "n": 2,
+            "c": 3.0,
+            "m": 3.0,
+            "p": 2.5,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "Cerebro",
+                3,
+                3,
+                3,
+                "far"
+              ],
+              [
+                "MASS perception-override implant",
+                3,
+                3,
+                2,
+                "far"
+              ]
+            ]
+          },
+          "named": false
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "name": "Interface / output",
+      "sub": "how the answer reaches us",
+      "primary": "C",
+      "arch": "The Minority Report ad, the Joi companion, the holodeck",
+      "read": "The one I missed in v.1. A holographic person is a running mind plus a rendering plus a projector; it routes straight back to all three substrates.",
+      "layers": [
+        "6",
+        "2b"
+      ],
+      "real": "Panels, AR glasses and HUDs, ambient voice, then light-field and volumetric display and brain-computer interfaces (Atlas interface layer).",
+      "breaks": "The interface layer routes straight back to compute, memory and power; it opens no new scarce row of its own.",
+      "src": "",
+      "names": [
+        "apple",
+        "meta",
+        "hyperscaler-b",
+        "qualcomm"
+      ],
+      "steps": [
+        {
+          "h": "near",
+          "text": "Panels, AR overlays, ambient voice",
+          "a": {
+            "n": 8,
+            "c": 2.4,
+            "m": 2.4,
+            "p": 1.2,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "Ambient audio-only AI",
+                3,
+                3,
+                1,
+                "near"
+              ],
+              [
+                "AR glasses / HUD overlays",
+                3,
+                2,
+                2,
+                "near"
+              ],
+              [
+                "Universal translator / Babel fish",
+                3,
+                3,
+                1,
+                "near"
+              ],
+              [
+                "Animated e-paper / mediatronic Minority Report; The Diamond media                                Age",
+                2,
+                2,
+                2,
+                "near"
+              ],
+              [
+                "Implantable BCI typing / silent speech",
+                2,
+                3,
+                1,
+                "near"
+              ],
+              [
+                "Universal real-time AR translation",
+                3,
+                2,
+                1,
+                "near"
+              ],
+              [
+                "Gestural spatial UI",
+                2,
+                2,
+                1,
+                "near"
+              ],
+              [
+                "LCARS panels / PADD / viewscreen",
+                1,
+                2,
+                1,
+                "near"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "mid",
+          "text": "Light-field and projected display: the screen dissolves",
+          "a": {
+            "n": 5,
+            "c": 3.2,
+            "m": 2.6,
+            "p": 3.2,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "JARVIS / FRIDAY holographic UI",
+                4,
+                3,
+                3,
+                "mid"
+              ],
+              [
+                "Personalized public holo-advertising",
+                3,
+                3,
+                3,
+                "mid"
+              ],
+              [
+                "Volumetric telepresence",
+                3,
+                3,
+                3,
+                "mid"
+              ],
+              [
+                "Volumetric public art / 'solid' Blade Runner 2049 cityscape; holograms                       generic",
+                3,
+                2,
+                4,
+                "mid"
+              ],
+              [
+                "Holographic / volumetric data displays",
+                3,
+                2,
+                3,
+                "mid"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "far",
+          "text": "A holographic presence, then neural I/O, the interface gone entirely",
+          "a": {
+            "n": 8,
+            "c": 3.5,
+            "m": 3.8,
+            "p": 2.2,
+            "tri": 0,
+            "exo": 1,
+            "v": [
+              [
+                "Prime Radiant",
+                5,
+                5,
+                3,
+                "exotic"
+              ],
+              [
+                "Joi",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "Neural direct interface",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "The EMH 'Doctor'",
+                4,
+                4,
+                3,
+                "far"
+              ],
+              [
+                "Neural lace",
+                3,
+                5,
+                2,
+                "far"
+              ],
+              [
+                "BrainPal",
+                3,
+                4,
+                2,
+                "far"
+              ],
+              [
+                "HUD contact lens / smart lens",
+                3,
+                2,
+                1,
+                "far"
+              ],
+              [
+                "Social-AR blocking / 'whiteout'",
+                2,
+                2,
+                1,
+                "far"
+              ]
+            ]
+          },
+          "named": true
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "name": "Power",
+      "sub": "the binding substrate",
+      "primary": "P",
+      "arch": "The Matrioshka brain",
+      "read": "The only staircase whose bottom rung is already binding, and every higher rung of the other themes makes it worse.",
+      "layers": [
+        "4a",
+        "4a-ii",
+        "4a-iii",
+        "4b"
+      ],
+      "real": "Power delivery as a first-order constraint: GaN and SiC conversion, generation, grid and cooling.",
+      "breaks": "Power-semi names such as Wolfspeed carry balance-sheet risk; generation and grid timelines run on permits and multi-year lead times.",
+      "src": "",
+      "names": [
+        "infineon",
+        "stmicro",
+        "onsemi",
+        "wolfspeed",
+        "navitas",
+        "powerintegrations",
+        "texasinstruments"
+      ],
+      "steps": [
+        {
+          "h": "near",
+          "text": "The datacenter power and cooling wall: megawatts, transformers, grid",
+          "a": {
+            "n": 1,
+            "c": 0.0,
+            "m": 0.0,
+            "p": 5.0,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "Datacenter power + cooling wall",
+                0,
+                0,
+                5,
+                "near"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "mid",
+          "text": "Compact high-density power in a body, then abundant clean generation: SMRs, the first fusion plants",
+          "a": {
+            "n": 2,
+            "c": 1.0,
+            "m": 1.0,
+            "p": 4.0,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "Tokamak-style fusion plant",
+                1,
+                1,
+                4,
+                "mid"
+              ],
+              [
+                "Space-based solar power",
+                1,
+                1,
+                4,
+                "mid"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "far",
+          "text": "Planetary, then stellar-scale capture: a star reorganized into a computer",
+          "a": {
+            "n": 10,
+            "c": 2.1,
+            "m": 1.9,
+            "p": 4.6,
+            "tri": 2,
+            "exo": 4,
+            "v": [
+              [
+                "The human-battery bioelectric farm",
+                5,
+                5,
+                4,
+                "exotic"
+              ],
+              [
+                "Matrioshka brain",
+                5,
+                4,
+                5,
+                "far"
+              ],
+              [
+                "Krell planetary power plant",
+                4,
+                3,
+                5,
+                "exotic"
+              ],
+              [
+                "Black-hole / Penrose-process power",
+                2,
+                2,
+                5,
+                "exotic"
+              ],
+              [
+                "Arc reactor",
+                1,
+                1,
+                5,
+                "far"
+              ],
+              [
+                "Dyson sphere / swarm",
+                1,
+                1,
+                5,
+                "far"
+              ],
+              [
+                "Zero-Point Module",
+                1,
+                1,
+                5,
+                "exotic"
+              ],
+              [
+                "Astrophage",
+                1,
+                1,
+                4,
+                "far"
+              ],
+              [
+                "Naquadah / element-based reactor",
+                1,
+                1,
+                4,
+                "far"
+              ],
+              [
+                "Mr. Fusion / household fusion",
+                0,
+                0,
+                4,
+                "far"
+              ]
+            ]
+          },
+          "named": true
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "name": "Fabrication and the substrate shift",
+      "sub": "what it's built on, and from next",
+      "primary": "C",
+      "arch": "The Dune mentat",
+      "read": "If compute is truly uncapped, silicon can't be the endpoint; you run out of atoms and watts, and the off-silicon shift is the only release valve.",
+      "layers": [
+        "-0.5",
+        "0",
+        "0.5",
+        "1",
+        "1.5"
+      ],
+      "real": "Leading-edge foundry, CoWoS packaging, EUV and the tool and materials gate. TSMC held 74% of global foundry revenue in 2026, with CoWoS capacity estimated at 120,000 to 140,000 wafers a month in 2026.",
+      "breaks": "Capital intensive and geopolitically exposed: Taiwan concentration and export controls. The chokepoint is also the single point of failure.",
+      "src": "https://focustaiwan.tw/business/202612120011",
+      "names": [
+        "tsmc",
+        "ase",
+        "amkor",
+        "spil",
+        "asml",
+        "appliedmaterials",
+        "lamresearch",
+        "kla",
+        "besi"
+      ],
+      "steps": [
+        {
+          "h": "near",
+          "text": "The foundry and packaging chokepoint: EUV, CoWoS, the materials almost nobody names",
+          "a": {
+            "n": 1,
+            "c": 3.0,
+            "m": 2.0,
+            "p": 2.0,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "3D bioprinting",
+                3,
+                2,
+                2,
+                "near"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "mid",
+          "text": "Glass substrates, new transistor structures, AI designing the chips",
+          "a": {
+            "n": 2,
+            "c": 3.5,
+            "m": 3.5,
+            "p": 2.0,
+            "tri": 0,
+            "exo": 0,
+            "v": [
+              [
+                "Quantum computer",
+                5,
+                4,
+                3,
+                "mid"
+              ],
+              [
+                "Mentats",
+                2,
+                3,
+                1,
+                "mid"
+              ]
+            ]
+          },
+          "named": false
+        },
+        {
+          "h": "far",
+          "text": "Compute leaves silicon: quantum, wetware, the Dune mentat",
+          "a": {
+            "n": 14,
+            "c": 3.6,
+            "m": 2.9,
+            "p": 3.4,
+            "tri": 3,
+            "exo": 5,
+            "v": [
+              [
+                "Transporter",
+                5,
+                5,
+                5,
+                "exotic"
+              ],
+              [
+                "The protomolecule",
+                5,
+                4,
+                5,
+                "exotic"
+              ],
+              [
+                "Replicator",
+                4,
+                4,
+                5,
+                "exotic"
+              ],
+              [
+                "Sophon",
+                5,
+                2,
+                5,
+                "exotic"
+              ],
+              [
+                "Matter compiler / the Feed",
+                4,
+                3,
+                4,
+                "far"
+              ],
+              [
+                "Cornucopia / Santa Claus machine",
+                4,
+                3,
+                4,
+                "far"
+              ],
+              [
+                "Programmable matter / utility fog The Diamond Age; generic / claytronics",
+                4,
+                3,
+                3,
+                "far"
+              ],
+              [
+                "Nanite swarm / grey goo",
+                4,
+                3,
+                3,
+                "far"
+              ],
+              [
+                "Drexler molecular assembler",
+                4,
+                3,
+                3,
+                "far"
+              ],
+              [
+                "Self-replicating von Neumann probes",
+                3,
+                3,
+                3,
+                "far"
+              ],
+              [
+                "Programmable nanomedicine",
+                4,
+                3,
+                2,
+                "far"
+              ],
+              [
+                "Clanking self-replicator",
+                3,
+                3,
+                3,
+                "far"
+              ],
+              [
+                "Spice melange",
+                2,
+                2,
+                1,
+                "far"
+              ],
+              [
+                "Exotic engineered materials",
+                0,
+                0,
+                2,
+                "exotic"
+              ]
+            ]
+          },
+          "named": false
+        }
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "id": "nvidia",
+      "name": "Nvidia",
+      "listing": "us",
+      "line": "Compute apex plus CUDA; dominant, but custom ASICs from the cloud giants are real bypass paths. Each Rubin GPU carries 288 GB of HBM4",
+      "layers": [
+        "2b"
+      ],
+      "pools": [
+        "1",
+        "8"
+      ],
+      "backlog": {
+        "h": "~2027",
+        "text": "Supply commitments $390B in 2026, up from $279B, mostly to lock in memory.",
+        "status": "corrected",
+        "src": "https://futurumgroup.com/insights/nvidia-q3-fy-2027-vera-rubin-gains-raise-supply-commitments/",
+        "was": "v.2: allocation sold out (not in current-quarter coverage)",
+        "y": 2027
+      }
+    },
+    {
+      "id": "tsmc",
+      "name": "TSMC",
+      "listing": "us",
+      "line": "Dominant advanced-logic foundry and the CoWoS packaging keystone (not sole: Intel 18A pulling some volume); 74% of global foundry revenue in 2026 (TrendForce)",
+      "layers": [
+        "1",
+        "1.5"
+      ],
+      "pools": [
+        "2",
+        "2.5"
+      ],
+      "backlog": {
+        "h": "~2026-27",
+        "text": "TSMC says AI chip demand remains far above what it can supply (2026); Nvidia about 53% of 2026 CoWoS, ~46% in 2027 (market reports).",
+        "status": "corrected",
+        "src": "https://cdnfinance.technews.tw/2026/11/27/nvidias-share-of-tsmcs-cowos-capacity-is-set-to-decrease",
+        "was": "v.2: capacity and CoWoS sold out; NVIDIA ~60% of 2026 packaging",
+        "y": 2027
+      }
+    },
+    {
+      "id": "asml",
+      "name": "ASML",
+      "listing": "us",
+      "line": "EUV lithography monopoly; deepest equipment moat",
+      "layers": [
+        "0"
+      ],
+      "pools": [
+        "3"
+      ],
+      "backlog": {
+        "h": "~2027",
+        "text": "Record backlog €38.8B at end 2025, the latest figure published. China mature-node exposure carries geopolitical risk.",
+        "status": "corrected",
+        "src": "https://www.mobileworldlive.com/ai-cloud/feature-can-asml-catch-up-with-a-record-e39b-backlog/",
+        "was": "v.2: ~€30B+",
+        "y": 2027
+      }
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "listing": "us",
+      "line": "Device and ecosystem demand sink, own silicon",
+      "layers": [
+        "2b",
+        "5",
+        "6"
+      ],
+      "pools": [
+        "4"
+      ],
+      "backlog": {
+        "h": "book-and-ship",
+        "text": "Consumer and cyclical.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2026.6
+      }
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "listing": "us",
+      "line": "Hyperscaler plus software plus a frontier-lab stake",
+      "layers": [
+        "2b",
+        "5",
+        "5.5"
+      ],
+      "pools": [
+        "4"
+      ],
+      "backlog": {
+        "h": "~2028",
+        "text": "Commercial RPO $677B in 2026, up 73%.",
+        "status": "corrected",
+        "src": "https://redmondmag.com/articles/2026/10/30/microsoft-revenue-jumps-as-azure-and-ai-demand--fuel-growth.aspx",
+        "was": "v.2: $627B, 2.5-yr duration, one frontier lab ~40-45% (duration and that share not confirmed, dropped)",
+        "y": 2028
+      }
+    },
+    {
+      "id": "hyperscaler-b",
+      "name": "Hyperscale cloud provider B",
+      "listing": "us",
+      "line": "Hyperscaler, custom AI chips, demand sink",
+      "layers": [
+        "2b",
+        "5",
+        "5.5",
+        "6"
+      ],
+      "pools": [
+        "4",
+        "8"
+      ],
+      "backlog": {
+        "h": "~2027-28",
+        "text": "Cloud backlog about $561B in 2026; more than 55% expected within two years.",
+        "status": "corrected",
+        "src": null,
+        "was": "v.2: ~$70-92B",
+        "y": 2028
+      }
+    },
+    {
+      "id": "hyperscaler-c",
+      "name": "Hyperscale cloud provider C",
+      "listing": "us",
+      "line": "Hyperscaler, custom AI chips, infrastructure",
+      "layers": [
+        "2b",
+        "5",
+        "5.5",
+        "6"
+      ],
+      "pools": [
+        "4"
+      ],
+      "backlog": {
+        "h": "~2028",
+        "text": "Cloud backlog $578B in 2026, up $82B in one quarter.",
+        "status": "corrected",
+        "src": null,
+        "was": "v.2: ~$189B+",
+        "y": 2028
+      }
+    },
+    {
+      "id": "broadcom",
+      "name": "Broadcom",
+      "listing": "us",
+      "line": "Custom AI silicon, the second compute path; co-packaged optics emerging (not sole)",
+      "layers": [
+        "2b",
+        "3"
+      ],
+      "pools": [
+        "6"
+      ],
+      "backlog": {
+        "h": "~2027-28",
+        "text": "AI backlog $73B with ~18-month delivery, as of 2025 (latest figure found).",
+        "status": "corrected",
+        "src": "https://www.nationalcioreview.com/articles-insights/cio-field-notes/broadcom-details-ai-backlog-growth-and-system-level-ai-delivery/",
+        "was": "v.2: $162B total backlog and 5-customer concentration not verified; dropped",
+        "y": 2028
+      }
+    },
+    {
+      "id": "skhynix",
+      "name": "SK Hynix",
+      "listing": "foreign",
+      "line": "HBM leader, the memory name with the most moat; reported to supply about two-thirds (near 70%) of Nvidia's Rubin HBM4 (2026)",
+      "layers": [
+        "2a"
+      ],
+      "pools": [
+        "5a"
+      ]
+    },
+    {
+      "id": "samsung",
+      "name": "Samsung",
+      "listing": "foreign",
+      "line": "HBM three plus conglomerate breadth; HBM execution riskier",
+      "layers": [
+        "1",
+        "2a"
+      ],
+      "pools": [
+        "5a"
+      ]
+    },
+    {
+      "id": "micron",
+      "name": "Micron",
+      "listing": "us",
+      "line": "HBM three, US pure play; HBM4 ramping",
+      "layers": [
+        "2a"
+      ],
+      "pools": [
+        "5a"
+      ],
+      "backlog": {
+        "h": "~end 2027",
+        "text": "All calendar 2027 HBM supply sold; RPO $172B across 29 multiyear take-or-pay agreements (2026).",
+        "status": "corrected",
+        "src": "https://futurumgroup.com/insights/micron-q1-fy-2027-contracted-backlog-reaches-172-billion/",
+        "was": "v.2: ~end 2026, HBM sold out",
+        "y": 2027.9
+      }
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "listing": "us",
+      "line": "Largest non-cloud AI capex buyer",
+      "layers": [
+        "2b",
+        "5",
+        "6"
+      ],
+      "pools": [
+        "4",
+        "8"
+      ]
+    },
+    {
+      "id": "amd",
+      "name": "AMD",
+      "listing": "us",
+      "line": "Compute number two, the Nvidia alternative",
+      "layers": [
+        "2b"
+      ],
+      "pools": [],
+      "backlog": {
+        "h": "book-and-ship",
+        "text": "Consumer and cyclical (my reading).",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2026.6
+      }
+    },
+    {
+      "id": "sandisk",
+      "name": "Sandisk",
+      "listing": "us",
+      "line": "NAND; long-term contracts with financial guarantees, flash structurally tightening",
+      "layers": [
+        "2a",
+        "2c"
+      ],
+      "pools": [
+        "5b"
+      ],
+      "backlog": {
+        "h": "multiyear",
+        "text": "$42B minimum revenue backlog from long-term agreements (2026), backed by >$11B financial guarantees.",
+        "status": "corrected",
+        "src": "https://www.tikr.com/blog/sandisk-locked-in-42-billion-in-contracts-heres-what-management-told-jpmorgan-about-what-comes-next",
+        "was": "v.2: >$42B AI-storage commitments; not stated as AI-specific",
+        "y": 2028.5
+      }
+    },
+    {
+      "id": "marvell",
+      "name": "Marvell",
+      "listing": "us",
+      "line": "Custom silicon plus interconnect plus storage controllers plus CXL",
+      "layers": [
+        "2a-ii",
+        "2b",
+        "3"
+      ],
+      "pools": [
+        "5a-ii",
+        "6"
+      ],
+      "backlog": {
+        "h": "~2027",
+        "text": "Custom-ASIC backlog for cloud chips, including Microsoft's Maia. AI bookings described as exceptionally strong (2026).",
+        "status": "unverified",
+        "src": "https://cryptobriefing.com/marvell-record-revenue-raises-fiscal-outlook/",
+        "was": "v.2: ~$11B 2026 AI revenue, not verified; dropped",
+        "y": 2027
+      }
+    },
+    {
+      "id": "kioxia",
+      "name": "Kioxia",
+      "listing": "foreign",
+      "line": "NAND and flash pure play",
+      "layers": [
+        "2a",
+        "2c"
+      ],
+      "pools": []
+    },
+    {
+      "id": "westerndigital",
+      "name": "Western Digital",
+      "listing": "us",
+      "line": "HDD storage after the Sandisk split; the data-at-rest tier",
+      "layers": [
+        "2c"
+      ],
+      "pools": [
+        "5b"
+      ],
+      "backlog": {
+        "h": "~2027",
+        "text": "2026 hard drive output confirmed sold out (2026); long-term agreements.",
+        "status": "verified",
+        "src": "https://heise.de/-11178917",
+        "was": null,
+        "y": 2027
+      }
+    },
+    {
+      "id": "seagate",
+      "name": "Seagate",
+      "listing": "us",
+      "line": "HDD duopoly with Western Digital; nearline storage for AI datasets",
+      "layers": [
+        "2c"
+      ],
+      "pools": [
+        "5b"
+      ],
+      "backlog": {
+        "h": "~2028",
+        "text": "Vast majority of nearline exabytes allocated into calendar 2028 (2026).",
+        "status": "verified",
+        "src": "https://www.tomshardware.com/pc-components/hdds/seagate-to-start-qualifying-record-setting-50tb-hdds-in-2027-most-drives-are-sold-out-through-2028",
+        "was": null,
+        "y": 2028
+      }
+    },
+    {
+      "id": "intel",
+      "name": "Intel",
+      "listing": "us",
+      "line": "Foundry ambitions (18A) plus legacy compute",
+      "layers": [
+        "1"
+      ],
+      "pools": []
+    },
+    {
+      "id": "qualcomm",
+      "name": "Qualcomm",
+      "listing": "us",
+      "line": "Edge and mobile compute, on-device NPU; robotics SoCs",
+      "layers": [
+        "2b"
+      ],
+      "pools": [],
+      "backlog": {
+        "h": "book-and-ship",
+        "text": "Consumer and cyclical.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2026.6
+      }
+    },
+    {
+      "id": "synopsys",
+      "name": "Synopsys",
+      "listing": "us",
+      "line": "EDA duopoly; AI chip design, IP, and Ansys simulation (Ansys part of Synopsys since 2025)",
+      "layers": [
+        "-0.5"
+      ],
+      "pools": [
+        "0"
+      ],
+      "backlog": {
+        "h": "multi-year",
+        "text": "Contracted subscription, not unit backlog; near-100% retention (my reading).",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2028.5
+      }
+    },
+    {
+      "id": "cadence",
+      "name": "Cadence",
+      "listing": "us",
+      "line": "EDA duopoly; design, verification and signoff flows",
+      "layers": [
+        "-0.5"
+      ],
+      "pools": [
+        "0"
+      ],
+      "backlog": {
+        "h": "multi-year",
+        "text": "Record $8.2B backlog; about 79% of revenue recurring (2026).",
+        "status": "verified",
+        "src": "https://www.ctol.digital/news/cadence-q3-2026-backlog-coverage-buyback-ceiling/",
+        "was": null,
+        "y": 2028.5
+      }
+    },
+    {
+      "id": "siemenseda",
+      "name": "Siemens EDA",
+      "listing": "unit",
+      "line": "Number three in EDA; Calibre verification blocking position (unit of Siemens, foreign parent)",
+      "layers": [
+        "-0.5"
+      ],
+      "pools": [
+        "0"
+      ]
+    },
+    {
+      "id": "lamresearch",
+      "name": "Lam Research",
+      "listing": "us",
+      "line": "Fab equipment, etch and deposition; levered to HBM and backside power",
+      "layers": [
+        "0"
+      ],
+      "pools": [
+        "3"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Equipment backlog plus deferred revenue; book-to-bill ~1+ (my reading).",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "appliedmaterials",
+      "name": "Applied Materials",
+      "listing": "us",
+      "line": "Fab equipment; GAA and backside-power deposition intensity",
+      "layers": [
+        "0"
+      ],
+      "pools": [
+        "3"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Equipment backlog plus deferred revenue (my reading).",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "kla",
+      "name": "KLA",
+      "listing": "us",
+      "line": "Fab equipment, process control and metrology",
+      "layers": [
+        "0"
+      ],
+      "pools": [
+        "3"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Equipment backlog plus deferred revenue (my reading).",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "tokyoelectron",
+      "name": "Tokyo Electron",
+      "listing": "otc",
+      "line": "Fab equipment",
+      "layers": [
+        "0"
+      ],
+      "pools": []
+    },
+    {
+      "id": "ajinomoto",
+      "name": "Ajinomoto",
+      "listing": "foreign",
+      "line": "ABF substrate film, reported 95%+ share",
+      "layers": [
+        "0.5"
+      ],
+      "pools": [
+        "2.25"
+      ],
+      "backlog": {
+        "h": "multi-year",
+        "text": "ABF film share reported at 95%+; ABF shortfall projected near 21% in 2027.",
+        "status": "verified",
+        "src": "https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-abf-substrates-in-data-center-silicon-in-2026-solving-the-supply-crunch-and-material-wall-beneath-every-ai-accelerator",
+        "was": "v.2: 12-36 month qualification (my reading, not verified)",
+        "y": 2028.5
+      }
+    },
+    {
+      "id": "ibiden",
+      "name": "Ibiden",
+      "listing": "foreign",
+      "line": "Advanced packaging substrates",
+      "layers": [
+        "0.5"
+      ],
+      "pools": [
+        "2.25"
+      ],
+      "backlog": {
+        "h": "multi-year",
+        "text": "Substrate qualification and capacity allocation (my reading).",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2028.5
+      }
+    },
+    {
+      "id": "unimicron",
+      "name": "Unimicron",
+      "listing": "foreign",
+      "line": "Advanced substrate fabricator",
+      "layers": [
+        "0.5"
+      ],
+      "pools": [
+        "2.25"
+      ],
+      "backlog": {
+        "h": "multi-year",
+        "text": "Substrate qualification and capacity allocation (my reading).",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2028.5
+      }
+    },
+    {
+      "id": "shinko",
+      "name": "Shinko",
+      "listing": "private",
+      "line": "Advanced substrate fabricator (taken private by JIC, delisted 2025)",
+      "layers": [
+        "0.5"
+      ],
+      "pools": []
+    },
+    {
+      "id": "nanya",
+      "name": "Nan Ya PCB",
+      "listing": "foreign",
+      "line": "Advanced substrate fabricator",
+      "layers": [
+        "0.5"
+      ],
+      "pools": []
+    },
+    {
+      "id": "shinetsu",
+      "name": "Shin-Etsu",
+      "listing": "foreign",
+      "line": "Silicon wafers",
+      "layers": [
+        "0.5"
+      ],
+      "pools": [
+        "2.25"
+      ]
+    },
+    {
+      "id": "sumco",
+      "name": "SUMCO",
+      "listing": "foreign",
+      "line": "Silicon wafers",
+      "layers": [
+        "0.5"
+      ],
+      "pools": [
+        "2.25"
+      ]
+    },
+    {
+      "id": "globalwafers",
+      "name": "GlobalWafers",
+      "listing": "foreign",
+      "line": "Silicon wafers",
+      "layers": [
+        "0.5"
+      ],
+      "pools": []
+    },
+    {
+      "id": "siltronic",
+      "name": "Siltronic",
+      "listing": "foreign",
+      "line": "Silicon wafers",
+      "layers": [
+        "0.5"
+      ],
+      "pools": []
+    },
+    {
+      "id": "entegris",
+      "name": "Entegris",
+      "listing": "us",
+      "line": "Filtration, CMP, specialty materials",
+      "layers": [
+        "0.5"
+      ],
+      "pools": [
+        "2.25"
+      ]
+    },
+    {
+      "id": "dupont",
+      "name": "DuPont",
+      "listing": "us",
+      "line": "Wet chemicals, photoresist and chemicals",
+      "layers": [
+        "0.5"
+      ],
+      "pools": []
+    },
+    {
+      "id": "jsr",
+      "name": "JSR",
+      "listing": "private",
+      "line": "Photoresist (acquired by JIC, delisted 2024)",
+      "layers": [
+        "0.5"
+      ],
+      "pools": [
+        "2.25"
+      ]
+    },
+    {
+      "id": "tok",
+      "name": "Tokyo Ohka",
+      "listing": "foreign",
+      "line": "Photoresist",
+      "layers": [
+        "0.5"
+      ],
+      "pools": [
+        "2.25"
+      ]
+    },
+    {
+      "id": "merck",
+      "name": "Merck KGaA",
+      "listing": "foreign",
+      "line": "Semiconductor chemicals",
+      "layers": [
+        "0.5"
+      ],
+      "pools": []
+    },
+    {
+      "id": "linde",
+      "name": "Linde",
+      "listing": "us",
+      "line": "Industrial gases",
+      "layers": [
+        "0.5"
+      ],
+      "pools": []
+    },
+    {
+      "id": "airliquide",
+      "name": "Air Liquide",
+      "listing": "foreign",
+      "line": "Industrial gases",
+      "layers": [
+        "0.5"
+      ],
+      "pools": []
+    },
+    {
+      "id": "corning",
+      "name": "Corning",
+      "listing": "us",
+      "line": "Optical fiber plus emerging glass substrates",
+      "layers": [
+        "0.5",
+        "3",
+        "3.25"
+      ],
+      "pools": [
+        "6.25"
+      ],
+      "backlog": {
+        "h": "multi-year",
+        "text": "Meta multiyear agreement worth up to $6B (2026); fiber plus glass-substrate capacity.",
+        "status": "verified",
+        "src": "https://www.corning.com/worldwide/en/about-us/news-events/news-releases/2026/01/corning-and-meta-announce-multiyear-up-to-6-billion-agreement-to-accelerate-us-data-center-buildout.html",
+        "was": null,
+        "y": 2028.5
+      }
+    },
+    {
+      "id": "ase",
+      "name": "ASE",
+      "listing": "us",
+      "line": "Outsourced advanced packaging and test (OSAT)",
+      "layers": [
+        "1.5"
+      ],
+      "pools": [
+        "2.5"
+      ],
+      "backlog": {
+        "h": "~2027",
+        "text": "OSAT packaging-cycle visibility (my reading).",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027
+      }
+    },
+    {
+      "id": "amkor",
+      "name": "Amkor",
+      "listing": "us",
+      "line": "Outsourced advanced packaging and test (OSAT)",
+      "layers": [
+        "1.5"
+      ],
+      "pools": [
+        "2.5"
+      ],
+      "backlog": {
+        "h": "~2027",
+        "text": "OSAT packaging-cycle visibility (my reading).",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027
+      }
+    },
+    {
+      "id": "spil",
+      "name": "SPIL",
+      "listing": "unit",
+      "line": "Advanced packaging (part of ASE)",
+      "layers": [
+        "1.5"
+      ],
+      "pools": []
+    },
+    {
+      "id": "besi",
+      "name": "Besi",
+      "listing": "foreign",
+      "line": "Hybrid bonding tools for 3D stacking",
+      "layers": [
+        "0"
+      ],
+      "pools": [
+        "2.5"
+      ]
+    },
+    {
+      "id": "asteralabs",
+      "name": "Astera Labs",
+      "listing": "us",
+      "line": "CXL, memory-interconnect and connectivity silicon",
+      "layers": [
+        "2a-ii"
+      ],
+      "pools": [
+        "5a-ii"
+      ],
+      "backlog": {
+        "h": "near-term ramp",
+        "text": "Record bookings, volume 2027 (my reading, not checked).",
+        "status": "unverified",
+        "src": "",
+        "was": null,
+        "y": 2027.1
+      }
+    },
+    {
+      "id": "credo",
+      "name": "Credo",
+      "listing": "us",
+      "line": "Connectivity and retimer silicon for AI racks",
+      "layers": [
+        "2a-ii"
+      ],
+      "pools": [
+        "5a-ii"
+      ]
+    },
+    {
+      "id": "montage",
+      "name": "Montage",
+      "listing": "foreign",
+      "line": "Memory interface chips, CXL",
+      "layers": [],
+      "pools": [
+        "5a-ii"
+      ]
+    },
+    {
+      "id": "coherent",
+      "name": "Coherent",
+      "listing": "us",
+      "line": "Photonics, optical transceivers and lasers; LiDAR",
+      "layers": [
+        "3"
+      ],
+      "pools": [
+        "6"
+      ],
+      "backlog": {
+        "h": "~2027-28",
+        "text": "Record bookings; fiscal 2027 effectively booked out; indium phosphide the main internal constraint; orders into 2028 (2026).",
+        "status": "corrected",
+        "src": "https://futurumgroup.com/insights/coherent-q4-fy-2026-earnings-1-6t-transceivers-ramp-cpo-revenue-approaches/",
+        "was": "v.2: book-to-bill >4x, InP sold out through 2027 (wording not found)",
+        "y": 2028
+      }
+    },
+    {
+      "id": "lumentum",
+      "name": "Lumentum",
+      "listing": "us",
+      "line": "Photonics and optics for datacenter interconnect; 3D sensing",
+      "layers": [
+        "3"
+      ],
+      "pools": [
+        "6"
+      ],
+      "backlog": {
+        "h": "~2028",
+        "text": "OCS backlog >$400M; order book expected filled through 2028; $2B Nvidia investment plus a multibillion purchase commitment (2026).",
+        "status": "corrected",
+        "src": "https://finance.yahoo.com/sectors/technology/articles/nvidia-backed-lumentum-cant-build-140155455.html",
+        "was": "v.2: $2B NVIDIA commitment; CPO order 1H2027 not verified",
+        "y": 2028
+      }
+    },
+    {
+      "id": "innolight",
+      "name": "Innolight",
+      "listing": "foreign",
+      "line": "Dominant 800G and 1.6T transceiver volume (Zhongji Innolight)",
+      "layers": [
+        "3"
+      ],
+      "pools": [
+        "6"
+      ]
+    },
+    {
+      "id": "eoptolink",
+      "name": "Eoptolink",
+      "listing": "foreign",
+      "line": "High-volume optical transceivers",
+      "layers": [
+        "3"
+      ],
+      "pools": [
+        "6"
+      ]
+    },
+    {
+      "id": "fabrinet",
+      "name": "Fabrinet",
+      "listing": "us",
+      "line": "Contract optical assembly; hidden transceiver-build chokepoint",
+      "layers": [
+        "3.25"
+      ],
+      "pools": [
+        "6.25"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Bookings against rack builds (my reading).",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "amphenol",
+      "name": "Amphenol",
+      "listing": "us",
+      "line": "High-speed connectors plus copper cabling; NVLink and rack interconnect",
+      "layers": [
+        "3.25"
+      ],
+      "pools": [
+        "6.25"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Bookings against rack builds (my reading).",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "teconnectivity",
+      "name": "TE Connectivity",
+      "listing": "us",
+      "line": "High-speed connectors and cable assemblies",
+      "layers": [
+        "3.25"
+      ],
+      "pools": [
+        "6.25"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Bookings against rack builds (my reading).",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "arista",
+      "name": "Arista",
+      "listing": "us",
+      "line": "AI-cluster Ethernet switching",
+      "layers": [
+        "3"
+      ],
+      "pools": [
+        "6"
+      ],
+      "backlog": {
+        "h": "~2027",
+        "text": "Deferred revenue $6.84B at 2026, its first sequential dip since 2023.",
+        "status": "corrected",
+        "src": "https://fourweekmba.com/ai-aristas-deferred-revenue-dips-for-first-time-since-2023/",
+        "was": "v.2: ~$5.4B, +92% YoY",
+        "y": 2027
+      }
+    },
+    {
+      "id": "cisco",
+      "name": "Cisco",
+      "listing": "us",
+      "line": "Ethernet switching and networking systems",
+      "layers": [
+        "3"
+      ],
+      "pools": []
+    },
+    {
+      "id": "siliconmotion",
+      "name": "Silicon Motion",
+      "listing": "us",
+      "line": "NAND and SSD controllers",
+      "layers": [
+        "3"
+      ],
+      "pools": [],
+      "backlog": {
+        "h": "design-win",
+        "text": "Design-win pipeline.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.5
+      }
+    },
+    {
+      "id": "rambus",
+      "name": "Rambus",
+      "listing": "us",
+      "line": "Memory interface IP; DDR5 and HBM content per server",
+      "layers": [
+        "3"
+      ],
+      "pools": [],
+      "backlog": {
+        "h": "contracted",
+        "text": "Royalty and licensing streams.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2028.4
+      }
+    },
+    {
+      "id": "arm",
+      "name": "Arm",
+      "listing": "us",
+      "line": "CPU IP in nearly every edge and robotics SoC (royalty model)",
+      "layers": [
+        "-0.5",
+        "2b"
+      ],
+      "pools": [],
+      "backlog": {
+        "h": "contracted",
+        "text": "Royalty and licensing streams.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2028.4
+      }
+    },
+    {
+      "id": "sifive",
+      "name": "SiFive",
+      "listing": "private",
+      "line": "RISC-V design IP",
+      "layers": [
+        "-0.5"
+      ],
+      "pools": []
+    },
+    {
+      "id": "tenstorrent",
+      "name": "Tenstorrent",
+      "listing": "private",
+      "line": "RISC-V design IP",
+      "layers": [
+        "-0.5"
+      ],
+      "pools": []
+    },
+    {
+      "id": "ayar",
+      "name": "Ayar Labs",
+      "listing": "private",
+      "line": "In-package optical I/O, co-packaged optics",
+      "layers": [
+        "3"
+      ],
+      "pools": []
+    },
+    {
+      "id": "lightmatter",
+      "name": "Lightmatter",
+      "listing": "private",
+      "line": "Photonic compute and interconnect",
+      "layers": [
+        "3"
+      ],
+      "pools": []
+    },
+    {
+      "id": "sony",
+      "name": "Sony",
+      "listing": "foreign",
+      "line": "Dominant CMOS image-sensor supplier",
+      "layers": [
+        "3.5"
+      ],
+      "pools": [
+        "7.5"
+      ]
+    },
+    {
+      "id": "onsemi",
+      "name": "onsemi",
+      "listing": "us",
+      "line": "Automotive image sensors plus SiC power",
+      "layers": [
+        "3.5",
+        "4a-ii"
+      ],
+      "pools": [
+        "6.5",
+        "7.5"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Book and turn.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "stmicro",
+      "name": "STMicro",
+      "listing": "adr",
+      "line": "SiC power, image sensors, integrated power",
+      "layers": [
+        "3.5",
+        "4a-ii"
+      ],
+      "pools": [
+        "6.5",
+        "7.5"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Book and turn.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "mobileye",
+      "name": "Mobileye",
+      "listing": "us",
+      "line": "ADAS and autonomous perception SoCs",
+      "layers": [
+        "3.5"
+      ],
+      "pools": [
+        "7.5"
+      ],
+      "backlog": {
+        "h": "multi-year",
+        "text": "Design-win pipeline, multi-year program awards.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2028.5
+      }
+    },
+    {
+      "id": "ambarella",
+      "name": "Ambarella",
+      "listing": "us",
+      "line": "Edge vision SoCs, ADAS",
+      "layers": [
+        "3.5"
+      ],
+      "pools": [
+        "7.5"
+      ],
+      "backlog": {
+        "h": "multi-year",
+        "text": "Design-win pipeline, multi-year program awards.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2028.5
+      }
+    },
+    {
+      "id": "infineon",
+      "name": "Infineon",
+      "listing": "foreign",
+      "line": "Broadest power-semi franchise; SiC plus GaN",
+      "layers": [
+        "4a-ii"
+      ],
+      "pools": [
+        "6.5"
+      ]
+    },
+    {
+      "id": "wolfspeed",
+      "name": "Wolfspeed",
+      "listing": "us",
+      "line": "Pure-play SiC",
+      "layers": [
+        "4a-ii"
+      ],
+      "pools": [
+        "6.5"
+      ],
+      "backlog": {
+        "h": "multi-year",
+        "text": "SiC design-win backlog (my reading, not checked).",
+        "status": "unverified",
+        "src": "",
+        "was": null,
+        "y": 2028.5
+      }
+    },
+    {
+      "id": "navitas",
+      "name": "Navitas",
+      "listing": "us",
+      "line": "GaN fast charging, datacenter power",
+      "layers": [
+        "4a-ii"
+      ],
+      "pools": [
+        "6.5"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Book and turn.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "powerintegrations",
+      "name": "Power Integrations",
+      "listing": "us",
+      "line": "GaN, datacenter and analog power",
+      "layers": [
+        "4a-ii"
+      ],
+      "pools": [
+        "6.5"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Book and turn.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "texasinstruments",
+      "name": "Texas Instruments",
+      "listing": "us",
+      "line": "Analog and power, datacenter power delivery",
+      "layers": [
+        "4a-ii"
+      ],
+      "pools": [
+        "6.5"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Book and turn.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "gevernova",
+      "name": "GE Vernova",
+      "listing": "us",
+      "line": "Power generation; gas turbines plus grid",
+      "layers": [
+        "4a"
+      ],
+      "pools": [
+        "7a"
+      ],
+      "backlog": {
+        "h": "~end 2028",
+        "text": "Backlog $197B in 2026; the company expected it to pass $200B by year end. Gas backlog plus slot reservations 122 GW.",
+        "status": "corrected",
+        "src": "https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance",
+        "was": "v.2: $163B; $200B target 2027",
+        "y": 2028.9
+      }
+    },
+    {
+      "id": "bloomenergy",
+      "name": "Bloom Energy",
+      "listing": "us",
+      "line": "Fuel cells; the power-toll pure play",
+      "layers": [
+        "4a"
+      ],
+      "pools": [
+        "7a"
+      ],
+      "backlog": {
+        "h": "~late 2020s",
+        "text": "Total backlog about $20B at the start of 2026 (~$6B product); project-timeline deploys.",
+        "status": "verified",
+        "src": "https://www.fool.com/investing/2026/08/05/bloom-energys-ai-data-center-backlog-just-grew-aga/",
+        "was": null,
+        "y": 2029
+      }
+    },
+    {
+      "id": "oklo",
+      "name": "Oklo",
+      "listing": "us",
+      "line": "SMR nuclear; datacenter power, pre-revenue pipeline",
+      "layers": [
+        "4a"
+      ],
+      "pools": [
+        "7a"
+      ],
+      "backlog": {
+        "h": "~2030+",
+        "text": "Gigawatt pipeline, letters of intent, not firm (my reading).",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2031
+      }
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla",
+      "listing": "us",
+      "line": "Power generation plus storage plus robots plus autonomy silicon",
+      "layers": [
+        "4a",
+        "4b",
+        "6"
+      ],
+      "pools": [
+        "7a"
+      ]
+    },
+    {
+      "id": "vertiv",
+      "name": "Vertiv",
+      "listing": "us",
+      "line": "Datacenter cooling, thermal and power infrastructure",
+      "layers": [
+        "4b"
+      ],
+      "pools": [
+        "7c"
+      ],
+      "backlog": {
+        "h": "~2027",
+        "text": "Backlog $15B at end 2025, with book-to-bill of 2.9x late that year; in 2026 organic orders rose more than 100% in one quarter, with 12 to 18 months of coverage.",
+        "status": "corrected",
+        "src": "https://www.fool.com/investing/2026/03/09/this-ai-stock-has-an-15-billion-revenue-backlog-th/",
+        "was": "v.2: ~$8B+, book-to-bill >1",
+        "y": 2027
+      }
+    },
+    {
+      "id": "eaton",
+      "name": "Eaton",
+      "listing": "us",
+      "line": "Electrical infrastructure, power management",
+      "layers": [
+        "4a-iii",
+        "4b"
+      ],
+      "pools": [
+        "7b"
+      ]
+    },
+    {
+      "id": "schneider",
+      "name": "Schneider Electric",
+      "listing": "foreign",
+      "line": "Electrical distribution plus liquid cooling",
+      "layers": [
+        "4a-iii",
+        "4b"
+      ],
+      "pools": [
+        "7b"
+      ]
+    },
+    {
+      "id": "hitachienergy",
+      "name": "Hitachi Energy",
+      "listing": "unit",
+      "line": "Grid and transformers (unit of Tokyo-listed Hitachi)",
+      "layers": [
+        "4a-iii"
+      ],
+      "pools": [
+        "7b"
+      ],
+      "backlog": {
+        "h": "multi-year",
+        "text": "Order backlog $47.6B (mid-2026); $6B 2024-27 capacity plan, since topped up.",
+        "status": "corrected",
+        "src": "https://toyokeizai.net/articles/-/937543",
+        "was": "v.2: ~$43B",
+        "y": 2028.5
+      }
+    },
+    {
+      "id": "siemensenergy",
+      "name": "Siemens Energy",
+      "listing": "foreign",
+      "line": "Grid, transformers, switchgear",
+      "layers": [
+        "4a-iii"
+      ],
+      "pools": [
+        "7b"
+      ]
+    },
+    {
+      "id": "abb",
+      "name": "ABB",
+      "listing": "foreign",
+      "line": "Grid, transformers, switchgear",
+      "layers": [
+        "4a-iii"
+      ],
+      "pools": [
+        "7b"
+      ]
+    },
+    {
+      "id": "quantaservices",
+      "name": "Quanta Services",
+      "listing": "us",
+      "line": "Grid construction and interconnect",
+      "layers": [
+        "4a-iii"
+      ],
+      "pools": [
+        "7b"
+      ]
+    },
+    {
+      "id": "nvent",
+      "name": "nVent",
+      "listing": "us",
+      "line": "Electrical connection plus power distribution",
+      "layers": [
+        "4a-iii"
+      ],
+      "pools": [
+        "7b"
+      ]
+    },
+    {
+      "id": "hubbell",
+      "name": "Hubbell",
+      "listing": "us",
+      "line": "Electrical and grid components",
+      "layers": [
+        "4a-iii"
+      ],
+      "pools": [
+        "7b"
+      ]
+    },
+    {
+      "id": "delta",
+      "name": "Delta Electronics",
+      "listing": "foreign",
+      "line": "Power supplies plus thermal",
+      "layers": [
+        "4b"
+      ],
+      "pools": [
+        "7c"
+      ]
+    },
+    {
+      "id": "ecolab",
+      "name": "Ecolab (CoolIT)",
+      "listing": "us",
+      "line": "Liquid cooling",
+      "layers": [
+        "4b"
+      ],
+      "pools": [
+        "7c"
+      ]
+    },
+    {
+      "id": "boyd",
+      "name": "Boyd",
+      "listing": "private",
+      "line": "Liquid cooling",
+      "layers": [
+        "4b"
+      ],
+      "pools": [
+        "7c"
+      ]
+    },
+    {
+      "id": "asetek",
+      "name": "Asetek",
+      "listing": "foreign",
+      "line": "Liquid cooling",
+      "layers": [
+        "4b"
+      ],
+      "pools": [
+        "7c"
+      ]
+    },
+    {
+      "id": "liquidstack",
+      "name": "LiquidStack",
+      "listing": "private",
+      "line": "Immersion cooling",
+      "layers": [
+        "4b"
+      ],
+      "pools": [
+        "7c"
+      ]
+    },
+    {
+      "id": "submer",
+      "name": "Submer",
+      "listing": "private",
+      "line": "Immersion cooling",
+      "layers": [
+        "4b"
+      ],
+      "pools": [
+        "7c"
+      ]
+    },
+    {
+      "id": "modine",
+      "name": "Modine",
+      "listing": "us",
+      "line": "Thermal management moving into datacenter cooling",
+      "layers": [
+        "4b"
+      ],
+      "pools": [
+        "7c"
+      ]
+    },
+    {
+      "id": "foxconn",
+      "name": "Foxconn (Hon Hai)",
+      "listing": "foreign",
+      "line": "AI server and rack integration",
+      "layers": [
+        "4.5"
+      ],
+      "pools": [
+        "7.75"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Build to order against hyperscaler rack commitments.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "quantacomp",
+      "name": "Quanta Computer",
+      "listing": "foreign",
+      "line": "Taiwanese rack and server integrator",
+      "layers": [
+        "4.5"
+      ],
+      "pools": [
+        "7.75"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Build to order against hyperscaler rack commitments.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "wistron",
+      "name": "Wistron",
+      "listing": "foreign",
+      "line": "Taiwanese rack and server integrator",
+      "layers": [
+        "4.5"
+      ],
+      "pools": [
+        "7.75"
+      ]
+    },
+    {
+      "id": "wiwynn",
+      "name": "Wiwynn",
+      "listing": "foreign",
+      "line": "Taiwanese rack and server integrator",
+      "layers": [
+        "4.5"
+      ],
+      "pools": [
+        "7.75"
+      ]
+    },
+    {
+      "id": "inventec",
+      "name": "Inventec",
+      "listing": "foreign",
+      "line": "Taiwanese rack and server integrator",
+      "layers": [
+        "4.5"
+      ],
+      "pools": []
+    },
+    {
+      "id": "supermicro",
+      "name": "Supermicro",
+      "listing": "us",
+      "line": "Liquid-cooled AI server systems",
+      "layers": [
+        "4.5"
+      ],
+      "pools": [
+        "7.75"
+      ],
+      "backlog": {
+        "h": "multi-quarter",
+        "text": "Build to order against hyperscaler rack commitments.",
+        "status": "reading",
+        "src": "",
+        "was": null,
+        "y": 2027.2
+      }
+    },
+    {
+      "id": "dell",
+      "name": "Dell",
+      "listing": "us",
+      "line": "Server OEM and system integration",
+      "layers": [
+        "4.5"
+      ],
+      "pools": [
+        "7.75"
+      ]
+    },
+    {
+      "id": "hpe",
+      "name": "HPE",
+      "listing": "us",
+      "line": "Server OEM and system integration (plus Juniper)",
+      "layers": [
+        "4.5"
+      ],
+      "pools": [
+        "7.75"
+      ]
+    },
+    {
+      "id": "lenovo",
+      "name": "Lenovo",
+      "listing": "foreign",
+      "line": "Server OEM",
+      "layers": [
+        "4.5"
+      ],
+      "pools": []
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "listing": "us",
+      "line": "Data platform; RPO-backed, data gravity",
+      "layers": [
+        "5.5"
+      ],
+      "pools": [
+        "9"
+      ],
+      "backlog": {
+        "h": "~2028",
+        "text": "RPO $9.57B at 2026, up 21%.",
+        "status": "corrected",
+        "src": "https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm",
+        "was": "v.2: ~$6B+",
+        "y": 2028
+      }
+    },
+    {
+      "id": "dataops-co",
+      "name": "A data and operations software company",
+      "listing": "us",
+      "line": "Data and ops platform; enterprise plus government lock-in",
+      "layers": [
+        "5.5"
+      ],
+      "pools": [
+        "9"
+      ],
+      "backlog": {
+        "h": "~2028",
+        "text": "RPO $4.9B in 2026, up 88% year over year.",
+        "status": "corrected",
+        "src": null,
+        "was": "v.2: ~$6B+",
+        "y": 2028
+      }
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "listing": "us",
+      "line": "Cloud plus data; RPO heavy, with a large reported frontier-lab contract",
+      "layers": [
+        "5.5"
+      ],
+      "pools": [
+        "9"
+      ],
+      "backlog": {
+        "h": "~2030+",
+        "text": "RPO $638B late in 2026 (down from $664B earlier in the year). Reported ~$300B contract with one frontier lab: concentration risk.",
+        "status": "verified",
+        "src": "https://247wallst.com/investing/2026/12/15/oracles-backlog-just-shrank-by-26-billion/",
+        "was": null,
+        "y": 2031
+      }
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "listing": "us",
+      "line": "Database, the developer data layer",
+      "layers": [
+        "5.5"
+      ],
+      "pools": [
+        "9"
+      ],
+      "backlog": {
+        "h": "multi-year",
+        "text": "RPO $1.54B at 2026, up 55%.",
+        "status": "corrected",
+        "src": "https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076462/mdb-103126xex991xrelease.htm",
+        "was": "v.2: ~$2B",
+        "y": 2028.5
+      }
+    },
+    {
+      "id": "confluent",
+      "name": "Confluent",
+      "listing": "unit",
+      "line": "Data streaming and pipelines (part of IBM since 2026)",
+      "layers": [
+        "5.5"
+      ],
+      "pools": [
+        "9"
+      ],
+      "backlog": {
+        "h": "n/a",
+        "text": "Acquired by IBM, closed 2026; no longer reports its own RPO.",
+        "status": "corrected",
+        "src": "https://newsroom.ibm.com/2026-03-17-ibm-completes-acquisition-of-confluent,-making-real-time-data-the-engine-of-enterprise-ai-and-agents",
+        "was": "v.2: CFLT RPO ~$1B",
+        "y": 2026
+      }
+    },
+    {
+      "id": "dataml-co",
+      "name": "A data and ML platform company",
+      "listing": "private",
+      "line": "Data plus MLOps platform",
+      "layers": [
+        "5.5"
+      ],
+      "pools": [
+        "9"
+      ]
+    },
+    {
+      "id": "lab-a",
+      "name": "Frontier lab A",
+      "listing": "private",
+      "line": "Frontier closed-weight lab",
+      "layers": [
+        "5"
+      ],
+      "pools": [
+        "8"
+      ]
+    },
+    {
+      "id": "lab-b",
+      "name": "Frontier lab B",
+      "listing": "private",
+      "line": "Frontier closed-weight lab",
+      "layers": [
+        "5"
+      ],
+      "pools": [
+        "8"
+      ]
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral",
+      "listing": "private",
+      "line": "Frontier lab, EU, Apache-2.0",
+      "layers": [
+        "5"
+      ],
+      "pools": [
+        "8"
+      ]
+    },
+    {
+      "id": "zhipu",
+      "name": "Zhipu / Z.ai",
+      "listing": "foreign",
+      "line": "Chinese open-weight lab (GLM)",
+      "layers": [
+        "5"
+      ],
+      "pools": [
+        "8"
+      ]
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "listing": "private",
+      "line": "Chinese open-weight lab",
+      "layers": [
+        "5"
+      ],
+      "pools": [
+        "8"
+      ]
+    },
+    {
+      "id": "moonshot",
+      "name": "Moonshot",
+      "listing": "private",
+      "line": "Chinese open-weight lab (Kimi)",
+      "layers": [
+        "5"
+      ],
+      "pools": [
+        "8"
+      ]
+    },
+    {
+      "id": "alibaba",
+      "name": "Alibaba (Qwen)",
+      "listing": "foreign",
+      "line": "Chinese open-weight models",
+      "layers": [
+        "5"
+      ],
+      "pools": [
+        "8"
+      ]
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "listing": "foreign",
+      "line": "Chinese open-weight lab",
+      "layers": [
+        "5"
+      ],
+      "pools": [
+        "8"
+      ]
+    },
+    {
+      "id": "nxp",
+      "name": "NXP",
+      "listing": "us",
+      "line": "Edge vision and automotive and industrial control (named in the Memory Wall doc, not placed in v.2's map)",
+      "layers": [],
+      "pools": []
+    },
+    {
+      "id": "renesas",
+      "name": "Renesas",
+      "listing": "foreign",
+      "line": "Edge and automotive control (named in the Memory Wall doc, not placed in v.2's map)",
+      "layers": [],
+      "pools": []
+    },
+    {
+      "id": "brainchip",
+      "name": "BrainChip",
+      "listing": "foreign",
+      "line": "Neuromorphic edge inference (named in the Memory Wall doc, not placed in v.2's map)",
+      "layers": [],
+      "pools": []
+    },
+    {
+      "id": "ibm",
+      "name": "IBM",
+      "listing": "us",
+      "line": "NorthPole neuromorphic-style inference chip (named in the Memory Wall doc); owns Confluent since 2026",
+      "layers": [],
+      "pools": []
+    }
+  ],
+  "stairs": [
+    {
+      "axis": "Compute",
+      "slope": "Population-scaled; no capability ceiling",
+      "today": 0.5,
+      "todayText": "Rung 0 moving to 1: assistants to agents",
+      "watch": 4,
+      "rungs": [
+        [
+          "near",
+          "Single-model inference",
+          "LLM assistant, ambient voice, edge vision"
+        ],
+        [
+          "mid",
+          "Agentic, multi-step autonomy",
+          "HAL 9000, GERTY, TARS, KITT"
+        ],
+        [
+          "far",
+          "Many embodied general agents",
+          "Replicants, Westworld hosts, Data, droids"
+        ],
+        [
+          "far",
+          "Superintelligent single minds",
+          "Culture Minds, Skynet, AM"
+        ],
+        [
+          "far / exotic",
+          "Population-scale prediction and simulation",
+          "Psychohistory, Rehoboam, Devs"
+        ],
+        [
+          "exotic",
+          "Reality-scale total simulation",
+          "The Matrix, Permutation City, Matrioshka brain"
+        ]
+      ]
+    },
+    {
+      "axis": "Memory",
+      "slope": "Capacity, then bandwidth; bandwidth dominates",
+      "today": 0.5,
+      "todayText": "Rung 0 to 1; HBM bandwidth already binding",
+      "watch": 3,
+      "rungs": [
+        [
+          "near",
+          "Context and working set",
+          "LLM context window, LCARS"
+        ],
+        [
+          "near / mid",
+          "Lifelong personal recall",
+          "The grain, lifelogging, exomemory"
+        ],
+        [
+          "mid / far",
+          "Store a personality",
+          "Cortical stack, host pearl, Joi"
+        ],
+        [
+          "far",
+          "Run an uploaded mind",
+          "Pantheon, San Junipero, Lena"
+        ],
+        [
+          "far",
+          "Back up, fork and multiplex selves",
+          "Altered Carbon backups, cookies, Cylon resurrection"
+        ],
+        [
+          "far / exotic",
+          "Store a population or a world",
+          "Diaspar, Sobornost, Encyclopedia Galactica"
+        ]
+      ]
+    },
+    {
+      "axis": "Power",
+      "slope": "Gating; the bottom rung binds now",
+      "today": 0,
+      "todayText": "Rung 0: the datacenter power and cooling wall",
+      "watch": 2,
+      "rungs": [
+        [
+          "near",
+          "Datacenter power and cooling wall",
+          "Today's binding constraint"
+        ],
+        [
+          "mid / far",
+          "Compact high-density mobile power",
+          "Arc reactor, exosuits, T-800 cell"
+        ],
+        [
+          "far",
+          "Abundant generation (fusion)",
+          "Mr. Fusion, Epstein drive, orbital solar"
+        ],
+        [
+          "far",
+          "Planetary-scale energy",
+          "Krell plant, the Matrix farm"
+        ],
+        [
+          "far / exotic",
+          "Stellar-scale capture",
+          "Dyson swarm, Matrioshka brain, Jupiter brain"
+        ],
+        [
+          "exotic",
+          "Post-stellar, spacetime",
+          "Warp, Holtzman fold, Penrose process"
+        ]
+      ]
+    }
+  ],
+  "atlas": {
+    "total": 254,
+    "mapped": 206,
+    "note": "Ratings 0 to 5 are my Atlas's order-of-magnitude reading (3 is about one high-end accelerator or a datacenter rack; 5 is planetary to reality scale), not measurements. Far includes the Atlas's exotic tier."
+  }
+}

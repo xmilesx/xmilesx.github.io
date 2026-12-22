@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30-Day Field Rollout</title><meta name="description" content="A work sample page from Miles Gray's portfolio, linked from the portfolio's main page.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a superintendent's three-week lookahead, plain and specific
+   IDEA: a look-ahead schedule, the one sheet every field team already trusts
+   PICTURE: a 30-day bar schedule of the rollout, with milestones in red, that opens to each task's detail
+   COLOUR and TYPE: white, ink, one signal red; "IBM Plex Sans" Tight display, "IBM Plex Sans" text
+   LAYOUT: Swiss grid; schedule first, then who does what, what we measure, risks, the week-by-week detail */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--panel:light-dark(#f1f3f1,#1a1f21);--red:light-dark(#b5136b,#e0479a);--bar:light-dark(#14181a,#e9eceb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.04;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:700;line-height:1.3}
+p{margin:0}
+.band{padding:clamp(28px,4.5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{border-top:2px solid var(--ink)}
+.kick{font-size:14px;color:var(--mute);margin-bottom:14px}
+.sq{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:10px;vertical-align:1px}
+.lede{color:var(--mute);font-size:17px;max-width:64ch}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end;padding-bottom:28px;border-bottom:2px solid var(--ink)}
+.gantt{margin-top:28px}
+.ghd,.grow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}
+.ghd{font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding-bottom:8px}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.weeks span{border-left:1px solid var(--line);padding-left:8px}
+.grow{padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit;min-height:44px}
+.grow:hover .lab{text-decoration:underline;text-decoration-color:var(--red)}
+.lab{font-size:15px}
+.lab small{display:block;color:var(--mute);font-size:13px}
+.track{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%)}
+.track i{position:absolute;top:4px;height:14px;background:var(--bar)}
+.track i.ms{width:14px!important;height:14px;background:var(--red);transform:rotate(45deg);top:4px;margin-left:-7px}
+.detail{background:var(--panel);padding:16px 18px;margin:8px 0 10px;font-size:15px}
+.detail ul{margin:6px 0 0;padding-left:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:32px 40px;margin-top:28px}
+.cols p{color:var(--mute);margin-top:8px}
+.num{font:800 38px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--red);margin-bottom:10px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:24px}
+th,td{text-align:left;padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600;width:30%}
+.foot{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:14px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ghd,.grow{grid-template-columns:minmax(0,1fr);gap:6px}.ghd .l{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;width:auto}}
+</style>
+</head>
+<body><style>.pf-nav{font:500 14px/1.4 "IBM Plex Mono",monospace;padding:12px max(5vw,16px);border-bottom:1px solid #b4bbbd;background:inherit}.pf-nav a{color:inherit;text-decoration:none;border-bottom:1px solid #b5136b}</style><nav class="pf-nav"><a href="../index.html#construction">Miles Gray, portfolio</a></nav>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <p class="kick"><span class="sq"></span>Deployment plan · Miles Gray, licensed GC, Washington DC</p>
+      <h1>Thirty days from signed contract to crews who use the app without being asked</h1>
+    </div>
+    <p class="lede">A field app is only worth the license if foremen open it on a Tuesday with nobody watching. This is the rollout I'd run for a 40-person specialty contractor moving from paper and text threads to a field management app: one pilot job, field champions first, the office second, and numbers every week.</p>
+  </div>
+  <div class="gantt" id="gantt" role="list"></div>
+  <p class="kick" style="margin-top:12px">Click any row for the tasks. Red diamonds are checkpoints with the customer. The customer is a sample; the plan is how I'd run it.</p>
+</div></header>
+
+<section class="band rule"><div class="wrap">
+  <h2>What we measure, every Friday</h2>
+  <p class="lede" style="margin-top:10px">Seat count says nothing about adoption. These four numbers tell you whether the field is actually using the app. The targets are the ones I'd set with the customer at kickoff.</p>
+  <div class="cols" id="kpis"></div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+  <h2>Where rollouts stall, and the move for each</h2>
+  <table class="stack"><thead><tr><th>What stalls it</th><th>What I'd do</th></tr></thead><tbody id="risks"></tbody></table>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+  <h2>Who does what</h2>
+  <div class="cols" id="roles"></div>
+</div></section>
+
+<footer class="band rule"><div class="wrap foot">
+  <span>Miles Gray · BBCDC Construction, Washington DC · github.com/xmilesx</span>
+  <span>Plan written 2026</span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=[
+{t:"Kickoff and discovery",s:"Day 1 to 3",a:1,b:3,d:["Walk one live jobsite with the super and two foremen, then map how plans, punch, dailies and RFIs move today: paper, text, email or nothing","Pick the pilot job: active, mid-phase, with a foreman who's curious","Agree on the four weekly numbers and their targets"]},
+{t:"Checkpoint: success plan signed",s:"Day 3",a:3,ms:1,d:["One page: pilot job, champions, weekly numbers, what counts as done at day 30"]},
+{t:"Build the pilot project",s:"Day 3 to 7",a:3,b:7,d:["One person owns the plan set. Upload the current sheets and retire the old PDFs","Set task categories to match the trades and how the super already talks","Build the punch list template and the daily report form from their paper versions, not ours","Invite only the pilot crew"]},
+{t:"Champions on site",s:"Day 7 to 14",a:7,b:14,d:["Fifteen minutes at the morning huddle, on their own phones, on their own job","Every foreman does three things: open the current sheet, create a task with a photo, close one","Shadow a walkthrough and log the punch in the app during the walk"]},
+{t:"Checkpoint: week 2 numbers",s:"Day 14",a:14,ms:1,d:["Review the four numbers with the super. Fix what's blocking before going wider"]},
+{t:"Office joins",s:"Day 14 to 21",a:14,b:21,d:["PM and project engineer move RFIs and submittals onto the plans, if their plan includes those modules","Weekly PDF report replaces the Monday status email","Second job starts from the pilot as a project template"]},
+{t:"Second and third jobs",s:"Day 21 to 28",a:21,b:28,d:["Champions from the pilot onboard the new crews, not the vendor","Close the paper daily report on the pilot job, with notice"]},
+{t:"Checkpoint: day 30 review",s:"Day 30",a:30,ms:1,d:["Show the numbers against targets, what changed in the field, and the expansion plan for the rest of the company","Name an owner on the customer side for templates going forward"]}];
+const pct=d=>((d-1)/29*100);
+$("gantt").innerHTML=`<div class="ghd"><span class="l">Workstream</span><div class="weeks"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div></div>`+
+R.map((r,i)=>`<div role="listitem"><button class="grow" aria-expanded="false" aria-controls="d${i}" id="g${i}"><span class="lab">${esc(r.t)}<small>${esc(r.s)}</small></span><span class="track">${r.ms?`<i class="ms" style="left:${pct(r.a)}%"></i>`:`<i style="left:${pct(r.a)}%;width:${pct(r.b)-pct(r.a)}%"></i>`}</span></button><div class="detail" id="d${i}" hidden><ul>${r.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`).join("");
+R.forEach((r,i)=>$("g"+i).addEventListener("click",()=>{const d=$("d"+i),o=d.hidden;d.hidden=!o;$("g"+i).setAttribute("aria-expanded",o)}));
+$("d0").hidden=false;$("g0").setAttribute("aria-expanded","true");
+const K=[["8 of 10","Field users active weekly","Foremen and leads who opened the app and did something that week."],["3+","Tasks per field user per week","Created, updated or closed. One a day is the habit forming."],["90%","Punch items closed with a photo","Two-step verification, so the closeout record holds up with the GC or owner."],["Every day","Daily reports from the pilot job","Every working day on the pilot, by end of week 2."]];
+$("kpis").innerHTML=K.map(k=>`<div><div class="num">${esc(k[0])}</div><h3>${esc(k[1])}</h3><p>${esc(k[2])}</p></div>`).join("");
+const X=[["Foremen see it as the office watching them","Start with what saves them a trip: the current sheet in their pocket and one-tap photo tasks. Leave reporting until week 3."],["Old plan sets keep circulating","One named owner uploads sheets. Old PDFs get pulled from the shared drive the same day."],["Templates built by the vendor, not the crew","Copy their paper forms field for field first. Improve them after the crew is using them."],["No signal in the basement","Show offline mode on day one, and pick an app whose offline mode works on every plan tier."],["The champion gets pulled to another job","Name two champions per job, not one."],["Rollout spreads before the pilot works","Second job starts only after the week 2 numbers hit their targets."]];
+$("risks").innerHTML=X.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("");
+const W=[["Deployment lead (me)","Runs discovery, builds the pilot, coaches champions, owns the Friday numbers and the day 30 review."],["Superintendent","Picks the pilot job and champions, and backs the morning huddle demos."],["Two field champions","Use it first, show their crew, and onboard the second and third jobs."],["Project manager","Moves RFIs, submittals and the weekly report into the app from week 3."]];
+$("roles").innerHTML=W.map(w=>`<div><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join("");
+}
+</script>
+</body>
+</html>

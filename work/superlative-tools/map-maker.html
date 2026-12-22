@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map Maker: Washington, DC</title>
+<meta name="description" content="A Superlative* map builder for Washington, DC families. A parent picks a child's grade, current DC school and math class, and the page draws a one-page map: the base path the school leads to, the Superlative* path to calculus by 12th grade, and The Summit, with the doors ahead, the routes to switch paths and the top programs by grade.">
+<link rel="preload" href="assets/fonts/sg-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/tools.css">
+<style>:root{--acc:#C8102E;--act:#b10e28}</style>
+<script>document.documentElement.className='js'</script>
+<!-- motion-kit:head --><script>/* motion kit: head. Sets html.js (tabs, progress bar) and html.mo (motion, only without reduced motion). If the end script has not run in 4 s, both come off so nothing stays hidden. */
+(function(d,w){var r=d.documentElement;r.classList.add('js');try{if(!w.matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('mo')}catch(e){}
+w.MO={split:function(el){if(!el||el.dataset.moSplit)return;el.dataset.moSplit=1;var t=d.createTreeWalker(el,4),n=[],x;while(x=t.nextNode())n.push(x);n.forEach(function(tn){var parts=tn.nodeValue.split(/(\s+)/),f=d.createDocumentFragment();parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p))f.appendChild(d.createTextNode(p));else{var s=d.createElement('span');s.className='w';s.textContent=p;f.appendChild(s)}});tn.parentNode.replaceChild(f,tn)})}};
+setTimeout(function(){if(!w.MO_OK)r.classList.remove('js','mo')},4000)})(document,window)</script>
+<style>/* motion kit: styles. Spec Sheet tokens: --bg --plate --ink --mute --line --sig --cond --mono. Transform and opacity only. 200-600 ms. */
+:root{--mo-ease:cubic-bezier(.2,.7,.2,1);--mo-in:520ms;--mo-faint:.16}
+/* word reveal: faint to ink */
+html.mo [data-mo-words]:not([data-mo-split]){opacity:var(--mo-faint)}
+html.mo [data-mo-words] .w{opacity:var(--mo-faint);transition:opacity 380ms var(--mo-ease)}
+html.mo [data-mo-words] .w.on{opacity:1}
+/* enter once: fade and slide 14px */
+html.mo .mo-rv{opacity:0;transform:translateY(14px);transition:opacity var(--mo-in) var(--mo-ease),transform var(--mo-in) var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo .mo-rv.mo-on{opacity:1;transform:none}
+/* bars grow from the left */
+html.mo [data-mo-bars] .t i{transform:scaleX(0);transform-origin:left center;transition:transform 600ms var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo [data-mo-bars].mo-on .t i{transform:none}
+html.mo [data-mo-bars] .st{opacity:0;transform:translateX(-12px);transition:opacity 480ms var(--mo-ease),transform 480ms var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo [data-mo-bars].mo-on .st{opacity:1;transform:none}
+/* map: lines, then dots in a ripple */
+html.mo [data-mo-map] .wd{opacity:0;transition:opacity 500ms var(--mo-ease)}
+html.mo [data-mo-map] .dt circle{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity 320ms var(--mo-ease),transform 320ms var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo [data-mo-map].mo-on .wd,html.mo [data-mo-map].mo-on .dt circle{opacity:1;transform:none}
+/* skip: everything shown, nothing moves */
+html.mo-skip .w,html.mo-skip .mo-rv,html.mo-skip [data-mo-words],html.mo-skip [data-mo-bars] .t i,html.mo-skip [data-mo-bars] .st,html.mo-skip [data-mo-map] .wd,html.mo-skip [data-mo-map] .dt circle{opacity:1!important;transform:none!important;transition:none!important}
+
+/* tabs: a list without JS, a tabbed panel with it */
+.mo-tabs{display:none}
+html.js .mo-tabs{display:block;border-top:1px solid var(--ink)}
+html.js .mo-tabs:not(.ready) ~ article.case ~ article.case{display:none}
+html.js article.case[hidden]{display:none}
+html.js article.case[hidden=until-found]{display:block;padding:0;border:0;margin:0}
+.mo-tabbar{display:flex;align-items:stretch;justify-content:space-between;gap:12px}
+.mo-tablist{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.mo-tablist::-webkit-scrollbar{display:none}
+.mo-tab{flex:none;display:flex;gap:8px;align-items:baseline;min-height:48px;padding:12px 0;margin-right:22px;background:none;border:0;color:var(--mute);font:600 16.5px/1.2 var(--cond);cursor:pointer;text-align:left}
+.mo-tab span{font:500 12px var(--mono);color:var(--mute)}
+.mo-tab[aria-selected=true]{color:var(--ink)}
+.mo-tab[aria-selected=true] span{color:var(--sig)}
+.mo-tab:hover{color:var(--ink)}
+.mo-tabmark{position:absolute;left:0;bottom:0;width:100px;height:2px;background:var(--sig);transform-origin:left center;pointer-events:none;transition:transform 380ms var(--mo-ease)}
+.mo-tabnav{flex:none;display:flex;align-items:center;gap:6px}
+.mo-tabnav .mo-prev{margin-left:auto}
+.mo-count{font:600 16px var(--cond);color:var(--mute);white-space:nowrap;min-width:5.5ch}
+.mo-count b{color:var(--ink);font-weight:600}
+.mo-tabnav button{width:44px;height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:500 18px/1 var(--sans);cursor:pointer}
+.mo-tabnav button:hover{background:var(--ink);color:var(--bg)}
+html.mo .case.mo-enter{animation:mo-panel 360ms var(--mo-ease)}
+@keyframes mo-panel{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:600px){.mo-tabbar{flex-direction:column-reverse;gap:0}.mo-tabnav{justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}}
+
+/* reading progress: fixed hairline route along the bottom, one segment per sheet */
+.mo-bar{display:none}
+html.js body{padding-bottom:44px}
+html.js .mo-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;height:44px;align-items:center;gap:14px;padding:0 max(5vw,16px);background:var(--bg);border-top:1px solid var(--line)}
+.mo-bar .mo-count{min-width:5.5ch}
+.mo-bar .mo-name{font:500 14px var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:11em;flex:none}
+.mo-route{position:relative;flex:1 1 auto;display:flex;gap:4px;height:44px;align-items:center}
+.mo-route a{flex:1 1 0;display:flex;align-items:center;height:100%}
+.mo-route a i{display:block;width:100%;height:1px;background:var(--line);overflow:hidden;position:relative}
+.mo-route a i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left center}
+.mo-route a:focus-visible{outline-offset:-6px}
+.mo-dot{position:absolute;left:0;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--sig);border-radius:50%;pointer-events:none;transform:translateX(var(--x,0px));will-change:transform}
+.mo-skip{flex:none;min-height:32px;padding:0 12px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:500 14px var(--sans);cursor:pointer}
+.mo-skip:hover,.mo-skip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html:not(.mo):not(.mo-skip) .mo-skip{display:none}
+@media(max-width:600px){html.js .mo-bar{gap:10px}.mo-bar .mo-name{display:none}.mo-skip{padding:0 8px}}
+@media print{.mo-bar,.mo-tabs{display:none!important}html.js body{padding-bottom:0}article.case[hidden]{display:grid!important}}
+</style><style>html.js body{padding-bottom:0}[data-mo-words] span.w{display:inline!important;max-width:none!important;margin:0!important;padding:0!important;grid-template-columns:none!important;width:auto!important}:root{--mo-in:520ms}</style><!-- /motion-kit:head -->
+</head>
+<body>
+<div class="draft" role="note"><b>Demo.</b> A working model built from the Superlative* data files. Nothing here is for sale yet.</div>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Superlative* tools">Superlative<sup>*</sup></a>
+<nav aria-label="Tools" id="nav"><button class="menu" type="button" aria-expanded="false" aria-controls="navlist" hidden>Menu</button><ul id="navlist"><li><a href="index.html">All tools</a></li><li><a href="path-finder.html">The Path Finder</a></li><li><a href="science-path.html">Science Path Checker</a></li><li><a href="readiness-check.html">Readiness Check</a></li><li><a href="competitions.html">Competition Finder</a></li><li><a href="map-maker.html" aria-current="page">Map Maker: DC</a></li></ul></nav>
+</div></header>
+<main>
+
+<section class="wrap tool-hero">
+<div>
+<div class="mast"><span class="mark">Superlative<sup>*</sup></span><div class="flag" aria-hidden="true"><span style="flex:240;background:#C8102E"></span><span style="flex:220;background:#FFFFFF"></span><span style="flex:240;background:#C8102E"></span></div><span class="ed">WASHINGTON, DC EDITION</span></div>
+<h1 data-mo-words="load" data-mo-site>Map Maker</h1>
+<p class="lede">Pick your child's grade and DC school. The Map Maker draws one page with the paths open to your child from here: the base path, the Superlative* path and The Summit.</p>
+</div>
+<div class="ctl">
+<div class="row2">
+<div class="f"><label for="gr">Grade this school year</label><select id="gr"><option value="-2">Pre-K 3</option><option value="-1">Pre-K 4</option><option value="0">Kindergarten</option><option value="1">1st grade</option><option value="2">2nd grade</option><option value="3">3rd grade</option><option value="4">4th grade</option><option value="5">5th grade</option><option value="6">6th grade</option><option value="7">7th grade</option><option value="8">8th grade</option><option value="9">9th grade</option><option value="10">10th grade</option><option value="11">11th grade</option><option value="12">12th grade</option></select></div>
+<div class="f" id="cf"><label for="cr">Math class this year</label><select id="cr"><option value="">Not sure</option><option value="0">Grade-level math</option><option value="0.5">Accelerated or compacted math</option><option value="1">Algebra 1</option><option value="2">Geometry</option><option value="3">Algebra 2</option><option value="4">Precalculus</option><option value="5">Calculus</option></select></div>
+</div>
+<div class="f"><label for="sc">Current school <span class="hint">DC public and public charter schools that serve this grade.</span></label><select id="sc"></select></div>
+</div>
+</section>
+
+<section class="wrap out" aria-live="polite">
+<div class="mapsheet" id="map"></div>
+</section>
+
+</main>
+<footer><div class="wrap">
+<div><a class="logo" href="index.html">Superlative<sup>*</sup></a>
+<p>One map of the schools, programs, tests and rules in your state, from birth through high school.</p></div>
+<div><h3 class="sm">Tools</h3><ul class="sm"><li><a href="path-finder.html">The Path Finder</a></li><li><a href="science-path.html">Science Path Checker</a></li><li><a href="readiness-check.html">Readiness Check</a></li><li><a href="competitions.html">Competition Finder</a></li><li><a href="map-maker.html">Map Maker: DC</a></li><li><a href="../superlative-site/index.html">Superlative* site</a></li></ul></div>
+<div><p class="sm">Superlative* is independent and is not affiliated with or endorsed by any state education agency, school system or program it names.</p></div>
+</div></footer>
+
+<script src="assets/nav.js"></script>
+<script id="dcdata" type="application/json">{"year_crdc":"2023-24","year_ccd":"2024-25","schools":[{"id":"110007200473","n":"Achievement Preparatory Academy PCS - Wahler Place ES","lo":-1,"hi":6,"ch":1,"cat":"stop","cn":"This campus stops before 8th grade."},{"id":"110003000121","n":"Amidon-Bowen ES","lo":-1,"hi":5,"ch":0},{"id":"110003000085","n":"Anacostia HS","lo":9,"hi":12,"ch":0,"h":[1,1,0,1,1]},{"id":"110005400304","n":"AppleTree Early Learning Center PCS - Columbia Heights","lo":-1,"hi":-1,"ch":1},{"id":"110005400447","n":"AppleTree Early Learning Center PCS - Douglas Knoll","lo":-1,"hi":-1,"ch":1},{"id":"110005400448","n":"AppleTree Early Learning Center PCS - Lincoln Park","lo":-1,"hi":-1,"ch":1},{"id":"110005400435","n":"AppleTree Early Learning Center PCS - Oklahoma Avenue","lo":-1,"hi":-1,"ch":1},{"id":"110005400517","n":"AppleTree Early Learning Center PCS - Parklands at THEARC","lo":-1,"hi":-1,"ch":1},{"id":"110005400413","n":"AppleTree Early Learning Center PCS - Southwest","lo":-1,"hi":-1,"ch":1},{"id":"110005400782","n":"AppleTree Early Learning Center PCS - Spring Valley","lo":-1,"hi":-1,"ch":1},{"id":"110005400783","n":"AppleTree Early Learning PCS - Waterfront Station","lo":-1,"hi":-1,"ch":1},{"id":"110003000084","n":"Ballou HS","lo":9,"hi":12,"ch":0,"h":[1,1,0,1,1]},{"id":"110003000120","n":"Bancroft ES","lo":-1,"hi":5,"ch":0,"feed":["Deal","Jackson-Reed"]},{"id":"110003000529","n":"Bard HS Early College DC (Bard DC)","lo":9,"hi":12,"ch":0,"h":[1,1,0,1,1]},{"id":"110003000119","n":"Barnard ES","lo":-1,"hi":5,"ch":0,"feed":["MacFarland","Roosevelt"]},{"id":"110008300443","n":"BASIS DC PCS","lo":5,"hi":12,"ch":1,"m":[1,0,1],"h":[0,1,1,1,1],"ring":"Algebra 2 is taught in grades 6 to 7","cat":"a7","cn":"BASIS DC lists Algebra 1 in grades 5 to 6, Algebra 2 in grades 6 to 7 and a college-level precalculus course in grades 7 to 8.","to12":"BASIS DC runs 5 to 12 (lottery) and teaches Algebra 2 in grades 6 to 7."},{"id":"110003000118","n":"Beers ES","lo":-1,"hi":5,"ch":0},{"id":"110003000153","n":"Benjamin Banneker HS","lo":9,"hi":12,"ch":0,"h":[1,1,1,1,1]},{"id":"110010400507","n":"Breakthrough Montessori PCS","lo":-1,"hi":6,"ch":1,"cat":"stop","cn":"This campus stops before 8th grade."},{"id":"110003000113","n":"Brent ES","lo":-1,"hi":5,"ch":0},{"id":"110005500305","n":"Bridges PCS","lo":-1,"hi":5,"ch":1},{"id":"110003000112","n":"Brightwood ES","lo":-1,"hi":5,"ch":0},{"id":"110003000494","n":"Brookland MS","lo":6,"hi":8,"ch":0,"m":[0,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110003000152","n":"Browne Education Campus","lo":-1,"hi":8,"ch":0,"m":[0,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110003000110","n":"Bruce-Monroe ES at Park View","lo":-1,"hi":5,"ch":0,"feed":["MacFarland","Roosevelt"]},{"id":"110003000111","n":"Bunker Hill ES","lo":-1,"hi":5,"ch":0},{"id":"110003000107","n":"Burroughs ES","lo":-1,"hi":5,"ch":0},{"id":"110003000106","n":"Burrville ES","lo":-1,"hi":5,"ch":0},{"id":"110003000185","n":"C.W. Harris ES","lo":-1,"hi":5,"ch":0},{"id":"110003500475","n":"Capital City PCS - HS","lo":9,"hi":12,"ch":1,"h":[1,1,1,1,1]},{"id":"110003500253","n":"Capital City PCS - Lower School","lo":-1,"hi":4,"ch":1,"to12":"Capital City PCS runs PK to 12 (lottery), and its high school teaches every math step."},{"id":"110003500464","n":"Capital City PCS - MS","lo":5,"hi":8,"ch":1,"m":[0,1,0],"cat":"p8","cn":"Algebra 1 in 8th, with no course labeled accelerated.","to12":"Capital City PCS runs PK to 12 (lottery), and its high school teaches every math step."},{"id":"110011200536","n":"Capital Village PCS","lo":5,"hi":8,"ch":1,"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110003000446","n":"Capitol Hill Montessori School at Logan","lo":-1,"hi":8,"ch":0,"m":[0,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110003000082","n":"Cardozo Education Campus","lo":6,"hi":12,"ch":0,"m":[0,1,0],"h":[1,1,1,1,1],"cat":"n9","cn":"An accelerated course, but no 8th-grade Algebra 1."},{"id":"110002900245","n":"Cedar Tree Academy PCS","lo":-1,"hi":2,"ch":1},{"id":"110007300400","n":"Center City PCS - Brightwood","lo":-1,"hi":8,"ch":1,"m":[0,0,0],"cat":"p8","cn":"Algebra 1 in 8th, with no course labeled accelerated."},{"id":"110007300393","n":"Center City PCS - Capitol Hill","lo":-1,"hi":8,"ch":1,"m":[0,0,0],"cat":"p8","cn":"Algebra 1 in 8th, with no course labeled accelerated."},{"id":"110007300412","n":"Center City PCS - Congress Heights","lo":-1,"hi":8,"ch":1,"m":[0,0,0],"cat":"p8","cn":"Algebra 1 in 8th, with no course labeled accelerated."},{"id":"110007300395","n":"Center City PCS - Petworth","lo":-1,"hi":8,"ch":1,"m":[0,0,0],"cat":"p8","cn":"Algebra 1 in 8th, with no course labeled accelerated."},{"id":"110007300404","n":"Center City PCS - Shaw","lo":-1,"hi":8,"ch":1,"m":[0,0,0],"cat":"p8","cn":"Algebra 1 in 8th, with no course labeled accelerated."},{"id":"110007300403","n":"Center City PCS - Trinidad","lo":-1,"hi":8,"ch":1,"m":[0,0,0]},{"id":"110000500456","n":"Cesar Chavez Public Charter Schools for Public Policy","lo":6,"hi":12,"ch":1,"m":[0,1,0],"h":[1,1,1,1,1],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110003000103","n":"Cleveland ES","lo":-1,"hi":5,"ch":0},{"id":"110003000396","n":"Columbia Heights Education Campus","lo":6,"hi":12,"ch":0,"m":[0,1,0],"h":[1,1,1,1,1],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th.","to12":"Columbia Heights Education Campus runs 6 to 12 (DCPS application) and teaches every math step."},{"id":"110003000081","n":"Coolidge HS","lo":9,"hi":12,"ch":0,"h":[1,1,0,1,1]},{"id":"110008400440","n":"Creative Minds International PCS","lo":-1,"hi":8,"ch":1,"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110004200273","n":"DC Bilingual PCS","lo":-1,"hi":5,"ch":1},{"id":"110004800501","n":"DC Prep PCS - Anacostia ES","lo":-1,"hi":3,"ch":1},{"id":"110004800532","n":"DC Prep PCS - Anacostia MS","lo":4,"hi":8,"ch":1,"cat":"p8","cn":"Algebra 1 in 8th, with no course labeled accelerated."},{"id":"110004800387","n":"DC Prep PCS - Benning ES","lo":-1,"hi":3,"ch":1},{"id":"110004800474","n":"DC Prep PCS - Benning MS","lo":4,"hi":8,"ch":1,"m":[0,1,0],"cat":"p8","cn":"Algebra 1 in 8th, with no course labeled accelerated."},{"id":"110004800388","n":"DC Prep PCS - Edgewood ES","lo":-1,"hi":3,"ch":1},{"id":"110004800277","n":"DC Prep PCS - Edgewood MS","lo":4,"hi":8,"ch":1,"m":[0,1,0],"cat":"p8","cn":"Algebra 1 in 8th, with no course labeled accelerated."},{"id":"110008500438","n":"DC Scholars PCS","lo":-1,"hi":8,"ch":1,"m":[0,0,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110011800778","n":"DC Wildflower PCS - The Riverseed School","lo":-1,"hi":1,"ch":1},{"id":"110003000138","n":"Deal MS","lo":6,"hi":8,"ch":0,"m":[1,1,1],"cat":"a7d","cn":"The state file lists Algebra 1 in 8th, but Deal's own Math Acceleration Policy opens it in 7th. Every 6th grader takes Accelerated 6 or Accelerated 7, placed by the fall i-Ready test. To take Algebra 1 in 7th, a student must first pass Math 8, as a full-year or summer course."},{"id":"110010900544","n":"Digital Pioneers Academy PCS - Capitol Hill","lo":9,"hi":12,"ch":1,"h":[1,0,0,1,1]},{"id":"110010900521","n":"Digital Pioneers Academy PCS - Johenning","lo":6,"hi":8,"ch":1,"m":[0,0,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110009700492","n":"District of Columbia International School","lo":6,"hi":12,"ch":1,"m":[1,1,1],"h":[1,1,1,1,1],"cat":"f8","cn":"An accelerated course from 6th, then Algebra 1 in 8th.","to12":"DC International runs 6 to 12 (lottery) and teaches every math step."},{"id":"110003000504","n":"Dorothy I. Height ES","lo":-1,"hi":5,"ch":0,"feed":["MacFarland","Roosevelt"]},{"id":"110003000097","n":"Drew ES","lo":-1,"hi":5,"ch":0},{"id":"110003000016","n":"Duke Ellington School of the Arts","lo":9,"hi":12,"ch":0,"h":[1,1,1,1,1]},{"id":"110003000079","n":"Dunbar HS","lo":9,"hi":12,"ch":0,"h":[1,1,0,1,1]},{"id":"110004300472","n":"E.L. Haynes PCS - ES","lo":-1,"hi":5,"ch":1,"to12":"E.L. Haynes PCS runs PK to 12 (lottery), and its high school teaches every math step."},{"id":"110004300433","n":"E.L. Haynes PCS - HS","lo":9,"hi":12,"ch":1,"h":[1,0,1,1,1]},{"id":"110004300274","n":"E.L. Haynes PCS - MS","lo":6,"hi":8,"ch":1,"m":[0,1,0],"cat":"f8","cn":"An accelerated course from 7th, then Algebra 1 in 8th.","to12":"E.L. Haynes PCS runs PK to 12 (lottery), and its high school teaches every math step."},{"id":"110005700431","n":"Early Childhood Academy PCS","lo":-1,"hi":3,"ch":1},{"id":"110003000078","n":"Eastern HS","lo":9,"hi":12,"ch":0,"h":[1,1,0,1,1]},{"id":"110003000096","n":"Eaton ES","lo":-1,"hi":5,"ch":0,"feed":["Hardy","Thompson"]},{"id":"110003000151","n":"Eliot-Hine MS","lo":6,"hi":8,"ch":0,"m":[1,1,0],"cat":"f8","cn":"Algebra 1 in 8th, plus an accelerated math class."},{"id":"110000900223","n":"Elsie Whitlow Stokes Community Freedom PCS - Brookland","lo":-1,"hi":5,"ch":1},{"id":"110000900520","n":"Elsie Whitlow Stokes Community Freedom PCS - East End","lo":-1,"hi":5,"ch":1},{"id":"110003000519","n":"Excel Academy","lo":-1,"hi":8,"ch":0,"m":[0,0,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110000800497","n":"Friendship PCS - Armstrong Elementary","lo":-1,"hi":3,"ch":1},{"id":"110000800526","n":"Friendship PCS - Armstrong Middle","lo":4,"hi":8,"ch":1,"m":[0,0,0],"cat":"f8","cn":"Algebra 7 and Honors Math, then Algebra 1 in 8th."},{"id":"110000800479","n":"Friendship PCS - Blow Pierce Elementary","lo":-1,"hi":3,"ch":1},{"id":"110000800478","n":"Friendship PCS - Blow Pierce Middle","lo":4,"hi":8,"ch":1,"m":[0,0,0],"cat":"f8","cn":"Algebra 7 and Honors Math, then Algebra 1 in 8th."},{"id":"110000800480","n":"Friendship PCS - Chamberlain Elementary","lo":-1,"hi":3,"ch":1},{"id":"110000800483","n":"Friendship PCS - Chamberlain Middle","lo":4,"hi":8,"ch":1,"m":[0,0,0],"cat":"f8","cn":"Algebra 7 and Honors Math, then Algebra 1 in 8th."},{"id":"110000800338","n":"Friendship PCS - Collegiate Academy","lo":9,"hi":12,"ch":1,"h":[1,1,0,1,1]},{"id":"110000800530","n":"Friendship PCS - Ideal Elementary","lo":-1,"hi":3,"ch":1},{"id":"110000800528","n":"Friendship PCS - Ideal Middle","lo":4,"hi":8,"ch":1,"m":[0,0,0],"cat":"f8","cn":"Algebra 7 and Honors Math, then Algebra 1 in 8th."},{"id":"110000800382","n":"Friendship PCS - Southeast Elementary","lo":-1,"hi":3,"ch":1},{"id":"110000800515","n":"Friendship PCS - Southeast Middle","lo":4,"hi":8,"ch":1,"m":[0,0,0],"cat":"f8","cn":"Algebra 7 and Honors Math, then Algebra 1 in 8th."},{"id":"110000800496","n":"Friendship PCS - Technology Preparatory HS","lo":9,"hi":12,"ch":1,"h":[1,1,0,1,1]},{"id":"110000800482","n":"Friendship PCS - Woodridge International Elementary","lo":-1,"hi":3,"ch":1},{"id":"110000800481","n":"Friendship PCS - Woodridge International Middle","lo":4,"hi":8,"ch":1,"m":[0,0,0],"cat":"f8","cn":"Algebra 7 and Honors Math, then Algebra 1 in 8th."},{"id":"110003000165","n":"Garfield ES","lo":-1,"hi":5,"ch":0},{"id":"110003000171","n":"Garrison ES","lo":-1,"hi":5,"ch":0},{"id":"110011300537","n":"Girls Global Academy PCS","lo":9,"hi":12,"ch":1,"h":[1,0,0,1,0]},{"id":"110011600545","n":"Global Citizens PCS","lo":-1,"hi":2,"ch":1},{"id":"110003000100","n":"H.D. Cooke ES","lo":-1,"hi":5,"ch":0},{"id":"110003000055","n":"H.D. Woodson HS","lo":9,"hi":12,"ch":0,"h":[1,1,0,1,1]},{"id":"110003000186","n":"Hardy MS","lo":6,"hi":8,"ch":0,"m":[1,1,1],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110009600491","n":"Harmony DC PCS - School of Excellence","lo":-1,"hi":5,"ch":1},{"id":"110003000135","n":"Hart MS","lo":6,"hi":8,"ch":0,"m":[0,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110003000183","n":"Hearst ES","lo":-1,"hi":5,"ch":0,"feed":["Deal","Jackson-Reed"]},{"id":"110003000182","n":"Hendley ES","lo":-1,"hi":5,"ch":0},{"id":"110005100386","n":"Hope Community PCS - Tolson","lo":-1,"hi":8,"ch":1,"m":[0,0,0]},{"id":"110003000181","n":"Houston ES","lo":-1,"hi":5,"ch":0},{"id":"110005800308","n":"Howard University MS of Mathematics and Science PCS","lo":6,"hi":8,"ch":1,"m":[0,1,1],"cat":"a7","cn":"Howard University Middle School of Mathematics and Science lists Algebra 1 for grades 6 to 8."},{"id":"110003000180","n":"Hyde-Addison ES","lo":-1,"hi":5,"ch":0,"feed":["Hardy","Thompson"]},{"id":"110011400538","n":"I Dream PCS","lo":-1,"hi":5,"ch":1},{"id":"110003000524","n":"Ida B. Wells MS","lo":6,"hi":8,"ch":0,"m":[0,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110001300227","n":"IDEA PCS","lo":9,"hi":12,"ch":1,"h":[1,1,0,1,1]},{"id":"110009000460","n":"Ingenuity Prep PCS","lo":-1,"hi":8,"ch":1,"m":[0,0,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110008000437","n":"Inspired Teaching Demonstration PCS","lo":-1,"hi":8,"ch":1,"m":[0,1,0],"cat":"p8","cn":"Algebra 1 in 8th, with no course labeled accelerated."},{"id":"110003000062","n":"J.O. Wilson ES","lo":-1,"hi":5,"ch":0},{"id":"110003000133","n":"Jackson-Reed HS","lo":9,"hi":12,"ch":0,"h":[1,1,1,1,1]},{"id":"110003000179","n":"Janney ES","lo":-1,"hi":5,"ch":0,"feed":["Deal","Jackson-Reed"]},{"id":"110003000453","n":"Jefferson MS Academy","lo":6,"hi":8,"ch":0,"m":[1,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110003000149","n":"John Francis Education Campus","lo":-1,"hi":8,"ch":0,"m":[0,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110003000067","n":"John Lewis ES","lo":-1,"hi":5,"ch":0,"feed":["MacFarland","Roosevelt"]},{"id":"110003000144","n":"Johnson MS","lo":6,"hi":8,"ch":0,"m":[0,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110003000272","n":"Kelly Miller MS","lo":6,"hi":8,"ch":0,"m":[0,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110003000176","n":"Ketcham ES","lo":-1,"hi":5,"ch":0},{"id":"110003000174","n":"Key ES","lo":-1,"hi":5,"ch":0,"feed":["Hardy","Thompson"]},{"id":"110003000173","n":"Kimball ES","lo":-1,"hi":5,"ch":0},{"id":"110003000102","n":"King ES","lo":-1,"hi":5,"ch":0},{"id":"110009900502","n":"Kingsman Academy PCS","lo":6,"hi":12,"ch":1},{"id":"110003100381","n":"KIPP DC - AIM Academy PCS","lo":5,"hi":8,"ch":1,"m":[0,0,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110003100489","n":"KIPP DC - Arts and Technology Academy PCS","lo":-1,"hi":0,"ch":1},{"id":"110003100421","n":"KIPP DC - College Preparatory PCS","lo":9,"hi":12,"ch":1,"h":[1,1,1,1,1]},{"id":"110003100468","n":"KIPP DC - Connect Academy PCS","lo":-1,"hi":0,"ch":1},{"id":"110003100427","n":"KIPP DC - Discover Academy PCS","lo":-1,"hi":0,"ch":1},{"id":"110003100432","n":"KIPP DC - Grow Academy PCS","lo":-1,"hi":0,"ch":1},{"id":"110003100452","n":"KIPP DC - Heights Academy PCS","lo":1,"hi":4,"ch":1},{"id":"110003100522","n":"KIPP DC - Honor Academy PCS","lo":5,"hi":8,"ch":1,"m":[0,0,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110003100542","n":"KIPP DC - Inspire Academy PCS","lo":1,"hi":4,"ch":1},{"id":"110003100246","n":"KIPP DC - KEY Academy PCS","lo":5,"hi":8,"ch":1,"m":[0,0,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110003100463","n":"KIPP DC - Lead Academy PCS","lo":1,"hi":4,"ch":1},{"id":"110003100375","n":"KIPP DC - LEAP Academy PCS","lo":-1,"hi":-1,"ch":1},{"id":"110003100487","n":"KIPP DC - Northeast Academy PCS","lo":5,"hi":8,"ch":1,"m":[0,0,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110003100541","n":"KIPP DC - Pride Academy PCS","lo":-1,"hi":0,"ch":1},{"id":"110003100419","n":"KIPP DC - Promise Academy PCS","lo":0,"hi":4,"ch":1},{"id":"110003100488","n":"KIPP DC - Quest Academy PCS","lo":1,"hi":4,"ch":1},{"id":"110003100469","n":"KIPP DC - Spring Academy PCS","lo":1,"hi":4,"ch":1},{"id":"110003100486","n":"KIPP DC - Valor Academy PCS","lo":5,"hi":8,"ch":1,"m":[0,0,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110003100376","n":"KIPP DC - WILL Academy PCS","lo":5,"hi":8,"ch":1,"m":[0,0,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110003100523","n":"KIPP DC PCS - Legacy College Preparatory PCS","lo":9,"hi":12,"ch":1,"h":[1,1,0,1,1]},{"id":"110003000143","n":"Kramer MS","lo":6,"hi":8,"ch":0,"m":[0,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110003000045","n":"Lafayette ES","lo":-1,"hi":5,"ch":0,"feed":["Deal","Jackson-Reed"]},{"id":"110003000044","n":"Langdon ES","lo":-1,"hi":5,"ch":0},{"id":"110003000445","n":"Langley ES","lo":-1,"hi":5,"ch":0},{"id":"110003000042","n":"LaSalle-Backus ES","lo":-1,"hi":5,"ch":0},{"id":"110003200247","n":"Latin American Montessori Bilingual PCS","lo":-1,"hi":5,"ch":1},{"id":"110003000161","n":"Lawrence E. Boone ES","lo":-1,"hi":5,"ch":0},{"id":"110011700546","n":"LEARN DC PCS","lo":-1,"hi":4,"ch":1},{"id":"110003000041","n":"Leckie Education Campus","lo":-1,"hi":8,"ch":0,"m":[0,0,0],"cat":"n9","cn":"An accelerated course, but no 8th-grade Algebra 1."},{"id":"110009300476","n":"Lee Montessori PCS - Brookland","lo":-1,"hi":6,"ch":1,"cat":"stop","cn":"This campus stops before 8th grade."},{"id":"110009300525","n":"Lee Montessori PCS - East End","lo":-1,"hi":4,"ch":1},{"id":"110003000122","n":"Lorraine H. Whitlock ES","lo":-1,"hi":5,"ch":0},{"id":"110003000037","n":"Ludlow-Taylor ES","lo":-1,"hi":5,"ch":0},{"id":"110003000780","n":"John R. Thompson Jr. HS (formerly MacArthur HS)","lo":9,"hi":11,"ch":0},{"id":"110003000511","n":"MacFarland MS","lo":6,"hi":8,"ch":0,"m":[0,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110003000036","n":"Malcolm X ES at Green","lo":-1,"hi":5,"ch":0},{"id":"110003000035","n":"Mann ES","lo":-1,"hi":5,"ch":0,"feed":["Hardy","Thompson"]},{"id":"110003000032","n":"Marie Reed ES","lo":-1,"hi":5,"ch":0},{"id":"110004400275","n":"Mary McLeod Bethune Day Academy PCS","lo":-1,"hi":8,"ch":1,"m":[0,1,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110003000034","n":"Maury ES","lo":-1,"hi":5,"ch":0},{"id":"110003000470","n":"McKinley MS","lo":6,"hi":8,"ch":0,"m":[0,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110003000267","n":"McKinley Technology HS","lo":9,"hi":12,"ch":0,"h":[1,1,1,1,1]},{"id":"110001500229","n":"Meridian PCS","lo":-1,"hi":8,"ch":1,"m":[0,0,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110003000540","n":"Military Road Early Learning Center","lo":-1,"hi":-1,"ch":0},{"id":"110003000004","n":"Miner ES","lo":-1,"hi":5,"ch":0},{"id":"110010000500","n":"Monument Academy PCS","lo":5,"hi":8,"ch":1,"m":[0,1,0],"cat":"p8","cn":"Algebra 1 in 8th, with no course labeled accelerated."},{"id":"110003000002","n":"Moten ES","lo":-1,"hi":5,"ch":0},{"id":"110008600527","n":"Mundo Verde Bilingual PCS - Calle Ocho","lo":-1,"hi":5,"ch":1},{"id":"110008600444","n":"Mundo Verde Bilingual PCS - J.F. Cook","lo":-1,"hi":5,"ch":1},{"id":"110003000001","n":"Murch ES","lo":-1,"hi":5,"ch":0,"feed":["Deal","Jackson-Reed"]},{"id":"110003000163","n":"Nalle ES","lo":-1,"hi":5,"ch":0},{"id":"110003000164","n":"Noyes ES","lo":-1,"hi":5,"ch":0},{"id":"110003000160","n":"Oyster-Adams Bilingual School","lo":-1,"hi":8,"ch":0,"m":[1,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th.","feed":["Oyster-Adams (stays)","Jackson-Reed"]},{"id":"110003000158","n":"Patterson ES","lo":-1,"hi":5,"ch":0},{"id":"110003900477","n":"Paul PCS - International HS","lo":9,"hi":12,"ch":1,"h":[1,0,0,1,1]},{"id":"110003900257","n":"Paul PCS - MS","lo":5,"hi":8,"ch":1,"m":[0,1,0],"cat":"p8","cn":"Algebra 1 in 8th, with no course labeled accelerated."},{"id":"110003000157","n":"Payne ES","lo":-1,"hi":5,"ch":0},{"id":"110003000156","n":"Peabody ES (Capitol Hill Cluster)","lo":-1,"hi":0,"ch":0},{"id":"110001100225","n":"Perry Street Preparatory PCS","lo":-1,"hi":8,"ch":1,"m":[0,1,0],"cat":"f8","cn":"An accelerated course from 6th, then Algebra 1 in 8th."},{"id":"110003000407","n":"Phelps Architecture Construction and Engineering HS","lo":9,"hi":12,"ch":0,"h":[1,1,0,1,1]},{"id":"110003000126","n":"Plummer ES","lo":-1,"hi":5,"ch":0},{"id":"110003000125","n":"Powell ES","lo":-1,"hi":5,"ch":0,"feed":["MacFarland","Roosevelt"]},{"id":"110003000029","n":"Randle Highlands ES","lo":-1,"hi":5,"ch":0},{"id":"110003000033","n":"Raymond ES","lo":-1,"hi":5,"ch":0,"feed":["MacFarland","Roosevelt"]},{"id":"110008200441","n":"Richard Wright PCS for Journalism and Media Arts","lo":8,"hi":12,"ch":1},{"id":"110010600534","n":"Rocketship PCS - Infinity Community Prep","lo":-1,"hi":5,"ch":1},{"id":"110010600514","n":"Rocketship PCS - Legacy Prep","lo":-1,"hi":5,"ch":1},{"id":"110010600509","n":"Rocketship PCS - Rise Academy","lo":-1,"hi":5,"ch":1},{"id":"110003000512","n":"Ron Brown College Preparatory HS","lo":9,"hi":12,"ch":0,"h":[1,1,0,1,1]},{"id":"110003000008","n":"Roosevelt HS","lo":9,"hi":12,"ch":0,"h":[1,1,1,1,1]},{"id":"110002000234","n":"Roots PCS","lo":-1,"hi":5,"ch":1},{"id":"110003000027","n":"Ross ES","lo":-1,"hi":5,"ch":0},{"id":"110003000025","n":"Savoy ES","lo":-1,"hi":5,"ch":0},{"id":"110003000131","n":"School Without Walls HS","lo":9,"hi":12,"ch":0,"h":[1,1,1,1,1]},{"id":"110003000466","n":"School-Within-School at Goding","lo":-1,"hi":5,"ch":0},{"id":"110003000024","n":"Seaton ES","lo":-1,"hi":5,"ch":0},{"id":"110008800461","n":"Sela PCS","lo":-1,"hi":5,"ch":1},{"id":"110003000030","n":"Shepherd ES","lo":-1,"hi":5,"ch":0,"feed":["Deal","Jackson-Reed"]},{"id":"110008100442","n":"Shining Stars Montessori Academy PCS","lo":-1,"hi":6,"ch":1,"cat":"stop","cn":"This campus stops before 8th grade."},{"id":"110003000072","n":"Shirley Chisholm ES","lo":-1,"hi":5,"ch":0},{"id":"110003000054","n":"Simon ES","lo":-1,"hi":5,"ch":0},{"id":"110003000064","n":"Smothers ES","lo":-1,"hi":5,"ch":0},{"id":"110011500539","n":"Social Justice PCS","lo":5,"hi":8,"ch":1,"m":[0,0,0],"cat":"x","cn":"Social Justice PCS lists Algebra 1 in grades 5 to 8."},{"id":"110003000019","n":"Sousa MS","lo":6,"hi":8,"ch":0,"m":[1,1,1],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110003000013","n":"Stanton ES","lo":-1,"hi":5,"ch":0},{"id":"110011000518","n":"Statesmen College Preparatory  Academy for Boys PCS","lo":4,"hi":8,"ch":1,"m":[1,1,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110003000050","n":"Stoddert ES","lo":-1,"hi":5,"ch":0,"feed":["Hardy","Thompson"]},{"id":"110003000191","n":"Stuart-Hobson MS (Capitol Hill Cluster)","lo":6,"hi":8,"ch":0,"m":[0,1,0],"cat":"f8","cn":"Accelerated 6th Grade Math, then Algebra 1 in 8th."},{"id":"110003000011","n":"Takoma ES","lo":-1,"hi":5,"ch":0},{"id":"110003000531","n":"Thaddeus Stevens Early Learning Center","lo":-1,"hi":-1,"ch":0},{"id":"110010100499","n":"The Children's Guild DC PCS","lo":0,"hi":8,"ch":1,"m":[0,0,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110002200236","n":"The SEED PCS of Washington DC","lo":9,"hi":12,"ch":1,"h":[1,1,0,1,1]},{"id":"110011100535","n":"The Sojourner Truth School PCS","lo":6,"hi":12,"ch":1,"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110003000049","n":"Thomas ES","lo":-1,"hi":5,"ch":0},{"id":"110003000076","n":"Thomson ES","lo":-1,"hi":5,"ch":0},{"id":"110003400249","n":"Thurgood Marshall Academy PCS","lo":9,"hi":12,"ch":1,"h":[1,1,0,1,1]},{"id":"110003000075","n":"Truesdell ES","lo":-1,"hi":5,"ch":0,"feed":["MacFarland","Roosevelt"]},{"id":"110003000074","n":"Tubman ES","lo":-1,"hi":5,"ch":0},{"id":"110003000073","n":"Turner ES","lo":-1,"hi":5,"ch":0},{"id":"110004500279","n":"Two Rivers PCS - 4th Street","lo":-1,"hi":5,"ch":1},{"id":"110004500498","n":"Two Rivers PCS - Young ES","lo":-1,"hi":5,"ch":1},{"id":"110004500533","n":"Two Rivers PCS - Young MS","lo":6,"hi":8,"ch":1,"m":[0,1,0],"cat":"f8","cn":"An accelerated course from 7th, then Algebra 1 in 8th."},{"id":"110003000505","n":"Van Ness ES","lo":-1,"hi":5,"ch":0},{"id":"110003000070","n":"Walker-Jones Education Campus","lo":-1,"hi":8,"ch":0,"m":[0,0,0],"cat":"n9","cn":"No accelerated course and no Algebra 1 in the state's course file."},{"id":"110010200503","n":"Washington Global PCS","lo":6,"hi":8,"ch":1,"m":[0,0,0],"cat":"n9","cn":"An accelerated course, but no 8th-grade Algebra 1."},{"id":"110001900779","n":"Washington Latin PCS - Anna Julia Cooper MS","lo":5,"hi":8,"ch":1,"cat":"a7","cn":"Washington Latin lists Algebra 1 from 7th grade, at both middle school campuses.","to12":"Washington Latin runs 5 to 12 (lottery), and its upper school teaches every math step."},{"id":"110001900324","n":"Washington Latin PCS - MS","lo":5,"hi":8,"ch":1,"m":[1,1,1],"cat":"a7","cn":"Washington Latin lists Algebra 1 from 7th grade, at both middle school campuses.","to12":"Washington Latin runs 5 to 12 (lottery), and its upper school teaches every math step."},{"id":"110001900423","n":"Washington Latin PCS - Upper School","lo":9,"hi":12,"ch":1,"h":[1,1,1,1,1]},{"id":"110010300510","n":"Washington Leadership Academy PCS","lo":9,"hi":12,"ch":1,"h":[1,1,1,1,1]},{"id":"110007700411","n":"Washington Yu Ying PCS","lo":-1,"hi":5,"ch":1},{"id":"110003000048","n":"Watkins ES (Capitol Hill Cluster)","lo":1,"hi":5,"ch":0},{"id":"110003000068","n":"Wheatley Education Campus","lo":-1,"hi":8,"ch":0,"m":[0,0,0],"cat":"n9","cn":"An accelerated course, but no 8th-grade Algebra 1."},{"id":"110003000065","n":"Whittier ES","lo":-1,"hi":5,"ch":0}]}</script>
+<script src="assets/dc-map-content.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T = window.DCMAP;   // the words: doors, programs, routes and catch-up ways, from the Superlative* DC sheets
+const store = { get(k) { try { return localStorage.getItem('mm_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('mm_' + k, v); } catch (e) {} } };
+const ORD = n => n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
+const GLAB = g => g === -2 ? 'pre-K 3' : g === -1 ? 'pre-K 4' : g === 0 ? 'kindergarten' : ORD(g) + ' grade';
+const GWHO = g => g === -2 ? 'a pre-K 3 child' : g === -1 ? 'a pre-K 4 child' : g === 0 ? 'a kindergartner' : (g === 8 || g === 11 ? 'an ' : 'a ') + ORD(g) + ' grader';
+const COURSE = ['Algebra 1', 'Geometry', 'Algebra 2', 'Precalculus', 'Calculus'];
+const CATA = { a7: 7, a7d: 8, f8: 8, p8: 8, n9: 9 };
+const CATLAB = { a7: 'Algebra 1 in 7th grade or earlier', a7d: 'Algebra 1 in 8th grade, or in 7th after passing Math 8 first', f8: 'Algebra 1 in 8th grade, with accelerated math before it', p8: 'Algebra 1 in 8th grade, with no accelerated course before it', n9: 'Algebra 1 in 9th grade or later' };
+let S = [];
+
+const byName = p => S.find(s => s.n.startsWith(p));
+const calcAt = s => s && s.h ? !!s.h[2] : null;   // federal count: calculus class reported
+
+function schoolsFor(g) {
+  const gg = Math.max(g, -1);
+  return S.filter(s => s.lo <= gg && gg <= s.hi);
+}
+
+function fillSchools() {
+  const g = +$('gr').value, keep = $('sc').value;
+  const list = schoolsFor(g);
+  const dcps = list.filter(s => !s.ch), pcs = list.filter(s => s.ch);
+  const opt = s => `<option value="${s.id}">${esc(s.n)}</option>`;
+  $('sc').innerHTML = `<option value="none">Not in a DC public school (private, home or new to DC)</option>` +
+    (dcps.length ? `<optgroup label="DC Public Schools">${dcps.map(opt).join('')}</optgroup>` : '') +
+    (pcs.length ? `<optgroup label="Public charter schools">${pcs.map(opt).join('')}</optgroup>` : '');
+  if ([...$('sc').options].some(o => o.value === keep)) $('sc').value = keep;
+  $('cf').hidden = g < 6;
+}
+
+// The middle school whose rule sets Algebra 1, and the high school whose list sets calculus, as far as the data knows.
+function context(g, s) {
+  const c = { s, ms: null, msName: '', hs: null, hsName: '', how: '' };
+  if (!s) return c;
+  if (s.cat && s.hi >= 8) { c.ms = s; c.msName = s.n; }
+  else if (s.m) { c.ms = s; c.msName = s.n; }
+  if (!c.ms && s.feed) { const m = s.feed[0].startsWith('Oyster') ? byName('Oyster-Adams') : byName(s.feed[0] + ' '); c.ms = m; c.msName = m ? m.n : s.feed[0]; c.how = 'feed'; }
+  if (s.h) { c.hs = s; c.hsName = s.n; }
+  else if (s.feed) { const h = byName(s.feed[1] + ' '); c.hs = h; c.hsName = h ? h.n : s.feed[1] === 'Thompson' ? 'John R. Thompson Jr. High School' : s.feed[1] + ' High School'; }
+  else if (s.to12) {
+    const fam = s.n.split(' - ')[0].replace(/ PCS.*$/, '');
+    const h = S.find(x => x.h && x !== s && x.n.startsWith(fam)); if (h) { c.hs = h; c.hsName = h.n; }
+  }
+  return c;
+}
+
+function baseA(g, c, ctx) {
+  // returns [grade of Algebra 1 on the base path, how it was found]
+  if (c !== null && c >= 1) return [g - (c - 1), 'your child\'s math class this year'];
+  if (g >= 9) return [9, 'the standard path (no math class picked)'];
+  const m = ctx.ms;
+  if (m && CATA[m.cat]) {
+    let A = CATA[m.cat];
+    if (c === 0 && g === 8) A = 9;
+    if (c === 0 && g === 7 && m.cat === 'f8') A = 9;
+    if (c === 0.5 && g === 7 && A === 9) A = 8;
+    return [A, `${m.n} (${CATLAB[m.cat]})`];
+  }
+  if (m && m.m) {
+    const A = m.m[0] ? 7 : m.m[1] ? 8 : 9;
+    return [A, `${m.n}, by the federal count (${m.m[0] ? 'students in Algebra 1 in 7th grade' : m.m[1] ? '8th graders in Algebra 1' : 'no Algebra 1 in 7th or 8th grade'})`];
+  }
+  if (c === 0 && g === 8) return [9, 'your child\'s math class this year'];
+  return [9, 'the standard path (the middle school is not known yet)'];
+}
+
+function cellsFor(A, from, kind, opts = {}) {
+  const out = {};
+  for (let gr = from; gr <= 12; gr++) {
+    const k = gr - A;
+    let t, sm = '', cls = '';
+    if (k < 0) {
+      if (gr < 6) t = 'Elementary math';
+      else if (kind === 'summit' || kind === 'sup') t = 'Accelerated math';
+      else t = opts.accel && A - gr <= 2 ? 'Accelerated math' : 'Grade-level math';
+    } else if (kind === 'summit') {
+      t = ['Algebra 1', 'Geometry', 'Algebra 2', 'Precalculus', 'AP Calculus BC', 'Multivariable calculus'][k] || 'Past multivariable calculus';
+      if (k >= 4) cls = 'calc';
+      if (k === 5) sm = 'Where the school lists it';
+    } else {
+      t = COURSE[k] || 'A course past calculus';
+      if (k === 4) cls = 'calc';
+      if (k >= 5) sm = 'Where the school lists one';
+    }
+    if (k >= 0 && k <= 4 && kind !== 'summit' && opts.noCalcHS && k === 4) { cls = 'miss'; sm = 'This high school reported no calculus class'; }
+    out[gr] = { t, sm, cls };
+  }
+  if (kind === 'base' && A + 4 > 12) out[12].sm = out[12].sm || 'No calculus by 12th without doubling up';
+  return out;
+}
+
+function catchUp(g, A) {
+  // the four ways back to calculus, for Algebra 1 in 9th grade (from the Superlative* path check)
+  if (A !== 9) return [];
+  return T.ways.filter(w => g <= w.last);
+}
+
+function wayCells(w, from) {
+  const plan = { summer: ['Algebra 1, then Geometry in summer', 'Algebra 2', 'Precalculus', 'Calculus'], two: ['Algebra 1', 'Geometry and Algebra 2', 'Precalculus', 'Calculus'],
+    comp: ['Algebra 1', 'Geometry', 'Algebra 2 and precalculus in one class', 'Calculus'], dual: ['Algebra 1', 'Geometry', 'Algebra 2', 'A college class: precalculus and calculus'] }[w.id];
+  const out = {};
+  for (let gr = from; gr <= 12; gr++) {
+    if (gr < 9) out[gr] = { t: gr < 6 ? 'Elementary math' : 'Grade-level math', sm: '', cls: '' };
+    else out[gr] = { t: plan[gr - 9], sm: gr === 12 ? w.name : '', cls: gr === 12 ? 'calc' : '' };
+  }
+  return out;
+}
+
+function draw() {
+  const g = +$('gr').value, sid = $('sc').value, cv = $('cr').value;
+  const c = g >= 6 && cv !== '' ? +cv : null;
+  store.set('grade', g); store.set('school', sid); store.set('course', cv);
+  const s = S.find(x => x.id === sid) || null;
+  const ctx = context(g, s);
+  const [A, howA] = baseA(g, c, ctx);
+  const from = Math.max(g, 5);
+  const hsCalc = calcAt(ctx.hs);
+  const noCalcHS = hsCalc === false;
+  const baseCalc = A + 4 <= 12 && !noCalcHS;
+  const base = cellsFor(A, from, 'base', { accel: ctx.ms && ['f8', 'a7', 'a7d'].includes(ctx.ms.cat), noCalcHS });
+
+  // the Superlative* lane
+  let sup, supNote, ways = [];
+  if (A <= 8 && !noCalcHS) { sup = cellsFor(8, from, 'sup'); supNote = A === 8 ? 'The base path already is the Superlative* path.' : 'The base path runs ahead of this path.'; }
+  else if (A <= 8 || g <= 7) {
+    sup = cellsFor(8, from, 'sup'); supNote = 'Algebra 1 in 8th grade, then one course a year.';
+    if (noCalcHS && sup[12]) { sup[12].sm = 'As a college class: this high school reported no calculus class'; }
+  }
+  else {
+    ways = catchUp(g, A);
+    if (ways.length && !noCalcHS) { sup = wayCells(ways[0], from); supNote = `Catch-up: ${ways[0].name.toLowerCase()}.`; }
+    else if (noCalcHS && ways.length) { const w = ways.find(x => x.id === 'dual'); sup = wayCells(w, from); supNote = 'Catch-up: a college class, since this high school reported no calculus class.'; }
+    else { sup = null; supNote = 'No single catch-up step reaches calculus by 12th grade from here.'; }
+  }
+  // The Summit lane
+  let sum, sumNote, sumPast = false;
+  if (A <= 7) { sum = cellsFor(A, from, 'summit'); sumNote = 'The base path is on The Summit.'; }
+  else if (g <= 6 && (c === null || c <= 0.5)) { sum = cellsFor(7, from, 'summit'); sumNote = ctx.ms && ctx.ms.cat === 'a7d' ? 'At Deal, Algebra 1 in 7th grade comes after passing Math 8 first, as a full-year or summer course.' : 'Algebra 1 in 7th grade opens multivariable calculus.'; }
+  else { sum = cellsFor(7, from, 'summit'); sumPast = true; sumNote = 'Reached only from Algebra 1 in 7th grade.'; }
+
+  const lane = (cells, gr, past) => { if (!cells) return '<div class="cell past"><small>No single step</small></div>'; const x = cells[gr]; return `<div class="cell ${x.cls}${past ? ' past' : ''}"><b>${esc(x.t)}</b>${x.sm ? `<small>${esc(x.sm)}</small>` : ''}</div>`; };
+  let rows = '';
+  for (let gr = from; gr <= 12; gr++) rows += `<div class="gr">${gr}</div>${lane(base, gr)}${lane(sup, gr)}${lane(sum, gr, sumPast)}`;
+
+  // what the data says about the schools
+  const facts = [];
+  if (s) {
+    if (s.cn) facts.push(`<b>${esc(s.n)}</b>: ${esc(s.cn)}`);
+    else if (s.m) facts.push(`<b>${esc(s.n)}</b>: the federal count shows ${s.m[1] ? '8th graders in Algebra 1' : 'no 8th graders in Algebra 1'}${s.m[0] ? ', and students in Algebra 1 in 7th grade' : ''}.`);
+    if (ctx.how === 'feed' && ctx.ms) facts.push(`By DCPS address, ${esc(s.n)} feeds <b>${esc(ctx.msName)}</b>${ctx.ms.cn ? ': ' + esc(ctx.ms.cn) : '.'} Boundaries change; DCPS\'s address lookup gives the current school.`);
+    if (s.to12) facts.push(esc(s.to12));
+    if (ctx.hs && ctx.hs !== s) facts.push(`High school: <b>${esc(ctx.hsName)}</b>${hsCalc === null ? '' : hsCalc ? ' reported a calculus class.' : ' reported no calculus class.'}`);
+    else if (!ctx.hs && s.feed) facts.push(`High school by DCPS address: <b>${esc(ctx.hsName)}</b>, which teaches every math step through calculus.`);
+    if (s.h) facts.push(`<b>${esc(s.n)}</b> reported ${['Algebra 2', 'precalculus or other advanced math', 'calculus'].map((n, i) => (s.h[i] || (i === 0 && s.ring) ? '' : 'no ') + n).join(', ')}.${s.ring ? ' ' + esc(s.ring) + '.' : ''}`);
+    if (!s.cn && !s.m && !s.h && !s.feed && !s.to12 && s.lo >= 9) facts.push(`<b>${esc(s.n)}</b> had no 12th grade in the federal count, so the count shows no course marks for it.`);
+    else if (!s.cn && !s.m && !s.h && !s.feed && !s.to12) facts.push(`The next school for ${esc(s.n)} is set by your DCPS address or the lottery. The <a href="https://edboundaries.dc.gov">DC boundary finder</a> gives the school for an address.`);
+  } else facts.push('With no DC public school picked, the base lane shows the standard path, and every route below starts from the lottery or an application.');
+
+  // doors, routes and programs for this grade
+  const doors = T.doors.filter(d => d.lo <= g && g <= d.hi);
+  const routes = T.routes.filter(r => r.lo <= g && g <= r.hi && (!r.dcps || !s || !s.ch));
+  const now = T.programs.filter(p => p.lo <= g && g <= p.hi);
+  const ahead = T.programs.filter(p => p.lo > g).sort((a, b) => a.lo - b.lo).slice(0, 3);
+  const step = x => `<li><b>${x.url ? `<a href="${esc(x.url)}">${esc(x.name)}</a>` : esc(x.name)}</b><span class="w">${esc(x.when)}</span><p>${esc(x.what)}</p></li>`;
+
+  const sname = s ? s.n : 'no DC public school yet';
+  $('map').innerHTML = `
+  <div class="maphead"><div><p class="crumbs mut">Map for ${GWHO(g)} at ${esc(sname)}</p><h2>${g >= 9 && c === null ? 'Pick this year\'s math class to place your child on the map' : howA.includes('not known yet') ? 'The middle school is not known yet, so the base lane shows the standard path' : baseCalc ? 'The base path reaches calculus by 12th grade' : 'The base path stops short of calculus by 12th grade'}</h2></div>
+  <p class="small" style="margin:0">Base path set by ${esc(howA)}.</p></div>
+  <div class="lanes" role="table" aria-label="Math course by grade on three paths">
+    <div class="hd">Grade</div>
+    <div class="hd">Base path<small>${c !== null && c >= 1 ? 'One course a year from this year\'s class' : A === 9 && howA.startsWith('the standard') ? 'The standard path' : ctx.ms && ctx.ms.cat === 'a7d' ? 'Algebra 1 in 8th, the school\'s default' : 'The earliest Algebra 1 the school lists'}</small></div>
+    <div class="hd">Superlative* path<small>${esc(supNote)}</small></div>
+    <div class="hd">The Summit<small>${esc(sumNote)}</small></div>
+    ${rows}
+  </div>
+  ${g < 5 ? '<p class="small" style="margin-top:8px">Before 5th grade the three paths share the same school math. The fork comes at math placement, at the end of 5th or 6th grade.</p>' : ''}
+  <div class="mapgrid">
+    <div><h3>What the data shows</h3><ul class="steps">${facts.map(f => `<li><p>${f}</p></li>`).join('')}</ul></div>
+    <div><h3>Doors ahead</h3><ul class="steps">${doors.map(step).join('') || '<li><p>The school doors in this list close by 11th grade. College applications come next.</p></li>'}</ul></div>
+    <div><h3>${ways.length || g >= 9 ? 'Ways back to calculus' : 'Routes to the Superlative* path'}</h3><ul class="steps">${(ways.length ? ways.map(w => `<li><b>${esc(w.name)}</b><span class="w">${esc(w.when)}</span><p>${esc(w.what)} Who decides: ${esc(w.who)}.</p></li>`) : routes.map(r => `<li><b>${esc(r.name)}</b><p>${esc(r.text)}</p></li>`)).join('') || `<li><p>${baseCalc ? 'The base lane already reaches calculus by 12th grade.' : 'Each of the four ways back to calculus saves one year, and from here calculus by 12th grade would take more than one.'}</p></li>`}</ul>
+    ${ways.length ? `<p class="small" style="margin-top:8px">${esc(T.waysNote)}</p>` : ''}</div>
+  </div>
+  <div class="mapgrid" style="margin-top:8px">
+    <div style="grid-column:1/-1"><h3>The Summit from here</h3></div>
+  </div>
+  <div class="cols"><div><p class="sm" style="font-weight:700;margin-bottom:6px">Now</p><ul class="steps">${now.map(step).join('') || '<li><p>No program on The Summit lists this grade.</p></li>'}</ul></div>
+  <div><p class="sm" style="font-weight:700;margin-bottom:6px">Coming up</p><ul class="steps">${ahead.map(p => step({ ...p, when: `From ${GLAB(p.lo)}. ${p.when}` })).join('') || '<li><p>The programs on this list end at 12th grade.</p></li>'}</ul></div></div>
+  <p class="src">${esc(T.source)}</p>`;
+}
+
+function boot() {
+  S = JSON.parse(document.getElementById('dcdata').textContent).schools;
+  const g = store.get('grade'), sid = store.get('school'), cv = store.get('course');
+  $('gr').value = g !== null && +g >= -2 && +g <= 12 ? g : '4';
+  fillSchools();
+  const def = sid && [...$('sc').options].some(o => o.value === sid) ? sid : (S.find(x => x.n === 'Hearst ES') || {}).id;
+  if (def && [...$('sc').options].some(o => o.value === def)) $('sc').value = def;
+  if (cv !== null) $('cr').value = cv;
+  draw();
+}
+$('gr').addEventListener('change', () => { fillSchools(); draw(); });
+$('sc').addEventListener('change', draw);
+$('cr').addEventListener('change', draw);
+boot();
+}
+</script>
+<!-- motion-kit:end --><script>/* motion kit: end script. Reads data attributes:
+   [data-mo-words="load"|"scroll"]  words go faint to ink (load: timed; scroll: as the line rises through the view)
+   [data-mo-step="Name"]            a section that gets a segment on the progress route
+   [data-mo-bars]                   chart rows: .t i bars grow, .st stacks slide in
+   [data-mo-map] + data-mo-cx/cy    svg map: .wd lines fade, .dt circles ripple out from cx,cy
+   [data-mo-tabs]                   tab bar for the article.case siblings that follow it
+   MO.reveal(selector)              elements that fade and slide in once */
+(function(d,w){
+var r=d.documentElement;
+if(!r.classList.contains('js'))return; /* failsafe already fired: leave the page static */
+w.MO_OK=true;
+var motion=r.classList.contains('mo');
+var skip=function(){return r.classList.contains('mo-skip')};
+var $$=function(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))};
+var raf=w.requestAnimationFrame.bind(w);
+
+/* 1. words */
+var scrollLines=[];
+$$('[data-mo-words]').forEach(function(el){
+  MO.split(el);
+  var ws=$$('.w',el);
+  if(!motion){ws.forEach(function(x){x.classList.add('on')});return}
+  if(el.dataset.moWords==='load'){
+    var base=+(el.dataset.moDelay||0);
+    ws.forEach(function(x,i){x.style.transitionDelay=(base+i*45)+'ms'});
+    raf(function(){raf(function(){ws.forEach(function(x){x.classList.add('on')})})});
+  } else scrollLines.push({el:el,ws:ws,lit:0});
+});
+function scrub(vh){
+  scrollLines=scrollLines.filter(function(L){
+    var t=L.el.getBoundingClientRect().top;
+    var p=Math.min(1,Math.max(0,(vh*0.92-t)/(vh*0.42)));
+    var k=Math.round(p*L.ws.length);
+    for(var i=L.lit;i<k;i++)L.ws[i].classList.add('on');
+    L.lit=Math.max(L.lit,k);
+    return L.lit<L.ws.length; /* once lit, stays lit */
+  });
+}
+
+/* 2. enter once */
+var io=('IntersectionObserver' in w)&&motion?new IntersectionObserver(function(es){
+  var n=0;
+  es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;
+    if(!el.style.getPropertyValue('--mo-d'))el.style.setProperty('--mo-d',Math.min(n++,4)*70+'ms');
+    el.classList.add('mo-on');io.unobserve(el)});
+},{rootMargin:'0px 0px -8% 0px',threshold:0.01}):null;
+MO.reveal=function(sel){$$(sel).forEach(function(el){if(!io)return;el.classList.add('mo-rv');io.observe(el)})};
+MO.watch=function(el){if(io)io.observe(el);else el.classList.add('mo-on')};
+
+/* 3. charts and map */
+$$('[data-mo-bars]').forEach(function(el){
+  $$('.t i,.st',el).forEach(function(b,i){b.style.setProperty('--mo-d',i*45+'ms')});MO.watch(el)});
+$$('[data-mo-map]').forEach(function(el){
+  if(!motion)return;
+  var cx=+el.dataset.moCx||0,cy=+el.dataset.moCy||0,cs=$$('.dt circle',el),max=1;
+  var ds=cs.map(function(c){var dx=c.cx.baseVal.value-cx,dy=c.cy.baseVal.value-cy,v=Math.sqrt(dx*dx+dy*dy);if(v>max)max=v;return v});
+  cs.forEach(function(c,i){c.style.setProperty('--mo-d',(250+ds[i]/max*750).toFixed(0)+'ms')});
+  MO.watch(el);
+});
+
+/* 4. tabs */
+$$('[data-mo-tabs]').forEach(function(box){
+  var UF='onbeforematch' in d.body,panels=[],s=box.nextElementSibling;
+  while(s){if(s.matches('article.case'))panels.push(s);s=s.nextElementSibling}
+  var tabs=$$('[role=tab]',box),list=box.querySelector('[role=tablist]'),mark=box.querySelector('.mo-tabmark'),cnt=box.querySelector('.mo-count b'),cur=0;
+  if(!panels.length||panels.length!==tabs.length){box.style.display='none';return}
+  panels.forEach(function(p,i){var id=p.id||('mo-case-'+i);p.id=id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',tabs[i].id);p.tabIndex=0;tabs[i].setAttribute('aria-controls',id);
+    p.addEventListener('beforematch',function(){show(i,false)})});
+  function place(){var t=tabs[cur];mark.style.transform='translateX('+t.offsetLeft+'px) scaleX('+t.offsetWidth/100+')'}
+  function show(i,focus){
+    i=(i+tabs.length)%tabs.length;cur=i;
+    tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+    panels.forEach(function(p,j){if(j===i){p.removeAttribute('hidden');if(motion&&!skip()){p.classList.remove('mo-enter');void p.offsetWidth;p.classList.add('mo-enter')}}else p.setAttribute('hidden',UF?'until-found':'')});
+    cnt.textContent=(i<9?'0':'')+(i+1);place();
+    var t=tabs[i],L=list.scrollLeft,W=list.clientWidth;
+    if(t.offsetLeft<L||t.offsetLeft+t.offsetWidth>L+W)list.scrollTo({left:t.offsetLeft-16,behavior:motion&&!skip()?'smooth':'auto'});
+    if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i,false)});
+    t.addEventListener('keydown',function(e){var k=e.key;
+      if(k==='ArrowRight'||k==='ArrowLeft'||k==='Home'||k==='End'){e.preventDefault();show(k==='Home'?0:k==='End'?tabs.length-1:cur+(k==='ArrowRight'?1:-1),true)}})});
+  box.querySelector('.mo-prev').addEventListener('click',function(){show(cur-1,false)});
+  box.querySelector('.mo-next').addEventListener('click',function(){show(cur+1,false)});
+  mark.style.transition='none';show(0,false);
+  panels[0].classList.remove('mo-enter');box.classList.add('ready');
+  raf(function(){place();raf(function(){mark.style.transition=''})});
+  w.addEventListener('resize',place);
+  if(d.fonts&&d.fonts.ready)d.fonts.ready.then(place);
+});
+
+/* 5. progress route */
+var bar=d.querySelector('.mo-bar'),steps=$$('[data-mo-step]'),segs=bar?$$('.mo-route a i',bar):[],dot=bar&&bar.querySelector('.mo-dot'),route=bar&&bar.querySelector('.mo-route'),bnum=bar&&bar.querySelector('.mo-count b'),bname=bar&&bar.querySelector('.mo-name'),last=-2;
+function progress(vh){
+  if(!bar||!steps.length)return;
+  var y=vh*0.35,idx=-1,p=0;
+  for(var i=0;i<steps.length;i++){var b=steps[i].getBoundingClientRect();if(b.top<=y){idx=i;p=Math.min(1,(y-b.top)/Math.max(1,b.height))}}
+  var atEnd=w.innerHeight+w.scrollY>=d.documentElement.scrollHeight-4;
+  if(atEnd){idx=steps.length-1;p=1}
+  segs.forEach(function(s,i){s.style.setProperty('--p',i<idx?1:i===idx?p.toFixed(3):0)});
+  var li=$$('a',route),pos=0;
+  if(idx>=0){var a=li[idx];pos=a.offsetLeft+a.offsetWidth*p}
+  dot.style.setProperty('--x',pos.toFixed(1)+'px');
+  if(idx!==last){last=idx;bnum.textContent=idx<0?'00':((idx<9?'0':'')+(idx+1));bname.textContent=idx<0?'Overview':steps[idx].dataset.moStep}
+}
+
+/* 6. one scroll loop */
+var ticking=false;
+function frame(){ticking=false;var vh=w.innerHeight;scrub(vh);progress(vh)}
+function req(){if(!ticking){ticking=true;raf(frame)}}
+w.addEventListener('scroll',req,{passive:true});w.addEventListener('resize',req);
+frame();
+
+/* 7. skip */
+var sk=d.querySelector('.mo-skip');
+if(sk)sk.addEventListener('click',function(){
+  var on=sk.getAttribute('aria-pressed')!=='true';sk.setAttribute('aria-pressed',on);
+  if(on){r.classList.add('mo-skip');$$('.w').forEach(function(x){x.classList.add('on')});scrollLines=[];$$('.mo-rv,[data-mo-bars],[data-mo-map]').forEach(function(x){x.classList.add('mo-on')})}
+  else r.classList.remove('mo-skip');
+});
+})(document,window);
+</script><script>window.MO_OK&&!document.querySelector('.tool-hero')&&MO.reveal('.hero .kick,.hero .lede,.hero .btns,table.path tbody tr,.hero figcaption,.tools>.t,.src');</script><!-- /motion-kit:end -->
+</body>
+</html>

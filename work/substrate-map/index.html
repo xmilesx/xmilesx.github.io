@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Substrate map</title>
+<meta name="description" content="An interactive map of the AI physical stack: nine demand themes drawn as near, mid and far staircases of compute, memory and power rated from a catalog of science-fiction visions, three substrate staircases, the physical layers from chip design to applications, capital pools ranked by depth, and supply backlog horizons. Click any company to see every layer and pool it sits in, or search by name.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1213);--plate:light-dark(#f1f3f1,#191d1f);--ink:light-dark(#14181a,#e7ebeb);--mut:light-dark(#566065,#9ba5a9);--hair:light-dark(#b4bbbd,#3b4346);--sig:light-dark(#b5136b,#ec4d97);--sigsoft:light-dark(#f7e3ee,#3a1426);--cond:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+button{font:inherit;color:inherit}
+a{color:var(--sig)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;border:1px solid var(--hair);background:var(--bg);cursor:pointer;font-size:14px;border-radius:2px}
+.chip:hover,.chip:focus-visible{border-color:var(--ink)}
+.chip .t{font-family:var(--mono);font-size:13px;color:var(--mut)}
+.chip.hit{border-color:var(--sig);background:var(--sigsoft)}
+.chip.dim{opacity:.35}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.badge{display:inline-block;font-family:var(--mono);font-size:13px;padding:1px 7px;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
+.b-lock-in{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.b-scarcity{color:var(--sig)}
+.b-flow{color:var(--mut);border-style:dashed}
+.b-contested{background:repeating-linear-gradient(135deg,transparent 0 4px,var(--plate) 4px 8px);color:var(--ink)}
+.s-verified{color:var(--ink)}.s-corrected{color:var(--sig)}.s-unverified{color:var(--mut);border-style:dashed}.s-reading{color:var(--mut);border-color:transparent;padding-left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--plate);border-bottom:1px solid var(--hair)}
+.draft{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:22px}
+.draft b{color:var(--ink);font-weight:600}
+.thesis{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.thesis h1{font-size:clamp(34px,5.4vw,58px)}
+.thesis h1 span{display:block}
+.thesis p{margin:0;max-width:62ch}
+.thesis q{font-family:var(--mono);font-size:15px;quotes:none}
+@media(max-width:760px){.thesis{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div class="draft"><span>By Miles Gray. My analysis of the AI physical stack, built from v.2 (my earlier version of this map) and my 2026 Atlas, Synthesis and Memory Wall papers.</span><span id="asof">Data as of 2026.</span><span>Not investment advice.</span></div>
+  <div class="thesis">
+   <h1><span>Power binds first.</span><span>Memory binds next.</span><span>Compute has no ceiling.</span></h1>
+   <p>Take a century of science fiction as a demand spec. Strip the costume off any imagined machine and you find a compute, a memory and a power requirement. Sorted on those axes, it falls into staircases, each step about ten times the last. Follow the demand down to the physical layer that has to carry it, and watch which layer binds. Underneath all of it is the same unit: <q>token = compute = electricity.</q></p>
+  </div>
+ </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--hair)}
+@media(max-width:600px){.bar{position:static}}
+.barin{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:var(--ink);font-family:var(--cond);font-weight:600;font-size:17px;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{border-color:var(--sig)}
+.find{position:relative;flex:1 1 260px;max-width:420px;margin-left:auto}
+.find input{width:100%;min-height:44px;font:16px "IBM Plex Sans",sans-serif;padding:8px 12px;border:1px solid var(--hair);background:var(--plate);color:var(--ink);border-radius:2px}
+.find input:focus{outline:2px solid var(--sig);outline-offset:0;border-color:var(--sig)}
+.sugg{position:absolute;left:0;right:0;top:100%;background:var(--bg);border:1px solid var(--ink);margin:2px 0 0;padding:0;list-style:none;max-height:320px;overflow:auto;z-index:9}
+.sugg li button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:8px 12px;border:0;background:none;text-align:left;cursor:pointer}
+.sugg li button:hover,.sugg li button:focus-visible,.sugg li button.on{background:var(--plate)}
+.sugg .t{font-family:var(--mono);color:var(--mut);font-size:13px}
+</style>
+<nav class="bar band" style="padding-block:0">
+ <div class="wrap barin">
+  <div class="tabs" role="tablist">
+   <a href="#themes" id="tab-themes">Themes</a>
+   <a href="#stack" id="tab-stack">Physical stack</a>
+   <a href="#pools" id="tab-pools">Capital pools</a>
+   <a href="#backlogs" id="tab-backlogs">Backlogs</a>
+  </div>
+  <div class="find">
+   <label for="q" style="position:absolute;left:-9999px">Find a company</label>
+   <input id="q" type="search" placeholder="Find a company" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg">
+   <ul class="sugg" id="sugg" role="listbox" hidden></ul>
+  </div>
+ </div>
+</nav>
+
+<main id="main">
+<p class="band wrap" id="loading" style="color:var(--mut)">Loading the map data…</p>
+
+<style>
+.view[hidden]{display:none}
+.vh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.vh h2{font-size:clamp(30px,3.6vw,44px)}
+.vh p{margin:0;color:var(--mut);max-width:62ch}
+@media(max-width:760px){.vh{grid-template-columns:minmax(0,1fr)}}
+.stairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--hair);border-left:1px solid var(--hair)}
+@media(max-width:980px){.stairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.stairs{grid-template-columns:minmax(0,1fr)}}
+.th{border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.th h3{font-size:24px;display:flex;gap:10px;align-items:baseline}
+.th h3 .n{font-family:var(--mono);font-size:14px;font-weight:400;color:var(--mut)}
+.th .sub{color:var(--mut);font-size:14px;margin-top:-8px}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end;height:180px}
+.step{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:8px 7px;background:var(--plate);border:1px solid var(--hair);cursor:pointer;text-align:left;border-radius:0;height:100%}
+.step[data-i="0"]{height:52%}.step[data-i="1"]{height:76%}.step[data-i="2"]{height:100%}
+.step.conv{background:var(--sigsoft);border-color:var(--sig)}
+.step.on{outline:2px solid var(--ink);outline-offset:-2px}
+.step .h{font-family:var(--mono);font-size:13px;color:var(--mut);margin-bottom:auto}
+.dm{display:grid;grid-template-columns:12px minmax(0,1fr);gap:4px;align-items:center;font-family:var(--mono);font-size:13px;line-height:1}
+.dm i{display:block;height:7px;background:var(--ink)}
+.step.conv .dm i{background:var(--sig)}
+.th .say{font-size:15px;margin:0;min-height:4.6em}
+.th .arch{font-size:14px;color:var(--mut);margin:0}
+.th .lay{display:flex;flex-wrap:wrap;gap:6px}
+.lk{font-family:var(--mono);font-size:13px;min-height:32px;padding:2px 8px;border:1px solid var(--hair);background:none;cursor:pointer;border-radius:2px}
+.lk:hover{border-color:var(--ink)}
+.convrow{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 48px;align-items:start}
+.convrow h3{font-size:28px}
+.convrow ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.convrow li{border-left:3px solid var(--sig);padding:4px 0 4px 12px;font-size:15px}
+.convrow li b{display:block;font-family:var(--cond);font-size:18px}
+@media(max-width:760px){.convrow{grid-template-columns:minmax(0,1fr)}}
+.fine{font-size:14px;color:var(--mut);margin-top:18px;max-width:80ch}
+.dm{grid-template-columns:12px minmax(0,1fr) 24px}.dm b{font-weight:400;color:var(--mut);text-align:right}
+.step.empty{background:none;border-style:dashed;justify-content:flex-start;height:52%!important}.step .nv{font-size:13px;color:var(--mut);line-height:1.2}
+.th .read{min-height:6.5em}.th .vis{font-size:14px;color:var(--mut);margin:6px 0 0}.th .vis b{color:var(--sig);font-weight:500}.th .vis .r{font-family:var(--mono);font-size:13px}
+.th details{font-size:14px;border-top:1px solid var(--hair);padding-top:8px}.th summary{cursor:pointer;min-height:32px;font-weight:500}.th details p{margin:6px 0}.th details .cs{display:flex;flex-wrap:wrap;gap:6px}
+.cc{margin:0 0 12px;font-size:16px}
+.sx{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:12px 32px;padding:20px 0;border-top:1px solid var(--hair)}
+.sxh h3{font-size:26px}.sxh p{margin:6px 0 0;font-size:15px;color:var(--mut)}.sxh .now{color:var(--ink)}
+.rungs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end}
+.rungs li{min-height:var(--mh);background:var(--plate);border:1px solid var(--hair);padding:8px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.3;position:relative}
+.rungs li b{font-family:var(--cond);font-size:16px;line-height:1.1}.rungs .rn{font-family:var(--mono);color:var(--mut)}.rungs .ex{color:var(--mut)}
+.rungs li.now{background:var(--ink);color:var(--bg);border-color:var(--ink)}.rungs li.now .rn,.rungs li.now .ex{color:var(--bg);opacity:.8}
+.rungs li.watch{border:2px solid var(--sig)}.rungs .tag{margin-top:auto;font-family:var(--mono);color:var(--sig)}
+@media(max-width:900px){.sx{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.rungs{grid-template-columns:minmax(0,1fr);min-height:0}.rungs li{min-height:0}}
+</style>
+<section class="view band" id="v-themes" hidden>
+ <div class="wrap">
+  <div class="vh">
+   <h2>Nine staircases, and where they meet</h2>
+   <p>Each theme is a thing we keep asking the machines to do. Each step averages the compute (C), memory (M) and power (P) ratings my Atlas gives the science-fiction visions in that tier, on a 0 to 5 scale where every point is about ten times the last. Magenta steps hold visions that spike all three at once. Click a step to see its visions.</p>
+  </div>
+  <div class="stairs" id="stairs"></div>
+  <p class="fine" id="atlasnote"></p>
+  <div class="convrow">
+   <h3>Convergence is the signal</h3>
+   <div><p id="convcount" class="cc"></p><ul id="convlist"></ul></div>
+  </div>
+  <div class="subst">
+   <div class="vh" style="margin:48px 0 20px"><h2>Three substrate staircases</h2><p>The same corpus read one substrate at a time, from today's reality out to the most exotic vision. Each rung is roughly an order of magnitude past the last. Power binds first, memory bandwidth next, compute has no ceiling.</p></div>
+   <div id="subs"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.stack{border-top:2px solid var(--ink)}
+.lr{display:grid;grid-template-columns:78px minmax(0,220px) minmax(0,1fr);gap:8px 18px;padding:12px 0;border-bottom:1px solid var(--hair);align-items:start}
+.lr.flash{background:var(--sigsoft)}
+.lr .id{font-family:var(--mono);font-size:15px;padding-top:6px}
+.lr .nm{font-family:var(--cond);font-weight:600;font-size:19px;line-height:1.15;padding-top:5px}
+.lr .nm small{display:block;font-family:"IBM Plex Sans",sans-serif;font-weight:400;font-size:13px;color:var(--mut);margin-top:3px}
+.lr .ax{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:1px}
+.ax-power{background:var(--sig)}.ax-memory{background:var(--ink)}.ax-compute{background:transparent;border:2px solid var(--ink)}
+.lr .cs{display:flex;flex-wrap:wrap;gap:6px}
+.chip sup{font-family:var(--mono);font-size:11px;color:var(--sig)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mut);margin-bottom:14px}
+@media(max-width:620px){.lr{grid-template-columns:56px minmax(0,1fr)}.lr .cs{grid-column:1/-1}}
+</style>
+<section class="view band" id="v-stack" hidden>
+ <div class="wrap">
+  <div class="vh">
+   <h2>What it's made of, from design to the device</h2>
+   <p>Twenty layers, read bottom to top as the order things get built. Names that sit in more than one layer are listed in each on purpose; the small number is how many layers they hold.</p>
+  </div>
+  <div class="key"><span><i class="ax ax-compute" style="display:inline-block;width:10px;height:10px;vertical-align:-1px"></i> compute-side layer</span><span><i class="ax ax-memory" style="display:inline-block;width:10px;height:10px"></i> memory and bandwidth</span><span><i class="ax ax-power" style="display:inline-block;width:10px;height:10px"></i> power</span><span>Tag letters: F foreign-listed, O OTC, A foreign ADR, P private, U unit of a larger company</span></div>
+  <div class="stack" id="stack"></div>
+ </div>
+</section>
+
+<style>
+.pl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px 18px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.pl.flash{background:var(--sigsoft)}
+.pl .id{font-family:var(--mono);font-size:15px;padding-top:2px}
+.pl .hd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pl h3{font-size:21px}
+.pl .qual{font-size:13px;color:var(--mut);font-family:var(--mono)}
+.depth{height:6px;background:var(--plate);margin:10px 0 8px}
+.depth i{display:block;height:100%;background:var(--ink)}
+.pl.binding .depth i{background:var(--sig)}
+.pl .note{margin:0 0 10px;font-size:15px;max-width:80ch}
+.pl .cs{display:flex;flex-wrap:wrap;gap:6px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px;font-size:14px;color:var(--mut);align-items:center}
+</style>
+<section class="view band" id="v-pools" hidden>
+ <div class="wrap">
+  <div class="vh">
+   <h2>Where the money pools, deepest first</h2>
+   <p>Scarcity is what you must route through. Lock-in is what you can't leave. Flow is where the spend originates. Orchestration is a contested arena, not a chokepoint: the durable pool is the context and data layer beneath the model.</p>
+  </div>
+  <div class="legend"><span class="badge b-lock-in">lock-in</span> can't leave <span class="badge b-scarcity">scarcity</span> must route through <span class="badge b-flow">flow</span> originates spend <span class="badge b-contested">contested</span> substitution, no moat</div>
+  <div id="pools"></div>
+  <p class="fine">Depth order is my ranking from v.2. Bar length shows rank, not dollars. Power pools are marked as binding.</p>
+ </div>
+</section>
+
+<style>
+.axis{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 120px;gap:12px;font-family:var(--mono);font-size:13px;color:var(--mut);border-bottom:1px solid var(--ink);padding-bottom:6px}
+.yrs{display:flex;justify-content:space-between}
+.bl{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 120px;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--hair);align-items:center}
+.bl .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bl .tr{position:relative;height:18px;background:var(--plate)}
+.bl .tr i{position:absolute;left:0;top:5px;height:8px;background:var(--ink)}
+.bl.c-corrected .tr i{background:var(--sig)}
+.bl.c-reading .tr i,.bl.c-unverified .tr i{background:var(--hair)}
+.bl .hz{font-family:var(--mono);font-size:13px}
+.bl .tx{grid-column:2/4;font-size:14px;color:var(--mut);margin:0}
+@media(max-width:700px){.axis{display:none}.bl{grid-template-columns:minmax(0,1fr) 110px}.bl .tr{grid-column:1/-1;grid-row:2}.bl .tx{grid-column:1/-1}}
+</style>
+<section class="view band" id="v-backlogs" hidden>
+ <div class="wrap">
+  <div class="vh">
+   <h2>How far forward the order books reach</h2>
+   <p>Coverage horizon is my read of how long current backlog, RPO or contracted supply carries each name. Every dollar figure was checked against a current filing, release or report in 2026. Magenta bars carry a corrected figure; grey bars are my qualitative read or could not be verified.</p>
+  </div>
+  <div class="legend"><span class="badge s-verified">verified</span><span class="badge s-corrected">corrected</span><span class="badge s-unverified">unverified</span><span class="badge s-reading">my reading</span></div>
+  <div class="axis"><span>Company</span><span class="yrs"><span>2026</span><span>2027</span><span>2028</span><span>2029</span><span>2030+</span></span><span>Horizon</span></div>
+  <div id="backlogs"></div>
+ </div>
+</section>
+</main>
+
+<style>
+.drawer{position:fixed;inset:0 0 0 auto;width:min(460px,100%);background:var(--bg);border-left:2px solid var(--ink);z-index:20;overflow:auto;padding:22px 22px 40px;box-shadow:-12px 0 0 rgba(0,0,0,.04)}
+.drawer[hidden]{display:none}
+.scrim{position:fixed;inset:0;background:rgba(20,24,26,.28);z-index:19}
+.scrim[hidden]{display:none}
+.drawer .x{position:absolute;top:12px;right:12px;min-width:44px;min-height:44px;border:1px solid var(--hair);background:var(--bg);cursor:pointer;font-size:20px}
+.drawer h2{font-size:36px;margin:8px 56px 4px 0}
+.drawer .meta{font-family:var(--mono);font-size:14px;color:var(--mut)}
+.drawer .line{font-size:16px;margin:12px 0 20px}
+.drawer h3{font-size:16px;font-family:var(--mono);font-weight:500;color:var(--mut);margin:22px 0 8px;border-top:1px solid var(--hair);padding-top:12px}
+.drawer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.drawer li button{display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--hair);background:var(--plate);cursor:pointer;text-align:left;border-radius:2px}
+.drawer li button:hover{border-color:var(--ink)}
+.drawer li .k{font-family:var(--mono);font-size:13px;min-width:46px}
+.drawer .hz{font-family:var(--cond);font-weight:600;font-size:30px;line-height:1}
+.drawer .was{font-size:14px;color:var(--mut);margin:6px 0 0}
+.drawer .none{color:var(--mut);font-size:15px}
+</style>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-labelledby="d-name" role="dialog">
+ <button class="x" id="dx" aria-label="Close">×</button>
+ <div id="dbody"></div>
+</aside>
+
+<style>
+.foot{background:var(--plate);border-top:1px solid var(--hair);font-size:14px;color:var(--mut)}
+.foot .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 40px}
+.foot b{color:var(--ink);font-weight:600}
+.foot p{margin:0 0 8px}
+</style>
+<footer class="band foot">
+ <div class="wrap cols">
+  <div><p><b>What this is.</b> My map of the AI physical stack: the nine themes, players, capital pools, layers and backlogs from v.2 (2026), with demand ratings from my SciFi Substrate Demand Atlas and the staircases and risks from my 2026 Synthesis and Memory Wall papers. It is my analysis, not investment advice, and makes no buy or sell call.</p></div>
+  <div><p><b>Labels.</b> Companies are named only. Names not listed in the US are marked as v.2 marks them: foreign-listed, OTC, foreign ADR or private. Where a name has changed status since, the label says so (Ansys is part of Synopsys, Confluent part of IBM, Shinko and JSR taken private).</p></div>
+  <div><p><b>Checks.</b> Backlog, sold-out and share claims were checked in 2026 against company filings, earnings releases and reporting. Each company panel shows the status, the source, and what v.2 said where a figure changed.</p></div>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LST={us:'',foreign:'F',otc:'O',adr:'A',private:'P',unit:'U'};
+const LSTW={us:'',foreign:'foreign-listed',otc:'OTC-listed',adr:'foreign ADR',private:'private',unit:'unit of a larger company'};
+const STW={verified:'verified',corrected:'corrected',unverified:'unverified',reading:'my reading'};
+let D,CO={},LY={},PO={};
+
+const chip=c=>{if(!c)return '';const n=(c.layers||[]).length;const tag=LST[c.listing]||'';return `<button class="chip" data-co="${esc(c.id)}">${esc(c.name)}${tag?` <span class="t">${esc(tag)}</span>`:''}${n>1?`<sup>${n}</sup>`:''}</button>`};
+const badge=t=>`<span class="badge b-${esc(t)}">${esc(t)}</span>`;
+
+function stepHTML(t,s,i){
+ const a=s.a;
+ if(!a)return `<button class="step empty" data-i="${i}" aria-label="${esc(t.name)}, ${s.h}"><span class="h">${s.h}</span><span class="nv">no ${s.h} vision in the Atlas</span></button>`;
+ return `<button class="step${a.tri?' conv':''}${i===2?' on':''}" data-i="${i}" aria-label="${esc(t.name)}, ${s.h}"><span class="h">${s.h} · ${a.n}</span>${['c','m','p'].map(k=>`<span class="dm">${k.toUpperCase()}<i style="width:${(a[k]/5*100).toFixed(0)}%"></i><b>${a[k].toFixed(1)}</b></span>`).join('')}</button>`;
+}
+function stepRead(t,i){
+ const s=t.steps[i],a=s.a;
+ let h=`<p class="say">${esc(s.text)}</p>`;
+ if(a){h+=`<p class="vis"><span>${a.n} Atlas vision${a.n>1?'s':''}${a.exo?`, ${a.exo} exotic`:''}${a.tri?`; <b>${a.tri} rate 4+ on all three</b>`:''}:</span> ${a.v.slice(0,5).map(v=>`${esc(v[0])} <span class="r">${v[1]}·${v[2]}·${v[3]}</span>`).join(', ')}${a.v.length>5?', and '+(a.v.length-5)+' more':''}</p>`}
+ return h;
+}
+function themes(){
+ $('#stairs').innerHTML=D.themes.map(t=>`<article class="th" data-t="${t.n}">
+  <h3><span class="n">${t.n}</span>${esc(t.name)}</h3><div class="sub">${esc(t.sub)}</div>
+  <div class="st">${t.steps.map((s,i)=>stepHTML(t,s,i)).join('')}</div>
+  <div class="read">${stepRead(t,2)}</div>
+  <p class="arch">${esc(t.arch)}. ${esc(t.read)}</p>
+  <details><summary>Real tech and what could break it</summary><p>${esc(t.real)}${t.src?` <a href="${esc(t.src)}" target="_blank" rel="noopener">source</a>`:''}</p><p><b>Could break it:</b> ${esc(t.breaks)}</p><div class="cs">${t.names.map(id=>chip(CO[id])).join('')}</div></details>
+  <div class="lay">${t.layers.map(l=>`<button class="lk" data-layer="${esc(l)}">L${esc(l)} ${esc(LY[l].name)}</button>`).join('')}</div>
+ </article>`).join('');
+ const named=[];D.themes.forEach(t=>t.steps.forEach(s=>{if(s.named)named.push([t,s])}));
+ const tri=D.themes.map(t=>[t,t.steps.reduce((n,s)=>n+(s.a?s.a.tri:0),0)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ const tt=tri.reduce((n,x)=>n+x[1],0);
+ $('#convlist').innerHTML=named.map(([t,s])=>`<li><b>${esc(t.name)}, far</b>${esc(s.text)}</li>`).join('');
+ $('#convcount').innerHTML=`In my Atlas, ${tt} of the ${D.atlas.mapped} visions mapped to these themes rate 4 or 5 on compute, memory and power at once, all of them far or exotic: ${tri.map(([t,n])=>`${esc(t.name.toLowerCase())} ${n}`).join(', ')}.`;
+ $('#atlasnote').textContent=D.atlas.note+` ${D.atlas.total-D.atlas.mapped} of my ${D.atlas.total} Atlas visions (propulsion, weapons, habitats, time travel, biotech) sit outside the nine themes and are left out of these averages.`;
+ $('#subs').innerHTML=D.stairs.map(x=>`<div class="sx"><div class="sxh"><h3>${esc(x.axis)}</h3><p>${esc(x.slope)}. <span class="now">Today: ${esc(x.todayText)}.</span></p></div>
+  <ol class="rungs">${x.rungs.map((r,i)=>`<li class="${Math.floor(x.today)===i||Math.ceil(x.today)===i?'now':''}${x.watch===i?' watch':''}" style="--mh:${150+i*22}px"><span class="rn">${i} · ${esc(r[0])}</span><b>${esc(r[1])}</b><span class="ex">${esc(r[2])}</span>${x.watch===i?'<span class="tag">frontier to watch</span>':''}</li>`).join('')}</ol></div>`).join('');
+}
+function stack(){
+ const L=[...D.layers].reverse();
+ $('#stack').innerHTML=L.map(l=>`<div class="lr" id="L${esc(l.id)}"><div class="id">${esc(l.id)}</div><div class="nm"><i class="ax ax-${esc(l.axis)}"></i>${esc(l.name)}${l.note?`<small>${esc(l.note)}</small>`:''}</div><div class="cs">${l.members.map(id=>chip(CO[id])).join('')}</div></div>`).join('');
+}
+
+function pools(){
+ const n=D.pools.length;
+ $('#pools').innerHTML=D.pools.map(p=>`<div class="pl${p.qual==='binding'?' binding':''}" id="P${esc(p.id)}"><div class="id">${esc(p.id)}</div><div>
+  <div class="hd"><h3>${esc(p.name)}</h3>${p.types.map(badge).join('')}${p.qual?`<span class="qual">${esc(p.qual)}</span>`:''}</div>
+  <div class="depth"><i style="width:${(100-p.rank*(80/(n-1))).toFixed(1)}%"></i></div>
+  <p class="note">${esc(p.note)}</p><div class="cs">${p.members.map(id=>chip(CO[id])).join('')}</div></div></div>`).join('');
+}
+
+function backlogs(){
+ const rows=D.companies.filter(c=>c.backlog).sort((a,b)=>b.backlog.y-a.backlog.y||a.name.localeCompare(b.name));
+ const pos=y=>Math.max(4,Math.min(100,(y-2026)/(2031-2026)*100));
+ $('#backlogs').innerHTML=rows.map(c=>{const b=c.backlog;return `<div class="bl c-${esc(b.status)}"><div class="who">${chip(c)}<span class="badge s-${esc(b.status)}">${esc(STW[b.status])}</span></div><div class="tr"><i style="width:${pos(b.y).toFixed(1)}%"></i></div><div class="hz">${esc(b.h)}</div><p class="tx">${esc(b.text)}</p></div>`}).join('');
+}
+
+function openCo(id){
+ const c=CO[id];if(!c)return;
+ const b=c.backlog;
+ $('#dbody').innerHTML=`${LSTW[c.listing]?`<div class="meta">${esc(LSTW[c.listing])}</div>`:''}<h2 id="d-name">${esc(c.name)}</h2><p class="line">${esc(c.line)}</p>
+ <h3>Layers (${c.layers.length})</h3>${c.layers.length?`<ul>${c.layers.map(l=>`<li><button data-layer="${esc(l)}"><span class="k">L${esc(l)}</span>${esc(LY[l].name)}</button></li>`).join('')}</ul>`:'<p class="none">Not placed in a layer in v.2.</p>'}
+ <h3>Capital pools (${c.pools.length})</h3>${c.pools.length?`<ul>${c.pools.map(p=>`<li><button data-pool="${esc(p)}"><span class="k">${esc(p)}</span>${esc(PO[p].name)} ${PO[p].types.map(badge).join('')}</button></li>`).join('')}</ul>`:'<p class="none">Not named in a pool in v.2.</p>'}
+ <h3>Backlog horizon</h3>${b?`<div class="hz">${esc(b.h)}</div><p>${esc(b.text)}</p><p><span class="badge s-${esc(b.status)}">${esc(STW[b.status])}</span>${b.src?` <a href="${esc(b.src)}" target="_blank" rel="noopener">source</a>`:''}</p>${b.was?`<p class="was">${esc(b.was)}</p>`:''}`:'<p class="none">No backlog line in v.2.</p>'}`;
+ $('#drawer').hidden=false;$('#scrim').hidden=false;$('#dx').focus();
+ document.querySelectorAll('.chip').forEach(e=>e.classList.toggle('hit',e.dataset.co===id));
+}
+function closeCo(){$('#drawer').hidden=true;$('#scrim').hidden=true;document.querySelectorAll('.chip.hit').forEach(e=>e.classList.remove('hit'))}
+
+function show(v){
+ const ok=['themes','stack','pools','backlogs'];if(!ok.includes(v))v='themes';
+ ok.forEach(k=>{$('#v-'+k).hidden=k!==v;const a=$('#tab-'+k);a.toggleAttribute('aria-current',k===v);if(k===v)a.setAttribute('aria-current','page')});
+}
+function go(v,target){
+ if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);show(v);
+ if(target){const el=document.getElementById(target);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}
+}
+
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-co]');if(c){openCo(c.dataset.co);return}
+ const l=e.target.closest('[data-layer]');if(l){closeCo();go('stack','L'+l.dataset.layer);return}
+ const p=e.target.closest('[data-pool]');if(p){closeCo();go('pools','P'+p.dataset.pool);return}
+ const s=e.target.closest('.step');if(s){const card=s.closest('.th');const t=D.themes.find(x=>x.n==card.dataset.t);card.querySelectorAll('.step').forEach(x=>x.classList.toggle('on',x===s));card.querySelector('.read').innerHTML=stepRead(t,+s.dataset.i)}
+});
+$('#dx').addEventListener("click",closeCo);$('#scrim').addEventListener("click",closeCo);
+addEventListener('keydown',e=>{if(e.key==="Escape")closeCo()});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+const q=$('#q'),sg=$('#sugg');let sel=-1,hits=[];
+function find(){
+ const v=q.value.trim().toLowerCase();
+ document.querySelectorAll('.chip').forEach(e=>{e.classList.remove('dim')});
+ if(!v){sg.hidden=true;q.setAttribute('aria-expanded','false');return}
+ hits=D.companies.filter(c=>String(c.name||'').toLowerCase().includes(v)).sort((a,b)=>(String(b.name).toLowerCase().startsWith(v))-(String(a.name).toLowerCase().startsWith(v))||a.name.localeCompare(b.name)).slice(0,10);
+ const ids=new Set(hits.map(h=>h.id));
+ document.querySelectorAll('.chip').forEach(e=>e.classList.toggle('dim',!ids.has(e.dataset.co)));
+ sel=hits.length?0:-1;
+ sg.innerHTML=hits.length?hits.map((c,i)=>`<li role="option"><button data-pick="${esc(c.id)}" class="${i===0?'on':''}"><span>${esc(c.name)}</span><span class="t">${esc(LSTW[c.listing]||'')}</span></button></li>`).join(''):'<li style="padding:10px 12px;color:var(--mut)">No match in the map</li>';
+ sg.hidden=false;q.setAttribute('aria-expanded','true');
+}
+q.addEventListener('input',find);
+q.addEventListener('keydown',e=>{
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!hits.length)return;e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;sg.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===sel))}
+ if(e.key==='Enter'&&sel>=0){e.preventDefault();openCo(hits[sel].id);sg.hidden=true}
+});
+sg.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){openCo(b.dataset.pick);sg.hidden=true}});
+document.addEventListener('click',e=>{if(!e.target.closest('.find'))sg.hidden=true});
+
+addEventListener('claude:export',e=>{if(!D)return;e.detail.setRows('#backlogs',D.companies.map(c=>({Company:c.name,Listing:LSTW[c.listing],Layers:c.layers.join(', '),Pools:c.pools.join(', '),Horizon:c.backlog?.h||'',Backlog:c.backlog?.text||'',Status:c.backlog?STW[c.backlog.status]:'',Source:c.backlog?.src||''})))});
+
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+ D=d;d.companies.forEach(c=>CO[c.id]=c);d.layers.forEach(l=>LY[l.id]=l);d.pools.forEach(p=>PO[p.id]=p);
+ const y=String(d.asOf).slice(0,4);
+ $('#asof').textContent='Data as of '+y+'.';
+ themes();stack();pools();backlogs();
+ $('#loading').remove();
+ show(location.hash.slice(1));
+}).catch(err=>{$('#loading').textContent='The map data did not load ('+err.message+'). Reload the page to try again.'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job costing calculator</title>
+<meta name="description" content="A job costing calculator for renovation contractors. Enter takeoff quantities and rates to get labor hours, burdened labor cost, materials, subcontractors, overhead, a sell price at target margin, a labor efficiency ratio check and a Profit First split.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ct.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.gauge{position:relative;margin:14px 0 10px;display:grid;grid-template-columns:37.5fr 12.5fr 25fr 25fr}
+.gauge span{border-top:6px solid var(--line);font-size:13px;line-height:1.3;color:var(--mute);padding:4px 6px 0 0}
+.gauge span:nth-child(3){border-color:var(--ink)}
+.gauge b{position:absolute;top:-6px;width:3px;height:22px;background:var(--sig)}
+.pf{display:flex;height:40px;margin-top:10px;border:1px solid var(--ink)}
+.pf div{display:flex;align-items:center;padding:0 8px;font-size:13px;color:var(--bg);background:var(--ink);border-right:1px solid var(--bg);overflow:hidden;white-space:nowrap}
+.pf div:first-child{background:var(--sig);color:var(--on)}
+.pf div:last-child{background:var(--plate);color:var(--ink)}
+.warn{color:var(--sig);font-size:14px;margin-top:8px}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<nav class="crumb"><a href="index.html">Contractor tools</a><span>Tool 5 of 6, pricing from the takeoff</span></nav>
+<h1>Job costing from takeoff quantities</h1>
+<p class="lede">Takeoff quantities in, a sell price out, built on Greg Crabtree's Simple Numbers and Mike Michalowicz's Profit First. The labor efficiency ratio tells you whether the price pays for the labor before you send it.</p>
+
+<p class="jump"><a href="#out">Skip the inputs and see the sample result</a></p>
+
+<div class="tool">
+<form class="form" id="f" onsubmit="return false">
+  <div class="fh"><h2>Quantities and rates</h2><button type="button" class="btn" id="reset">Reset to sample</button></div>
+  <div class="presets" id="pre">
+    <button type="button" class="chip" data-p="0">Second floor reno</button>
+    <button type="button" class="chip" data-p="1">Self-perform heavy</button>
+    <button type="button" class="chip" data-p="2">Historic, occupied</button>
+  </div>
+  <div class="fb">
+    <label class="f">Job name<input id="name" type="text" value="Sample rowhouse, second floor"></label>
+    <fieldset><legend>Self-performed work</legend>
+      <div class="row2">
+        <label class="f">Framing, sq ft<input id="fr_sf" type="number" min="0" step="50" value="1200"></label>
+        <label class="f">Framing type
+          <select id="fr_ty"><option value="8">Wood, new, 8 sq ft per hr</option><option value="5" selected>Wood, renovation, 5 per hr</option><option value="10">Metal stud, 10 per hr</option></select></label>
+      </div>
+      <label class="f">Framing lumber
+        <select id="fr_lm"><option value="4" selected>2x4 at $0.45 per LF</option><option value="6">2x6 at $0.75 per LF</option></select></label>
+      <div class="row2">
+        <label class="f">Drywall, sq ft<input id="dw_sf" type="number" min="0" step="100" value="6000"></label>
+        <label class="f">Board
+          <select id="dw_ty"><option value="14" selected>1/2 in, $14 a sheet</option><option value="18">5/8 in Type X, $18</option></select></label>
+      </div>
+      <div class="row2">
+        <label class="f">Insulation, sq ft<input id="in_sf" type="number" min="0" step="100" value="2400"></label>
+        <label class="f">Batts
+          <select id="in_ty"><option value="0.5" selected>R-13, $0.50 per sq ft</option><option value="0.75">R-19, $0.75</option></select></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Subcontractors</legend>
+      <div class="row3">
+        <label class="f">Plumbing fixtures<input id="pl_n" type="number" min="0" step="1" value="10"></label>
+        <label class="f">Electrical sq ft<input id="el_n" type="number" min="0" step="100" value="2800"></label>
+        <label class="f">HVAC tons<input id="hv_n" type="number" min="0" step="0.5" value="4"></label>
+      </div>
+      <div class="row3">
+        <label class="f">Plumbing bid, $<input id="pl_b" type="number" min="0" step="100" placeholder="$1,200 per fixture"></label>
+        <label class="f">Electrical bid, $<input id="el_b" type="number" min="0" step="100" placeholder="$12 per sq ft"></label>
+        <label class="f">HVAC bid, $<input id="hv_b" type="number" min="0" step="100" placeholder="$3,200 per ton"></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Rates and targets</legend>
+      <div class="row3">
+        <label class="f">Burdened labor, $/hr<input id="rate" type="number" min="0" step="1" value="52"></label>
+        <label class="f">Overhead, % of direct<input id="oh" type="number" min="0" step="0.5" value="12"></label>
+        <label class="f">Gross margin, %<input id="gm" type="number" min="0" max="95" step="1" value="50"></label>
+      </div>
+      <div class="row2">
+        <label class="f">Profit, %<input id="pf_p" type="number" min="0" step="1" value="10"></label>
+        <label class="f">Owner pay, %<input id="pf_o" type="number" min="0" step="1" value="15"></label>
+        <label class="f">Tax reserve, %<input id="pf_t" type="number" min="0" step="1" value="15"></label>
+        <label class="f">Operating expenses, %<input id="pf_x" type="number" min="0" step="1" value="60"></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Job conditions</legend>
+      <label class="c"><input type="checkbox" id="a_cx"><span>Complex or phased work<small>Production rates down 20%</small></span></label>
+      <label class="c"><input type="checkbox" id="a_oc"><span>Occupied renovation<small>Production rates down 25%, the low end of 25 to 30%</small></span></label>
+      <label class="c"><input type="checkbox" id="a_hc"><span>Ceilings over 10 ft<small>Drywall labor up 15%</small></span></label>
+      <label class="c"><input type="checkbox" id="a_hi"><span>Historic or sensitive<small>Adds a 20% contingency</small></span></label>
+    </fieldset>
+  </div>
+</form>
+
+<section aria-live="polite" id="out">
+  <div class="sheet">
+    <div class="sh"><div><small>Job cost estimate</small><h2 id="o_t"></h2></div><div style="text-align:right"><small>Sell price</small><div class="big s" id="o_sell"></div></div></div>
+    <p class="note">Sample quantities, filled in so the tool opens with a result. Change any input.</p>
+    <div class="sec"><h3>Self-performed work</h3><div class="scroll"><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Hours</th><th class="n">Labor</th><th class="n">Material</th><th class="n">Total</th></tr></thead><tbody id="o_sp"></tbody></table></div></div>
+    <div class="sec"><h3>Subcontractors</h3><div class="scroll"><table><thead><tr><th>Trade</th><th>Basis</th><th class="n">Cost</th></tr></thead><tbody id="o_sub"></tbody></table></div></div>
+    <div class="sec"><h3>Summary and pricing</h3><div class="scroll"><table><tbody id="o_sum"></tbody></table></div></div>
+    <div class="sec"><h3>Labor efficiency ratio</h3>
+      <div class="kv"><span>Gross profit ÷ direct labor</span><span><b class="num" id="o_ler" style="font-size:22px"></b> <span id="o_lerv"></span></span></div>
+      <div class="gauge" id="gauge"><span>Under 1.5, review pricing</span><span>1.5 to 2</span><span>2 to 3, healthy</span><span>Over 3, strong or sub-heavy</span><b id="o_pin"></b></div>
+      <p class="note" id="o_lab"></p>
+    </div>
+    <div class="sec"><h3>Profit First allocation of the sell price</h3>
+      <div class="pf" id="o_pfbar"></div>
+      <div class="scroll"><table><tbody id="o_pf"></tbody></table></div>
+      <p class="warn" id="o_pfw"></p>
+    </div>
+    <div class="acts"><button type="button" class="btn k" id="cp">Copy estimate as text</button><span class="toast" role="status"></span></div>
+    <div class="sec"><h3>Assumptions</h3><ul class="l" id="o_as"></ul></div>
+  </div>
+</section>
+</div>
+
+<footer class="foot"><span>Miles Gray, licensed general contractor, Washington DC</span><span>Rates and formulas from the BBCDC job-costing playbook. Verify lumber pricing, it moves.</span></footer>
+</div></main>
+
+<script src="ct.js"></script>
+<script>
+{
+const {$, esc, n, money, fmt, persist, copy} = CT;
+const PRE = [
+  {name:"Sample rowhouse, second floor",fr_sf:1200,fr_ty:"5",fr_lm:"4",dw_sf:6000,dw_ty:"14",in_sf:2400,in_ty:"0.5",pl_n:10,el_n:2800,hv_n:4,pl_b:"",el_b:"",hv_b:"",rate:52,oh:12,gm:50,pf_p:10,pf_o:15,pf_t:15,pf_x:60},
+  {name:"Sample basement framing and board",fr_sf:3000,fr_ty:"8",fr_lm:"4",dw_sf:9000,dw_ty:"18",in_sf:3000,in_ty:"0.75",pl_n:2,el_n:900,hv_n:0,pl_b:"",el_b:"",hv_b:"",rate:52,oh:12,gm:50,pf_p:10,pf_o:15,pf_t:15,pf_x:60},
+  {name:"Sample historic rowhouse, occupied",fr_sf:1600,fr_ty:"5",fr_lm:"4",dw_sf:7000,dw_ty:"14",in_sf:2800,in_ty:"0.5",pl_n:8,el_n:3200,hv_n:5,pl_b:"",el_b:"",hv_b:"",rate:52,oh:12,gm:50,pf_p:10,pf_o:15,pf_t:15,pf_x:60,a_oc:1,a_hc:1,a_hi:1}];
+let text = "";
+
+function calc(){
+  const rate = n("rate"), f = ($("a_cx").checked ? .8 : 1) * ($("a_oc").checked ? .75 : 1);
+  const fr = n("fr_sf"), frR = +$("fr_ty").value * f, metal = $("fr_ty").value === "10";
+  const lf = $("fr_lm").value === "4" ? [2/3, .45] : [1, .75]; // board feet per LF, $ per LF
+  const frH = fr ? fr / frR : 0, frM = metal ? 0 : fr * 1.5 / lf[0] * lf[1];
+  const dw = n("dw_sf"), dwH = dw ? (dw/(25*f) + dw/(40*f)) * ($("a_hc").checked ? 1.15 : 1) : 0;
+  const sheets = Math.ceil(dw / 32 * 1.10), dwM = sheets * +$("dw_ty").value;
+  const ins = n("in_sf"), inH = ins ? ins / (50*f) : 0, inM = ins * +$("in_ty").value;
+  const sp = [["Framing", fr, "sq ft", frH, frM], ["Drywall, hang and L4 finish", dw, "sq ft", dwH, dwM], ["Insulation", ins, "sq ft", inH, inM]];
+  sp.forEach(r => r.push(r[3]*rate));
+  const bid = id => $(id).value.trim() !== "" ? n(id) : null;
+  const subs = [
+    ["Plumbing", bid("pl_b") ?? n("pl_n")*1200, bid("pl_b")!==null ? "Bid" : `${fmt(n("pl_n"))} fixtures at $1,200`],
+    ["Electrical", bid("el_b") ?? n("el_n")*12, bid("el_b")!==null ? "Bid" : `${fmt(n("el_n"))} sq ft at $12`],
+    ["HVAC", bid("hv_b") ?? n("hv_n")*3200, bid("hv_b")!==null ? "Bid" : `${fmt(n("hv_n"),1)} tons at $3,200`]];
+  const L = sp.reduce((a,r)=>a+r[5],0), M = sp.reduce((a,r)=>a+r[4],0), S = subs.reduce((a,r)=>a+r[1],0), H = sp.reduce((a,r)=>a+r[3],0);
+  const D = L + M + S, OH = D * n("oh")/100, C = $("a_hi").checked ? D*.20 : 0, T = D + OH + C;
+  const gm = Math.min(Math.max(n("gm"), 0), 95)/100, sell = T / (1 - gm), GP = sell - D, ler = L ? GP / L : 0;
+  return {rate, sp, subs, L, M, S, H, D, OH, C, T, gm, sell, GP, ler, metal, sheets};
+}
+
+function render(){
+  const r = calc(), m = v => money(Math.round(v));
+  $("o_t").textContent = $("name").value || "Untitled job";
+  $("o_sell").textContent = m(r.sell);
+  $("o_sp").innerHTML = r.sp.map(x=>`<tr><td>${x[0]}</td><td class="n">${fmt(x[1])} ${x[2]}</td><td class="n">${fmt(x[3],1)}</td><td class="n">${m(x[5])}</td><td class="n">${m(x[4])}</td><td class="n">${m(x[4]+x[5])}</td></tr>`).join("") + `<tr class="t"><td>Self-perform total</td><td></td><td class="n">${fmt(r.H,1)}</td><td class="n">${m(r.L)}</td><td class="n">${m(r.M)}</td><td class="n">${m(r.L+r.M)}</td></tr>`;
+  $("o_sub").innerHTML = r.subs.map(x=>`<tr><td>${x[0]}</td><td>${esc(x[2])}</td><td class="n">${m(x[1])}</td></tr>`).join("") + `<tr class="t"><td>Sub total</td><td></td><td class="n">${m(r.S)}</td></tr>`;
+  const rows = [["Direct labor", r.L],["Direct materials", r.M],["Subcontractors", r.S],["Total direct costs", r.D, "t"],[`Overhead, ${fmt(n("oh"),1)}% of direct`, r.OH]];
+  if (r.C) rows.push(["Historic contingency, 20% of direct", r.C]);
+  rows.push(["Total job cost", r.T, "t"],[`Sell price at ${fmt(r.gm*100)}% gross margin`, r.sell, "tt"],["Gross profit, sell minus direct", r.GP]);
+  $("o_sum").innerHTML = rows.map(x=>`<tr class="${x[2]||""}"><td>${x[0]}</td><td class="n">${m(x[1])}</td></tr>`).join("");
+
+  const st = r.ler < 1.5 ? "Review pricing: underpriced or labor-inefficient" : r.ler < 2 ? "Marginal: review scope or pricing" : r.ler <= 3 ? "Healthy" : "Strong margin or a sub-heavy job";
+  $("o_ler").textContent = r.L ? fmt(r.ler,2) : "n/a";
+  $("o_lerv").textContent = r.L ? st : "No self-performed labor";
+  $("o_pin").style.left = `calc(${Math.min(r.ler/4,1)*100}% - 1px)`;
+  const lp = r.sell ? r.L / r.sell * 100 : 0;
+  $("o_lab").textContent = `Direct labor is ${fmt(lp,1)}% of the sell price. The playbook's sanity range is 25 to 35%.` + (!r.sell ? "" : lp < 25 ? " Below that usually means a sub-heavy job." : lp > 35 ? " Above that, check the labor hours." : "");
+
+  const pf = [["Profit", n("pf_p")],["Owner pay", n("pf_o")],["Tax reserve", n("pf_t")],["Operating expenses", n("pf_x")]];
+  const sum = pf.reduce((a,x)=>a+x[1],0);
+  $("o_pfbar").innerHTML = pf.map(x=>`<div style="flex:${x[1]}">${x[0]} ${fmt(x[1])}%</div>`).join("");
+  $("o_pf").innerHTML = pf.map(x=>`<tr><td>${x[0]}, ${fmt(x[1])}%</td><td class="n">${m(r.sell*x[1]/100)}</td></tr>`).join("") + `<tr class="t"><td>Total, ${fmt(sum)}%</td><td class="n">${m(r.sell*sum/100)}</td></tr>`;
+  $("o_pfw").textContent = Math.abs(sum-100) > .001 ? `The allocations add to ${fmt(sum)}%, not 100%.` : "";
+
+  const as = [`Production rates: framing ${$("fr_ty").selectedOptions[0].text.split(",")[0].toLowerCase()} at ${$("fr_ty").value} sq ft per hr, drywall hang 25 and finish 40 sq ft per hr, insulation 50 sq ft per hr.`,
+    `Framing lumber: 1.5 board feet per sq ft of wall. A ${$("fr_lm").value==="4"?"2x4 holds 0.667 board feet per LF, so 2.25":"2x6 holds 1 board foot per LF, so 1.5"} LF per sq ft.`,
+    `Drywall: sq ft ÷ 32 × 1.10 for waste = ${fmt(r.sheets)} sheets, rounded up.`,
+    "Sub costs use the bid where one is entered, otherwise the playbook's default rate.",
+    "Sell price = total job cost ÷ (1 − gross margin). LER = gross profit ÷ direct labor, target 2.0 or better."];
+  if (r.metal) as.push("Metal stud material isn't priced in the playbook, so framing material shows $0. Add it from a supplier quote.");
+  if ($("a_cx").checked && $("a_oc").checked) as.push("Complex and occupied reductions multiply: rates run at 60% of normal.");
+  $("o_as").innerHTML = as.map(x=>`<li>${esc(x)}</li>`).join("");
+
+  text = `JOB COST ESTIMATE: ${$("o_t").textContent}\n` + r.sp.map(x=>`${x[0]}: ${fmt(x[1])} ${x[2]}, ${fmt(x[3],1)} hrs, labor ${m(x[5])}, material ${m(x[4])}`).join("\n") + "\n" + r.subs.map(x=>`${x[0]}: ${m(x[1])} (${x[2]})`).join("\n") + `\nTotal direct ${m(r.D)}\nOverhead ${m(r.OH)}${r.C?`\nContingency ${m(r.C)}`:""}\nTotal job cost ${m(r.T)}\nSell price ${m(r.sell)} at ${fmt(r.gm*100)}% margin\nLER ${fmt(r.ler,2)}, ${st}\n` + pf.map(x=>`${x[0]} ${fmt(x[1])}%: ${m(r.sell*x[1]/100)}`).join("\n");
+}
+const P = persist("ct-costing", render);
+$("pre").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) P.apply(PRE[+c.dataset.p]); });
+copy($("cp"), () => text);
+window.__calc = calc;
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

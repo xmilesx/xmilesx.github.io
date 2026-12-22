@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nurse Notes license move checker demo</title>
+<meta name="description" content="A demo web tool in the Nurse Notes brand that checks what a nurse's license needs when moving between U.S. states. Pick the state you are licensed in, the state you are moving to and RN or LPN, and it shows whether the Nurse Licensure Compact covers the move and what licensure by endorsement takes, with links to official pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15191b);--ink:light-dark(#3A3D40,#E9ECEE);--mute:light-dark(#55595D,#A9B0B5);--teal:light-dark(#1C7C86,#5CC3CD);--coral:light-dark(#F4C3C5,#5a3436);--soft:light-dark(#FCEBEC,#2a2023);--line:light-dark(#D9DBDD,#33393d);--card:light-dark(#ffffff,#1c2124)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
+.tag{background:#1C7C86;color:#fff;font-weight:800;font-size:12px;letter-spacing:2px;padding:6px 10px}
+.small{font-size:13px;color:var(--mute)}
+main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.08;font-weight:800;letter-spacing:-.5px}
+h1 span{font-weight:300}
+.intro{max-width:640px;color:var(--mute);margin:12px 0 0;font-size:17px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:28px}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,360px) minmax(0,1fr)}}
+</style>
+<header class="top"><div class="tag">NURSE NOTES</div><span class="small">Demo &middot; general information only</span></header>
+<main>
+<h1>license move checker: <span>where your license reaches.</span></h1>
+<p class="intro">Pick the state you are licensed in, the state you are moving to, and your license type. The checker shows whether the Nurse Licensure Compact covers the move and, if not, what the new state's board says a license by endorsement takes.</p>
+
+<style>
+form{background:var(--soft);padding:20px;display:flex;flex-direction:column;gap:16px;align-self:start}
+label{font-weight:800;font-size:14px;display:block;margin-bottom:6px}
+select{width:100%;font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:0}
+select:focus,button:focus-visible,.seg input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--card)}
+.seg label{margin:0;font-weight:700;font-size:15px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:46px;cursor:pointer}
+.seg input:checked+span{background:#1C7C86;color:#fff}
+.swap{font:inherit;font-weight:700;min-height:44px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
+.sample{font-size:13px;color:var(--mute);margin:0}
+</style>
+<div class="tool">
+<form id="f" aria-label="Choose your move">
+<div><label for="from">Licensed in</label><select id="from" name="from"></select></div>
+<div><label for="to">Moving to</label><select id="to" name="to"></select></div>
+<button type="button" class="swap" id="swap">Swap the two states</button>
+<div><label id="typeL">License type</label>
+<div class="seg" role="radiogroup" aria-labelledby="typeL">
+<label><input type="radio" name="type" id="tRN" value="RN" checked><span>RN</span></label>
+<label><input type="radio" name="type" id="tLPN" value="LPN"><span>LPN / LVN</span></label>
+</div></div>
+<p class="sample">Opens with a sample move: Virginia to the District of Columbia, RN.</p>
+</form>
+
+<style>
+.res{display:flex;flex-direction:column;gap:18px}
+.route{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:8px 0}
+.st{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.st .blob{width:96px;height:96px;border-radius:50%;background:var(--coral);display:grid;place-items:center}
+.st b{font-size:18px;line-height:1.2}
+.st small{font-size:13px;color:var(--mute)}
+.arrow{display:grid;place-items:center}
+.verdict{border-top:3px solid var(--teal);padding-top:14px}
+.verdict h2{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.15;font-weight:800}
+.verdict h2 span{font-weight:300}
+.verdict p{margin:8px 0 0;max-width:68ch}
+.box{border:1px solid var(--line);padding:16px 18px;background:var(--card)}
+.box h3{margin:0 0 8px;font-size:17px;color:var(--teal)}
+.box ul{margin:0;padding-left:20px}.box li{margin:5px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 10px}
+.fact{background:var(--soft);padding:10px 12px}
+.fact b{display:block;font-size:20px;color:var(--teal);line-height:1.2}
+.fact span{font-size:13px;color:var(--mute)}
+.warn{background:var(--soft);padding:12px 16px;font-size:15px}
+.src{font-size:13px;color:var(--mute)}
+.src a{word-break:break-word}
+</style>
+<section class="res" aria-live="polite">
+<div class="route" aria-hidden="true">
+<div class="st"><div class="blob"><svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" style="color:var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 43s13-13 13-23a13 13 0 0 0-26 0c0 10 13 23 13 23z"/><circle cx="24" cy="20" r="5"/></svg></div><b id="fromN"></b><small id="fromC"></small></div>
+<div class="arrow"><svg width="92" height="40" viewBox="0 0 92 40" fill="none" stroke="currentColor" style="color:var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22h16l4-10 6 18 5-12 3 4h50"/><path d="M78 16l8 6-8 6"/></svg></div>
+<div class="st"><div class="blob"><svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" style="color:var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="36" rx="3"/><path d="M16 24l5 5 11-11"/></svg></div><b id="toN"></b><small id="toC"></small></div>
+</div>
+<div class="verdict" id="verdict"></div>
+<div id="detail"></div>
+<p class="src" id="dataNote">Data date: official pages read in 2026. Compact status from NCSBN's <a href="https://www.nursecompact.com/files/NLC_Map.pdf">NLC States map and implementation table</a> and the <a href="https://www.nursecompact.com/files/moving-scenarios.pdf">Moving Scenarios fact sheet</a> (updated 09/26). General information only, not legal advice. Nurse Notes is not part of NCSBN or any board of nursing; check the board's own page before you apply.</p>
+</section>
+</div>
+</main>
+
+<style>
+footer.bot{border-top:1px solid var(--line);padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:13px;color:var(--mute)}
+</style>
+<footer class="bot"><span>Nurse Notes &middot; license move checker demo</span><span>Detailed endorsement facts so far: District of Columbia, Maryland, Virginia, Texas and California. Other states link to NCSBN's board directory.</span></footer>
+
+<script>
+{
+const S={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+// NLC implementation table (nursecompact.com/files/NLC_Map.pdf)
+const NLC={AL:"Jan. 1, 2020",AZ:"Jan. 19, 2018",AR:"Jan. 19, 2018",CO:"Jan. 19, 2018",CT:"Oct. 1, 2025",DE:"Jan. 19, 2018",FL:"Jan. 19, 2018",GA:"Jan. 19, 2018",ID:"Jan. 19, 2018",IN:"July 1, 2020",IA:"Jan. 19, 2018",KS:"July 1, 2019",KY:"Jan. 19, 2018",LA:"July 1, 2019",ME:"Jan. 19, 2018",MD:"Jan. 19, 2018",MS:"Jan. 19, 2018",MO:"Jan. 19, 2018",MT:"Jan. 19, 2018",NE:"Jan. 19, 2018",NH:"Jan. 19, 2018",NJ:"Nov. 15, 2021",NM:"Jan. 19, 2018",NC:"Jan. 19, 2018",ND:"Jan. 19, 2018",OH:"Jan. 1, 2023",OK:"Jan. 19, 2018",PA:"July 7, 2025",RI:"Jan. 8, 2024",SC:"Jan. 19, 2018",SD:"Jan. 19, 2018",TN:"Jan. 19, 2018",TX:"Jan. 19, 2018",UT:"Jan. 19, 2018",VT:"Feb. 1, 2022",VA:"Jan. 19, 2018",WA:"Jan. 31, 2024",WV:"Jan. 19, 2018",WI:"Jan. 19, 2018",WY:"Jan. 19, 2018"};
+const PENDING={MA:true};
+const DIR="https://www.ncsbn.org/contactbon";
+// Endorsement facts, each from the board's own page (read 2026)
+const E={
+DC:{RN:{facts:[["$280","application and background check fee"],["$30","Nursys license verification, per DC"],["30 business days","before checking status"]],
+ items:["Apply online through DC Health's license portal; fees are non-refundable.","Fingerprint background check through Fieldprint; the code comes by email after you pay.","Verification of your original state license through Nursys. If it has expired, verification from both the original and a current state.","Proof of any name change; a 2x2 photo; a U.S. government or state photo ID."],
+ src:[["DC Health, Registered Nurse Endorsement Requirements (Rev. 9/22)","https://dchealth.dc.gov/sites/default/files/dc/sites/doh/publication/attachments/REGISTERED%20NURSE%20ENDORSEMENT%20REQUIREMENTS%209-22.pdf"]],
+ flag:"The checklist is dated 2022; the fee may have changed since."},
+ LPN:{facts:[["$280","application and background check fee"],["$30","Nursys license verification, per DC"]],
+ items:["Fingerprint background check through Fieldprint; the code comes by email after you pay.","Verification of your license status through Nursys."],
+ src:[["DC Health, Licensed Practical Nurse Endorsement Requirements (Rev. 5/21)","https://dchealth.dc.gov/sites/default/files/dc/sites/doh/publication/attachments/LICENSED%20PRACTICAL%20NURSE%20ENDORSEMENT%20REQUIREMENTS.pdf"]],
+ flag:"The checklist is dated 2021; the fee may have changed since."}},
+MD:{both:{facts:[["$230","endorsement fee, RN or LPN"],["$70","temporary license, 90 days"],["48 hours","to submit the application after fingerprinting"]],
+ items:["Criminal history record check by fingerprint: Live Scan at a Maryland site, or an out-of-state fingerprint card from CJIS, using the agency number on the board's page.","Official transcripts from every nursing school, sent by a digital credentialing service.","Original-state license verified through Nursys.","If your active license is a compact multistate license, the board sends you to its separate compact process. You may work in Maryland on that license until the Maryland license is issued, and you are not eligible for the temporary license."],
+ src:[["Maryland Board of Nursing, Licensure by Endorsement","https://health.maryland.gov/mbon/Pages/licensure-by-endorsement.aspx"],["Maryland Board of Nursing, Schedule of Fees (effective 7/1/2025)","https://health.maryland.gov/mbon/pages/services-fees.aspx"],["Maryland Board of Nursing, Criminal History Record Checks fact sheet","https://health.maryland.gov/mbon/Pages/chrc-initial.aspx"]],
+ flag:"The board's fact sheet lists a $57.25 fingerprint fee paid to CJIS; that page is undated, so the amount is unverified as current."}},
+VA:{RN:{facts:[["$190","RN endorsement fee"],["$30","Nursys verification"],["about 30 business days","to process"]]},LPN:{facts:[["$170","LPN endorsement fee"],["$30","Nursys verification"],["about 30 business days","to process"]]},
+ common:{items:["Fingerprint background check through Fieldprint, booked only after you apply; the code is on your receipt.","License verification from your original (exam) state through Nursys.","If your primary state of residence is another compact state, the board says to apply there, unless you are relocating to Virginia.","If you do not hold a multistate license and your application shows no conviction or discipline history, you can ask for a letter authorizing practice for 30 days while you wait.","An application not finished within one year needs a new application and fee."],
+ src:[["Virginia Board of Nursing, Endorsement Application Checklist Instructions (Revision 11/1/2025)","https://www.license.dhp.virginia.gov/apply/Forms/Nursing/RNLPN_End_InstrForms.pdf"]]}},
+TX:{both:{facts:[["4 years","you must have practiced nursing in another state within the four years before applying"],["60 days","for compact nurses who move to Texas"]],
+ items:["You cannot apply by endorsement if you have held a Texas nursing license before.","The board's FAQ says all initial licensure candidates must be fingerprinted, by a trained provider such as IdentoGO or a law enforcement agency."],
+ src:[["Texas Board of Nursing, Licensure by Endorsement","https://www.bon.texas.gov/licensure_endorsement.asp.html"],["Texas Board of Nursing, FAQ: Licensure","https://www.bon.texas.gov/faq_licensure.asp.html"]],
+ flag:"The endorsement fee was not stated on the pages read; see the board's page."}},
+CA:{RN:{facts:[["$350","RN endorsement application"],["$100","temporary license, valid six months"],["$49","manual fingerprint card processing"]],
+ items:["Fingerprints by Live Scan or a fingerprint card.","A temporary license requires an endorsement application first, and the board must have your DOJ and FBI fingerprint results.","Nursys verifications expire 90 days after you request them; the board asks you not to request one before you submit the endorsement application."],
+ src:[["California Board of Registered Nursing, Licensure by Endorsement","https://www.rn.ca.gov/applicants/lic-end.shtml"],["California BRN, Fee Schedule","https://rn.ca.gov/consumers/fees.shtml"],["California BRN, Temporary Licenses","https://rn.ca.gov/applicants/lic-temp.shtml"]]},
+ LPN:{facts:[],items:["In California, vocational nurses (LVNs) are licensed by a separate board, the Board of Vocational Nursing and Psychiatric Technicians. Its endorsement facts are not yet in this demo."],
+ src:[["California BVNPT, Application for Vocational Nurse Licensure by Endorsement","https://www.bvnpt.ca.gov/applicants/application_for_vocational_nurse_licensure_by_endorsement.shtml"]]}}
+};
+const $=i=>document.getElementById(i);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const opts=Object.entries(S).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
+$("from").innerHTML=opts;$("to").innerHTML=opts;
+$("from").value="VA";$("to").value="DC";
+const status=k=>NLC[k]?"Compact state":PENDING[k]?"Compact enacted, not yet in effect":"Not in the compact";
+function endo(k,t){
+ const b=E[k];if(!b)return null;
+ const x=b.both||b[t]||{};const c=b.common||{};
+ return{facts:x.facts||[],items:x.items||c.items||[],src:x.src||c.src||[],flag:x.flag||c.flag};
+}
+const N=k=>k==="DC"?"the District of Columbia":S[k];const A=k=>k==="DC"?"DC":S[k];const C=k=>k==="DC"?"The District of Columbia":S[k];
+function draw(){
+ const f=$("from").value,t=$("to").value,ty=$("tLPN").checked?"LPN":"RN";
+ $("fromN").textContent=S[f];$("toN").textContent=S[t];$("fromC").textContent=status(f);$("toC").textContent=status(t);
+ const fc=!!NLC[f],tc=!!NLC[t];let h="",p="";
+ if(f===t){h=`same state: <span>nothing to move.</span>`;p=`You picked ${esc(S[f])} twice. Choose the state you are moving to.`}
+ else if(fc&&tc){h=`covered by the compact, <span>with a 60-day step.</span>`;p=`Both states are in the Nurse Licensure Compact, which covers RNs and LPN/VNs. If you hold a multistate license, you must apply for a license by endorsement in ${esc(N(t))} within 60 days of relocating. You may practice on your former multistate license only until the new one is issued; then ${esc(N(f))} deactivates it. Proof of residency, such as a current driver's license, may be required. If your ${esc(A(f))} license is single-state, the compact does not carry it; apply to ${esc(N(t))} by endorsement.`}
+ else if(fc&&!tc){h=`not covered: <span>apply by endorsement.</span>`;p=`${esc(C(t))} ${PENDING[t]?"has enacted the compact but has not finished putting it in place, so compact licenses do not work there yet":"is not in the compact"}. The compact's fact sheet says to apply for a license by endorsement in ${esc(N(t))}, which you may do before you move. If you hold a multistate license, it becomes a single-state ${esc(A(f))} license when your legal residence changes, and the fact sheet says to give the ${esc(A(f))} board your new address.`}
+ else if(!fc&&tc){h=`not covered: <span>apply by endorsement.</span>`;p=`${esc(C(f))} ${PENDING[f]?"has enacted the compact but has not finished putting it in place":"is not in the compact"}, so your license does not carry over. The compact's fact sheet says to apply for a license by endorsement in ${esc(N(t))}, your new primary state of residence. A multistate license may be issued if you meet residency and eligibility requirements. Your ${esc(A(f))} license is not affected.`}
+ else{h=`not covered: <span>apply by endorsement.</span>`;p=`Neither ${esc(N(f))} nor ${esc(N(t))} is a working compact state, so the compact does not apply. You need an active license in the state where you practice; apply to the ${esc(A(t))} board for a license.`}
+ $("verdict").innerHTML=`<h2>${h}</h2><p>${p}</p>`;
+ if(f===t){$("detail").innerHTML="";return}
+ const d=endo(t,ty);let o="";
+ if(d){
+  o+=`<div class="box"><h3>What ${esc(N(t))}'s board says endorsement takes (${ty==="LPN"?"LPN / LVN":"RN"})</h3>`;
+  if(d.facts.length)o+=`<div class="facts">${d.facts.map(([a,b])=>`<div class="fact"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>`;
+  o+=`<ul>${d.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`;
+  if(d.flag)o+=`<p class="warn" style="margin:12px 0 0"><b>Unverified:</b> ${esc(d.flag)}</p>`;
+  o+=`<p class="src" style="margin:12px 0 0">Official pages: ${d.src.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join("; ")}</p></div>`;
+ } else {
+  o+=`<div class="box"><h3>${esc(S[t])}: details not in this demo yet</h3><p style="margin:0">This demo has checked endorsement fees and steps for five boards so far. For ${esc(N(t))}, find the board of nursing in NCSBN's directory and read its endorsement page.</p><p class="src" style="margin:10px 0 0">Official page: <a href="${DIR}">NCSBN, Contact a U.S. Member (board directory)</a></p></div>`;
+ }
+ if(PENDING[t]||PENDING[f])o+=`<p class="warn">Massachusetts has enacted the compact. NCSBN's table lists its implementation as to be determined and says compact licenses are not available until full implementation is complete.</p>`;
+ $("detail").innerHTML=o;
+}
+$("f").addEventListener("change",draw);
+$("swap").addEventListener("click",()=>{const a=$("from").value;$("from").value=$("to").value;$("to").value=a;draw()});
+addEventListener("claude:export",e=>e.detail.setRows("#detail",[{Move:`${S[$("from").value]} to ${S[$("to").value]}`,Verdict:$("verdict").textContent}]));
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

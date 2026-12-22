@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The number I kept circling</title>
+<meta name="description" content="A short first-person essay about reading back a 2017 technology note in 2026 and finding one idea under it: the token, where compute, energy and money become one number. It explains why power binds first, memory binds next and compute has no ceiling, with sources at the end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="strip"><span>Miles Gray · Essay <b>FR-02</b></span><span>2026 · <a href="forecast.html">Forecast record, line by line</a></span></div>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:end}
+.top h1{font-size:clamp(38px,5.4vw,60px);font-weight:700;letter-spacing:-.01em;max-width:13ch}
+.dek{font:500 clamp(18px,2vw,22px)/1.35 var(--cond);margin-top:18px;max-width:40ch}
+.stair{border:1px solid var(--ink);background:var(--plate);padding:clamp(14px,2vw,22px)}
+.stair .head{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.steps{display:flex;align-items:flex-end;gap:8px}
+.step{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.step i{display:block;border:1.5px solid var(--ink);background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.step.p i{height:clamp(56px,6vw,76px);background:var(--sig);border-color:var(--sig)}
+.step.m i{height:clamp(110px,12vw,140px);background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px)}
+.step.c i{height:clamp(180px,20vw,230px);border-top:0;background:linear-gradient(var(--bg),var(--plate))}
+.step b{font:700 clamp(17px,2vw,21px)/1.1 var(--cond)}
+.step span{font-size:14px;color:var(--mute);line-height:1.3}
+.step.p b{color:var(--sig)}
+.foot-eq{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font:600 clamp(18px,2vw,22px)/1.2 var(--cond)}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band"><div class="in top">
+<div>
+<span class="code">Short essay · about 850 words</span>
+<h1>The number I kept circling</h1>
+<p class="dek">In 2017 I wrote a note about where I thought technology was going. Nine years later I read it back and found one idea under all of it.</p>
+</div>
+<figure class="stair" style="margin:0" aria-label="Order in which the physical limits bind">
+<div class="head"><span class="code">Which limit binds, in order</span><span class="code">My reading</span></div>
+<div class="steps">
+<div class="step p"><b>Power</b><span>binds first, now</span><i></i></div>
+<div class="step m"><b>Memory</b><span>binds next</span><i></i></div>
+<div class="step c"><b>Compute</b><span>no ceiling</span><i></i></div>
+</div>
+<p class="foot-eq">token = compute = electricity</p>
+</figure>
+</div></header>
+
+<style>
+article{max-width:68ch;margin:0 auto;font-size:17px}
+article p{margin:0 0 18px}
+article h2{font-size:clamp(22px,2.4vw,27px);margin:34px 0 12px}
+article .pull{font:600 clamp(22px,2.6vw,28px)/1.2 var(--cond);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:16px 0;margin:28px 0}
+article .pull b{color:var(--sig);font-weight:600}
+.srcs{max-width:68ch;margin:0 auto;font-size:14px;color:var(--mute)}
+.srcs ol{padding-left:20px;margin:8px 0 0}
+.srcs li{margin-bottom:6px}
+@media print{.srcs{font-size:13px}.srcs li{margin-bottom:2px}article h2{margin:26px 0 10px}article p{margin-bottom:14px}}
+</style>
+<main class="band" style="padding-top:0"><article>
+<p>In 2017 I wrote a long note about crypto mining, digital identity, home batteries and the end of work. I typed it fast, in lowercase, with the wrong words for most of what I was seeing. This year I found it and went through it line by line. I wasn&rsquo;t grading it; I wanted to see what I had noticed before the markets had words for any of it.</p>
+<p>Some of it missed. I thought a smart watch would mine currency off the heat of your body, and nothing like that exists. Other lines landed, like the one saying people would come online in billion-person blocks over fast wireless; about 6 billion people were online in 2025, three quarters of the world. A lot of it is still forming, and what stopped me was a pattern I hadn&rsquo;t seen when I wrote it.</p>
+
+<h2>One unit under four names</h2>
+<p>The same unit kept showing up under different names. I wrote that chips would get so cheap they&rsquo;d be disposable. I wrote about thousands of micro-transactions a day, running in the background like a wall socket. I measured the world&rsquo;s background activity in watt-hours, 10<sup>17</sup> of them. And near the end I guessed that money would be counted &ldquo;in trillions and quadrillions or in ways to properly identify electrons as a part of the monetary system.&rdquo; Those were four windows onto one thing I couldn&rsquo;t name yet.</p>
+<p>It has a name now, the token. An AI company buys electricity to run chips in a data center. The chips read and write text in small units called tokens, and customers pay for each one, billed by the million while they type into a chat box. The price keeps falling; Epoch AI measured the cost of the same model performance dropping somewhere between 9 and 900 times a year, depending on the task. At those prices people burn millions of tokens on one task and never count them. A token is where compute, energy and money become the same number.</p>
+
+<h2>Follow the demand down to the physical layer</h2>
+<p>Once you see that, the question stops being which products get built and becomes which physical layer binds first. To get at it I went to science fiction, a century of writers describing what they wanted machines to do. Take the costume off any imagined machine and you find three demands: something to think with (compute), something to remember with (memory) and something to run it all (power). My atlas sorts 254 imagined technologies along those three lines. They fall into a staircase, each step roughly ten times the one before. The far-out entries, the uploaded minds and the star rebuilt as a computer, turn out to be the most useful, because they spell out a demand long before any supply chain can meet it.</p>
+<p class="pull">The staircase and the market say the same thing. <b>Power binds first</b>, memory binds next, compute has no ceiling.</p>
+
+<h2>Power binds first</h2>
+<p>Power is the only staircase whose bottom step is already binding. Data centers used about 415 terawatt-hours of electricity in 2024, roughly 1.5% of the world&rsquo;s electricity use, and the International Energy Agency expects that to more than double by 2030. Microsoft signed a 20-year deal to bring a Three Mile Island reactor back to feed its data centers. Every step up the other staircases makes this worse, because a robot, a running mind or a simulated world all have to be plugged into something.</p>
+
+<h2>Memory binds next</h2>
+<p>Memory is the sharpest case, and it has already shown up in the real market. A chatbot needs enough memory to hold a conversation. A mind that runs, instead of sitting in an archive, needs its whole state read and rewritten fast enough to think. That moves the demand from how much you can store to how fast you can move it, which the industry calls the memory wall. In 2026 SK Hynix said its DRAM and its high-bandwidth memory, the stacked chips that sit beside AI processors, were effectively sold out through 2029.</p>
+
+<h2>Compute has no ceiling</h2>
+<p>The limit on compute isn&rsquo;t a model that&rsquo;s smart enough. Fiction never stops at one HAL; it goes on to a world full of droids, then minds that improve themselves, then a model of a whole society. Demand grows with how many minds, real or simulated, we choose to run. If that&rsquo;s right, silicon can&rsquo;t be the end of the road, because at some point you run out of atoms and watts and the only way out is compute that leaves silicon behind.</p>
+<p>Under all three is the same electron I kept circling in 2017. Back then I wrote that the only way to avoid the lower economy of the future was to understand these technologies, and their technical parts, right now. I&rsquo;d write that again unchanged; it&rsquo;s truer now that the curve is steeper.</p>
+</article>
+
+<section class="srcs" aria-label="Sources">
+<p><span class="code">Sources, checked in 2026</span></p>
+<ol>
+<li>Internet users: <a href="https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-Facts-and-Figures.aspx">ITU, Facts and Figures 2025</a></li>
+<li>Falling price of AI per unit of performance: <a href="https://epoch.ai/data-insights/llm-inference-price-trends">Epoch AI, LLM inference price trends</a></li>
+<li>Per-token billing: <a href="https://claude.com/pricing">Claude API pricing</a></li>
+<li>Data center electricity: <a href="https://www.iea.org/reports/energy-and-ai/executive-summary">IEA, Energy and AI</a></li>
+<li>Three Mile Island restart deal: <a href="https://www.datacenterdynamics.com/en/news/three-mile-island-nuclear-power-plant-to-return-as-microsoft-signs-20-year-835mw-ai-data-center-ppa/">DatacenterDynamics, 2024</a></li>
+<li>Memory sold out through 2029: <a href="https://trendforce.com/news/2026/10/28/news-sk-hynix-3q26-opm-hits-record-80-says-dram-hbm-effectively-sold-out-to-2029-14-lta-customers-signed">TrendForce, 2026</a></li>
+<li>The staircase and its 254 technologies: my SciFi Substrate Demand Atlas and Substrate Trajectory Synthesis (2026). The order power, memory, compute is my reading of that work, not a measured fact.</li>
+</ol>
+<p style="margin-top:14px">Company names describe what happened; this is my analysis, not investment advice.</p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI on the Jobsite</title><meta name="description" content="A work sample page from Miles Gray's portfolio, linked from the portfolio's main page.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a good foreman teaching, direct and warm
+   IDEA: a toolbox talk card: the short talk crews already get at the start of a shift
+   PICTURE: a 45-minute lesson clock as a horizontal run of blocks, each opening to its script and materials
+   COLOUR and TYPE: white, ink, one signal red; "IBM Plex Sans" Tight display, "IBM Plex Sans" text
+   LAYOUT: Swiss grid; lesson run, the one rule, stations, facilitator notes, exit ticket */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--panel:light-dark(#f1f3f1,#1a1f21);--red:light-dark(#b5136b,#e0479a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.04;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:700;line-height:1.3}
+p{margin:0}
+.band{padding:clamp(28px,4.5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{border-top:2px solid var(--ink)}
+.kick{font-size:14px;color:var(--mute);margin-bottom:14px}
+.sq{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:10px;vertical-align:1px}
+.lede{color:var(--mute);font-size:17px;max-width:64ch}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end;padding-bottom:28px;border-bottom:2px solid var(--ink)}
+.clock{display:flex;margin-top:28px;border:1px solid var(--ink)}
+.blk{flex:var(--m) 1 0;min-height:96px;padding:12px;border:0;border-right:1px solid var(--ink);background:var(--bg);color:var(--ink);text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+.blk:last-child{border-right:0}
+.blk b{font:700 15px/1.2 "IBM Plex Sans Condensed",sans-serif}
+.blk small{color:var(--mute);font-size:13px}
+.blk[aria-pressed=true]{background:var(--ink);color:var(--bg)}.blk[aria-pressed=true] small{color:inherit;opacity:.75}
+.blk.hot{border-top:6px solid var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.panel{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;border:1px solid var(--line);border-top:0;padding:24px}
+.panel .say{font-size:17px}
+.panel ul{margin:8px 0 0;padding-left:18px}
+.lbl{font-size:13px;color:var(--mute);margin-bottom:6px}
+.one{font:800 clamp(26px,3.4vw,40px)/1.12 "IBM Plex Sans Condensed",sans-serif;text-wrap:balance;max-width:24ch}
+.one em{font-style:normal;color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px 40px;margin-top:28px}
+.cols p{color:var(--mute);margin-top:8px}
+.card{border:1px solid var(--line);padding:20px}
+.card .lbl{margin-top:12px}
+.foot{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.top,.panel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.clock{flex-direction:column}.blk{border-right:0;border-bottom:1px solid var(--ink);min-height:56px;flex-direction:row;align-items:center;gap:12px}.blk.hot{border-top:0;border-left:6px solid var(--red)}}
+</style>
+</head>
+<body><style>.pf-nav{font:500 14px/1.4 "IBM Plex Mono",monospace;padding:12px max(5vw,16px);border-bottom:1px solid #b4bbbd;background:inherit}.pf-nav a{color:inherit;text-decoration:none;border-bottom:1px solid #b5136b}</style><nav class="pf-nav"><a href="../index.html#construction">Miles Gray, portfolio</a></nav>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <p class="kick"><span class="sq"></span>Lesson plan · 45 minutes · pre-apprentices · Miles Gray, licensed GC</p>
+      <h1>AI on the jobsite: what it's good for, and when to stop trusting it</h1>
+    </div>
+    <p class="lede">A toolbox talk for people about to start in the trades. They leave knowing how to use an AI chat for real field paperwork, why it sounds sure even when it's wrong, and the one rule that keeps them safe: check it against something you can hold.</p>
+  </div>
+  <div class="clock" id="clock" role="group" aria-label="Lesson segments"></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</div></header>
+
+<section class="band rule"><div class="wrap">
+  <p class="kick">The one rule</p>
+  <p class="one">AI can write it. <em>You sign it.</em> Check every number, code and safety step against the plans, the spec, the label or your foreman.</p>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+  <h2>The three stations</h2>
+  <p class="lede" style="margin-top:10px">Groups of three or four, one phone or laptop per group, eight minutes per station. Every station ends with a check step, because that's the skill.</p>
+  <div class="cols" id="stations"></div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+  <h2>Facilitator notes</h2>
+  <div class="cols" id="notes"></div>
+</div></section>
+
+<footer class="band rule"><div class="wrap foot">
+  <span>Miles Gray · BBCDC Construction, Washington DC · github.com/xmilesx</span>
+  <span>Works with any free AI chat. No accounts are needed for students if the facilitator runs the device.</span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SEG=[
+{t:"Hook",m:5,say:"Hold up a phone. Ask the AI how many 2x4s you need to frame a 12-foot wall. Read the answer out loud. Then ask the room: what did it not know? (Stud spacing, wall height, doors, plates, waste.)",mat:["One phone on a screen or speaker","A 12-foot tape measure as a prop"],ask:"What would you need to know before you trusted that number?"},
+{t:"What it is",m:10,hot:1,say:"It's a word predictor trained on a huge amount of text. It has never stood on your site, never seen your plans, and doesn't know today's conditions. It's good at writing, explaining and organizing. It's bad at anything it can't see, and it sounds just as confident when it's guessing.",mat:["Whiteboard: two columns, Good at and Can't know"],ask:"Fill the two columns together. Push for: good at wording and checklists, can't know your site, your plans or your code version."},
+{t:"Stations",m:24,say:"Run the three stations below, eight minutes each. The facilitator walks the room and asks each group the same question: how did you check it?",mat:["Station cards","A printed plan sheet with a door schedule","A product label or spec sheet"],ask:"How did you check it, and what did you change?"},
+{t:"Where it lies",m:4,hot:1,say:"Show two real failure types. One: it invents a code section that sounds right. Two: it does math on a number you never gave it. The fix is the same both times: find the real source.",mat:["Two prepared screenshots of wrong answers"],ask:"Where would you look to find out if that's true?"},
+{t:"Exit ticket",m:2,say:"Each person writes one sentence on an index card: one thing they'd use AI for on a job, and what they'd check it against.",mat:["Index cards"],ask:"Collect the cards. They show who has the rule."}];
+let cur=0;
+function show(i){cur=i;SEG.forEach((s,j)=>$("b"+j).setAttribute("aria-pressed",j===i));const s=SEG[i];
+ $("panel").innerHTML=`<div><div class="lbl">Say and do</div><p class="say">${esc(s.say)}</p><div class="lbl" style="margin-top:16px">Ask the room</div><p>${esc(s.ask)}</p></div><div><div class="lbl">Materials</div><ul>${s.mat.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`}
+let at=0;
+$("clock").innerHTML=SEG.map((s,i)=>{const a=at;at+=s.m;return `<button class="blk${s.hot?" hot":""}" id="b${i}" style="--m:${s.m}" aria-pressed="false"><b>${esc(s.t)}</b><small>${a} to ${at} min</small></button>`}).join("");
+SEG.forEach((s,i)=>$("b"+i).addEventListener("click",()=>show(i)));
+$("clock").addEventListener("keydown",e=>{if(e.key==="ArrowRight"){const n=(cur+1)%SEG.length;show(n);$("b"+n).focus()}if(e.key==="ArrowLeft"){const n=(cur-1+SEG.length)%SEG.length;show(n);$("b"+n).focus()}});
+show(0);
+const ST=[
+["Daily report from voice notes","Read these notes into the AI: rain until 10, framing crew of four, second-floor walls done on the east side, waiting on the window delivery. Ask it for a clean daily report.","Check: did it add anything you didn't say? Cross out every made-up detail."],
+["Read the door schedule","Give it the door numbers from the printed plan sheet and ask what size and swing each door is.","Check: compare every answer with the printed schedule. It can't see the sheet, so count how many it got wrong."],
+["Safety question","Ask what PPE you need to cut fiber cement siding.","Check: compare with the product's own label or safety data sheet and with your foreman. The label wins."]];
+$("stations").innerHTML=ST.map(s=>`<div class="card"><h3>${esc(s[0])}</h3><div class="lbl">Do</div><p style="color:inherit;margin:0">${esc(s[1])}</p><div class="lbl">Check</div><p style="margin:0">${esc(s[2])}</p></div>`).join("");
+const N=[["Run the device yourself if you need to","If students don't have accounts, put one device on a screen and let groups take turns telling you what to type."],["Never paste in real client info","Make it a habit now: no addresses, names or contract numbers go into a public AI tool."],["Grade the checking, not the answer","A group that catches three mistakes did better than a group whose AI got lucky."],["Tie it to the trade","For electrical or plumbing cohorts, swap the door schedule for a panel schedule or a fixture count."]];
+$("notes").innerHTML=N.map(n=>`<div><h3>${esc(n[0])}</h3><p>${esc(n[1])}</p></div>`).join("");
+}
+</script>
+</body>
+</html>

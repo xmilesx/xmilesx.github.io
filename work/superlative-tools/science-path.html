@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Path Checker</title>
+<meta name="description" content="A Superlative* lookup tool. A parent picks a state and the grade of Algebra 1, and the page shows the earliest grade the math rules allow for chemistry, AP Chemistry, AP Physics 1 and AP Physics C, how many of the state's high schools reported each science course, the state's science graduation rule, the college science requirements and the dual enrollment science options. A school search shows one high school's science courses from federal data.">
+<link rel="preload" href="assets/fonts/sg-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/tools.css">
+<script>document.documentElement.className='js'</script>
+<style>
+.seq{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:16px}
+.seq th,.seq td{padding:11px 8px 11px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.seq thead th{font-size:15px;color:var(--mut);border-bottom:1px solid var(--ink)}
+.seq tbody th{font-weight:800;width:72px}
+.seq td small{display:block;font-size:14px;color:var(--mut)}
+.seq tr.calc td.m{background:var(--act);color:#fff}
+.seq tr.calc td.m small{color:#fff}
+.seq .sc b{color:var(--act)}
+.seq td.sc{padding-left:8px}
+.seq tr.calc td.m{padding-left:8px}
+.bars{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.bars .t{grid-column:1/-1;height:10px;background:var(--panel)}
+.bars .t i{display:block;height:100%;background:var(--act)}
+.bars b{font-weight:800}
+.bars span{font-size:15px;color:var(--mut);white-space:nowrap}
+.cards{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.cards li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.cards .k{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--act)}
+.cards b{display:block}
+.cards small{display:block;font-size:14px;color:var(--mut)}
+.cards .mtag{display:inline-block;font-size:12px;font-weight:800;padding:3px 5px;margin-left:6px;border:1.5px solid var(--act);color:var(--act);vertical-align:2px}
+.ctab{width:100%;border-collapse:collapse;font-size:15px}
+.ctab th,.ctab td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ctab thead th{border-bottom:2px solid var(--ink)}
+.ctab td.grp{font-weight:800;padding-top:14px;border-bottom:1px solid var(--ink)}
+.gwrap{overflow-x:auto}
+.chips .chip{min-width:64px;justify-content:center}
+#hits{margin-top:6px}
+</style>
+<!-- motion-kit:head --><script>/* motion kit: head. Sets html.js (tabs, progress bar) and html.mo (motion, only without reduced motion). If the end script has not run in 4 s, both come off so nothing stays hidden. */
+(function(d,w){var r=d.documentElement;r.classList.add('js');try{if(!w.matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('mo')}catch(e){}
+w.MO={split:function(el){if(!el||el.dataset.moSplit)return;el.dataset.moSplit=1;var t=d.createTreeWalker(el,4),n=[],x;while(x=t.nextNode())n.push(x);n.forEach(function(tn){var parts=tn.nodeValue.split(/(\s+)/),f=d.createDocumentFragment();parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p))f.appendChild(d.createTextNode(p));else{var s=d.createElement('span');s.className='w';s.textContent=p;f.appendChild(s)}});tn.parentNode.replaceChild(f,tn)})}};
+setTimeout(function(){if(!w.MO_OK)r.classList.remove('js','mo')},4000)})(document,window)</script>
+<style>/* motion kit: styles. Spec Sheet tokens: --bg --plate --ink --mute --line --sig --cond --mono. Transform and opacity only. 200-600 ms. */
+:root{--mo-ease:cubic-bezier(.2,.7,.2,1);--mo-in:520ms;--mo-faint:.16}
+/* word reveal: faint to ink */
+html.mo [data-mo-words]:not([data-mo-split]){opacity:var(--mo-faint)}
+html.mo [data-mo-words] .w{opacity:var(--mo-faint);transition:opacity 380ms var(--mo-ease)}
+html.mo [data-mo-words] .w.on{opacity:1}
+/* enter once: fade and slide 14px */
+html.mo .mo-rv{opacity:0;transform:translateY(14px);transition:opacity var(--mo-in) var(--mo-ease),transform var(--mo-in) var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo .mo-rv.mo-on{opacity:1;transform:none}
+/* bars grow from the left */
+html.mo [data-mo-bars] .t i{transform:scaleX(0);transform-origin:left center;transition:transform 600ms var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo [data-mo-bars].mo-on .t i{transform:none}
+html.mo [data-mo-bars] .st{opacity:0;transform:translateX(-12px);transition:opacity 480ms var(--mo-ease),transform 480ms var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo [data-mo-bars].mo-on .st{opacity:1;transform:none}
+/* map: lines, then dots in a ripple */
+html.mo [data-mo-map] .wd{opacity:0;transition:opacity 500ms var(--mo-ease)}
+html.mo [data-mo-map] .dt circle{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity 320ms var(--mo-ease),transform 320ms var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo [data-mo-map].mo-on .wd,html.mo [data-mo-map].mo-on .dt circle{opacity:1;transform:none}
+/* skip: everything shown, nothing moves */
+html.mo-skip .w,html.mo-skip .mo-rv,html.mo-skip [data-mo-words],html.mo-skip [data-mo-bars] .t i,html.mo-skip [data-mo-bars] .st,html.mo-skip [data-mo-map] .wd,html.mo-skip [data-mo-map] .dt circle{opacity:1!important;transform:none!important;transition:none!important}
+
+/* tabs: a list without JS, a tabbed panel with it */
+.mo-tabs{display:none}
+html.js .mo-tabs{display:block;border-top:1px solid var(--ink)}
+html.js .mo-tabs:not(.ready) ~ article.case ~ article.case{display:none}
+html.js article.case[hidden]{display:none}
+html.js article.case[hidden=until-found]{display:block;padding:0;border:0;margin:0}
+.mo-tabbar{display:flex;align-items:stretch;justify-content:space-between;gap:12px}
+.mo-tablist{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.mo-tablist::-webkit-scrollbar{display:none}
+.mo-tab{flex:none;display:flex;gap:8px;align-items:baseline;min-height:48px;padding:12px 0;margin-right:22px;background:none;border:0;color:var(--mute);font:600 16.5px/1.2 var(--cond);cursor:pointer;text-align:left}
+.mo-tab span{font:500 12px var(--mono);color:var(--mute)}
+.mo-tab[aria-selected=true]{color:var(--ink)}
+.mo-tab[aria-selected=true] span{color:var(--sig)}
+.mo-tab:hover{color:var(--ink)}
+.mo-tabmark{position:absolute;left:0;bottom:0;width:100px;height:2px;background:var(--sig);transform-origin:left center;pointer-events:none;transition:transform 380ms var(--mo-ease)}
+.mo-tabnav{flex:none;display:flex;align-items:center;gap:6px}
+.mo-tabnav .mo-prev{margin-left:auto}
+.mo-count{font:600 16px var(--cond);color:var(--mute);white-space:nowrap;min-width:5.5ch}
+.mo-count b{color:var(--ink);font-weight:600}
+.mo-tabnav button{width:44px;height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:500 18px/1 var(--sans);cursor:pointer}
+.mo-tabnav button:hover{background:var(--ink);color:var(--bg)}
+html.mo .case.mo-enter{animation:mo-panel 360ms var(--mo-ease)}
+@keyframes mo-panel{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:600px){.mo-tabbar{flex-direction:column-reverse;gap:0}.mo-tabnav{justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}}
+
+/* reading progress: fixed hairline route along the bottom, one segment per sheet */
+.mo-bar{display:none}
+html.js body{padding-bottom:44px}
+html.js .mo-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;height:44px;align-items:center;gap:14px;padding:0 max(5vw,16px);background:var(--bg);border-top:1px solid var(--line)}
+.mo-bar .mo-count{min-width:5.5ch}
+.mo-bar .mo-name{font:500 14px var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:11em;flex:none}
+.mo-route{position:relative;flex:1 1 auto;display:flex;gap:4px;height:44px;align-items:center}
+.mo-route a{flex:1 1 0;display:flex;align-items:center;height:100%}
+.mo-route a i{display:block;width:100%;height:1px;background:var(--line);overflow:hidden;position:relative}
+.mo-route a i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left center}
+.mo-route a:focus-visible{outline-offset:-6px}
+.mo-dot{position:absolute;left:0;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--sig);border-radius:50%;pointer-events:none;transform:translateX(var(--x,0px));will-change:transform}
+.mo-skip{flex:none;min-height:32px;padding:0 12px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:500 14px var(--sans);cursor:pointer}
+.mo-skip:hover,.mo-skip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html:not(.mo):not(.mo-skip) .mo-skip{display:none}
+@media(max-width:600px){html.js .mo-bar{gap:10px}.mo-bar .mo-name{display:none}.mo-skip{padding:0 8px}}
+@media print{.mo-bar,.mo-tabs{display:none!important}html.js body{padding-bottom:0}article.case[hidden]{display:grid!important}}
+</style><style>html.js body{padding-bottom:0}[data-mo-words] span.w{display:inline!important;max-width:none!important;margin:0!important;padding:0!important;grid-template-columns:none!important;width:auto!important}:root{--mo-in:520ms}</style><!-- /motion-kit:head -->
+</head>
+<body>
+<div class="draft" role="note"><b>Demo.</b> A working model built from the Superlative* data files. Nothing here is for sale yet.</div>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Superlative* tools">Superlative<sup>*</sup></a>
+<nav aria-label="Tools" id="nav"><button class="menu" type="button" aria-expanded="false" aria-controls="navlist" hidden>Menu</button><ul id="navlist"><li><a href="index.html">All tools</a></li><li><a href="path-finder.html">The Path Finder</a></li><li><a href="science-path.html" aria-current="page">Science Path Checker</a></li><li><a href="readiness-check.html">Readiness Check</a></li><li><a href="competitions.html">Competition Finder</a></li><li><a href="map-maker.html">Map Maker: DC</a></li></ul></nav>
+</div></header>
+<main>
+
+<section class="wrap tool-hero">
+<div>
+<div class="mast"><span class="mark">Superlative<sup>*</sup></span><div class="flag" id="flag" aria-hidden="true"><span style="flex:1;background:#B22234"></span><span style="flex:1;background:#FFFFFF"></span><span style="flex:1;background:#3C3B6E"></span></div><span class="ed" id="ed">51 STATE EDITIONS</span></div>
+<h1 data-mo-words="load" data-mo-site>Science Path Checker</h1>
+<p class="lede">Pick your state and the grade your child takes Algebra 1. The Science Path Checker shows the earliest grade the math allows for chemistry and each AP science, how far your state's high schools go, and the college science courses open in high school.</p>
+<p class="sm mut">The table uses a school system's rule that Algebra 1 comes before chemistry, and the math the College Board recommends for each AP science. Under those rules the grade of Algebra 1 sets the earliest grade of each science course after it. Each school sets its own prerequisites.</p>
+</div>
+<div class="ctl">
+<div class="f"><label for="st">State</label><select id="st"></select></div>
+<div class="f"><span class="sm" style="font-weight:700;display:block;margin-bottom:6px" id="alab">Algebra 1 in</span><div class="chips" id="alg" role="group" aria-labelledby="alab"></div></div>
+<div class="f"><label for="q">High school <span class="hint">Optional. Type part of a school or school system name.</span></label><input id="q" type="search" autocomplete="off" placeholder="School or school system"><ul class="list" id="hits"></ul></div>
+</div>
+</section>
+
+<section class="wrap out" aria-live="polite">
+<div id="result"></div>
+</section>
+
+<section class="wrap out" style="padding-top:0" id="more"></section>
+
+</main>
+<footer><div class="wrap">
+<div><a class="logo" href="index.html">Superlative<sup>*</sup></a>
+<p>One map of the schools, programs, tests and rules in your state, from birth through high school.</p></div>
+<div><h3 class="sm">Tools</h3><ul class="sm"><li><a href="path-finder.html">The Path Finder</a></li><li><a href="science-path.html">Science Path Checker</a></li><li><a href="readiness-check.html">Readiness Check</a></li><li><a href="competitions.html">Competition Finder</a></li><li><a href="map-maker.html">Map Maker: DC</a></li><li><a href="../superlative-site/index.html">Superlative* site</a></li></ul></div>
+<div><p class="sm">Superlative* is independent and is not affiliated with or endorsed by any state education agency, school system or program it names.</p></div>
+</div></footer>
+
+<script src="assets/nav.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ord = n => n + 'th';
+const store = { get(k) { try { return localStorage.getItem('sp_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('sp_' + k, v); } catch (e) {} } };
+let STATES = {}, SC = null, st = 'DC', g = 8, sch = null, pick = null;
+
+function theme() {
+  const x = STATES[st], r = document.documentElement.style;
+  r.setProperty('--acc', x.fill); r.setProperty('--act', x.act);
+  $('flag').innerHTML = x.flag.map(f => `<span style="flex:${f[0]};background:${f[1]}"></span>`).join('');
+  $('ed').textContent = x.ed;
+}
+const link = (t, u) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+
+/* One math course a year from Algebra 1. Science rules from the Superlative* science map:
+   chemistry after Algebra 1, with geometry alongside; AP Physics 1 after geometry, with Algebra 2 alongside;
+   AP Chemistry after chemistry and Algebra 2; AP Physics C with calculus before or alongside. */
+function plan(a) {
+  const geo = a + 1, a2 = a + 2, pre = a + 3, calc = a + 4;
+  const chem = Math.max(9, a + 1);
+  return { geo, a2, pre, calc, chem, ap1: Math.max(9, a + 2), apc: Math.max(chem + 1, a + 3), apbio: chem + 1, phc: calc };
+}
+
+function seq() {
+  const p = plan(g), rows = [];
+  for (let y = Math.min(8, g); y <= 12; y++) {
+    const m = y === g ? 'Algebra 1' : y === p.geo ? 'Geometry' : y === p.a2 ? 'Algebra 2' : y === p.pre ? 'Precalculus' : y === p.calc ? 'Calculus' : y > p.calc ? 'Past calculus' : y < g ? 'Math before Algebra 1' : '';
+    const s = [];
+    if (y === 9) s.push('<b>Biology</b> or survey science');
+    if (y === p.chem) s.push(`<b>Chemistry</b> opens<small>Algebra 1 finished, geometry the same year</small>`);
+    if (y === p.ap1) s.push(`<b>AP Physics 1</b> opens<small>geometry finished, Algebra 2 the same year</small>`);
+    if (y === p.apc && p.apc <= 12) s.push(`<b>AP Chemistry</b> opens<small>chemistry and Algebra 2 finished</small>`);
+    if (y === p.apbio && p.apbio <= 12) s.push(`<b>AP Biology</b> opens<small>after biology and chemistry${p.chem === 9 ? ', so in 10th only when both are taken in 9th' : ''}; no math course required</small>`);
+    if (y === p.phc && p.phc <= 12) s.push(`<b>AP Physics C</b> opens<small>calculus before or alongside</small>`);
+    if (y === 8 && !s.length) s.push('High school science credit in 8th only where a school offers it');
+    if (y < 8) s.push('Middle school science');
+    rows.push(`<tr class="${y === p.calc ? 'calc' : ''}"><th scope="row">${ord(y)}</th><td class="m">${esc(m)}</td><td class="sc">${s.filter(Boolean).join('<br>') || '<span class="small">The courses above stay open</span>'}</td></tr>`);
+  }
+  const late = p.calc > 12;
+  return `<div class="gwrap"><table class="seq"><thead><tr><th scope="col">Grade</th><th scope="col">Math, one course a year</th><th scope="col">Science the math opens</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` +
+    (late ? `<p class="box" style="margin-top:14px">With Algebra 1 in ${ord(g)} grade and one math course a year, calculus does not come by 12th grade, so AP Physics C does not either without doubling up (two math courses in one year).</p>` : '') +
+    '<p class="small" style="margin-top:10px">Earliest grades by the prerequisites the College Board recommends and the course catalogs on the Superlative* science map, with one math course a year. Each school sets what it offers and when. Physics usually comes in 11th grade, and AP Physics C usually in 12th.</p>';
+}
+
+function bar(lab, n, of) { const p = of ? Math.round(n / of * 100) : 0; return `<li><b>${esc(lab)}</b><span>${n.toLocaleString()} of ${of.toLocaleString()} · ${p}%</span><div class="t"><i style="width:${p}%"></i></div></li>`; }
+
+function run() {
+  store.set('state', st); store.set('alg', g); theme();
+  $('alg').querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', +b.dataset.g === g));
+  const S = SC.states[st], name = STATES[st].name;
+  const p = plan(g);
+  let h = `<h2>Algebra 1 in ${ord(g)} grade</h2><div class="verdicts">
+<div class="verdict"><p class="q">Chemistry</p><p class="a yes">${ord(p.chem)} grade</p><p>The earliest high school grade the math allows.</p></div>
+<div class="verdict"><p class="q">AP Physics C by 12th?</p><p class="a ${p.calc <= 12 ? 'yes' : 'no'}">${p.calc <= 12 ? 'Yes, ' + ord(p.calc) : 'Not without doubling up'}</p><p>${p.calc <= 12 ? 'Calculus comes in ' + ord(p.calc) + ' grade on one math course a year.' : 'Calculus would come after 12th grade on one math course a year.'}</p></div></div>
+<div style="margin-top:24px">${seq()}</div>`;
+  if (!S) h += `<p class="box" style="margin-top:24px">The Science Path Checker has the school counts and dual enrollment facts for DC, Maryland, Virginia, Texas and California so far. ${esc(name)}'s are in its Superlative* path check and guide. The math rules above are the same in every state.</p>`;
+  $('result').innerHTML = h;
+  $('more').innerHTML = S ? stateHtml(S, name) : '';
+  school();
+}
+
+function stateHtml(S, name) {
+  const c = S.counts;
+  let h = `<div class="cols"><div><h2>How far ${esc(name)}'s high schools go</h2>
+<ul class="bars">${bar('Biology', c.bio, c.hs)}${bar('Chemistry', c.chem, c.hs)}${bar('Physics', c.phys, c.hs)}${bar('Biology, chemistry and physics', c.all, c.hs)}${bar('Any AP science', c.apsci, c.hs)}${bar('Dual enrollment, any subject', c.de, c.hs)}${bar('IB Diploma Programme', c.ib, c.hs)}</ul>
+<p class="small" style="margin-top:10px">Public high schools (schools with a 12th grade) that offered the course in the federal Civil Rights Data Collection, ${esc(S.year)}: at least one class or one student that year. Virtual, alternative, special education and justice-facility schools are left out. The count does not show how many students took the course.</p></div>
+<div><h2>The order of the courses</h2><ul class="cards">${S.cards.map(x => `<li><span class="k">${esc(x.k)}</span><b>${esc(x.t)}${x.math ? '<span class="mtag">NEEDS MATH FIRST</span>' : ''}</b><small>${esc(x.s)}</small></li>`).join('')}</ul></div></div>`;
+  h += `<div class="cols" style="margin-top:36px"><div><h2>To graduate, and for college</h2><p>${esc(S.grad)} <span class="small">Source: ${link(S.grad_src.t, S.grad_src.u)}</span></p>
+<ul class="cards">${S.colleges.map(r => `<li><span class="k">${esc(r[0])}</span><small style="color:var(--ink);font-size:15px">${esc(r[1])}</small></li>`).join('')}</ul></div>
+<div><h2>College science in high school</h2><p>${esc(S.de)} <span class="small">Source: ${link(S.de_src.t, S.de_src.u)}</span></p><p class="small">${esc(S.courses_note)} From the ${esc(S.college_src)}.</p>`;
+  if (S.courses && S.courses.length) {
+    let last = '';
+    h += '<div class="gwrap"><table class="ctab"><thead><tr><th scope="col">Course</th><th scope="col">Title</th><th scope="col">Counts at DCPS as</th></tr></thead><tbody>' +
+      S.courses.map(r => { const k = r[0] + ': ' + r[1]; const grp = k !== last ? `<tr><td class="grp" colspan="3">${esc(r[1])} <span class="small">(${esc(r[0] === 'Consortium' ? 'OSSE Consortium' : r[0])})</span></td></tr>` : ''; last = k; return grp + `<tr><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`; }).join('') + '</tbody></table></div>';
+  }
+  h += '</div></div>';
+  h += `<p class="src">Sources: U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection ${esc(S.year)} school-level files, as used in the Superlative* path check; the Superlative* ${esc(name)} science map (${esc(S.map_sources.replace(/^Not to scale\. ?/, '').replace(/^Grades follow the sources where they give one\. ?/, '').replace(/^Sources: /, ''))}); ${esc(S.college_src)}.</p>`;
+  return h;
+}
+
+async function loadSchools() {
+  sch = null; $('hits').innerHTML = '';
+  if (!SC.states[st]) { $('q').disabled = true; $('q').placeholder = 'Schools for DC, MD, VA, TX and CA so far'; return; }
+  $('q').disabled = false; $('q').placeholder = 'School or school system';
+  try { const r = await fetch(`data/science/${st.toLowerCase()}.json`); sch = await r.json(); } catch (e) { sch = null; }
+  const saved = store.get('school_' + st);
+  pick = sch && saved ? sch.schools.find(s => s[0] + '|' + s[1] === saved) || null : null;
+  school();
+}
+
+function search() {
+  const v = $('q').value.trim().toLowerCase();
+  if (!sch || v.length < 2) { $('hits').innerHTML = ''; return; }
+  const hit = sch.schools.filter(s => s[0].toLowerCase().includes(v) || s[1].toLowerCase().includes(v)).slice(0, 8);
+  $('hits').innerHTML = hit.map(s => `<li><button type="button" data-k="${esc(s[0] + '|' + s[1])}"><span><b>${esc(s[0])}</b><small>${esc(s[1])}</small></span></button></li>`).join('') || '<li class="empty" style="padding:10px 0">No high school matches. A shorter part of the name finds more.</li>';
+}
+
+function school() {
+  const old = document.getElementById('schoolbox'); if (old) old.remove();
+  if (!pick || !sch) return;
+  const s = pick, names = ['Biology', 'Chemistry', 'Physics', 'Any AP science', 'Dual enrollment, any subject', 'IB Diploma Programme', 'Calculus'];
+  const v = [s[4], s[5], s[6], s[7], s[8], s[9], s[10]];
+  const far = s[7] ? 'An AP science' : s[6] ? 'Physics' : s[5] ? 'Chemistry' : s[4] ? 'Biology' : 'No science course offered';
+  const box = document.createElement('div'); box.id = 'schoolbox'; box.style.marginTop = '32px';
+  box.innerHTML = `<h2>${esc(s[0])}</h2><p class="mut" style="margin-top:-8px">${esc(s[1])}${s[2] ? ' · grades ' + esc(s[2]) : ''}${s[3] ? ' · charter' : ''}</p>
+<div class="verdicts"><div class="verdict"><p class="q">How far its science went</p><p class="a ${s[7] ? 'yes' : 'open'}">${esc(far)}</p><p>The furthest science course the federal file shows for ${esc(sch.year)}.</p></div></div>
+<ul class="ladder" style="margin-top:18px">${names.map((n, i) => `<li class="${v[i] ? 'on' : ''}"><span class="dot" aria-hidden="true"></span><span class="c">${esc(n)}</span><span class="s">${v[i] ? 'Offered' : 'Not offered'}</span></li>`).join('')}</ul>
+<p class="small" style="margin-top:10px">Federal Civil Rights Data Collection, ${esc(sch.year)}. Offered means the federal file shows the course at the school that year; Not offered means it shows none. The school sets what it offers now.</p>`;
+  $('result').appendChild(box);
+}
+
+$('alg').innerHTML = [7, 8, 9, 10].map(n => `<button type="button" class="chip" aria-pressed="false" data-g="${n}">${ord(n)}</button>`).join('');
+$('alg').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { g = +b.dataset.g; run(); } });
+$('st').addEventListener('change', e => { st = e.target.value; pick = null; $('q').value = ''; run(); loadSchools(); });
+$('q').addEventListener('input', search);
+$('hits').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; pick = sch.schools.find(s => s[0] + '|' + s[1] === b.dataset.k); store.set('school_' + st, b.dataset.k); $('hits').innerHTML = ''; $('q').value = ''; school(); document.getElementById('schoolbox').scrollIntoView({ block: 'start' }); });
+
+Promise.all([fetch('data/states.json').then(r => r.json()), fetch('data/science.json').then(r => r.json())]).then(([j, s]) => {
+  STATES = j; SC = s;
+  const has = Object.keys(SC.states);
+  $('st').innerHTML = Object.entries(j).map(([k, v]) => `<option value="${k}">${esc(v.name)}${has.includes(k) ? '' : ' (math rules only)'}</option>`).join('');
+  const s0 = store.get('state'), g0 = +store.get('alg');
+  st = STATES[s0] ? s0 : 'DC'; g = [7, 8, 9, 10].includes(g0) ? g0 : 8;
+  $('st').value = st; run(); loadSchools();
+}).catch(() => { $('result').innerHTML = '<p class="empty">The science data did not load. Reload the page to load it again.</p>'; });
+}
+</script>
+<!-- motion-kit:end --><script>/* motion kit: end script. Reads data attributes:
+   [data-mo-words="load"|"scroll"]  words go faint to ink (load: timed; scroll: as the line rises through the view)
+   [data-mo-step="Name"]            a section that gets a segment on the progress route
+   [data-mo-bars]                   chart rows: .t i bars grow, .st stacks slide in
+   [data-mo-map] + data-mo-cx/cy    svg map: .wd lines fade, .dt circles ripple out from cx,cy
+   [data-mo-tabs]                   tab bar for the article.case siblings that follow it
+   MO.reveal(selector)              elements that fade and slide in once */
+(function(d,w){
+var r=d.documentElement;
+if(!r.classList.contains('js'))return; /* failsafe already fired: leave the page static */
+w.MO_OK=true;
+var motion=r.classList.contains('mo');
+var skip=function(){return r.classList.contains('mo-skip')};
+var $$=function(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))};
+var raf=w.requestAnimationFrame.bind(w);
+
+/* 1. words */
+var scrollLines=[];
+$$('[data-mo-words]').forEach(function(el){
+  MO.split(el);
+  var ws=$$('.w',el);
+  if(!motion){ws.forEach(function(x){x.classList.add('on')});return}
+  if(el.dataset.moWords==='load'){
+    var base=+(el.dataset.moDelay||0);
+    ws.forEach(function(x,i){x.style.transitionDelay=(base+i*45)+'ms'});
+    raf(function(){raf(function(){ws.forEach(function(x){x.classList.add('on')})})});
+  } else scrollLines.push({el:el,ws:ws,lit:0});
+});
+function scrub(vh){
+  scrollLines=scrollLines.filter(function(L){
+    var t=L.el.getBoundingClientRect().top;
+    var p=Math.min(1,Math.max(0,(vh*0.92-t)/(vh*0.42)));
+    var k=Math.round(p*L.ws.length);
+    for(var i=L.lit;i<k;i++)L.ws[i].classList.add('on');
+    L.lit=Math.max(L.lit,k);
+    return L.lit<L.ws.length; /* once lit, stays lit */
+  });
+}
+
+/* 2. enter once */
+var io=('IntersectionObserver' in w)&&motion?new IntersectionObserver(function(es){
+  var n=0;
+  es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;
+    if(!el.style.getPropertyValue('--mo-d'))el.style.setProperty('--mo-d',Math.min(n++,4)*70+'ms');
+    el.classList.add('mo-on');io.unobserve(el)});
+},{rootMargin:'0px 0px -8% 0px',threshold:0.01}):null;
+MO.reveal=function(sel){$$(sel).forEach(function(el){if(!io)return;el.classList.add('mo-rv');io.observe(el)})};
+MO.watch=function(el){if(io)io.observe(el);else el.classList.add('mo-on')};
+
+/* 3. charts and map */
+$$('[data-mo-bars]').forEach(function(el){
+  $$('.t i,.st',el).forEach(function(b,i){b.style.setProperty('--mo-d',i*45+'ms')});MO.watch(el)});
+$$('[data-mo-map]').forEach(function(el){
+  if(!motion)return;
+  var cx=+el.dataset.moCx||0,cy=+el.dataset.moCy||0,cs=$$('.dt circle',el),max=1;
+  var ds=cs.map(function(c){var dx=c.cx.baseVal.value-cx,dy=c.cy.baseVal.value-cy,v=Math.sqrt(dx*dx+dy*dy);if(v>max)max=v;return v});
+  cs.forEach(function(c,i){c.style.setProperty('--mo-d',(250+ds[i]/max*750).toFixed(0)+'ms')});
+  MO.watch(el);
+});
+
+/* 4. tabs */
+$$('[data-mo-tabs]').forEach(function(box){
+  var UF='onbeforematch' in d.body,panels=[],s=box.nextElementSibling;
+  while(s){if(s.matches('article.case'))panels.push(s);s=s.nextElementSibling}
+  var tabs=$$('[role=tab]',box),list=box.querySelector('[role=tablist]'),mark=box.querySelector('.mo-tabmark'),cnt=box.querySelector('.mo-count b'),cur=0;
+  if(!panels.length||panels.length!==tabs.length){box.style.display='none';return}
+  panels.forEach(function(p,i){var id=p.id||('mo-case-'+i);p.id=id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',tabs[i].id);p.tabIndex=0;tabs[i].setAttribute('aria-controls',id);
+    p.addEventListener('beforematch',function(){show(i,false)})});
+  function place(){var t=tabs[cur];mark.style.transform='translateX('+t.offsetLeft+'px) scaleX('+t.offsetWidth/100+')'}
+  function show(i,focus){
+    i=(i+tabs.length)%tabs.length;cur=i;
+    tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+    panels.forEach(function(p,j){if(j===i){p.removeAttribute('hidden');if(motion&&!skip()){p.classList.remove('mo-enter');void p.offsetWidth;p.classList.add('mo-enter')}}else p.setAttribute('hidden',UF?'until-found':'')});
+    cnt.textContent=(i<9?'0':'')+(i+1);place();
+    var t=tabs[i],L=list.scrollLeft,W=list.clientWidth;
+    if(t.offsetLeft<L||t.offsetLeft+t.offsetWidth>L+W)list.scrollTo({left:t.offsetLeft-16,behavior:motion&&!skip()?'smooth':'auto'});
+    if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i,false)});
+    t.addEventListener('keydown',function(e){var k=e.key;
+      if(k==='ArrowRight'||k==='ArrowLeft'||k==='Home'||k==='End'){e.preventDefault();show(k==='Home'?0:k==='End'?tabs.length-1:cur+(k==='ArrowRight'?1:-1),true)}})});
+  box.querySelector('.mo-prev').addEventListener('click',function(){show(cur-1,false)});
+  box.querySelector('.mo-next').addEventListener('click',function(){show(cur+1,false)});
+  mark.style.transition='none';show(0,false);
+  panels[0].classList.remove('mo-enter');box.classList.add('ready');
+  raf(function(){place();raf(function(){mark.style.transition=''})});
+  w.addEventListener('resize',place);
+  if(d.fonts&&d.fonts.ready)d.fonts.ready.then(place);
+});
+
+/* 5. progress route */
+var bar=d.querySelector('.mo-bar'),steps=$$('[data-mo-step]'),segs=bar?$$('.mo-route a i',bar):[],dot=bar&&bar.querySelector('.mo-dot'),route=bar&&bar.querySelector('.mo-route'),bnum=bar&&bar.querySelector('.mo-count b'),bname=bar&&bar.querySelector('.mo-name'),last=-2;
+function progress(vh){
+  if(!bar||!steps.length)return;
+  var y=vh*0.35,idx=-1,p=0;
+  for(var i=0;i<steps.length;i++){var b=steps[i].getBoundingClientRect();if(b.top<=y){idx=i;p=Math.min(1,(y-b.top)/Math.max(1,b.height))}}
+  var atEnd=w.innerHeight+w.scrollY>=d.documentElement.scrollHeight-4;
+  if(atEnd){idx=steps.length-1;p=1}
+  segs.forEach(function(s,i){s.style.setProperty('--p',i<idx?1:i===idx?p.toFixed(3):0)});
+  var li=$$('a',route),pos=0;
+  if(idx>=0){var a=li[idx];pos=a.offsetLeft+a.offsetWidth*p}
+  dot.style.setProperty('--x',pos.toFixed(1)+'px');
+  if(idx!==last){last=idx;bnum.textContent=idx<0?'00':((idx<9?'0':'')+(idx+1));bname.textContent=idx<0?'Overview':steps[idx].dataset.moStep}
+}
+
+/* 6. one scroll loop */
+var ticking=false;
+function frame(){ticking=false;var vh=w.innerHeight;scrub(vh);progress(vh)}
+function req(){if(!ticking){ticking=true;raf(frame)}}
+w.addEventListener('scroll',req,{passive:true});w.addEventListener('resize',req);
+frame();
+
+/* 7. skip */
+var sk=d.querySelector('.mo-skip');
+if(sk)sk.addEventListener('click',function(){
+  var on=sk.getAttribute('aria-pressed')!=='true';sk.setAttribute('aria-pressed',on);
+  if(on){r.classList.add('mo-skip');$$('.w').forEach(function(x){x.classList.add('on')});scrollLines=[];$$('.mo-rv,[data-mo-bars],[data-mo-map]').forEach(function(x){x.classList.add('mo-on')})}
+  else r.classList.remove('mo-skip');
+});
+})(document,window);
+</script><script>window.MO_OK&&!document.querySelector('.tool-hero')&&MO.reveal('.hero .kick,.hero .lede,.hero .btns,table.path tbody tr,.hero figcaption,.tools>.t,.src');</script><!-- /motion-kit:end -->
+</body>
+</html>

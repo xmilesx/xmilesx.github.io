@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contractor tools demo</title>
+<meta name="description" content="Six working tools for a renovation general contractor in Washington DC, laid out along the life of a job: lead qualifier, ballpark estimator, permit path finder, preconstruction schedule, job costing and change order pricer. Each opens with a sample project filled in.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ct.css">
+<style>
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:end;padding-bottom:26px;border-bottom:2px solid var(--ink)}
+.top p{color:var(--mute);font-size:17px;max-width:60ch}
+.rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:36px;border-top:2px solid var(--ink)}
+.rail a{display:flex;flex-direction:column;gap:8px;padding:20px 18px 22px 0;text-decoration:none;position:relative;min-height:100%}
+.rail a::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;background:var(--bg);border:2px solid var(--ink)}
+.rail a:hover::before,.rail a:focus-visible::before{background:var(--sig);border-color:var(--sig)}
+.rail .st{font-size:13px;color:var(--mute)}
+.rail h2{font-size:clamp(20px,2vw,24px);line-height:1.1}
+.rail p{font-size:15px;color:var(--mute)}
+.rail .io{margin-top:auto;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.rail .io b{display:block;font:600 13px "IBM Plex Sans Condensed",sans-serif;color:var(--ink)}
+.rail .go{font-weight:600;color:var(--sig);font-size:15px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:20px}
+.why p{color:var(--mute);margin-top:6px;font-size:15px}
+@media(max-width:1100px){.rail{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}}
+@media(max-width:800px){.top,.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rail{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--ink);margin-left:7px}.rail a{padding:4px 0 26px 22px}.rail a::before{top:6px;left:-8px}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<nav class="crumb"><span>Miles Gray, licensed general contractor, Washington DC</span><span>Working demos</span></nav>
+<div class="top">
+  <h1>Six contractor tools, from the first phone call to the last change order</h1>
+  <p>I ran BBCDC Construction on written playbooks: how to qualify a lead, price a gut renovation, route a DC permit, schedule a job, cost it and price a change. These are those playbooks turned into software. Each one opens with a sample project, so one click shows a real result.</p>
+</div>
+
+<nav class="rail" aria-label="Tools in job order">
+  <a href="lead.html"><span class="st">The phone rings</span><h2>Lead qualifier</h2><p>Scores a prospect on budget, source, timeline, funding and decision maker.</p><span class="io"><b>Out</b>Green and red flags, a verdict and the exact next step</span><span class="go">Open the tool</span></a>
+  <a href="ballpark.html"><span class="st">Before the site visit</span><h2>Ballpark estimator</h2><p>DC cost ranges by project type, neighborhood and conditions.</p><span class="io"><b>Out</b>Low, mid and high cost, what drives it, budget fit</span><span class="go">Open the tool</span></a>
+  <a href="permits.html"><span class="st">Before the first drawing</span><h2>DC permit path finder</h2><p>Every permit and review a job's work types trigger, in order.</p><span class="io"><b>Out</b>Building, trade, zoning, historic and public space steps with official links</span><span class="go">Open the tool</span></a>
+  <a href="schedule.html"><span class="st">Preconstruction</span><h2>Schedule builder</h2><p>Phases, permit review and inspections from a type and a start date.</p><span class="io"><b>Out</b>A Gantt chart, inspection dates and owner decision deadlines</span><span class="go">Open the tool</span></a>
+  <a href="costing.html"><span class="st">Pricing the job</span><h2>Job costing</h2><p>Takeoff quantities and rates priced the Simple Numbers way.</p><span class="io"><b>Out</b>Labor hours, overhead, sell price, labor efficiency and the Profit First split</span><span class="go">Open the tool</span></a>
+  <a href="change-order.html"><span class="st">When the scope moves</span><h2>Change order pricer</h2><p>A field change costed, marked up and dated.</p><span class="io"><b>Out</b>The change order request a GC sends the owner, ready to sign</span><span class="go">Open the tool</span></a>
+</nav>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="border-top:2px solid var(--ink);padding-top:18px">Where the numbers come from</h2>
+  <div class="why">
+    <div><h3>My own playbooks</h3><p>Cost ranges, trade benchmarks, schedule durations, scoring rules and job costing rates come from the playbooks I wrote and used at BBCDC, on DC renovations that typically ran $400K to $700K.</p></div>
+    <div><h3>Official sources for permits</h3><p>The permit path links every step to the DC Department of Buildings, DOEE, DDOT or Office of Planning page it comes from. It's general information, not legal advice.</p></div>
+    <div><h3>Samples are marked</h3><p>Every tool opens with a sample project. Where a default isn't from a playbook, like change order markups, the page says it's a sample.</p></div>
+  </div>
+  <footer class="foot"><span>Plain HTML, CSS and JavaScript. Inputs stay in your browser.</span><span>Miles Gray, Washington DC</span></footer>
+</div></section>
+</body>
+</html>

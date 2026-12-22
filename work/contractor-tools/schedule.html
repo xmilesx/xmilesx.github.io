@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preconstruction schedule builder</title>
+<meta name="description" content="A preliminary construction schedule builder for Washington DC renovations. Pick a project type and start date to get a Gantt chart of phases with permit review, inspection milestones, owner decision deadlines and critical path flags.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ct.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.tool.wide{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ink)}
+.kpis div{padding:12px 10px 12px 0}
+.kpis small{display:block;color:var(--mute);font-size:13px}
+.kpis b{font:700 clamp(22px,3vw,30px)/1.1 "IBM Plex Sans Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.kpis div:last-child b{color:var(--sig)}
+.gantt{margin-top:16px}
+.gr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line);font-size:14px}
+.gr .nm{line-height:1.25}
+.gr .nm small{display:block;color:var(--mute);font-size:13px}
+.tr{position:relative;height:22px}
+.tr i{position:absolute;top:4px;height:14px;background:var(--ink)}
+.tr i.p{background:var(--sig)}
+.tr i.pre{background:transparent;border:1px solid var(--ink)}
+.tr b{position:absolute;top:3px;width:14px;height:14px;background:var(--sig);transform:translateX(-7px) rotate(45deg)}
+.tr b.k{background:var(--ink)}
+.ax{position:relative;height:22px;font-size:13px;color:var(--mute)}
+.ax span{position:absolute;top:2px;border-left:1px solid var(--line);padding-left:4px;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:10px}
+.key span::before{content:"";display:inline-block;width:14px;height:10px;margin-right:6px;background:var(--ink);vertical-align:0}
+.key .p::before{background:var(--sig)}
+.key .o::before{background:transparent;border:1px solid var(--ink)}
+.key .d::before{width:10px;height:10px;background:var(--sig);transform:rotate(45deg)}
+@media(max-width:1100px){.tool.wide{grid-template-columns:minmax(0,1fr)}.jump{display:block}}
+@media(max-width:600px){.gr{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0}.gr.hd{display:none}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<nav class="crumb"><a href="index.html">Contractor tools</a><span>Tool 4 of 6, the preconstruction package</span></nav>
+<h1>Preconstruction schedule with DC permit milestones</h1>
+<p class="lede">In DC the permit clock is the longest item on almost every renovation, and nobody controls it. This builder puts permit review, every inspection and the owner's decision deadlines on one chart, so the client sees the critical path before signing.</p>
+
+<p class="jump"><a href="#out">Skip the inputs and see the sample result</a></p>
+
+<div class="tool wide">
+<form class="form" id="f" onsubmit="return false">
+  <div class="fh"><h2>Project</h2><button type="button" class="btn" id="reset">Reset to sample</button></div>
+  <div class="presets" id="pre">
+    <button type="button" class="chip" data-p="0">3-story gut</button>
+    <button type="button" class="chip" data-p="1">Underpinning, occupied</button>
+    <button type="button" class="chip" data-p="2">Historic rowhouse</button>
+  </div>
+  <div class="fb">
+    <label class="f">Project type
+      <select id="type">
+        <option value="gut2">Gut renovation, 2-story rowhouse</option>
+        <option value="gut3" selected>Gut renovation, 3-story rowhouse</option>
+        <option value="kb">Kitchen + bath only</option>
+        <option value="under">Basement underpinning + finish</option>
+        <option value="hist2">Historic restoration, 2-story gut base</option>
+        <option value="hist3">Historic restoration, 3-story gut base</option>
+      </select></label>
+    <div class="row2">
+      <label class="f">Start date<input id="start" type="date" value="2027-02-01"></label>
+      <label class="f">Pace
+        <select id="pace"><option value="0">Fast, low end of each range</option><option value="1" selected>Typical, midpoint</option><option value="2">Slow, high end</option></select></label>
+    </div>
+    <label class="f">Permit status
+      <select id="pst"><option value="none" selected>Not started</option><option value="hand">Permit in hand</option></select></label>
+    <fieldset><legend>Conditions</legend>
+      <label class="c"><input type="checkbox" id="c_hist"><span>In a historic district<small>Permit review becomes 14 to 22 weeks</small></span></label>
+      <label class="c"><input type="checkbox" id="c_exp"><span>Expedited review, fee-based<small>4 to 6 weeks, for some permit types. Confirm with DOB.</small></span></label>
+      <label class="c"><input type="checkbox" id="c_occ"><span>Owner lives there during construction<small>Adds 20 to 30% to work phases, plus 2 weeks for zone moves</small></span></label>
+      <label class="c"><input type="checkbox" id="c_loan" checked><span>Construction loan<small>Lender inspections trigger draws</small></span></label>
+    </fieldset>
+  </div>
+</form>
+
+<section aria-live="polite" id="out">
+  <div class="sheet">
+    <div class="sh"><div><small>Preliminary schedule</small><h2 id="o_t"></h2></div></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="gantt" id="gantt"></div>
+    <div class="key"><span class="o">Preconstruction</span><span class="p">Permit review, critical path</span><span>Construction</span><span class="d">Inspection or permit milestone</span></div>
+    <p class="note">Sample project, filled in so the tool opens with a result. Change any input.</p>
+
+    <div class="sec"><h3>DC inspection milestones</h3><div class="scroll"><table class="stack"><thead><tr><th>Inspection</th><th>Expected around</th><th>Notes</th></tr></thead><tbody id="o_insp"></tbody></table></div>
+      <p class="note">Inspection scheduling in DC runs 3 to 7 business days from request. A failed inspection restarts the clock, so each inspection phase carries 1 to 2 weeks.</p></div>
+    <div class="sec"><h3>Owner decision deadlines</h3><div class="scroll"><table class="stack"><thead><tr><th>Decision</th><th>Needed by</th><th>Why</th></tr></thead><tbody id="o_dec"></tbody></table></div>
+      <p class="note">A decision missed past its date pushes completion by the same amount.</p></div>
+    <div class="sec"><h3>Critical path flags</h3><ul class="l" id="o_cp"></ul></div>
+    <div class="sec"><h3>Phase table</h3><div class="scroll"><table class="stack"><thead><tr><th>Phase</th><th>Start</th><th>End</th><th class="n">Weeks</th></tr></thead><tbody id="o_tab"></tbody></table></div>
+      <div class="acts"><button type="button" class="btn k" id="cp">Copy schedule as text</button><span class="toast" role="status"></span></div></div>
+    <div class="sec"><h3>Assumptions</h3><ul class="l" id="o_as"></ul></div>
+    <p class="note">This is a preliminary schedule for planning purposes. Actual timeline depends on permit approval timing, inspection scheduling, subcontractor availability, material lead times and scope changes. A detailed schedule with confirmed dates is issued at contract execution.</p>
+  </div>
+</section>
+</div>
+
+<footer class="foot"><span>Miles Gray, licensed general contractor, Washington DC</span><span>Durations from the BBCDC schedule-generator playbook</span></footer>
+</div></main>
+
+<script src="ct.js"></script>
+<script>
+{
+const {$, esc, fmt, persist, copy, parseD, addDays, showD} = CT;
+// Phases: [name, low weeks, high weeks, tag]. Tags: r = rough inspections, i = insulation inspection, u = staged underpinning inspections, f = finals and CO
+const G2 = [["Demolition",1,2],["Structural work",1,3],["Rough framing",1,2],["Rough MEP: electrical, plumbing, HVAC",3,5],["MEP inspections",1,2,"r"],["Insulation and air sealing",1,1],["Insulation inspection",1,1,"i"],["Drywall hang and finish",2,3],["Paint prime and first coat",1,1],["Tile and flooring rough",2,3],["Cabinets and millwork",1,2],["Finish MEP trim",1,2],["Paint finish",1,1],["Finish flooring",1,1],["Punch list and final inspections",2,3,"f"]];
+const T = {
+  gut2:{n:"Gut renovation, 2-story rowhouse",pre:[3,5,"Preconstruction"],per:[8,14,"Standard residential permit"],ph:G2,bench:"About 7 to 9 months from permit submission to CO",str:1},
+  gut3:{n:"Gut renovation, 3-story rowhouse",pre:[4,6,"Preconstruction"],per:[10,16,"Standard residential permit, 3-story scope"],ph:[["Demolition",2,2],["Structural work",2,4],["Rough framing",2,2],["Rough MEP: electrical, plumbing, HVAC",4,6],["MEP inspections",1,2,"r"],["Insulation and inspection",2,2,"i"],["Drywall",3,4],["Tile and flooring rough",2,3],["Cabinets and millwork",2,2],["Finish MEP trim",2,2],["Paint",2,2],["Finish flooring and punch",2,3],["Final inspections and CO",2,3,"f"]],bench:"About 9 to 12 months",str:1},
+  kb:{n:"Kitchen + bath only",pre:[2,3,"Preconstruction"],per:[4,8,"Permit, simpler scope"],ph:[["Demo and rough work",1,2],["Rough MEP",2,3],["Inspections",1,1,"r"],["Tile and drywall",2,2],["Cabinets and finish",2,2],["Punch and final",1,1,"f"]],bench:"About 4 to 5 months"},
+  under:{n:"Basement underpinning + finish",pre:[6,8,"Preconstruction and structural engineering"],per:[12,18,"Structural review, staged approval"],ph:[["Excavation and underpinning, staged pours",4,8,"u"],["Slab and waterproofing",2,2],["Rough framing",1,2],["Rough MEP",3,4],["Inspections",2,2,"r"],["Insulation and drywall",2,2],["Finish work",2,3],["Final inspections",1,2,"f"]],bench:"About 9 to 12 months",str:1},
+  hist2:{n:"Historic restoration, 2-story base",pre:[6,10,"Preconstruction and HPRB prep"],per:[16,24,"HPRB review and permit"],ph:G2,x:1.2,bench:"About 12 to 18 months",str:1,hp:1},
+  hist3:{n:"Historic restoration, 3-story base",pre:[6,10,"Preconstruction and HPRB prep"],per:[16,24,"HPRB review and permit"],ph:null,x:1.2,bench:"About 12 to 18 months",str:1,hp:1}
+};
+T.hist3.ph = T.gut3.ph;
+const PRE = [{type:"gut3",start:"2027-02-01",pace:"1",pst:"none",c_loan:1},{type:"under",start:"2027-03-01",pace:"1",pst:"none",c_occ:1},{type:"hist3",start:"2027-01-04",pace:"2",pst:"none",c_hist:1,c_loan:1}];
+let text = "";
+
+function render(){
+  const key = $("type").value, t = T[key], pace = +$("pace").value;
+  const pick = (lo,hi) => pace===0 ? lo : pace===2 ? hi : (lo+hi)/2;
+  const hist = t.hp || $("c_hist").checked, occ = $("c_occ").checked, hand = $("pst").value === "hand";
+  const exp = $("c_exp").checked && !hist;
+  const st = parseD($("start").value) || parseD("2027-02-01");
+  const occX = occ ? [1.2,1.25,1.3][pace] : 1;
+  const rows = [], as = [];
+  let d = 0; // days from start
+  const push = (name, wk, kind, tag, sub) => { const days = Math.max(1, Math.round(wk*7)); rows.push({name, wk, kind, tag, sub, s:d, e:d+days}); d += days; };
+  let perLo = t.per[0], perHi = t.per[1], perName = t.per[2];
+  if (!t.hp && hist) { perLo = 14; perHi = 22; perName = "Historic district permit, HPRB review"; }
+  if (exp) { perLo = 4; perHi = 6; perName = "Expedited review, fee-based"; }
+  let subAt = null, apprAt = null;
+  if (!hand) {
+    push(t.pre[2], pick(t.pre[0],t.pre[1]), "pre", "", `${t.pre[0]} to ${t.pre[1]} wk`);
+    subAt = d;
+    push(perName, pick(perLo,perHi), "p", "", `${perLo} to ${perHi} wk`);
+    apprAt = d;
+  } else as.push("Permit in hand: preconstruction and permit review are done, so construction starts on the start date.");
+  const cStart = d;
+  if (occ) push("Zone transitions and protection", 2, "w", "", "occupied home");
+  (t.ph).forEach(p => { const lo = p[1]*(t.x||1)*occX, hi = p[2]*(t.x||1)*occX; push(p[0], pick(p[1],p[2])*(t.x||1)*occX, "w", p[3]||"", p[1]===p[2]?`${fmt(lo,lo%1?1:0)} wk`:`${fmt(lo,lo%1?1:0)} to ${fmt(hi,hi%1?1:0)} wk`); });
+  const total = d, end = addDays(st, total - 1), D = x => showD(addDays(st, x));
+
+  $("o_t").textContent = t.n + (hist && !t.hp ? ", historic district" : "") + (occ ? ", occupied" : "");
+  $("kpis").innerHTML = [["Permit approval", apprAt!=null ? D(apprAt) : "In hand"],["Total duration", fmt(total/30.44,1) + " months"],["Estimated completion", showD(end)]].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join("");
+
+  // Gantt: month ticks, then one row per phase, then milestones
+  const pc = x => (x/total*100).toFixed(3) + "%";
+  let ticks = "", m = new Date(st.getFullYear(), st.getMonth()+1, 1), step = total > 300 ? 2 : 1;
+  for (let i = 0; m <= end; i++) { if (i % step === 0) { const x = Math.round((m - st)/864e5); ticks += `<span style="left:${pc(x)}">${m.toLocaleDateString("en-US",{month:"short"})}${m.getMonth()===0?" "+String(m.getFullYear()).slice(2):""}</span>`; } m = new Date(m.getFullYear(), m.getMonth()+1, 1); }
+  const ms = [];
+  if (subAt!=null) ms.push(["Permit submitted", subAt, "k"]);
+  if (apprAt!=null) ms.push(["Permit approved", apprAt, ""]);
+  rows.forEach(r => { if (r.tag==="r") ms.push(["Rough inspections", r.e, ""]); if (r.tag==="i") ms.push(["Insulation inspection", r.e, ""]); if (r.tag==="f") ms.push(["Certificate of Occupancy", r.e, ""]); });
+  $("gantt").innerHTML = `<div class="gr hd"><div></div><div class="ax">${ticks}</div></div>` +
+    rows.map(r => `<div class="gr"><div class="nm">${esc(r.name)}<small>${esc(r.sub)}</small></div><div class="tr"><i class="${r.kind==="p"?"p":r.kind==="pre"?"pre":""}" style="left:${pc(r.s)};width:calc(${pc(r.e-r.s)} - 1px)"></i></div></div>`).join("") +
+    `<div class="gr"><div class="nm"><b>Milestones</b><small>${ms.length} on this job</small></div><div class="tr">${ms.map(x=>`<b class="${x[2]}" style="left:${pc(x[1])}" title="${esc(x[0])}"></b>`).join("")}</div></div>`;
+
+  // Inspections
+  const ins = [];
+  rows.forEach(r => {
+    if (r.tag==="u") ins.push(["Staged underpinning inspections", D(r.s)+" to "+D(r.e), "Typically 3 to 5 staged pours, each one inspected"]);
+    if (r.tag==="r") { ["Rough framing","Rough electrical","Rough plumbing","Rough HVAC and mechanical"].forEach(x=>ins.push([x, D(r.e-1), "Requested at the end of rough-in"])); ins.push(["Fire blocking and fire caulk", D(r.e-1), "If applicable"]); }
+    if (r.tag==="i") ins.push(["Insulation", D(r.e-1), "Before drywall closes the walls"]);
+    if (r.tag==="f") { ["Final electrical","Final plumbing","Final mechanical"].forEach(x=>ins.push([x, D(r.e-1), "During punch and finals"])); ins.push(["Final building inspection and Certificate of Occupancy", D(r.e-1), "Closes the job"]); }
+  });
+  $("o_insp").innerHTML = ins.map(x=>`<tr><td>${esc(x[0])}</td><td class="num">${x[1]}</td><td>${esc(x[2])}</td></tr>`).join("");
+
+  // Owner decisions and long leads
+  const dec = [];
+  const firstW = n => rows.find(r => r.name.startsWith(n));
+  if (!hand) dec.push(["Tile and flooring selections", subAt, "The decision deadline is set at preconstruction. Late picks push the finish trades by weeks."]);
+  dec.push(["Order custom cabinets and millwork", hand ? 0 : subAt, "8 to 14 week lead time. Order at permit submission, not at install."]);
+  const fr = firstW("Rough framing") || firstW("Demo and rough");
+  if (fr) dec.push(["Order HVAC equipment", fr.s, "Daikin or Carrier equipment can run 4 to 8 weeks when supply is tight. Order at rough framing."]);
+  if (t.str && !hand) dec.push(["Engage the structural engineer", 0, "SE has a 4 to 6 week lead time and the drawings are needed for permit."]);
+  dec.sort((p,q)=>p[1]-q[1]);
+  $("o_dec").innerHTML = dec.map(x=>`<tr><td>${esc(x[0])}</td><td class="num">${D(x[1])}</td><td>${esc(x[2])}</td></tr>`).join("");
+
+  const cp = ["Permit review is the longest lead item. Start permit prep before preconstruction is complete."];
+  if (t.str) cp.push("Structural engineer lead time is 4 to 6 weeks. Order early.");
+  if (hist) cp.push("HPRB meets monthly. Missing one meeting means a 4 to 6 week slip.");
+  cp.push("Custom cabinets and millwork run 8 to 14 weeks. HVAC equipment can run 4 to 8.");
+  if ($("c_loan").checked) cp.push("Construction loan: lender inspections trigger draws. Line milestones up with draw timing to avoid a cash gap.");
+  if (occ) cp.push("Occupied home: keep a habitable zone at all times. Occupied renovations carry a premium, so flag it in the budget.");
+  $("o_cp").innerHTML = cp.map(x=>`<li class="r">${esc(x)}</li>`).join("");
+
+  $("o_tab").innerHTML = rows.map(r=>`<tr><td>${esc(r.name)}</td><td class="num">${D(r.s)}</td><td class="num">${D(r.e-1)}</td><td class="n">${fmt(r.wk, r.wk%1?1:0)}</td></tr>`).join("") + `<tr class="t"><td>Total</td><td class="num">${D(0)}</td><td class="num">${showD(end)}</td><td class="n">${fmt(total/7,1)}</td></tr>`;
+  text = `PRELIMINARY SCHEDULE: ${t.n}\nStart ${D(0)}, completion ${showD(end)}, ${fmt(total/30.44,1)} months\n` + rows.map(r=>`${r.name}: ${D(r.s)} to ${D(r.e-1)} (${fmt(r.wk,r.wk%1?1:0)} wk)`).join("\n") + "\nPreliminary, for planning only.";
+
+  as.unshift(`Playbook benchmark for this type: ${t.bench}.`, "Phases run back to back. Permit submission is set at the end of preconstruction and construction starts at permit approval.", ["Fast pace uses the low end of every range.","Typical pace uses the midpoint of every range.","Slow pace uses the high end of every range."][pace]);
+  if ($("c_exp").checked && hist) as.push("Expedited review is ignored here: the playbook lists it for some permit types, and historic review follows the monthly HPRB cycle.");
+  if (t.x) as.push("Historic construction runs 20% longer than the matching gut renovation, for material sourcing and compliance.");
+  if (occ) as.push("The 20 to 30% occupied-home stretch is applied to construction phases, not to permit review.");
+  as.push("No allowance for stop-work orders or failed inspections beyond the inspection phases.");
+  $("o_as").innerHTML = as.map(x=>`<li>${esc(x)}</li>`).join("");
+}
+const P = persist("ct-schedule", render);
+$("pre").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) P.apply(PRE[+c.dataset.p]); });
+copy($("cp"), () => text);
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

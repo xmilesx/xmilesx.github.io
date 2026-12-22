@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contractor Codes reciprocity finder demo</title>
+<meta name="description" content="A contractor license reciprocity finder. Pick the state where you hold a license and a trade (general contractor, electrical, plumbing or HVAC) to see which states list a reciprocity agreement, an exam waiver or a NASCLA exam path for it, with what each state still requires and a link to the official board page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Yellowtail&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d1b1a);--ink:light-dark(#2E2C2A,#EFE7D6);--soft:light-dark(#5E5A56,#bdb4a3);--red:light-dark(#C8102E,#ff5a6e);--band:#C8102E;--panel:light-dark(#EFE7D6,#2b2826);--line:light-dark(#D9D1C0,#45403b);--card:light-dark(#ffffff,#24211f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.5px;margin:0}
+a{color:var(--red)}
+a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.mark{display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+.mark b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:34px;letter-spacing:3px}
+.mark i{font-family:'Yellowtail',cursive;font-style:normal;font-size:26px;margin-top:-4px;color:#EFE7D6}
+header h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin-top:12px}
+header p{margin:6px 0 0;max-width:60ch;color:#fff}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px;max-width:760px}
+.pick label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
+select{font:16px 'Source Sans 3',sans-serif;min-height:48px;padding:8px 12px;border:2px solid #2E2C2A;border-radius:8px;background:#fff;color:#2E2C2A}
+.seal{width:132px;height:132px}
+@media(max-width:600px){.seal{display:none}header .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <span class="mark" aria-label="Contractor Codes"><b>CONTRACTOR</b><i>Codes</i></span>
+   <h1>Where does my license count?</h1>
+   <p>Pick the state that licensed you and your trade. The finder lists the states whose boards publish a reciprocity agreement, an exam waiver or a NASCLA exam path for it, and what each state still asks of you.</p>
+   <div class="pick">
+    <label for="from">I'm licensed in
+     <select id="from"></select></label>
+    <label for="trade">My trade
+     <select id="trade">
+      <option value="gc">General contractor / building</option>
+      <option value="el">Electrical</option>
+      <option value="pl">Plumbing</option>
+      <option value="hv">HVAC / mechanical</option>
+     </select></label>
+   </div>
+   <p style="font-size:14px;margin-top:10px">Opens on a sample pick: North Carolina, general contractor. Your last pick is remembered on this device.</p>
+  </div>
+  <svg class="seal" viewBox="0 0 320 320" aria-hidden="true">
+   <defs><path id="tp" d="M44 160 A116 116 0 0 1 276 160"/></defs>
+   <circle cx="160" cy="160" r="128" fill="#fff" stroke="#2E2C2A" stroke-width="52"/>
+   <text font-family="Bebas Neue" font-size="40" fill="#fff" letter-spacing="4" text-anchor="middle"><textPath href="#tp" startOffset="50%">RECIPROCITY</textPath></text>
+   <g fill="none" stroke="#2E2C2A" stroke-width="5" stroke-linecap="round"><path d="M126 150 A34 30 0 0 1 194 150"/><path d="M114 152 H206"/><path d="M146 122 v-6 h28 v6"/></g>
+   <text x="160" y="205" font-family="Yellowtail" font-size="44" fill="#C8102E" text-anchor="middle">Finder</text>
+  </svg>
+ </div>
+</header>
+
+<style>
+.sum{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:600}
+.chip strong{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:24px;color:var(--red);margin-right:6px;vertical-align:-2px}
+.note{color:var(--soft);font-size:14px;margin:4px 0 0}
+#out h2{font-size:30px;margin:28px 0 10px;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:28px;line-height:1}
+.card .path{font-weight:700}
+.card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:15px}
+.card dt{color:var(--soft)}
+.card dd{margin:0}
+.tag{align-self:flex-start;font-family:'Bebas Neue',sans-serif;letter-spacing:1px;font-size:15px;padding:1px 8px;border-radius:4px;background:var(--panel)}
+.tag.u{background:transparent;border:2px dashed var(--red);color:var(--red)}
+.src{font-size:14px}
+.none{background:var(--panel);border-radius:10px;padding:14px 16px}
+.none ul{margin:6px 0 0;padding-left:18px;columns:2 220px}
+</style>
+<main class="band"><div class="wrap">
+ <div class="sum" id="sum"></div>
+ <p class="note" id="lede"></p>
+ <div id="out"></div>
+</div></main>
+
+<style>
+footer{background:var(--panel)}
+footer p{margin:0 0 8px;max-width:75ch}
+footer h2{font-size:26px;margin-bottom:6px}
+</style>
+<footer class="band"><div class="wrap">
+ <h2>About this data</h2>
+ <p><b>Data read 2026</b> from state licensing board pages and NASCLA's pages, linked on every card. General information only, not legal advice. A board's current page beats anything here.</p>
+ <p>Each card names the direction it covers: the state on the card accepts a license from the state you picked. Agreements are not always two-way. A state with no card for your pick may still have a path that its pages did not show; the last list on the page names the boards read and the ones not yet read.</p>
+ <p>Tags: <b>Board page</b> means the fact was read on the state board's own page or form. <b>NASCLA page</b> means it was read on NASCLA's page for that board. <b>Unverified</b> means the page could not be read or did not settle the point.</p>
+ <p>Contractor Codes is independent and is not affiliated with NASCLA or any board named.</p>
+</div></footer>
+
+<script>
+{
+const ST={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+const U={
+ csr:"https://web.cslb.ca.gov/Contractors/Applicants/Reciprocity/Reciprocity_Requirements.aspx",
+ csl:"https://www.cslb.ca.gov/contractors/applicants/reciprocity/reciprocal_classifications_list.aspx",
+ csg:"https://www.cslb.ca.gov/getlicensed",
+ flr:"https://www2.myfloridalicense.com/pro/cilb/documents/Reciprocity-06.pdf",
+ fle:"https://www2.myfloridalicense.com/pro/cilb/documents/CILB10_Certification_by_Endorsement.pdf",
+ flf:"https://www2.myfloridalicense.com/construction-industry/faqs/",
+ fll:"https://www2.myfloridalicense.com/pro/elboard/documents/Reciprocity-08.pdf",
+ vat:"https://www.dpor.virginia.gov/sites/default/files/boards/Tradesman/Tradesmen%20reciprocal%20agreements.pdf",
+ vab:"https://www.dpor.virginia.gov/Boards/Contractors",
+ mde:"https://labor.maryland.gov/license/elec/eleclicfaqs.shtml",
+ mdh:"https://www.labor.maryland.gov/license/hvacr/hvacrrecip.shtml",
+ mdp:"https://www.labor.maryland.gov/license/pl/pllicfaqs.shtml",
+ mdm:"https://labor.maryland.gov/license/mhic/mhiclicreq.shtml",
+ dce:"https://dlcp.dc.gov/sites/default/files/dc/sites/DLCP/publication/attachments/Electrician.pdf",
+ dcp:"https://dlcp.dc.gov/sites/default/files/dc/sites/DLCP/publication/attachments/PlumbingGasfitting.pdf",
+ dcg:"https://dlcp.dc.gov/node/1618551",
+ ms:"https://www.msboc.us/wp-content/uploads/2026/03/Reciprocity-Instructions-and-Form-updated-07-2025-B.pdf",
+ al:"https://genconbd.alabama.gov/licensees/reciprocity/",
+ tn:"https://www.tn.gov/content/dam/tn/commerce/documents/regboards/contractors/forms/ContBLCReciprocationwithTN.pdf",
+ sc:"https://llr.sc.gov/clb/PDFFILES/WAIVER%20AGREEMENTS.pdf",
+ nc:"https://www.nascla.org/nascla-commercial-exam-participating-state-agencies",
+ ne:"https://www.nascla.org/nascla-electrical-exams-participating-state-agencies"
+};
+const n=s=>"https://www.nascla.org/commercial-exam-participating-state-agencies/"+s;
+const ne=s=>"https://www.nascla.org/electrical-exams-participating-state-agencies/"+s;
+const B="Board page",N="NASCLA page",X="Unverified";
+/* still: what the target state still asks on these paths. Rules: to = target, from = list of origin codes or "ANY", t = trades */
+const STILL={
+ CA:["California law and business exam","$25,000 contractor bond","Fingerprints","Workers' comp, or an exemption if no employees",U.csg],
+ FL:["Florida Business and Finance exam","Florida Building Code exam or course","Fingerprints and credit report","Liability insurance and workers' comp",U.fle],
+ FLel:["Florida exams the endorsement list does not cover","A license held in another jurisdiction with a similar scope",U.fll],
+ MS:["Mississippi Law and Business Management exam","$50 for each waived trade exam","Verification form from your current state",U.ms],
+ AL:["Alabama business law exam","Written certification from your home board","Same qualifier as in the other state; 30 days on file",U.al],
+ TN:["Tennessee Business and Law exam (except BC-A/r)","No discipline, open complaints or felony convictions",U.tn],
+ SC:["SC Business Management and Law exam (PSI)","Verification that you passed the technical exam",U.sc],
+ VA:["Complete application with verification of licensure","Terms of the specific agreement",U.vat],
+ MD:["Active license in good standing, equivalent to Maryland's","Earned under requirements at least equal to Maryland's",U.mde],
+ MDh:["Active license in good standing, equivalent to Maryland's","Required years of experience met in the other state",U.mdh],
+ MDp:["Verification letter from the issuing jurisdiction","Certificate of insurance; copy of license; photo ID",U.mdp],
+ DC:["Letter of good standing stating the license was obtained by exam",U.dce]
+};
+const R=[
+ /* California */
+ {to:"CA",t:"gc",from:["AZ","NV"],p:"Trade exam may be waived (reciprocity)",c:"Arizona B, B-1, B-2, B-3 or Nevada B map to CA B General Building. Active license in good standing for the previous five years.",s:[U.csr,U.csl],tag:B,still:"CA"},
+ {to:"CA",t:"gc",from:["LA","MS"],p:"Trade exam may be waived (reciprocity)",c:"Maps to CA B. Requires the NASCLA Commercial Building exam (Mississippi: or its own Commercial Building exam) and the builder license in good standing five years or more.",s:[U.csl],tag:B,still:"CA"},
+ {to:"CA",t:"gc",from:["NC"],p:"Trade exam may be waived (reciprocity)",c:"NC Building Contractor maps to CA B, or B-2 Residential Remodeling. Five years active in good standing.",s:[U.csr,U.csl],tag:B,still:"CA"},
+ {to:"CA",t:"gc",from:"ANY",p:"NASCLA route to the B General Building license",c:"Passed the NASCLA Commercial General Building exam and held a general building license in good standing for the previous five years. California residents take the CA trade exam. CSLB's bulletin adds that the home state must accept CSLB license qualifications and that staff compare licensing standards case by case.",s:[U.csr,"https://www.cslb.ca.gov/Resources/IndustryBulletins/2025/Reciprocity%20Bulletin.FINAL.pdf",n("california-contractors-state-license-board")],tag:B,still:"CA"},
+ {to:"CA",t:"el",from:["AZ"],p:"Trade exam may be waived (reciprocity)",c:"Arizona C-11, K-11 or L-11 Electrical maps to CA C-10 Electrical. Five years active in good standing.",s:[U.csl,U.csr],tag:B,still:"CA"},
+ {to:"CA",t:"pl",from:["AZ"],p:"Trade exam may be waived (reciprocity)",c:"Arizona C-37, K-37 or L-37 Plumbing maps to CA C-36 Plumbing. Five years active in good standing.",s:[U.csl,U.csr],tag:B,still:"CA"},
+ {to:"CA",t:"hv",from:["AZ","NV"],p:"Trade exam may be waived (reciprocity)",c:"Arizona C-39, K-39 or L-39, or Nevada C-1f or C-21, maps to CA C-20 Warm-air Heating, Ventilating and Air Conditioning. Five years active in good standing.",s:[U.csl,U.csr],tag:B,still:"CA"},
+ /* Florida */
+ {to:"FL",t:"gc",from:["LA","MS","NC"],p:"Reciprocity (general, building, residential)",c:"Your board verifies no revocation, suspension or probation in the past five years, no pending discipline, and that the license came by exam. $350 application.",s:[U.flr,"https://www2.myfloridalicense.com/pro/cilb/documents/CILB32_Reciprocity.pdf"],tag:B,still:"FL"},
+ {to:"FL",t:"gc",from:"ANY",p:"Endorsement: NASCLA route",c:"General, building or residential applicants who passed the NASCLA exam, plus the Florida Business and Finance exam and a Florida Building Code exam. $350 application.",s:[U.flf,U.fle],tag:B,still:"FL"},
+ {to:"FL",t:"gc",from:"ANY",p:"Endorsement: ten-year license (Option C)",c:"A license held at least ten years, active now or within the last two years, same as or similar to the Florida license. Division I and roofing take a two-hour Florida Building Code course.",s:[U.fle,U.flf],tag:B,still:"FL"},
+ {to:"FL",t:"pl",from:"ANY",p:"Endorsement: Options A, B or C",c:"Plumbing is a CILB category; CILB reciprocity covers only general, building and residential. Option C: ten years licensed, same or similar license.",s:[U.fle,U.flf],tag:B,still:"FL"},
+ {to:"FL",t:"hv",from:"ANY",p:"Endorsement: Options A, B or C",c:"Air-conditioning and mechanical are CILB categories; CILB reciprocity covers only general, building and residential. Option C: ten years licensed, same or similar license.",s:[U.fle,U.flf],tag:B,still:"FL"},
+ {to:"FL",t:"el",from:["CA","GA","NC"],p:"Exam endorsement: Yes",c:"The Electrical Contractors' Licensing Board matches some exams from this state to Florida exams (for example CA C-10, GA Class II plus Low Voltage, NC Unlimited to Florida Unlimited). The board says it has no reciprocal agreements.",s:[U.fll],tag:B,still:"FLel"},
+ {to:"FL",t:"el",from:["CO","TX"],p:"Exam endorsement: Partial",c:"The Master Electrical exam matches Florida's Unlimited technical exam; the Florida Business exam is still taken.",s:[U.fll],tag:B,still:"FLel"},
+ {to:"FL",t:"el",from:["NV","OK","SC","TN"],p:"Exam endorsement: Partial (business only)",c:"This state's business or management exam stands in for the Florida Business exam; the Florida technical exam is still taken.",s:[U.fll],tag:B,still:"FLel"},
+ {to:"FL",t:"el",from:"ANY",p:"NASCLA Residential Electrical exam: Partial",c:"Matches the Florida Residential Specialty technical exam; the Florida Business exam is still taken. A first-time applicant can only use the Florida exam.",s:[U.fll,ne("florida-electrical-contractors-licensing-board")],tag:B,still:"FLel"},
+ /* Virginia */
+ {to:"VA",t:"el",from:["AL","DC","KY","MD","WV","NC","OH"],p:"Tradesman reciprocal agreement",c:"Electrical agreement for the license levels named in Virginia's list (for example DC journeyman and master, Maryland master, North Carolina Unlimited and Intermediate).",s:[U.vat],tag:B,still:"VA"},
+ {to:"VA",t:"pl",from:["MD"],p:"WSSC examination agreement",c:"For journeyman and master plumbers and gas fitters licensed by the Washington Suburban Sanitary Commission, a regional commission in Maryland, not the state.",s:[U.vat],tag:B,still:"VA"},
+ {to:"VA",t:"hv",from:["MD"],p:"Tradesman reciprocal agreement",c:"Maryland HVAC Board journeyman and master licenses.",s:[U.vat],tag:B,still:"VA"},
+ {to:"VA",t:"gc",from:"ANY",p:"NASCLA exam accepted",c:"NASCLA lists Virginia's Board for Contractors as accepting the exam, comparable to the Virginia Commercial Building classification.",s:[n("virginia-board-contractors-department-professional-and"),U.vab],tag:N},
+ {to:"VA",t:"el",from:"ANY",p:"NASCLA electrical exam listed",c:"NASCLA lists Virginia's Board for Contractors as a participating agency. Its page does not say which electrical exams or how they are used.",s:[ne("virginia-board-contractors-department-professional")],tag:X},
+ /* Maryland */
+ {to:"MD",t:"el",from:["VA","DC"],p:"Reciprocal agreement, exam waived",c:"License in good standing, if you passed the written exam in Virginia or DC.",s:[U.mde],tag:B,still:"MD"},
+ {to:"MD",t:"el",from:["WV"],p:"Reciprocal agreement, exam waived",c:"Master electrician license in good standing, if you passed West Virginia's written exam. A State Fire Marshal licensee needs two years held.",s:[U.mde],tag:B,still:"MD"},
+ {to:"MD",t:"el",from:["DE"],p:"Reciprocal agreement, exam waived",c:"License in good standing for at least five years, if you passed the exam in Delaware.",s:[U.mde],tag:B,still:"MD"},
+ {to:"MD",t:"hv",from:["DE","VA"],p:"Reciprocal license",c:"Master, Master Restricted, Journey or Journey Restricted, active and in good standing.",s:[U.mdh],tag:B,still:"MDh"},
+ {to:"MD",t:"pl",from:["DE"],p:"Reciprocal license (Master Plumber/Gasfitter only)",c:"The Maryland Board of Plumbing says it reciprocates only with Delaware, WSSC and Baltimore County.",s:[U.mdp],tag:B,still:"MDp"},
+ /* DC */
+ {to:"DC",t:"el",from:["VA"],p:"Reciprocity, journeyman or master",c:"Valid, active state license. The journeyman route is limited to Virginia.",s:[U.dce],tag:B,still:"DC"},
+ {to:"DC",t:"el",from:["MD"],p:"Reciprocity, master only",c:"Valid, active state license. The master route takes Maryland or Virginia.",s:[U.dce],tag:B,still:"DC"},
+ {to:"DC",t:"el",from:"ANY",p:"NASCLA electrical exam listed",c:"NASCLA lists DC's Department of Licensing and Consumer Protection as a participating agency. Its page does not say which exams or how DC uses them.",s:[ne("district-columbia-department-licensing-and-consumer")],tag:X},
+ /* Mississippi */
+ {to:"MS",t:"gc",from:["FL","NC","AL","AR","LA","TN","SC"],p:"Trade exam waived (commercial)",c:"Commercial or general building license from a state on Mississippi's list. Current license; some states need one year held or a clean discipline period.",s:[U.ms],tag:B,still:"MS"},
+ {to:"MS",t:"gc",from:["GA"],p:"Trade exam waived (residential only)",c:"Georgia residential license; Mississippi lists Georgia for residential, not commercial.",s:[U.ms],tag:B,still:"MS"},
+ {to:"MS",t:"el",from:["NC","OH","SC","LA","TN"],p:"Trade exam waived (electrical)",c:"Electrical license from a state on Mississippi's list. Alabama's electrical board is listed but the page does not say which exam it waives.",s:[U.ms],tag:B,still:"MS"},
+ {to:"MS",t:"pl",from:["OH","SC","TN"],p:"Trade exam waived (plumbing)",c:"South Carolina here means the Residential Builders Commission's plumbing license.",s:[U.ms],tag:B,still:"MS"},
+ {to:"MS",t:"hv",from:["AL","LA","OH","SC","TN"],p:"Trade exam waived (HVAC)",c:"Alabama and Louisiana: HVAC, not mechanical. South Carolina: Residential Builders Commission HVAC.",s:[U.ms],tag:B,still:"MS"},
+ {to:"MS",t:"gc",from:"ANY",p:"NASCLA exam accepted",c:"NASCLA lists the Mississippi State Board of Contractors; its page gives no further detail.",s:[n("mississippi-state-board-contractors")],tag:N},
+ /* Alabama */
+ {to:"AL",t:"gc",from:["AR","MS","LA","TN","NC"],p:"Trade exam waived (reciprocity)",c:"License in good standing in a comparable classification.",s:[U.al],tag:B,still:"AL"},
+ {to:"AL",t:"gc",from:"ANY",p:"NASCLA exam accepted",c:"NASCLA lists the Alabama Licensing Board for General Contractors and the Home Builders Licensure Board; their pages give no further detail.",s:[n("alabama-licensing-board-general-contractors-0")],tag:N},
+ {to:"AL",t:"el",from:"ANY",p:"NASCLA electrical exams accepted",c:"Alabama Board of Electrical Contractors: Electrical Contractor/Master Electrician and Journeyman Electrician exams.",s:[ne("alabama-board-electrical-contractors")],tag:N},
+ /* Tennessee */
+ {to:"TN",t:"gc",from:["AL","AR","LA","MS","NC","WV"],p:"Trade exam waived",c:"Residential and commercial building classifications as matched on Tennessee's waiver form.",s:[U.tn],tag:B,still:"TN"},
+ {to:"TN",t:"gc",from:["SC"],p:"Trade exam waived (commercial)",c:"South Carolina commercial building matches Tennessee BC-B.",s:[U.tn],tag:B,still:"TN"},
+ {to:"TN",t:"gc",from:"ANY",p:"NASCLA commercial exam (BC-B)",c:"Tennessee's waiver form lists NASCLA's commercial exam for BC-B.",s:[U.tn],tag:B,still:"TN"},
+ {to:"TN",t:"el",from:["AL","LA","MS","NC","OH","SC","WV"],p:"Trade exam waived (CE)",c:"Electrical matched to Tennessee CE.",s:[U.tn],tag:B,still:"TN"},
+ {to:"TN",t:"el",from:"ANY",p:"NASCLA electrical exam (CE)",c:"Tennessee's waiver form lists NASCLA's electrical exam for CE.",s:[U.tn],tag:B,still:"TN"},
+ {to:"TN",t:"pl",from:["OH","SC"],p:"Trade exam waived (CMC-A)",c:"Plumbing matched to Tennessee CMC-A.",s:[U.tn],tag:B,still:"TN"},
+ {to:"TN",t:"hv",from:["AL","OH","SC"],p:"Trade exam waived (CMC-C)",c:"HVAC matched to Tennessee CMC-C.",s:[U.tn],tag:B,still:"TN"},
+ {to:"TN",t:"hv",from:["LA","MS","WV"],p:"Trade exam waived (CMC)",c:"Mechanical matched to Tennessee CMC.",s:[U.tn],tag:B,still:"TN"},
+ /* South Carolina */
+ {to:"SC",t:"gc",from:["LA","MS","NC","TN","UT"],p:"Technical exam waived (Building)",c:"Listed building exams only; grandfathered or waived licenses don't qualify. Tennessee and Utah carry group limits.",s:[U.sc],tag:B,still:"SC"},
+ {to:"SC",t:"gc",from:"ANY",p:"NASCLA exam accepted",c:"Exam scores must be within three years.",s:[n("south-carolina-contractors-licensing-board")],tag:N},
+ {to:"SC",t:"el",from:["AL","GA","MS","NC","OH","TN","UT"],p:"Technical exam waived (Electrical)",c:"Listed electrical exams only (Georgia: Unrestricted; North Carolina: within group limits).",s:[U.sc],tag:B,still:"SC"},
+ {to:"SC",t:"el",from:["PA"],p:"Technical exam waived (Electrical, Reading PA only)",c:"Only a Mechanical/Electrical license from Reading, Pennsylvania.",s:[U.sc],tag:B,still:"SC"},
+ {to:"SC",t:"pl",from:["OH"],p:"Technical exam waived (Plumbing)",c:"Ohio plumbing.",s:[U.sc],tag:B,still:"SC"},
+ {to:"SC",t:"hv",from:["GA","LA","OH","TN","TX","UT"],p:"Technical exam waived (HVAC / mechanical)",c:"Listed exams only (Georgia: passed after 6/30/1980; Texas: Class A or B air conditioning).",s:[U.sc],tag:B,still:"SC"},
+ /* NASCLA-listed states without board pages read here */
+ {to:"AZ",t:"gc",from:"ANY",p:"NASCLA exam in place of trade exam",c:"For B-1 and B-2 General Commercial; exam date within the past two years.",s:[n("arizona-registrar-contractors-0")],tag:N},
+ {to:"AZ",t:"el",from:"ANY",p:"NASCLA electrical exams",c:"Electrical Contractor/Master Electrician and Residential Electrical Contractor exams administered or accepted.",s:[ne("arizona-registrar-contractors")],tag:N},
+ {to:"AR",t:"gc",from:"ANY",p:"NASCLA exam in place of experience",c:"Given in place of showing the required experience on the application.",s:[n("arkansas-contractors-licensing-board-0")],tag:N},
+ {to:"GA",t:"gc",from:"ANY",p:"NASCLA exam accepted",c:"Listed by NASCLA; its page gives no further detail.",s:[n("georgia-state-licensing-board-residential-and-0")],tag:X},
+ {to:"LA",t:"gc",from:"ANY",p:"NASCLA exam accepted",c:"Listed by NASCLA; its page gives no further detail. Louisiana's own reciprocity process pages were not read.",s:[n("louisiana-state-licensing-board-contractors")],tag:X},
+ {to:"LA",t:"el",from:"ANY",p:"NASCLA electrical exam accepted",c:"Electrical Contractor/Master Electrician exam accepted.",s:[ne("louisiana-state-licensing-board-contractors")],tag:N},
+ {to:"NV",t:"gc",from:"ANY",p:"NASCLA exam accepted",c:"Listed by NASCLA; its page gives no further detail.",s:[n("nevada-state-contractors-board")],tag:X},
+ {to:"NM",t:"gc",from:"ANY",p:"NASCLA exam in place of trade exam (GB98)",c:"Plus a letter showing one year licensed in good standing in another state.",s:[n("new-mexico-construction-industries-division")],tag:N},
+ {to:"NM",t:"el",from:"ANY",p:"NASCLA exam in place of trade exam (EE98)",c:"For the EE98 license and journeyman certificate, plus a letter of good standing showing one year licensed.",s:[ne("new-mexico-construction-industries-division")],tag:N},
+ {to:"NC",t:"gc",from:"ANY",p:"NASCLA exam accepted",c:"For commercial building and residential building; exam passed within the past two years.",s:[n("north-carolina-licensing-board-general-contractors")],tag:N},
+ {to:"OR",t:"gc",from:"ANY",p:"NASCLA exam in place of pre-licensure training",c:"Accepted in place of the 16-hour pre-licensure training.",s:[n("oregon-construction-contractors-board")],tag:N},
+ {to:"WV",t:"gc",from:"ANY",p:"NASCLA exam accepted",c:"Scores or transcripts from before September 1, 2013 are not accepted.",s:[n("west-virginia-contractors-licensing-board-division")],tag:N},
+ {to:"UT",t:"gc",from:"ANY",p:"NASCLA exam listed",c:"Listed by NASCLA; its page could not be read for this demo.",s:[U.nc],tag:X},
+ {to:"UT",t:"el",from:"ANY",p:"Endorsement only, with an out-of-state license",c:"Utah does not accept a NASCLA electrical exam alone; a license from a state that used it may qualify for endorsement, with a 12-month license from that state.",s:[ne("utah-division-professional-licensing-electricians")],tag:N},
+ {to:"ID",t:"el",from:"ANY",p:"NASCLA electrical exams accepted",c:"Electrical Contractor/Master Electrician and Journeyman Electrician exams.",s:[ne("idaho-electrical-board-division-occupational-and")],tag:N},
+ {to:"KY",t:"el",from:"ANY",p:"NASCLA electrical exam accepted",c:"Exam scores must be within three years.",s:[ne("kentucky-department-housing-buildings-and")],tag:N},
+ {to:"MO",t:"el",from:"ANY",p:"NASCLA electrical exams",c:"Electrical Contractor/Master Electrician and Journeyman Electrician exams administered or accepted.",s:[ne("missouri-office-statewide-electrical-contractors")],tag:N},
+ {to:"NE",t:"el",from:"ANY",p:"NASCLA electrical exams, Nebraska-administered",c:"The exam must be taken through the Nebraska State Electrical Division, dated after August 1, 2025.",s:[ne("nebraska-state-electrical-division")],tag:N},
+ {to:"MS",t:"el",from:"ANY",p:"NASCLA electrical exams",c:"Electrical Contractor/Master Electrician administered or accepted; Residential Electrical Contractor accepted.",s:[ne("mississippi-state-board-contractors")],tag:N},
+ {to:"SC",t:"el",from:"ANY",p:"NASCLA electrical exam",c:"Electrical Contractor/Master Electrician; scores within three years.",s:[ne("south-carolina-contractors-licensing-board")],tag:N},
+ {to:"WV",t:"el",from:"ANY",p:"NASCLA electrical exam listed",c:"Listed by NASCLA; its page gives no further detail.",s:[ne("west-virginia-contractors-licensing-board-division")],tag:X},
+ {to:"NC",t:"el",from:"ANY",p:"NASCLA electrical exam listed",c:"NASCLA lists the NC State Board of Examiners of Electrical Contractors; details are on that board's site, not read here.",s:[ne("north-carolina-state-board-examiners-electrical")],tag:X}
+];
+/* Boards with pages read but no path for a trade (shown in the last list) */
+const SILENT={gc:{MD:U.mdm,DC:U.dcg},pl:{DC:U.dcp},el:{},hv:{}};
+const TR={gc:"general contractor",el:"electrical",pl:"plumbing",hv:"HVAC"};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const host=u=>{try{return new URL(u).hostname.replace(/^www2?\./,"")}catch(e){return u}};
+const $=i=>document.getElementById(i);
+$("from").innerHTML=Object.entries(ST).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
+let saved={};try{saved=JSON.parse(localStorage.getItem("ccRecip")||"{}")}catch(e){}
+$("from").value=saved.f||"NC";$("trade").value=saved.t||"gc";
+
+function card(r,f){
+ const st=r.still?STILL[r.still]:null;
+ const stillList=st?st.filter(x=>!/^https?:/.test(x)):[];
+ const stillSrc=st?st.find(x=>/^https?:/.test(x)):null;
+ const srcs=[...new Set([...(r.s||[]),...(stillSrc?[stillSrc]:[])])];
+ return `<article class="card">
+ <h3>${esc(ST[r.to])}</h3>
+ <span class="tag${r.tag===X?" u":""}">${esc(r.tag)}</span>
+ <div class="path">${esc(r.p)}</div>
+ <dl><dt>Covers</dt><dd>${r.from==="ANY"?"Any state's applicant":esc(ST[f])+" license"}</dd>
+ <dt>Conditions</dt><dd>${esc(r.c)}</dd>
+ ${stillList.length?`<dt>Still asks</dt><dd>${stillList.map(esc).join("; ")}</dd>`:""}</dl>
+ <div class="src">Source: ${srcs.map(u=>`<a href="${esc(u)}">${esc(host(u))}</a>`).join(" · ")}</div>
+ </article>`;
+}
+function draw(){
+ const f=$("from").value,t=$("trade").value;
+ try{localStorage.setItem("ccRecip",JSON.stringify({f,t}))}catch(e){}
+ const mine=R.filter(r=>r.t===t&&r.to!==f&&Array.isArray(r.from)&&r.from.includes(f));
+ const any=R.filter(r=>r.t===t&&r.to!==f&&r.from==="ANY"&&!mine.some(m=>m.to===r.to&&m.p===r.p));
+ const hit=new Set([...mine,...any].map(r=>r.to));
+ const read=new Set([...R.map(r=>r.to),...Object.keys(SILENT[t])]);
+ const silent=[...read].filter(s=>s!==f&&!hit.has(s)).sort((a,b)=>ST[a].localeCompare(ST[b]));
+ const notread=Object.keys(ST).filter(s=>!read.has(s)&&s!==f).sort((a,b)=>ST[a].localeCompare(ST[b]));
+ $("sum").innerHTML=`<span class="chip"><strong>${new Set(mine.map(r=>r.to)).size}</strong>states name ${esc(ST[f])}</span><span class="chip"><strong>${new Set(any.map(r=>r.to)).size}</strong>states open to any state</span>`;
+ $("lede").textContent=`Showing ${TR[t]} paths for a license from ${ST[f]}. Each card is the state that accepts it.`;
+ const g=(title,list,empty)=>`<h2>${title}</h2>`+(list.length?`<div class="grid">${list.sort((a,b)=>ST[a.to].localeCompare(ST[b.to])).map(r=>card(r,f)).join("")}</div>`:`<div class="none">${empty}</div>`);
+ $("out").innerHTML=
+  g(`States that name ${esc(ST[f])}`,mine,`No board page read for this demo names ${esc(ST[f])} for ${TR[t]} work.`)+
+  g("Open to any state",any,`No any-state path for ${TR[t]} work on the pages read.`)+
+  `<h2>No path found on the pages read</h2><div class="none">Boards read, with no ${TR[t]} path for a ${esc(ST[f])} license: ${silent.length?esc(silent.map(s=>ST[s]).join(", ")):"none"}.<br>Not yet read for this demo (their board pages are the source):<ul>${notread.map(s=>`<li>${esc(ST[s])}</li>`).join("")}</ul></div>`;
+}
+$("from").addEventListener("change",draw);$("trade").addEventListener("change",draw);
+addEventListener("claude:export",e=>e.detail.setRows("#out .grid",R.map(r=>({State:ST[r.to],Trade:TR[r.t],From:r.from==="ANY"?"Any state":r.from.join(", "),Path:r.p,Conditions:r.c,Tag:r.tag,Sources:r.s.join(" ")}))));
+draw();
+}
+</script>
+</body>
+</html>

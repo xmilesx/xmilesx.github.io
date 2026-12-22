@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sub Paperwork Reader</title><meta name="description" content="A work sample page from Miles Gray's portfolio, linked from the portfolio's main page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sharp project manager's desk, clinical and calm
+   IDEA: a red-pen markup of a sub's invoice, turned into rows a job cost system can take
+   PICTURE: the working reader itself: source document on the left, structured read on the right
+   COLOUR and TYPE: white, ink, one signal red; "IBM Plex Sans" Tight display, "IBM Plex Sans" text
+   LAYOUT: Swiss grid, title band, reader as the first-screen picture, roll-up table, method, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--panel:light-dark(#f1f3f1,#1a1f21);--red:light-dark(#b5136b,#e0479a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.04;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 48px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:28px}
+.lede{color:var(--mute);font-size:17px;max-width:60ch}
+.sq{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:10px;vertical-align:1px}
+.kick{font-size:14px;color:var(--mute);margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 18px}
+.tab{font:500 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:10px 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.reader{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--line)}
+.src{background:var(--panel);padding:22px;border-right:1px solid var(--line);font-size:14px;line-height:1.6;max-height:640px;overflow:auto}
+.src .meta{font-size:13px;color:var(--mute);margin-bottom:12px}
+.src pre{white-space:pre-wrap;font:13.5px/1.6 "IBM Plex Sans",sans-serif;margin:0}
+.src mark{background:none;color:var(--red);font-weight:600;border-bottom:1.5px solid var(--red)}
+.out{padding:22px 26px}
+.hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+.hd small{display:block;color:var(--mute);font-size:13px}
+.big{font:800 clamp(30px,4vw,44px)/1 "IBM Plex Sans Condensed",sans-serif;white-space:nowrap;letter-spacing:-.02em}
+.sec{padding:16px 0;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.lbl{font-size:13px;color:var(--mute);margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:6px 0;font-size:15px}
+.row b{font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+ul{margin:0;padding-left:18px;font-size:15px}li{margin:3px 0}
+.flag{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding:7px 0;font-size:15px}
+.flag i{width:10px;height:10px;margin-top:7px;background:var(--red)}
+.flag.low i{background:none;border:1.5px solid var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}
+.grid3 .num{font:800 40px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--red);margin-bottom:10px}
+.live{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;border:1px solid var(--line);margin-top:24px}
+.live .src{max-height:none}
+textarea{width:100%;min-height:300px;font:16px/1.5 "IBM Plex Sans",sans-serif;padding:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.btn{font:600 16px "IBM Plex Sans",sans-serif;min-height:48px;padding:12px 22px;background:var(--red);color:#fff;border:0;cursor:pointer;margin-top:12px}
+.btn[disabled]{opacity:.5;cursor:wait}
+.foot{border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.top,.reader,.live{grid-template-columns:minmax(0,1fr)}.src{border-right:0;border-bottom:1px solid var(--line);max-height:340px}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.out.fade{animation:f .35s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body><style>.pf-nav{font:500 14px/1.4 "IBM Plex Mono",monospace;padding:12px max(5vw,16px);border-bottom:1px solid #b4bbbd;background:inherit}.pf-nav a{color:inherit;text-decoration:none;border-bottom:1px solid #b5136b}</style><nav class="pf-nav"><a href="../index.html#construction">Miles Gray, portfolio</a></nav>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <p class="kick"><span class="sq"></span>Proof of work · Miles Gray, licensed GC, Washington DC</p>
+      <h1>Sub paperwork, read the way a project manager reads it</h1>
+    </div>
+    <p class="lede">Every job drowns in quotes, invoices and change orders that each trade formats its own way. This agent turns each one into the same structured record: scope lines, money, what is excluded, payment terms, and the things a PM should push back on before signing. The five documents below are real, from BBCDC jobs in 2025 and 2026, with names and addresses removed.</p>
+  </div>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="reader">
+    <div class="src" id="src"></div>
+    <div class="out" id="out" aria-live="polite"></div>
+  </div>
+  <p class="note">Red underlines in the source mark the text each flag comes from. Percentages and differences are worked out from the document's own figures.</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>What it adds up to across the jobs</h2>
+  <p class="lede" style="margin-top:10px">Once every document is in the same shape, the job cost view comes straight from the records. Here are the five documents rolled up by project and cost code.</p>
+  <div class="scroll" style="margin-top:22px">
+  <table class="stack">
+    <thead><tr><th>Project</th><th>Cost code</th><th>Document</th><th>Status</th><th class="n">Amount</th></tr></thead>
+    <tbody id="roll"></tbody>
+  </table>
+  </div>
+  <div class="grid3">
+    <div><div class="num" id="kFlags"></div><h3>Things to push back on</h3><p class="lede">Across five documents. Each one is tied to a line in the source so a PM can check it in seconds.</p></div>
+    <div><div class="num" id="kEx"></div><h3>Exclusions someone else has to carry</h3><p class="lede">Each one becomes scope for another trade, a budget line, or a change order later.</p></div>
+    <div><div class="num" id="kCO"></div><h3>Change orders, on GC request</h3><p class="lede">From one HVAC sub on one job. Each line notes why the work was redone.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="trySec" hidden><div class="wrap">
+  <h2>Try it on your own paperwork</h2>
+  <p class="lede" style="margin-top:10px">Paste the text of any quote, invoice or change order. Claude reads it and returns the same record.</p>
+  <div class="live">
+    <div class="src"><textarea id="paste" placeholder="Paste a supplier quote, sub invoice or change order here"></textarea><button class="btn" id="go">Read this document</button><p class="note" id="err"></p></div>
+    <div class="out" id="liveOut"><p class="lede">The structured read shows up here.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="grid3" style="margin-top:22px">
+    <div><h3>1. Read the document as written</h3><p class="lede">Pull the vendor's own scope lines, quantities, prices and terms. Nothing gets rounded, renamed or guessed.</p></div>
+    <div><h3>2. Check it like a GC</h3><p class="lede">Look for mismatched equipment, permits nobody owns, risk passed to the GC, deposits, expiry dates and math that doesn't add up. These are the rules I used running $400K to $700K renovations in DC.</p></div>
+    <div><h3>3. Hand it to the job cost system</h3><p class="lede">Every document comes out in one shape, with a cost code and a status, ready for a procurement or job cost tool to take in.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap foot">
+  <span>Built by Miles Gray · BBCDC Construction, Washington DC · github.com/xmilesx</span>
+  <span>Source documents: BBCDC jobs, 2025 to 2026. Client and vendor names removed.</span>
+</div></footer>
+
+<script>
+{
+const D=[
+{id:"hvac-inv",tab:"HVAC invoice",project:"Project A",code:"23 HVAC",status:"Invoiced, deposit due",
+ meta:"Sub invoice · HVAC sub · service date Nov 11, 2025",
+ src:`New HVAC system for second floor ........ 1.0 × $12,500.00 = $12,500.00
+1- provide and install new air handler Carrier Comfort <m>2 ton</m> R-54B model# FJANXB24L00
+2- provide and install new heat pump Carrier Comfort <m>1.5 ton</m> R54B model# 27SA518A003
+3- provide and install new 10 kw
+4- provide and install new main supply duct and install the required ventilation for each room according to the plan
+5- one return on the hallway and one return on the master bedroom
+6- new copper line set · 7- new drain pan · 8- 6" risers
+9- safety switch for water leak condensation · 10- condensation drain line
+11- new bath fans · 12- plastic pad and heat pump riser 6"
+13- new Honeywell Pro T6 thermostat · 14- all vents and return grilles
+Provide Mechanical permit for the whole project
+<m>Excluded high voltage electrical wiring</m>
+Guaranteed: one year labor, 5 years parts by manufacturer
+Subtotal $12,500.00 · Job Total $12,500.00
+<m>Deposit Due $3,750.00</m> · Due date Nov 15, 2025`,
+ doc:"Sub invoice",trade:"HVAC",total:12500,
+ lines:[["Second floor heat pump system, ducted, with 10 kW heat strip","$12,500"]],
+ inc:["Air handler, heat pump, line set, drain pan and float switch","Supply duct with room-by-room ventilation, two returns","Bath fans, thermostat, all grilles","Mechanical permit for the whole project"],
+ exc:["High-voltage electrical wiring"],
+ terms:["Deposit $3,750, which is 30% of the total","Due four days after the service date","1 year labor, 5 years parts by manufacturer"],
+ flags:[["high","Air handler is listed at 2 tons and the heat pump at 1.5 tons. Confirm the pairing is a matched system before equipment is ordered."],["high","High-voltage wiring is excluded. The electrician's scope needs the disconnect and circuit for the heat pump and the 10 kW strip."],["low","Refrigerant is written R-54B. Most likely R-454B; confirm on the submittal."]]},
+{id:"hvac-co",tab:"HVAC change orders",project:"Project B",code:"23 HVAC",status:"Change order, due on receipt",
+ meta:"Sub invoice · HVAC sub · due Mar 6, 2026",
+ src:`change order: existing hvac system of apt second floor ........ $2,700.00
+Copper line set relocation: pump down refrigerant, provide copper line set and communication wiring, extend and relocate the line set <m>as requested by the General Contractor</m>. Vacuum the system and add refrigerant as needed.
+Flue pipe relocation: provide B-vent piping and relocate the flue pipe. Wall cap and pipe for the dryer. Relocate one kitchen air vent.
+<m>We will do our best not to disturb the existing roof flashing. However, if roof flashing or roof materials are damaged during this process, we are not responsible for roof repairs.</m>
+
+Change order requested by the GC: new hvac system in the basement ductwork ........ $1,600.00
+Removed the main supply trunk duct, disconnected all branch supply ducts and removed the insulation. <m>After the drywall installation above the ductwork was completed</m>, reinstalled the trunk line and reconnected all branches.
+
+Subtotal $4,300.00 · Amount due $4,300.00 · Payment terms: upon receipt`,
+ doc:"Change order invoice",trade:"HVAC",total:4300,
+ lines:[["Relocate line set and flue on the existing second floor system","$2,700"],["Remove and reinstall the basement trunk duct around drywall","$1,600"]],
+ inc:["Refrigerant recovery, new line set, vacuum and recharge","B-vent flue relocation, dryer wall cap, one kitchen vent","Trunk and branch duct removal and reinstall"],
+ exc:["Roof flashing or roofing damaged during the flue work"],
+ terms:["Due on receipt","Both lines billed as requested by the GC"],
+ flags:[["high","Roof damage from the flue work is pushed back to the GC. Get the roofer to look at the flashing before the flue is moved, or get the sub to carry it."],["high","The $1,600 line is rework: the trunk came out so drywall could go in above it, then went back. That is a sequencing cost. Code it to coordination, not to HVAC scope."],["low","No written change order is attached, only the invoice. Match each line to an approved change order before paying."]]},
+{id:"hvac-est",tab:"HVAC estimate",project:"Project B",code:"23 HVAC",status:"Estimate, expires Dec 5, 2025",
+ meta:"Sub estimate · HVAC sub · dated Nov 6, 2025",
+ src:`HVAC PROPOSAL: TWO NEW SYSTEMS ........ 1.0 × $27,500.00 = $27,500.00
+BASEMENT: 2.5 ton Trane air handler with 10 kW heat kit, drain line, secondary pan, float switch. 2.5 ton Trane heat pump on pad with 6" risers. Copper line set. Thermostat and communication wiring. New metal ductwork, main supply with branches, single return, R-8 on supply.
+FIRST FLOOR: 4 ton Trane air handler with 15 kW heat kit, secondary pan, safety switch, return box and plenum. 4 ton Trane heat pump on pad with 6" risers. Honeywell T6 thermostat. Copper line set and communication wiring. New supply trunk with branches to each room, two returns, flex return duct, commercial-style diffusers.
+Start-up for both systems, adjust charge, install thermostats.
+EXCLUSIONS: <m>Wood framing · Drywall repair · Painting · High-voltage electrical wiring · Electronic fresh air · Smoke detector · Any brick or concrete penetration</m>
+<m>Expiration date Dec 5, 2025</m>`,
+ doc:"Sub estimate",trade:"HVAC",total:27500,
+ lines:[["Basement: 2.5 ton heat pump system, 10 kW, new duct","in lump sum"],["First floor: 4 ton heat pump system, 15 kW, new duct","in lump sum"],["Two systems, one price","$27,500"]],
+ inc:["Both systems, line sets, controls wiring, thermostats","New metal supply duct, R-8 on supply","Start-up and charge for both systems"],
+ exc:["Wood framing","Drywall repair","Painting","High-voltage electrical wiring","Electronic fresh air","Smoke detector","Any brick or concrete penetration"],
+ terms:["Lump sum, no price per system","Valid 29 days, to Dec 5, 2025"],
+ flags:[["high","The mechanical permit isn't mentioned. The same sub included it on another job. Ask, in writing, who pulls it."],["high","Seven exclusions land on four other trades: carpentry, drywall and paint, electrical, and masonry for any wall penetration. Each one needs a home in the budget."],["low","One price for two systems. Ask for a split by floor so a change to one unit can be priced cleanly."]]},
+{id:"lead",tab:"Lead abatement",project:"Project C",code:"02 Hazardous materials",status:"Second payment due Mar 25, 2026",
+ meta:"Sub invoice · lead abatement sub · job date Mar 30, 2026",
+ src:`Lead Abatement ........ 1.0 × $8,950.00 = $8,950.00
+<m>THIS IS NOT A CONTRACT.</m>
+Remove, in accordance with HUD, EPA, OSHA and DOEE requirements:
+1. Basement living room: door and door frame on wall A
+2. Basement bathroom: baseboard trim and radiator on wall A
+3. Basement hallway: all baseboard trim, doors and door frames
+4. 1st floor kitchen: wall A and wall D, door frames on walls A and D
+5. 2nd floor bathroom: walls A, B, C, ceiling, door frames and radiator
+Obtaining any necessary permits for the abatement.
+Work completed within 3 to 4 days. <m>All residents must vacate the property from the start of our work until final clearance testing confirms the area is safe.</m>
+Undiscounted price $8,950.00 · on-time payment discount $895.00 · discounted removal $8,055.00
+Third party clearance $670.00
+Total discounted cost including clearance $8,725.00
+<m>Second payment due on or before March 25, or 3 days before the abatement</m>
+<m>The initial deposit is nonrefundable</m> unless the sub cancels before starting.`,
+ doc:"Sub invoice, second payment",trade:"Lead abatement",total:8725,
+ lines:[["Lead component removal, five rooms","$8,950"],["On-time payment discount","−$895"],["Third-party clearance test","$670"]],
+ inc:["Removal of listed doors, frames, trim, walls, ceiling and radiators","Abatement permits","Supervision, labor, equipment and material"],
+ exc:["Rebuilding the removed walls, ceiling, trim and doors","Reinstalling radiators"],
+ terms:["$895 discount (10%) only if paid on time","Second payment due 5 days before the job","Initial deposit nonrefundable"],
+ flags:[["high","The document says it is not a contract. Get a signed agreement with the scope before the second payment."],["high","Occupants must leave until clearance passes. Lock the move-out and the clearance date into the schedule; a failed clearance extends the stay away."],["low","Removing walls, a ceiling and trim creates rebuild scope that isn't priced here. Carry it in carpentry and drywall."]]},
+{id:"slab",tab:"Slab and waterproofing",project:"Project B",code:"03 Concrete · 07 Waterproofing",status:"Bid, valid 15 days",
+ meta:"Sub bid · concrete and waterproofing sub · dated Jul 13, 2025",
+ src:`Professional Estimate: Basement Slab + Waterproofing System + Wall Membrane
+1. Smooth concrete slab, 1,000 ft², 4" thick, includes prep, pump, placement and cleanup
+2. Interior waterproofing system, 194 linear feet: trench along basement walls (soil only, no concrete cutting), perforated pipe, washed gravel, vapor barrier, sump pump with discharge line, backfill and cleanup
+3. Waterproofing wall membrane, <m>1,552 ft²</m>, all interior basement walls (8 ft high), sealed, overlapped and tied into the drain system
+Option A, labor and materials: <m>TOTAL $21,728.00</m>
+Option B, labor only (client provides all materials): concrete pump $650.00 · <m>TOTAL $11,946.00</m>
+Notes: <m>No permits required (as confirmed)</m> · <m>Electrical hookup for sump pump not included</m> · Estimate valid for 15 calendar days · Duration 3 to 5 working days · Discount possible if combined with underpinning`,
+ doc:"Sub bid, two options",trade:"Concrete and waterproofing",total:21728,
+ lines:[["Option A: labor and materials","$21,728"],["Option B: labor only, GC buys materials","$11,946"],["Difference, the materials the GC would buy","$9,782"]],
+ inc:["1,000 ft² 4\" slab with concrete pump","194 LF interior drain with sump and discharge","1,552 ft² wall membrane tied into the drain"],
+ exc:["Electrical for the sump pump","Permits, per the sub"],
+ terms:["Valid 15 days","3 to 5 working days on site","Discount offered if paired with underpinning"],
+ flags:[["high","The sub says no permit is needed. On a DC basement with underpinning nearby, confirm with DOB before relying on that."],["low","The membrane quantity checks out: 194 LF of wall at 8 ft high is 1,552 ft²."],["low","Option B saves $9,782 only if the GC can buy slab, drain and membrane materials for less. Price them before choosing."]]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const card=(d)=>`<div class="hd"><div><small>${esc(d.doc)} · ${esc(d.trade)}</small><h3 style="font-size:20px;margin-top:4px">${esc(d.project||"Your document")}</h3></div><div style="text-align:right"><small>Total</small><div class="big">${d.total!=null?money(d.total):"Not stated"}</div></div></div>
+<div class="sec"><div class="lbl">Lines</div>${(d.lines||[]).map(l=>`<div class="row"><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join("")}</div>
+<div class="sec two"><div><div class="lbl">Included</div><ul>${(d.inc||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><div class="lbl">Excluded</div><ul>${(d.exc||[]).map(x=>`<li>${esc(x)}</li>`).join("")||"<li>None stated</li>"}</ul></div></div>
+<div class="sec"><div class="lbl">Terms</div><ul>${(d.terms||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+<div class="sec"><div class="lbl">Push back before signing</div>${(d.flags||[]).map(f=>`<div class="flag ${f[0]==="high"?"":"low"}"><i></i><span>${esc(f[1])}</span></div>`).join("")}</div>`;
+const srcHtml=s=>esc(s).replace(/&lt;m&gt;/g,"<mark>").replace(/&lt;\/m&gt;/g,"</mark>");
+function show(i){
+  D.forEach((d,j)=>$("t"+j).setAttribute("aria-selected",j===i));
+  const d=D[i];
+  $("src").innerHTML=`<div class="meta">${esc(d.meta)}</div><pre>${srcHtml(d.src)}</pre>`;
+  const o=$("out");o.classList.remove("fade");void o.offsetWidth;o.classList.add("fade");o.innerHTML=card(d);
+  try{localStorage.setItem("vdoc",i)}catch(e){}
+}
+$("tabs").innerHTML=D.map((d,i)=>`<button class="tab" role="tab" id="t${i}">${esc(d.tab)}</button>`).join("");
+D.forEach((d,i)=>$("t"+i).addEventListener("click",()=>show(i)));
+$("tabs").addEventListener("keydown",e=>{const i=D.findIndex((d,j)=>$("t"+j).getAttribute("aria-selected")==="true");if(e.key==="ArrowRight"){show((i+1)%D.length);$("t"+((i+1)%D.length)).focus()}if(e.key==="ArrowLeft"){const k=(i-1+D.length)%D.length;show(k);$("t"+k).focus()}});
+let start=0;try{start=+localStorage.getItem("vdoc")||0}catch(e){}
+show(start<D.length?start:0);
+const order=["Project A","Project B","Project C"];
+let rows="",grand=0;
+order.forEach(p=>{const ds=D.filter(d=>d.project===p);let sub=0;ds.forEach(d=>{sub+=d.total;rows+=`<tr><td>${esc(p)}</td><td>${esc(d.code)}</td><td>${esc(d.tab)}</td><td>${esc(d.status)}</td><td class="n">${money(d.total)}</td></tr>`});rows+=`<tr class="tot"><td>${esc(p)} total</td><td></td><td></td><td></td><td class="n">${money(sub)}</td></tr>`;grand+=sub});
+$("roll").innerHTML=rows;
+$("kFlags").textContent=D.reduce((a,d)=>a+d.flags.length,0);
+$("kEx").textContent=D.reduce((a,d)=>a+d.exc.length,0);
+$("kCO").textContent="2";
+(async()=>{
+  if(!window.claude||!claude.use)return;
+  const sample=await claude.use("sample");if(!sample)return;
+  $("trySec").hidden=false;
+  $("go").addEventListener("click",async()=>{
+    const t=$("paste").value.trim();if(t.length<40){$("err").textContent="Paste a little more of the document.";return}
+    $("go").disabled=true;$("err").textContent="";$("liveOut").innerHTML='<p class="lede">Reading…</p>';
+    const prompt=`You are a construction project manager reviewing a subcontractor or supplier document for a general contractor. Read the document below and return ONLY JSON with this shape:
+{"doc":"type of document","trade":"trade","project":"short neutral label for the job, no addresses or names","total":number or null,"lines":[["scope line as written, shortened","$amount or note"]],"inc":["what is included"],"exc":["what is excluded, including implied gaps another trade must cover"],"terms":["payment, deposit, expiry, warranty terms"],"flags":[["high" or "low","one plain sentence: what a GC should push back on or verify before signing, and why"]]}
+Rules: use only facts in the document; never invent prices; flag mismatched equipment, missing permits, risk shifted to the GC, nonrefundable deposits, short expiry, math that does not add up, and exclusions that land on other trades. Remove any personal names, phone numbers, emails and street addresses.
+
+DOCUMENT:
+${t.slice(0,12000)}`;
+    try{const r=await sample.json(prompt,{modelTier:"default"});$("liveOut").innerHTML=card(r);}
+    catch(e){$("liveOut").innerHTML='<p class="lede">That one didn\'t come back clean. Try again in a moment.</p>';if(e&&e.code==="not_granted")$("trySec").hidden=true}
+    finally{$("go").disabled=false}
+  });
+})();
+}
+</script>
+</body>
+</html>

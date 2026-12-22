@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ballpark estimator</title>
+<meta name="description" content="A renovation cost estimator for Washington DC. Pick a project type, neighborhood, size and conditions to get a low, mid and high cost range, what drives it, and whether the owner's budget lines up.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ct.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.rng{margin:14px 0 6px;position:relative;height:64px}
+.rng .ax{position:absolute;left:0;right:0;top:40px;height:1px;background:var(--line)}
+.rng .bar{position:absolute;top:32px;height:16px;background:var(--ink)}
+.rng .mid{position:absolute;top:26px;width:3px;height:28px;background:var(--sig);transform:translateX(-1px)}
+.rng .bud{position:absolute;top:20px;bottom:0;border-left:2px dashed var(--sig)}
+.rng .bud span{position:absolute;top:-20px;left:-4px;font-size:13px;color:var(--sig);white-space:nowrap}
+.rng .bud.rt span{left:auto;right:-4px}
+.lmh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.lmh div{padding:10px 10px 10px 0}
+.lmh small{display:block;color:var(--mute);font-size:13px}
+.lmh b{font:700 clamp(22px,3vw,30px)/1.1 "IBM Plex Sans Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.lmh div:nth-child(2) b{color:var(--sig)}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<nav class="crumb"><a href="index.html">Contractor tools</a><span>Tool 2 of 6, after the lead comes in</span></nav>
+<h1>Ballpark estimator for DC renovations</h1>
+<p class="lede">The first gate in my two-tier estimating model: a free cost range before anyone spends a morning on a site visit. If the owner's budget can't reach the low end, nobody should be scheduling a walk-through.</p>
+
+<p class="jump"><a href="#out">Skip the inputs and see the sample result</a></p>
+
+<div class="tool">
+<form class="form" id="f" onsubmit="return false">
+  <div class="fh"><h2>Project</h2><button type="button" class="btn" id="reset">Reset to sample</button></div>
+  <div class="presets" id="pre">
+    <button type="button" class="chip" data-p="0">Capitol Hill gut, historic</button>
+    <button type="button" class="chip" data-p="1">Petworth underpinning</button>
+    <button type="button" class="chip" data-p="2">Georgetown kitchen and bath</button>
+  </div>
+  <div class="fb">
+    <label class="f">Project type
+      <select id="type">
+        <option value="kb">Kitchen + bath only</option>
+        <option value="floor">Full floor gut (1 floor)</option>
+        <option value="gut2">Gut renovation, 2-story single family</option>
+        <option value="gut3" selected>Gut renovation, 3-story rowhouse</option>
+        <option value="gut4">Gut renovation, 4-story rowhouse</option>
+        <option value="bsmt">Basement finish only</option>
+        <option value="under">Basement underpinning + finish</option>
+        <option value="add">Addition (rear or up)</option>
+        <option value="hist">Historic restoration</option>
+        <option value="db">Design-build full (2-story)</option>
+      </select></label>
+    <div class="row2">
+      <label class="f">Neighborhood
+        <select id="hood">
+          <option value="cap" selected>Capitol Hill</option>
+          <option value="hill">Hill East</option>
+          <option value="geo">Georgetown</option>
+          <option value="pet">Petworth</option>
+          <option value="ch">Columbia Heights</option>
+          <option value="oth">Other DC neighborhood</option>
+        </select></label>
+      <label class="f">Square feet affected
+        <input id="sf" type="number" inputmode="numeric" min="0" step="50" value="3000"></label>
+    </div>
+    <label class="f">Owner's stated budget, $ (leave blank if not stated)
+      <input id="bud" type="number" inputmode="numeric" min="0" step="5000" value="550000"></label>
+
+    <fieldset><legend>Scope</legend>
+      <label class="c"><input type="checkbox" id="s_str" checked><span>Structural work<small>Beams, lintels, wall removal, underpinning</small></span></label>
+      <label class="c"><input type="checkbox" id="s_mepf" checked><span>Full MEP replacement</span></label>
+      <label class="c"><input type="checkbox" id="s_mepp"><span>Partial MEP</span></label>
+      <label class="c"><input type="checkbox" id="s_fin"><span>Finishes only</span></label>
+      <label class="c"><input type="checkbox" id="s_ext"><span>Exterior work</span></label>
+    </fieldset>
+
+    <fieldset><legend>Conditions</legend>
+      <label class="c"><input type="checkbox" id="c_hist" checked><span>Historic district, HPRB review required<small>Adds 15 to 25%</small></span></label>
+      <label class="c"><input type="checkbox" id="c_pre" checked><span>Built before 1940<small>Concealed conditions risk, adds 10 to 20%</small></span></label>
+      <label class="c"><input type="checkbox" id="c_occ"><span>Owner lives there during construction<small>Adds 15%</small></span></label>
+      <label class="c"><input type="checkbox" id="c_undef"><span>Scope still undefined, early stage<small>Widens the range 20% each way</small></span></label>
+      <label class="c"><input type="checkbox" id="c_loan" checked><span>Construction loan<small>No cost change, affects deposit and draws</small></span></label>
+      <label class="c"><input type="checkbox" id="c_nodwg"><span>No drawings yet</span></label>
+    </fieldset>
+
+    <fieldset><legend>MEP cross-check (counts)</legend>
+      <div class="row3">
+        <label class="f">Kitchens<input id="m_k" type="number" min="0" step="1" value="1"></label>
+        <label class="f">Baths<input id="m_b" type="number" min="0" step="1" value="3"></label>
+        <label class="f">Laundry<input id="m_l" type="number" min="0" step="1" value="1"></label>
+      </div>
+      <label class="f">HVAC systems
+        <select id="m_h"><option value="0">None in scope</option><option value="1">One system, 1.5 to 2 ton</option><option value="2" selected>Two systems, 3-story rowhouse</option></select></label>
+    </fieldset>
+  </div>
+</form>
+
+<section aria-live="polite" id="out">
+  <div class="sheet">
+    <div class="sh"><div><small>Ballpark range, before any site visit</small><h2 id="o_t"></h2></div><span class="verdict" id="o_v"></span></div>
+    <div class="rng" id="rng" aria-hidden="true"></div>
+    <div class="lmh" id="lmh"></div>
+    <p class="note">Sample project, filled in so the tool opens with a result. Change any input.</p>
+
+    <div class="sec"><h3>What drives the range</h3><ul class="l" id="o_drv"></ul></div>
+    <div class="sec"><h3>Budget alignment and next step</h3><div id="o_al"></div></div>
+    <div class="sec"><h3>Flag these to the owner</h3><ul class="l" id="o_out"></ul></div>
+    <div class="sec" id="mepsec"><h3>MEP trade cross-check</h3>
+      <div class="scroll"><table><thead><tr><th>Trade</th><th>Basis</th><th class="n">Low</th><th class="n">High</th></tr></thead><tbody id="o_mep"></tbody></table></div>
+      <p class="note">Trade numbers are rounded benchmarks from past subcontractor pricing on DC rowhouse jobs, labor and material. Check them against current quotes.</p>
+    </div>
+    <div class="sec"><h3>What to tell the owner</h3><pre class="tpl" id="o_tpl"></pre>
+      <div class="acts"><button type="button" class="btn k" id="cp">Copy message</button><span class="toast" role="status"></span></div>
+    </div>
+    <div class="sec"><h3>Assumptions</h3><ul class="l" id="o_as"></ul></div>
+    <p class="note">This range is based on comparable projects in the DC market and is not a quote. Actual costs depend on existing conditions, final scope, permit requirements and market pricing at time of construction.</p>
+  </div>
+</section>
+</div>
+
+<footer class="foot"><span>Miles Gray, licensed general contractor, Washington DC</span><span>Rules and numbers from the BBCDC ballpark-generator playbook, DC market 2025</span></footer>
+</div></main>
+
+<script src="ct.js"></script>
+<script>
+{
+const {$, esc, n, money, k, fmt, persist, copy, BASE} = CT;
+// Neighborhood adjustment as [low, high]; mid uses the midpoint
+const HOOD = {cap:["Capitol Hill",0,.05], hill:["Hill East",0,.05], geo:["Georgetown",.10,.10], pet:["Petworth",0,0], ch:["Columbia Heights",0,0], oth:["Other DC neighborhood",0,0]};
+const COND = [["c_hist","Historic district, HPRB review",.15,.25],["c_pre","Pre-1940 building, concealed conditions",.10,.20],["c_occ","Occupied during construction",.15,.15]];
+const PRE = [
+  {type:"gut3",hood:"cap",sf:3000,bud:550000,s_str:1,s_mepf:1,c_hist:1,c_pre:1,c_loan:1,m_k:1,m_b:3,m_l:1,m_h:"2"},
+  {type:"under",hood:"pet",sf:900,bud:200000,s_str:1,s_mepp:1,c_pre:1,m_k:0,m_b:1,m_l:1,m_h:"1"},
+  {type:"kb",hood:"geo",sf:450,bud:"",s_mepp:1,s_fin:1,c_hist:1,c_occ:1,m_k:1,m_b:1,m_l:0,m_h:"0"}];
+let out = "";
+
+function render(){
+  const t = $("type").value, b = BASE[t], h = HOOD[$("hood").value];
+  const ch = id => $(id).checked;
+  let aL = h[1], aH = h[2];
+  const on = COND.filter(c => ch(c[0]));
+  on.forEach(c => { aL += c[2]; aH += c[3]; });
+  const aM = (aL + aH) / 2;
+  let L = b[1]*(1+aL), M = b[2]*(1+aM), H = b[3]*(1+aH);
+  if (ch("c_undef")) { L *= .8; H *= 1.2; }
+  const sf = n("sf"), budRaw = $("bud").value.trim(), bud = n("bud");
+
+  $("o_t").textContent = b[0] + ", " + h[0];
+  $("lmh").innerHTML = [["Low",L],["Mid",M],["High",H]].map(x => `<div><small>${x[0]}</small><b>${money(Math.round(x[1]/1000)*1000)}</b>${sf>0?`<small>${money(x[1]/sf)} per sq ft</small>`:""}</div>`).join("");
+
+  // Range bar, scaled to the high end plus room for the budget marker
+  const max = Math.max(H, bud||0) * 1.08, p = v => (v/max*100).toFixed(2) + "%";
+  let rb = `<div class="ax"></div><div class="bar" style="left:${p(L)};width:calc(${p(H)} - ${p(L)})"></div><div class="mid" style="left:${p(M)}"></div>`;
+  if (budRaw && bud > 0) rb += `<div class="bud${bud/max>.6?" rt":""}" style="left:${p(bud)}"><span>Budget ${k(bud)}</span></div>`;
+  $("rng").innerHTML = rb;
+
+  // Budget alignment, per the playbook table
+  let v, step, cls = "";
+  if (!budRaw || !(bud > 0)) { v = "Unknown"; step = "Ask for the budget before committing to a site visit. Use the budget alignment script below."; }
+  else {
+    const gap = (L - bud) / L;
+    if (bud >= L) { v = "Aligned"; cls = "s"; step = "Schedule the site visit. Propose paid preconstruction ($2,500 to $5,000 depending on complexity, credited to the contract)."; }
+    else if (gap <= .20) { v = "Borderline"; step = "Proceed with a caveat: the scope may need adjusting. Schedule the site visit and propose paid preconstruction ($2,500 to $5,000, credited to the contract)."; }
+    else { v = "Misaligned"; step = "Don't schedule the site visit. Send the redirect message below."; }
+    if (bud < L) step = `The budget is ${fmt(gap*100)}% below the low end. ` + step;
+  }
+  $("o_v").textContent = v; $("o_v").className = "verdict " + cls;
+  $("o_al").innerHTML = `<div class="kv"><span>Owner's budget</span><span class="num">${budRaw&&bud>0?money(bud):"Not stated"}</span></div><div class="kv"><span>Assessment</span><span><b>${v}</b></span></div><div class="kv"><span>Next step</span><span>${esc(step)}</span></div>`;
+
+  // Drivers
+  const drv = [`Base range for this project type: ${k(b[1])} to ${k(b[3])} (${b[4]}).`];
+  if (h[1]||h[2]) drv.push(`${h[0]}: ${h[1]===h[2]?"+"+h[1]*100+"%":"base to +"+h[2]*100+"%"}.`);
+  on.forEach(c => drv.push(`${c[1]}: ${c[2]===c[3]?"+"+c[2]*100+"%":"+"+c[2]*100+" to "+c[3]*100+"%"}.`));
+  if (ch("c_undef")) drv.push("Scope undefined: range widened 20% each direction.");
+  if (ch("s_str")) drv.push("Structural work needs a structural engineer, and underpinning needs staged inspections.");
+  if (ch("s_mepf")) drv.push("Full MEP replacement: plumbing, electrical and HVAC all start from scratch. See the cross-check below.");
+  $("o_drv").innerHTML = drv.map(d => `<li>${esc(d)}</li>`).join("");
+
+  const o = [];
+  if (t==="under" || ch("s_str")) o.push(["r", t==="under" ? "Structural engineering, add $8,000 to $15,000. Basement underpinning always requires a structural engineer and staged inspections." : "Structural engineer fees. The playbook adds $8,000 to $15,000 for underpinning; other structural work needs an engineer too."]);
+  if (ch("c_pre")) o.push(["r","Asbestos or lead abatement, $5,000 to $25,000 if triggered in a pre-1940 building."]);
+  if (ch("c_hist")) o.push(["","Historic review adds 4 to 8 weeks to the permit timeline. Tell the owner now."]);
+  if (ch("c_loan")) o.push(["","Construction loan: no cost impact, but draw timing affects the GC's cash flow, so ask for a larger deposit upfront."]);
+  if (ch("c_nodwg")) o.push(["r","No drawings yet: carry a contingency and say so in the caveat."]);
+  o.push(["","DC permit fees on a $500K project run $3,000 to $8,000. They are already inside the range."]);
+  $("o_out").innerHTML = o.map(x => `<li class="${x[0]}">${esc(x[1])}</li>`).join("");
+
+  // MEP cross-check from trade benchmarks
+  const full = ch("s_mepf"), part = ch("s_mepp"), K = n("m_k"), B = n("m_b"), Ld = n("m_l"), hv = +$("m_h").value;
+  $("mepsec").hidden = !(full || part);
+  const rows = [];
+  const pl = 1000 + (full?4500:0) + K*2000 + B*1500 + Ld*750;
+  rows.push(["Plumbing", `Permit $1,000${full?", ground package $4,500":""}, ${K} kitchen, ${B} bath, ${Ld} laundry`, pl, pl]);
+  if (full && (t==="gut3"||t==="gut4")) rows.push(["Electrical","3-story benchmark: rough, trim, panel and permit",7900,7900]);
+  else rows.push(["Electrical", `${K} kitchen at $1,200 to $1,500, ${B} bath at $600 to $800${full?", 200A panel $2,000":""}`, K*1200+B*600+(full?2000:0), K*1500+B*800+(full?2000:0)]);
+  if (hv===1) rows.push(["HVAC","One 1.5 to 2 ton system, full ductwork",12500,12500]);
+  if (hv===2) rows.push(["HVAC","Two systems, 3-story rowhouse",26000,28500]);
+  const sL = rows.reduce((a,r)=>a+r[2],0), sH = rows.reduce((a,r)=>a+r[3],0);
+  $("o_mep").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="n">${money(r[2])}</td><td class="n">${money(r[3])}</td></tr>`).join("") + `<tr class="t"><td>MEP subtotal</td><td></td><td class="n">${money(sL)}</td><td class="n">${money(sH)}</td></tr>`;
+
+  // Owner message, from the playbook templates
+  const pt = b[0].toLowerCase(), rL = k(L), rH = k(H);
+  if (v === "Misaligned") out = `Based on what you've described, projects of this scope in DC typically run between ${rL} and ${rH}. That's meaningfully higher than the ${k(bud)} you mentioned. Rather than waste your time on a site visit that leads to a budget that doesn't work, I'd suggest either revisiting the scope to focus on the highest-priority items, or revisiting the timeline to allow for a larger investment. I'm happy to talk through what a scaled-back version might look like. No cost for a quick call.`;
+  else if (v === "Unknown" || v === "Borderline") out = `Before we schedule a site visit, I want to make sure we're aligned on investment range. For a ${pt} in ${h[0]}, projects of this scope typically run between ${rL} and ${rH}. If that range is workable, the next step is a paid preconstruction engagement where we assess existing conditions, document scope and produce a reliable budget. The fee is credited toward construction if we proceed. If the range is higher than expected, I'd rather know now than after we've both invested time.`;
+  else out = `Given that the budget looks aligned, the right next step is a preconstruction agreement. For a project of this scope, the preconstruction fee is $2,500 to $5,000. That covers a formal site assessment, trade partner input, a detailed budget by division, a permit feasibility review and a preliminary schedule. The fee is fully credited toward construction if we proceed. I can send the agreement this week if you'd like to move forward.`;
+  $("o_tpl").textContent = out;
+
+  const as = ["Square footage is used for the cost-per-foot check only. The playbook prices by project type, not by the foot.", "Adjustments add together and apply to the base range. The mid uses the midpoint of each adjustment."];
+  if ($("hood").value === "oth") as.push("Neighborhood not on the playbook list, priced at base.");
+  if (budRaw && bud > 0 && bud < L && (L-bud)/L < .10) as.push("The playbook calls 10 to 20% under the low end borderline. A budget less than 10% under is closer than that, so it is also shown as borderline.");
+  $("o_as").innerHTML = as.map(a => `<li>${esc(a)}</li>`).join("");
+}
+const P = persist("ct-ballpark", render);
+$("pre").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) P.apply(PRE[+c.dataset.p]); });
+copy($("cp"), () => out);
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Manuals IMG timeline demo</title>
+<meta name="description" content="A timeline builder for international medical graduates heading to a U.S. residency. Pick where you stand today, from still in medical school abroad to certified and applying, and it lists the ordered steps: ECFMG certification, USMLE, OET Medicine, ERAS, the NRMP Match calendar by month and visa types to read about, each linked to the official page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d2023);--ink:light-dark(#3A3D40,#eceef0);--mute:light-dark(#55595D,#b4b9be);--red:light-dark(#D22F36,#ff6b70);--teal:light-dark(#A9D8DD,#2f5f64);--soft:light-dark(#E6F4F5,#263b3e);--line:light-dark(#D9DBDD,#3b4045)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red)}
+h1,h2,h3{margin:0;line-height:1.1}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:relative;overflow:hidden;border-bottom:2px solid var(--red)}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:13px;letter-spacing:.12em;padding:5px 10px}
+.top h1{font-size:clamp(32px,5vw,48px);margin-top:18px;font-weight:300;max-width:16ch}
+.top h1 b{font-weight:800}
+.top p{max-width:60ch;color:var(--mute);margin:12px 0 0}
+.blob{position:absolute;background:var(--teal);z-index:-1}
+.top svg.ic{position:absolute}
+@media(max-width:760px){.deco{display:none}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <span class="tag">MEDICAL MANUALS</span>
+  <h1><b>your path to the match:</b> the steps, in order.</h1>
+  <p>Pick where you stand today. The timeline below lists each step to a U.S. residency match, with a link to the official page for it. General information only, not legal or immigration advice.</p>
+ </div>
+ <div class="deco" aria-hidden="true">
+  <div class="blob" style="right:6%;top:30px;width:150px;height:150px;border-radius:75px"></div>
+  <div class="blob" style="right:20%;top:30px;width:110px;height:230px;border-radius:55px"></div>
+  <svg class="ic" style="right:7%;top:50px" width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 26h10l4-10 6 20 5-14 3 4h16"/></svg>
+  <svg class="ic" style="right:19.5%;top:70px" width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6v14a10 10 0 0 0 20 0V6"/><path d="M24 30v6a6 6 0 0 0 12 0v-4"/><circle cx="36" cy="28" r="4"/></svg>
+ </div>
+</header>
+
+<style>
+.ctl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.ctl{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:800;font-size:18px;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:center;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);cursor:pointer;font-weight:700}
+.opt:has(input:checked){border-color:var(--red);background:var(--soft)}
+.opt input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.side{background:var(--soft);padding:16px 18px;display:grid;gap:12px}
+.side label{font-weight:700;display:flex;gap:10px;align-items:center;min-height:44px}
+.side input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+.side select{font:inherit;font-size:16px;padding:8px 10px;min-height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sample{font-size:13px;color:var(--mute)}
+</style>
+<section class="band"><div class="wrap ctl">
+ <fieldset id="start">
+  <legend>Where are you today?</legend>
+  <div class="opts" id="opts"></div>
+ </fieldset>
+ <div class="side">
+  <label for="year">Match you are aiming for</label>
+  <select id="year"></select>
+  <label><input type="checkbox" id="visa" checked> I will need a visa to train</label>
+  <label><input type="checkbox" id="tx" checked> Show the Texas license rules</label>
+  <div class="sample">Opens with a sample: a graduate who has passed Step 1, needs a visa and is looking at Texas.</div>
+ </div>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
+.res h2{font-size:clamp(24px,3vw,32px);font-weight:300;margin-bottom:14px}
+.res h2 b{font-weight:800}
+ol.steps{list-style:none;margin:0;padding:0;border-top:2px solid var(--red)}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.num{width:36px;height:36px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--red)}
+.steps h3{font-size:17px;font-weight:800}
+.steps p{margin:4px 0 6px}
+.links a{display:inline-block;margin-right:14px;font-weight:700;font-size:15px}
+.when{font-size:14px;color:var(--mute);font-weight:700}
+.cal{border-top:2px solid var(--red)}
+.mo{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.mo b{color:var(--red)}
+.note{background:var(--soft);padding:14px 16px;margin-top:18px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;background:var(--red);color:#fff;border:0;cursor:pointer}
+button.alt{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.visa{margin-top:24px}
+.visa .card{border:1px solid var(--line);padding:14px 16px;margin-top:10px}
+.visa h3{font-size:17px;font-weight:800}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap res">
+ <div>
+  <h2 id="sumh"><b>your steps:</b> loading.</h2>
+  <div class="tools"><button id="copy">Copy my steps</button><button class="alt" id="reset">Back to the sample</button><span id="copied" class="sample" role="status"></span></div>
+  <ol class="steps" id="steps"></ol>
+  <div id="txbox"></div>
+ </div>
+ <div>
+  <h2><b>the match season:</b> month by month.</h2>
+  <div class="cal" id="cal"></div>
+  <p class="sample">Months follow the most recent published calendars (AAMC ERAS and NRMP, 2027 Match). Exact days change every season; the NRMP calendar carries the current ones.</p>
+  <div class="visa" id="visabox"></div>
+ </div>
+</div></section>
+
+<style>
+footer{border-top:2px solid var(--red);font-size:14px;color:var(--mute)}
+footer p{max-width:80ch;margin:0 0 8px}
+</style>
+<footer class="band"><div class="wrap">
+ <p>Medical Manuals gathers what official sources say and links each step to its page: Intealth (ECFMG), USMLE, AAMC, NRMP, the U.S. Department of State, USCIS and the Texas Medical Board. It gives no legal, immigration or medical advice. Not affiliated with or endorsed by any of these bodies. Rules, fees and dates change: check each linked page before you act.</p>
+ <p>Demo.</p>
+</div></footer>
+
+<script>
+{
+const L={
+ cert:["ECFMG certification","https://www.ecfmg.org/certification/index.html"],
+ req:["Certification requirements","https://www.ecfmg.org/ib/certification-requirements.html"],
+ wd:["World Directory","https://www.wdoms.org/"],
+ elig:["USMLE eligibility","https://www.usmle.org/bulletin-information/eligibility"],
+ steps:["USMLE Steps","https://www.usmle.org/step-exams"],
+ path:["ECFMG Pathways","https://www.ecfmg.org/certification-pathways/index.html"],
+ oet:["OET Medicine rules","https://www.ecfmg.org/certification-pathways/oet.html"],
+ eras:["ECFMG ERAS services","https://www.ecfmg.org/eras/index.html"],
+ erast:["AAMC ERAS timeline for IMGs","https://students-residents.aamc.org/applying-residency/article/eras-timeline-img-residency/"],
+ nrmp:["NRMP for applicants","https://www.nrmp.org/residency-applicants/"],
+ ncal:["NRMP applicant calendar","https://www.nrmp.org/match-calendars/main-residency-applicants/"],
+ rank:["Rank your programs","https://www.nrmp.org/residency-applicants/rank-your-programs/"],
+ week:["Match Week","https://www.nrmp.org/residency-applicants/match-week/"],
+ evsp:["ECFMG J-1 sponsorship","https://www.ecfmg.org/evsp/"],
+ waiv:["State Dept: two-year rule waivers","https://travel.state.gov/content/travel/en/us-visas/study/exchange/waiver-of-the-exchange-visitor/eligibility.html"],
+ conrad:["USCIS: Conrad 30","https://uscis.gov/working-united-states/students-and-exchange-visitors/conrad-30-waiver-program"],
+ h1b:["USCIS: H-1B","https://uscis.gov/node/47603"],
+ txex:["TMB exam requirements","https://www.tmb.texas.gov/file/examination-requirements"],
+ txpit:["TMB training permit","https://www.tmb.texas.gov/apply-renew/physician/physician-apply/physician-in-training-permit-application"],
+ txfull:["TMB full license for IMGs","https://www.tmb.texas.gov/23-what-are-requirements-international-medical-school-graduate-get-full-texas-medical-license"],
+ txprov:["TMB provisional license","https://www.tmb.texas.gov/apply-renew/physician/physician-apply/foreign-physician-provisional"]
+};
+const START=[
+ {id:"school",t:"Still in medical school abroad"},
+ {id:"grad",t:"Graduated, no USMLE yet"},
+ {id:"s1",t:"Step 1 passed"},
+ {id:"s2",t:"Step 1 and Step 2 CK passed"},
+ {id:"cert",t:"ECFMG certified, applying"}
+];
+// stage: first start level at which the step still applies (0..4); done after
+const STEPS=[
+ {s:1,t:"Your school's listing",d:"Your school must be in the World Directory of Medical Schools with an ECFMG Sponsor Note that covers your graduation year. Without one, ECFMG says you are not eligible for certification.",l:["wd","cert"],w:"Before any exam"},
+ {s:1,t:"Pass USMLE Step 1",d:"Step 1 covers the basic sciences. The USMLE program bars further Steps after four or more failed attempts at one Step, and no more than three tries at the same Step within 12 months.",l:["steps","elig"],w:"Early",tx:true},
+ {s:2,t:"Pass USMLE Step 2 CK",d:"Step 2 Clinical Knowledge covers clinical knowledge and its use in patient care. ECFMG certification needs both Step 1 and Step 2 CK.",l:["steps","req"],w:"After Step 1",tx:true},
+ {s:3,t:"Meet an ECFMG Pathway with OET Medicine",d:"Each set of Pathways is tied to one Match. ECFMG lists minimum OET Medicine scores of 350 in Listening, Reading and Speaking and 300 in Writing, all in one sitting. Each Match year has its own Pathway deadline, listed on the Pathways page.",l:["path","oet"],w:"Before the season"},
+ {s:3,t:"Finish ECFMG certification",d:"ECFMG verifies your diploma and final transcript with your school, and an IMG cannot finish certification until after graduating. ECFMG says the certificate expires when the Pathway expires.",l:["cert","req"],w:"Before the rank deadline"},
+ {s:4,t:"Get your ERAS Token from ECFMG",d:"ECFMG acts as the dean's office for IMGs in ERAS. A Token covers one season, and ECFMG lists a $185 non-refundable fee.",l:["eras"],w:"June"},
+ {s:4,t:"Send applications through ERAS",d:"Applicants can send MyERAS applications to programs from early September. Programs start reviewing later in the month.",l:["erast"],w:"September"},
+ {s:4,t:"Register for the NRMP Match",d:"Registration opens in mid-September. The standard deadline falls at the end of January, with a $50 late fee after it.",l:["ncal","nrmp"],w:"September to January"},
+ {s:4,t:"Certify your rank order list",d:"Ranking opens in early February and closes in early March. The NRMP says a certified list is a binding commitment to train at any program that matches you. On the 2027 calendar, the same day was the ECFMG verification deadline for IMGs.",l:["rank","ncal"],w:"February to early March"},
+ {s:4,t:"Match Week",d:"Monday: you learn if, but not where, you matched. Monday to Thursday: SOAP for unfilled positions. Friday: Match Day.",l:["week"],w:"Third week of March"}
+];
+const MONTHS=[
+ {m:5,y:-1,t:"ERAS season begins early in the month. ECFMG releases ERAS Tokens to IMGs later in June."},
+ {m:8,y:-1,t:"Early: applications can go to programs. Mid-month: NRMP registration opens. Late: programs start reviewing."},
+ {m:0,y:0,t:"NRMP standard registration deadline at the end of the month."},
+ {m:1,y:0,t:"Ranking opens at the start of the month."},
+ {m:2,y:0,t:"Early: rank order list certification deadline. Third week: Match Week and Match Day."}
+];
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=new Date().getFullYear();
+$("year").innerHTML=[1,2,3,4].map(k=>`<option value="${now+k}">${now+k} Match</option>`).join("");
+$("opts").innerHTML=START.map((o,i)=>`<label class="opt" for="st-${o.id}"><input type="radio" name="st" id="st-${o.id}" value="${i}">${o.t}</label>`).join("");
+const DEF={st:2,year:String(now+2),visa:true,tx:true};
+function setState(s){$("st-"+START[s.st].id).checked=true;$("year").value=s.year;$("visa").checked=s.visa;$("tx").checked=s.tx}
+function link(k){return `<a href="${L[k][1]}">${esc(L[k][0])}</a>`}
+let rows=[];
+function draw(){
+ const st=+(document.querySelector('input[name=st]:checked')?.value??DEF.st),Y=+$("year").value,tx=$("tx").checked,visa=$("visa").checked;
+ const list=STEPS.filter(x=>x.s>=st);
+ rows=list.map((x,i)=>({Step:String(i+1),What:x.t,When:x.w,Details:x.d,Links:x.l.map(k=>L[k][1]).join(" ")}));
+ $("sumh").innerHTML=`<b>your steps:</b> ${list.length} to the ${Y} Match.`;
+ $("steps").innerHTML=list.map((x,i)=>`<li><div class="num">${i+1}</div><div><div class="when">${esc(x.w)}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>${tx&&x.tx?`<p class="when">Texas license rule: pass each part within three attempts and all Steps within seven years, unless an exception applies. ${link("txex")}</p>`:""}<div class="links">${x.l.map(link).join("")}</div></div></li>`).join("");
+ $("cal").innerHTML=MONTHS.map(m=>`<div class="mo"><b>${MN[m.m]} ${Y+m.y}</b><span>${esc(m.t)}</span></div>`).join("");
+ $("visabox").innerHTML=visa?`<h2><b>visa types:</b> what the official pages say.</h2>
+ <div class="card"><h3>J-1 exchange visitor</h3><p>ECFMG says it is the sole sponsor of J-1 physicians in clinical training programs. Doctors who come for graduate medical education are subject to a two-year home-country physical presence rule unless they get a waiver, including through the Conrad 30 program.</p><div class="links">${link("evsp")}${link("waiv")}${link("conrad")}</div></div>
+ <div class="card"><h3>H-1B specialty occupation</h3><p>The employer files the petition with USCIS. Some employers, such as universities and their affiliated nonprofits, are not subject to the annual cap.</p><div class="links">${link("h1b")}</div></div>
+ <p class="sample">The NRMP says a certified rank list is a binding commitment to train at any program that matches you. This is not immigration advice.</p>`:"";
+ $("txbox").innerHTML=tx?`<div class="note"><b>After the Match, in Texas.</b> Residents train on a Physician-in-Training permit. An IMG can hold a full license after two years of accredited training, plus the Texas jurisprudence exam and the other rules. The foreign physician provisional license is a separate route for doctors already trained and licensed abroad.<div class="links">${link("txpit")}${link("txfull")}${link("txprov")}</div></div>`:"";
+}
+document.addEventListener("change",draw);
+$("reset").addEventListener("click",()=>{setState(DEF);draw()});
+$("copy").addEventListener("click",async()=>{
+ const txt=rows.map(r=>`${r.Step}. ${r.What} (${r.When})\n${r.Details}\n${r.Links}`).join("\n\n");
+ try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copied."}catch(e){$("copied").textContent="Copy was blocked here. Select the steps and copy them by hand."}
+});
+addEventListener("claude:export",e=>e.detail.setRows("#steps",rows));
+setState(DEF);draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

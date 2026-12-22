@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Territory Teardown method demo</title>
+<meta name="description" content="A walkthrough of a repeatable sales-territory engine that rebuilds a city's prospect list from public license and open data. Shows a dot map of Washington, DC food and beverage stores with cluster circles, counts by segment and corridor, a connectors table, a referral list, a new-store timeline and a second worked example for contractor software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Sheet design, matching the portfolio. Ground white / night #101415; plate #f1f3f1; ink #14181a; muted #566065; hairline #b4bbbd; one signal, magenta #b5136b. Condensed Plex for titles and figures, Plex Sans for reading, Plex Mono for sheet codes only. Left aligned, hairline rules, no shadows, no rounded corners. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace;--s0:light-dark(#2f6aa3,#6fa4d8);--s1:light-dark(#c4561c,#ec8a52);--s2:light-dark(#7d8334,#b9c063);--s3:light-dark(#2e7d4f,#5fbf86);--s4:light-dark(#6e4a9e,#a88bd6);--s5:light-dark(#b88a00,#e0b83a);--s6:light-dark(#9aa4a8,#5e686c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+button,select{font:inherit;color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.mute{color:var(--mute)}
+.src{font-size:14px;color:var(--mute);margin-top:10px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.sh{border-top:1px solid var(--ink);padding-top:14px;margin-bottom:26px;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 16px}
+.sh h2{font-size:clamp(26px,3.2vw,38px);max-width:30ch}
+.sh p{grid-column:2;max-width:68ch;margin:10px 0 0}
+@media(max-width:600px){.sh{grid-template-columns:minmax(0,1fr)}.sh p{grid-column:1}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px;border-bottom:1px solid var(--ink);background:var(--plate);padding-left:8px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start;width:auto!important}.stack.ct td{text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
+.strip span{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+.hdr{position:sticky;top:0;z-index:5;background:var(--bg)}
+nav.toc{background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .bar{display:flex;max-width:1240px;margin:0 auto;padding-left:max(5vw,16px)}
+nav.toc .scroll{scrollbar-width:none;display:flex;flex:1;padding:0 16px}
+nav.toc a{flex:none;display:flex;gap:6px;align-items:baseline;padding:12px 14px 12px 0;margin-right:4px;font-size:15.5px;text-decoration:none;font-weight:500;min-height:44px}
+nav.toc a span{font:500 12px var(--mono);color:var(--sig)}
+nav.toc a.home{flex:none;border-right:1px solid var(--line);padding-right:16px;margin-right:0;color:var(--sig)}
+nav.toc a[aria-current=true]{text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:2px;text-underline-offset:6px}
+.strip a{font:500 13px/1.4 var(--mono);color:var(--ink)}
+.back{margin-top:28px;font-size:14px;color:var(--mute)}
+.back a{display:inline-block;min-height:44px;padding:12px 0;margin-right:18px}
+</style>
+<div class="strip" id="top"><span><a href="../../index.html">Home: Miles Gray portfolio</a></span><span>Work file <b>TT</b>, built from public license and open data, 2026</span></div>
+<div class="hdr"><nav class="toc" aria-label="Sections"><div class="bar"><a class="home" href="../../index.html">Home</a><div class="scroll">
+<a href="#top">Top</a>
+<a href="#map"><span>TT-1</span>Cluster map</a>
+<a href="#method"><span>TT-2</span>Method</a>
+<a href="#counts"><span>TT-3</span>Counts</a>
+<a href="#connectors"><span>TT-4</span>Connectors</a>
+<a href="#referrals"><span>TT-5</span>Referrals</a>
+<a href="#watch"><span>TT-6</span>New-store watch</a>
+<a href="#second"><span>TT-7</span>Second market</a>
+<a href="#run"><span>TT-8</span>Run it</a>
+</div></div></nav></div>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.top h1{font-size:clamp(34px,4.6vw,52px);font-weight:700;letter-spacing:-.01em;max-width:18ch}
+.lede{max-width:60ch;margin-top:18px}
+.note{border-left:3px solid var(--sig);padding:6px 0 6px 14px;font-size:15px;max-width:62ch;margin-top:16px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.figs b{display:block;font:600 clamp(34px,4vw,48px)/1 var(--cond);font-variant-numeric:tabular-nums}
+.figs b.s{color:var(--sig)}
+.figs span{display:block;font-size:14px;color:var(--mute);margin-top:6px;max-width:22ch}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band" style="padding-top:clamp(24px,3vw,40px);padding-bottom:24px"><div class="in top">
+<div>
+<p class="code">Territory Teardown, method demo</p>
+<h1>A city's sales territory, rebuilt from public records in one run</h1>
+<p class="lede">Give the engine a company, a product and a city. It pulls every license and open-data list that names a possible buyer, merges them into one row per storefront, scores each door, maps the clusters, sizes the groups that reach many doors at once, matches known customers for referrals, and watches for stores before they open. The worked example is a seller of retail store software in Washington, DC: corner stores, grocers and bottle shops.</p>
+<p class="note">Miles Gray. My market-sizing method, run on public license and open data, 2026. The example seller is left unnamed. The lists hold business names and business addresses only.</p>
+</div>
+<div class="figs" id="figs" style="margin-top:34px"></div>
+</div></header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.mapbox{position:relative;background:var(--plate)}
+#mapsvg{display:block;width:100%;height:min(78vh,820px);min-height:420px;touch-action:manipulation}
+#mapsvg .ward{fill:var(--bg);stroke:var(--ink);stroke-width:1}
+#mapsvg .ms{fill:var(--sig);fill-opacity:.10;stroke:var(--sig);stroke-width:.8}
+#mapsvg .bid{fill:none;stroke:var(--mute);stroke-width:.8;stroke-dasharray:3 3}
+#mapsvg .wl{font:600 13px var(--cond);fill:var(--mute)}
+#mapsvg .hot{fill:none;stroke:var(--sig);stroke-width:1.5}
+#mapsvg .hl{font:600 13px var(--cond);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+#mapsvg .pt{stroke:var(--bg);stroke-width:.6;cursor:pointer}
+#mapsvg .pt.a{stroke:var(--ink);stroke-width:1.2}
+#mapsvg .cu{fill:none;stroke:var(--ink);stroke-width:1.1}
+#mapsvg .sel{fill:none;stroke:var(--sig);stroke-width:2.5}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;border:1px solid var(--ink);background:var(--bg)}
+.zoom button{width:44px;height:44px;border:0;background:none;font:600 20px var(--cond);cursor:pointer}
+.zoom button+button{border-top:1px solid var(--line)}
+.zoom button:hover{background:var(--ink);color:var(--bg)}
+.panel{border-left:1px solid var(--ink);padding:14px 16px;overflow-y:auto;max-height:min(78vh,820px)}
+.panel h3{font:600 15px var(--sans);margin:14px 0 8px;color:var(--mute)}
+.panel h3:first-child{margin-top:0}
+.tg{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;padding:6px 0}
+.tg i{flex:none;width:12px;height:12px;border-radius:50%}
+.tg i.sq{border-radius:0;background:none;border:1.5px solid var(--sig)}
+.tg i.ring{background:none;border:1.5px solid var(--ink)}
+.tg em{font-style:normal;margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+.tg[aria-pressed=true] i.sq{background:var(--sig)}.tg[aria-pressed=true] i.ring{background:var(--ink)}
+.tg[aria-pressed=false]{color:var(--mute)}
+.tg[aria-pressed=false] i{opacity:.25}
+.seg{display:flex;border:1px solid var(--ink)}
+.seg button{flex:1;min-height:40px;border:0;background:none;cursor:pointer;font-weight:500}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#info{border:1px solid var(--ink);padding:10px 12px;font-size:15px;margin-top:12px;min-height:94px}
+#info b{display:block;font:600 17px/1.2 var(--cond)}
+#info .t{color:var(--sig);font-weight:600}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;border-top:1px solid var(--ink);max-height:none}#mapsvg{height:auto;min-height:0;aspect-ratio:1/1.08;max-height:80vh}}
+</style>
+<section class="band" id="map" style="padding-top:12px"><div class="in">
+<div class="sh"><span class="code">TT-1</span><h2>The twelve densest walkable clusters each hold 16 to 25 of DC's 730 non-chain food and beverage stores</h2>
+<p>One dot per storefront from the DC run. Magenta circles are the twelve densest 500-meter clusters, with each center at least 500 meters from the others; pink fill marks DC Main Street corridors and dashed lines mark business improvement districts. Tap a dot for the store and why it scored as it did.</p></div>
+</div>
+<div class="stage">
+<div class="mapbox"><svg id="mapsvg" role="img" aria-label="Map of Washington, DC stores by segment, with ward lines, corridors and cluster circles"></svg>
+<div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zreset" aria-label="Reset view">&#8634;</button></div></div>
+<aside class="panel">
+<h3>Tier</h3>
+<div class="seg" id="tiers"><button aria-pressed="true" data-t="">All</button><button aria-pressed="false" data-t="A">A</button><button aria-pressed="false" data-t="B">B</button><button aria-pressed="false" data-t="C">C</button></div>
+<h3>Segments</h3>
+<div id="legend"></div>
+<h3>Layers</h3>
+<div id="layers"></div>
+<div id="info"><span class="mute">Tap a dot to see the store, its segment, tier and the reasons behind the score.</span></div>
+</aside>
+</div>
+<div class="in" style="padding:0 max(5vw,16px)"><p class="back"><a href="#top">Back to top</a><a href="../../index.html">Home</a></p></div>
+</section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1.1fr);gap:8px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps .k{font:600 30px/1 var(--cond);color:var(--sig)}
+.steps h3{font-size:20px;margin-bottom:6px}
+.steps p{margin:0;max-width:60ch}
+.steps .dc{font-size:15px;border-left:1px solid var(--line);padding-left:16px}
+.steps .dc b{font-family:var(--cond);font-size:18px}
+.steps code{font:13px var(--mono);color:var(--mute)}
+@media(max-width:800px){.steps li{grid-template-columns:2.4em minmax(0,1fr)}.steps .dc{grid-column:2;border-left:0;padding-left:0}}
+.funnel{margin-top:30px;border-top:1px solid var(--ink)}
+.fr{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.fr .bar{height:18px;background:var(--ink)}
+.fr .bar.s{background:var(--sig)}
+.fr .v{font:600 18px var(--cond);text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.bt{font:600 17px var(--sans);margin:0 0 10px}
+</style>
+<section class="band" id="method"><div class="in">
+<div class="sh"><span class="code">TT-2</span><h2>Nine steps turn 6,405 raw public records into a ranked list of 825 storefronts</h2>
+<p>Each step is one module in the engine, and every city-specific choice lives in a config file, so a new market is a new config rather than new code. The right column shows what each step did in the DC run.</p></div>
+<ol class="steps" id="steps"></ol>
+<div class="two" style="margin-top:36px">
+<div>
+<p class="bt">From raw records to the doors worth a first visit</p>
+<div class="funnel" id="funnel"></div>
+<p class="src">Raw records are rows from the five prospect sources. Candidates are what survived the filters; business licenses are first grouped by location and licensee.</p>
+</div>
+<div>
+<p class="bt">What the filters removed</p>
+<div class="funnel" id="drops"></div>
+<p class="src">Every drop is counted by its rule, so a reviewer can see what was cut and why.</p>
+</div>
+</div>
+<div id="check" style="margin-top:30px"></div>
+<p class="back"><a href="#top">Back to top</a><a href="../../index.html">Home</a></p>
+</div></section>
+
+<style>
+.hb{margin-top:6px;border-top:1px solid var(--ink)}
+.hr{display:grid;grid-template-columns:minmax(8em,14em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.hr .lab{font-size:15px}
+.hr .track{display:flex;height:16px}
+.hr .track span{display:block;height:100%}
+.hr .v{font:600 17px var(--cond);text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:4px 0 10px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="band" id="counts" style="background:var(--plate)"><div class="in">
+<div class="sh"><span class="code">TT-3</span><h2>Corner stores and bottle shops are 556 of the 825 doors, and H Street NE has more than any other corridor</h2>
+<p>Tier A means the score reached 8 points. Chains are always tier C, because they buy store systems at headquarters.</p></div>
+<div class="two">
+<div>
+<p class="bt">Storefronts by segment and tier</p>
+<div class="key"><span><i style="background:var(--sig)"></i>Tier A</span><span><i style="background:var(--ink)"></i>Tier B</span><span><i style="background:var(--line)"></i>Tier C</span></div>
+<div class="hb" id="segbars"></div>
+<p class="bt" style="margin-top:30px">Non-chain stores by ward</p>
+<div class="hb" id="wardbars"></div>
+</div>
+<div>
+<p class="bt">Non-chain stores on the busiest Main Street corridors</p>
+<div class="hb" id="corbars"></div>
+<p class="bt" style="margin-top:30px">Non-chain stores in business improvement districts</p>
+<div class="hb" id="bidbars"></div>
+</div>
+</div>
+<p class="back"><a href="#top">Back to top</a><a href="../../index.html">Home</a></p>
+</div></section>
+
+<style>
+.ct td:first-child{width:22%}.ct td:nth-child(2){width:18%;text-align:right}.ct td:nth-child(3),.ct td:nth-child(4){width:30%}
+.ct .r{font:600 22px/1 var(--cond);font-variant-numeric:tabular-nums}
+.ct .r.p{color:var(--mute);font-size:18px}
+.ct small{display:block;color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+</style>
+<section class="band" id="connectors"><div class="in">
+<div class="sh"><span class="code">TT-4</span><h2>Six counted connectors reach between 7 and 373 of the non-chain stores each</h2>
+<p>A connector is a group whose one relationship reaches many prospects. The engine counts reach from the run where it can (alcohol licensees, SNAP retailers, stores inside each corridor polygon) and shows the organization's own published figure where it cannot.</p></div>
+<div class="scroll"><table class="stack ct"><thead><tr><th>Connector</th><th style="text-align:right">Reach</th><th>What it is</th><th>How a rep uses it</th></tr></thead><tbody id="conn"></tbody></table></div>
+<p class="src">Counted reach: non-chain stores in this run. Published reach: the figure, date and source given in the row. The plays are the research notes' recommendations, not tested outreach.</p>
+<p class="back"><a href="#top">Back to top</a><a href="../../index.html">Home</a></p>
+</div></section>
+
+<section class="band" id="referrals" style="background:var(--plate)"><div class="in">
+<div class="sh"><span class="code">TT-5</span><h2>419 non-chain stores sit within 400 meters of a business that already shows public use of the example product</h2>
+<p id="reflede"></p></div>
+<div class="two">
+<div>
+<p class="bt">Referral anchors: most prospects within 400 m</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Business on the product</th><th>Kind</th><th class="n">Prospects</th><th class="n">Tier A</th></tr></thead><tbody id="anch"></tbody></table></div>
+</div>
+<div>
+<p class="bt">How the match works</p>
+<p>A storefront counts as an existing customer when a customer record shares its street address and has a similar name, or sits within 25 meters with a near-identical name. Those rows are capped at tier B and labeled as references or upsells, because they are not new logos.</p>
+<p>Every other in-scope store gets its nearest customer within 400 meters. Ranking customers by how many stores sit inside that radius gives the warm introduction for each walking route.</p>
+<p class="src">Customer evidence: the seller's order, gift-card or booking pages found in a search index, restaurant websites that link to the seller, and the public 10-row samples on a third-party technology census site. It shows use of the seller's platform, not which of its products.</p>
+</div>
+</div>
+<p class="back"><a href="#top">Back to top</a><a href="../../index.html">Home</a></p>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;border-left:1px solid var(--ink);margin-left:6px}
+.tl li{position:relative;padding:0 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;background:var(--ink)}
+.tl li.p::before{background:var(--sig)}
+.tl .d{font:600 15px var(--cond);color:var(--mute)}
+.tl b{font:600 18px/1.2 var(--cond);display:block}
+.tl span{font-size:15px;color:var(--mute);display:block}
+.lead{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.lead li{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+.lead b{display:block;font:600 24px/1 var(--cond)}
+.lead span{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.lead{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="watch"><div class="in">
+<div class="sh"><span class="code">TT-6</span><h2>The weekly watch caught 7 pre-opening stores and 16 owner changes in its first run</h2>
+<p>The research treats a new owner or a store not yet open as the moment store software gets picked. The watch reads ABCA's weekly issuance and placard notices, the license layer's pending statuses, new business licenses and new certificates of occupancy, then flags any address that shows up in two sources.</p></div>
+<div class="two">
+<div>
+<p class="bt">Pre-opening and owner-change signals, newest first</p>
+<ol class="tl" id="tl"></ol>
+<p class="src" id="tlnote"></p>
+</div>
+<div>
+<p class="bt">Lead time from a DC liquor-license placard</p>
+<ul class="lead">
+<li><b>Day 0</b><span>Placard goes up; ABCA posts the notice online about a week earlier</span></li>
+<li><b>45 days</b><span>Protest period, D.C. Code § 25-423</span></li>
+<li><b>+3 weeks</b><span>Roll call hearing</span></li>
+<li><b>9 to 10 weeks</b><span>Earliest approval; the store opens later still</span></li>
+</ul>
+<p class="bt" style="margin-top:28px">First run, by stage</p>
+<div class="hb" id="stagebars"></div>
+<p class="src" id="watchlog"></p>
+<p class="src">The output has no contact column. Placard notices print an applicant contact block, and the parser never reads it.</p>
+</div>
+</div>
+<p class="back"><a href="#top">Back to top</a><a href="../../index.html">Home</a></p>
+</div></section>
+
+<style>
+.pair .hr{grid-template-columns:minmax(5em,7em) minmax(0,1fr) 3.6em minmax(0,1fr) 3.6em}
+.pair .track{justify-content:flex-start}
+.cfg{list-style:none;padding:0;margin:0;border-top:1px solid var(--ink)}
+.cfg li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cfg b{font-family:var(--cond);font-size:17px}
+</style>
+<section class="band" id="second" style="background:var(--plate)"><div class="in">
+<div class="sh"><span class="code">TT-7</span><h2>Same engine, new config: 932 DC contractor companies for a construction-software seller</h2>
+<p id="gclede"></p></div>
+<div class="figs" id="gcfigs" style="margin-bottom:30px"></div>
+<div class="two">
+<div>
+<p class="bt">Contractor companies and 2026 construction permits by ward</p>
+<div class="key"><span><i style="background:var(--ink)"></i>Contractor companies with a DC office</span><span><i style="background:var(--sig)"></i>2026 construction permits</span></div>
+<div class="hb pair" id="gcward"></div>
+<p class="src">Permits: alteration and repair, addition, deck and new-building permits issued in 2026, all property types. They show where work is happening; the permit feed has no contractor field, so permits are not tied to firms.</p>
+</div>
+<div>
+<p class="bt">What changed in the config</p>
+<ul class="cfg">
+<li><b>Sources.</b> DC business licenses for Home Improvement Contractor and General Contractor/Construction Manager, plus 2026 building permits as a demand layer.</li>
+<li><b>Privacy.</b> Sole proprietors dropped, so no person's name is used; permit owner and applicant fields never requested; output published as counts only, since a contractor's office can be a home.</li>
+<li><b>Merging.</b> Firms sharing an office building stay separate, and same-address names must be near-identical.</li>
+<li><b>Segments and scoring.</b> Home improvement license (residential remodeling) scores highest; density counted within 1 km.</li>
+<li><b>Watch.</b> New contractor licenses with a DC premise, company licensees only.</li>
+<li><b>Not configured.</b> No customer list or connector research for this market yet; those steps are skipped, not faked.</li>
+</ul>
+</div>
+</div>
+<p class="back"><a href="#top">Back to top</a><a href="../../index.html">Home</a></p>
+</div></section>
+
+<style>
+.run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+.run ol{margin:0;padding-left:1.3em}
+.run li{margin-bottom:12px;max-width:60ch}
+.cb{border:1px solid var(--ink);margin-bottom:18px}
+.cbh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);background:var(--plate);padding:0 0 0 12px}
+.cbh span{font:500 13px var(--mono);color:var(--mute)}
+.cbh button{min-height:40px;min-width:72px;border:0;border-left:1px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:500}
+.cbh button:hover{background:var(--ink);color:var(--bg)}
+.cb pre{margin:0;padding:12px;font:13.5px/1.55 var(--mono)}
+@media(max-width:900px){.run{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="run"><div class="in">
+<div class="sh"><span class="code">TT-8</span><h2>Running it for a new market takes a config file, a customer list and the city's open-data feeds</h2>
+<p>The engine is plain Python 3.11+ with no third-party packages. The DC adapter needs pdftotext for ABCA's PDFs; nothing else does.</p></div>
+<div class="run">
+<div>
+<ol>
+<li><b>Find the license feeds.</b> Search the city and state open-data portals for business licenses, alcohol licenses, health permits or the vertical's own license (contractors, salons, pharmacies). Most US portals are ArcGIS or Socrata, which the engine reads directly.</li>
+<li><b>Add the federal lists.</b> USDA's SNAP retailer layer covers every state; add any program list the product plugs into.</li>
+<li><b>Pull the boundaries.</b> Wards or council districts, corridor programs and business districts, plus neighborhood label points.</li>
+<li><b>Write the rules.</b> Drops for non-prospects, segments in priority order, and scoring points tied to how the product sells.</li>
+<li><b>Load customer evidence.</b> A CSV of businesses with a public sign they use the product: ordering pages, gift cards, case studies.</li>
+<li><b>Research the connectors.</b> Distributors, associations, grant programs and landlords; give each a counted rule or a published figure with its source.</li>
+<li><b>Run, read the drop log, adjust, rerun.</b> Cached inputs make a rerun take seconds. Then schedule the watch weekly.</li>
+</ol>
+</div>
+<div>
+<div class="cb"><div class="cbh"><span>Shell</span><button data-copy="c1">Copy</button></div><pre id="c1">cd engine
+python3 -m teardown check configs/dc_pos_retail.toml
+python3 -m teardown run   configs/dc_pos_retail.toml
+python3 -m teardown watch configs/dc_pos_retail.toml
+python3 -m unittest discover -s tests</pre></div>
+<div class="cb"><div class="cbh"><span>Config excerpt, TOML</span><button data-copy="c2">Copy</button></div><pre id="c2">[run]
+company = "Example Software Co"
+product = "Example Retail Software"
+city    = "Your city"
+
+[[sources]]
+id     = "licenses"
+kind   = "socrata"       # or "arcgis" or "csv"
+url    = "https://data.example.gov/resource/abcd-1234.json"
+fields = ["dba_name", "address", "license_type",
+          "latitude", "longitude"]
+map    = { name = "dba_name", address = "address" }
+lat_field = "latitude"
+lon_field = "longitude"
+attrs  = { type = "license_type" }
+drop   = [
+  { reason = "restaurant",
+    when = { field = "type", re = 'restaurant' } },
+]
+
+[[segments]]
+segment = "bottle shop"
+when    = { field = "names", re = 'liquor|wine|spirits' }
+
+[scoring]
+tiers = [ { tier = "A", min = 8 }, { tier = "B", min = 5 } ]
+rules = [
+  { points = 3, reason = "independent",
+    when = { field = "ownership", eq = "independent" } },
+]</pre></div>
+<p class="src">The example block is an illustration of the format, not a configured market. The two worked configs in the package are the DC retail software run and the DC contractor run shown above.</p>
+</div>
+</div>
+<p class="back"><a href="#top">Back to top</a><a href="../../index.html">Home</a></p>
+</div></section>
+
+<style>
+footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;font-size:14px;color:var(--mute)}
+footer ul{margin:0;padding-left:1.1em}
+footer li{margin-bottom:6px;overflow-wrap:anywhere}
+@media(max-width:900px){footer .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band" style="border-top:1px solid var(--ink)"><div class="in">
+<div>
+<p><b style="color:var(--ink)">Sources for the DC run</b> (pulled 2026)</p>
+<ul id="srclist"></ul>
+</div>
+<div>
+<p><b style="color:var(--ink)">Privacy and scope</b></p>
+<p>The engine refuses any source field for owners, agents, applicants, contacts, phones or emails. Licensee names are kept only when they are company names. No output has a contact column. Chains are listed but never scored as targets.</p>
+<p>Miles Gray. My market-sizing method, built from public license and permit data, 2026. Both example sellers are left unnamed.</p>
+</div>
+</div>
+<div class="in"><p class="back"><a href="#top">Back to top</a><a href="../../index.html">Home</a></p></div></footer>
+
+<script src="data/demo.js"></script>
+<script>
+{
+const D = window.DEMO, $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const fmt = n => Number(n).toLocaleString('en-US');
+const cap = t => String(t).charAt(0).toUpperCase() + String(t).slice(1);
+const SEGC = {'convenience store/corner store': 'var(--s0)', 'bottle/liquor shop': 'var(--s1)', 'gas station c-store': 'var(--s2)',
+  'grocery (independent)': 'var(--s3)', 'specialty market': 'var(--s4)', 'hybrid restaurant/market': 'var(--s5)', 'grocery (chain)': 'var(--s6)'};
+const SEGN = {'convenience store/corner store': 'Convenience and corner stores', 'bottle/liquor shop': 'Bottle and liquor shops',
+  'gas station c-store': 'Gas station stores', 'grocery (independent)': 'Independent grocers', 'specialty market': 'Specialty markets',
+  'hybrid restaurant/market': 'Restaurant-markets', 'grocery (chain)': 'Chain stores'};
+const T = D.totals, seg = Object.fromEntries(D.segments.map(s => [s.segment, s]));
+const stage = Object.fromEntries(D.watch.stages);
+
+/* header figures */
+$('figs').innerHTML = [
+  [fmt(T.locations), 'storefronts found in DC'], [fmt(T.in_scope), 'not national or regional chains'],
+  [fmt(T.by_tier.A), 'tier A doors (a score of 8 or more)', 1], [fmt(T.multi_source), 'confirmed by two or more sources'],
+  [fmt(T.existing_customers), 'already use the example product (public evidence)'], [fmt((stage['pre-opening'] || 0) + (stage['owner change'] || 0)), 'pre-opening or owner-change signals in the first watch run']
+].map(([v, l, s]) => `<div><b${s ? ' class="s"' : ''}>${v}</b><span>${esc(l)}</span></div>`).join('');
+
+/* ---------------- map ---------------- */
+const M = D.map, svg = $('mapsvg'), NS = 'http://www.w3.org/2000/svg';
+const segIdx = M.segments;
+const on = {}; segIdx.forEach(s => on[s] = s !== 'grocery (chain)');
+const lay = {ms: true, bid: true, hot: true, cust: false};
+let tier = '', view = null, selected = null;
+const counts = {}; M.points.forEach(p => { const s = segIdx[p[4]]; counts[s] = (counts[s] || 0) + 1; });
+const order = ['convenience store/corner store', 'bottle/liquor shop', 'gas station c-store', 'grocery (independent)', 'specialty market', 'hybrid restaurant/market', 'grocery (chain)'];
+$('legend').innerHTML = order.filter(s => counts[s]).map(s => `<button class="tg" data-s="${esc(s)}" aria-pressed="${on[s]}"><i style="background:${SEGC[s]}"></i>${esc(SEGN[s])}<em>${counts[s]}</em></button>`).join('');
+const LAY = [['ms', 'Main Street corridors', 'sq'], ['bid', 'Business improvement districts', 'sq'], ['hot', '500 m clusters', 'sq'], ['cust', `Businesses on the example product (${M.customers.length})`, 'ring']];
+$('layers').innerHTML = LAY.map(([k, l, c]) => `<button class="tg" data-l="${k}" aria-pressed="${lay[k]}"><i class="${c}"></i>${esc(l)}</button>`).join('');
+
+let bb;
+{ let a = 90, b = -180, c = -90, d = 180;
+  M.shapes.wards.items.forEach(([, rings]) => rings.forEach(r => r.forEach(([x, y]) => { a = Math.min(a, y); c = Math.max(c, y); b = Math.max(b, x); d = Math.min(d, x); })));
+  bb = {s: a, n: c, w: d, e: b}; }
+const kx = Math.cos(38.9 * Math.PI / 180);
+function full() { return {x: bb.w, y: bb.n, w: (bb.e - bb.w), h: (bb.n - bb.s)}; }
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  if (!view) view = full();
+  const pad = 14, sc = Math.min((W - 2 * pad) / (view.w * kx), (H - 2 * pad) / view.h);
+  const ox = (W - view.w * kx * sc) / 2, oy = (H - view.h * sc) / 2;
+  const X = lon => ox + (lon - view.x) * kx * sc, Y = lat => oy + (view.y - lat) * sc;
+  const path = rings => rings.map(r => 'M' + r.map(([x, y]) => X(x).toFixed(1) + ',' + Y(y).toFixed(1)).join('L') + 'Z').join('');
+  let h = '';
+  h += M.shapes.wards.items.map(([n, r]) => `<path class="ward" d="${path(r)}"/>`).join('');
+  if (lay.ms) h += M.shapes.mainst.items.map(([n, r]) => `<path class="ms" d="${path(r)}"><title>${esc(n)} Main Street</title></path>`).join('');
+  if (lay.bid) h += M.shapes.bids.items.map(([n, r]) => `<path class="bid" d="${path(r)}"><title>${esc(n)}</title></path>`).join('');
+  M.shapes.wards.items.forEach(([n, rings]) => { let sx = 0, sy = 0, k = 0; rings[0].forEach(([x, y]) => { sx += x; sy += y; k++; });
+    h += `<text class="wl" x="${X(sx / k)}" y="${Y(sy / k)}" text-anchor="middle">${esc(n)}</text>`; });
+  const r0 = Math.max(2.2, Math.min(5, W / 260)) * Math.sqrt(full().w / view.w) ** .5;
+  const vis = [];
+  M.points.forEach((p, i) => { const s = segIdx[p[4]]; if (on[s] && (!tier || p[5] === tier)) vis.push(i); });
+  vis.sort((a, b) => (M.points[a][5] === 'A') - (M.points[b][5] === 'A'));   /* tier A on top */
+  vis.forEach(i => {
+    const p = M.points[i], s = segIdx[p[4]], a = p[5] === 'A';
+    h += `<circle class="pt${a ? ' a' : ''}" data-i="${i}" cx="${X(p[1]).toFixed(1)}" cy="${Y(p[0]).toFixed(1)}" r="${(a ? r0 * 1.35 : r0).toFixed(1)}" fill="${SEGC[s]}"/>`;
+  });
+  svg._vis = vis;
+  if (lay.cust) h += M.customers.map(c => `<circle class="cu" cx="${X(c[1]).toFixed(1)}" cy="${Y(c[0]).toFixed(1)}" r="${(r0 * 1.6).toFixed(1)}"><title>${esc(c[2])} (uses the example product)</title></circle>`).join('');
+  const boxes = [];   /* skip a cluster label that would overlap one already placed */
+  if (lay.hot) D.hotspots.forEach(t => {
+    const rr = 500 / 110540 * sc, cx = X(t.lon), cy = Y(t.lat), txt = `${t.neighborhood} ${t.count}`;
+    h += `<circle class="hot" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rr.toFixed(1)}"/>`;
+    const b = {x: cx + rr + 3, y: cy - 10, w: txt.length * 6.6, h: 15};
+    if (b.x + b.w > W - 50) b.x = cx - rr - 3 - b.w;
+    if (boxes.some(o => b.x < o.x + o.w && o.x < b.x + b.w && b.y < o.y + o.h && o.y < b.y + b.h)) return;
+    boxes.push(b);
+    h += `<text class="hl" x="${b.x.toFixed(1)}" y="${(cy + 4).toFixed(1)}">${esc(txt)}</text>`;
+  });
+  if (selected != null) { const p = M.points[selected]; h += `<circle class="sel" cx="${X(p[1])}" cy="${Y(p[0])}" r="${r0 * 2.6}"/>`; }
+  svg.innerHTML = h;
+  svg._X = X; svg._Y = Y; svg._sc = sc;
+}
+const mapObs = new ResizeObserver(draw); mapObs.observe(svg);
+function zoom(f, cx, cy) {
+  const v = view || full(); cx = cx ?? v.x + v.w / 2; cy = cy ?? v.y - v.h / 2;
+  const w = Math.min(full().w, Math.max(full().w / 12, v.w * f)), h = w * v.h / v.w;
+  view = {x: cx - w / 2, y: cy + h / 2, w, h}; draw();
+}
+$('zin').addEventListener('click', () => zoom(.6));
+$('zout').addEventListener('click', () => zoom(1 / .6));
+$('zreset').addEventListener('click', () => { view = null; draw(); });
+svg.addEventListener('click', e => {
+  /* pick the nearest visible dot within 16 px, so small dots are easy to tap */
+  const r = svg.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  let best = null, bd = 16 * 16;
+  for (const i of svg._vis || []) { const p = M.points[i], dx = svg._X(p[1]) - mx, dy = svg._Y(p[0]) - my, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
+  if (best == null) return;
+  selected = best; const p = M.points[selected];
+  $('info').innerHTML = `<b>${esc(p[2])}</b>${esc(p[3])}<br>${esc(SEGN[segIdx[p[4]]] || segIdx[p[4]])}${p[7] ? ', ' + esc(p[7]) : ''}<br><span class="t">Tier ${esc(p[5])}</span>${p[6] ? ' (chain)' : ''}${p[8] ? ' <span class="mute">already uses the example product</span>' : ''}<br><span class="mute" style="font-size:14px">${esc(M.reasons[selected])}</span>`;
+  draw();
+});
+$('legend').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = b.dataset.s; on[s] = !on[s]; b.setAttribute('aria-pressed', on[s]); draw(); });
+$('layers').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.l; lay[k] = !lay[k]; b.setAttribute('aria-pressed', lay[k]); draw(); });
+$('tiers').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tier = b.dataset.t; [...$('tiers').children].forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+
+/* ---------------- method ---------------- */
+const src = Object.fromEntries(D.sources.map(s => [s.id, s]));
+const raw = D.sources.filter(s => s.role === 'prospect').reduce((a, s) => a + s.rows, 0);
+const drop = Object.fromEntries(D.drops);
+const dsum = k => D.drops.filter(([n]) => n.includes(k)).reduce((a, [, v]) => a + v, 0);
+const segTotal = s => (seg[s] || {}).total || 0;
+const STEPS = [
+  ['Pull every public list that names a buyer', 'fetch.py reads ArcGIS, Socrata or CSV sources from the config, asks ArcGIS for WGS84 points directly, converts state-plane X/Y where a feed has nothing better, and caches each source.',
+    `<b>${fmt(raw)}</b> rows from five prospect sources: ${fmt(src.bbl.rows)} DC business licenses, ${fmt(src.abca.rows)} ABCA alcohol licenses, ${fmt(src.snap.rows)} USDA SNAP retailers, ${src.octo.rows} city grocery stores and ${src.hcs.rows} Healthy Corners stores. Plus ${fmt(src.rest.rows)} restaurant licenses used only to spot restaurants.`],
+  ['Filter out what is not a prospect', 'collect.py maps each row to one record shape, groups business licenses by location and licensee, then applies keep, drop, tag and confidence rules. Every drop is logged by reason.',
+    `<b>${fmt(D.candidates)}</b> candidate records kept. Restaurants and cafes with only a deli license, pharmacies, hotels, smoke shops and government sites are the big cuts.`],
+  ['Merge records that are the same storefront', 'resolve.py joins on the city address ID, a normalized street address and name similarity, catches spelling variants within 40 m, and keeps market-hall vendors and rival chains apart.',
+    `<b>${fmt(T.locations)}</b> storefronts; <b>${fmt(T.multi_source)}</b> are confirmed by two or more sources.`],
+  ['Label owner type and segment', 'classify.py places each store in its ward, ANC, neighborhood, Main Street and business district, reads chain, local and fuel brands from regex tables, and applies segment rules in priority order.',
+    `${fmt(T.by_ownership.find(o => o[0] === 'chain')[1])} chain stores, ${fmt(T.by_ownership.find(o => o[0] === 'local multi-unit')[1])} at local multi-store operators, the rest independent. Seven segments, from ${segTotal('convenience store/corner store')} corner stores to ${segTotal('specialty market')} specialty markets.`],
+  ['Score every door', 'score.py adds the points in the config and writes the reasons next to the score: owner type, food on site, alcohol, corridor, dense neighbors, SNAP or Healthy Corners, pre-opening status, data confidence.',
+    `Tier A <b>${T.by_tier.A}</b>, tier B <b>${T.by_tier.B}</b>, tier C <b>${T.by_tier.C}</b>. Stores that already use the example product are capped at B.`],
+  ['Map the clusters', 'clusters.py counts non-chain neighbors within 500 m of each store and picks the densest points, each at least 500 m from the others, as walkable clusters.',
+    `${D.hotspots.length} clusters of ${D.hotspots[D.hotspots.length - 1].count} to ${D.hotspots[0].count} stores; the densest is around ${esc(D.hotspots[0].neighborhood)}.`],
+  ['Size the connectors', 'connectors.py counts each connector\'s reach from the run, by rule or by polygon, or carries the published figure with its source.',
+    `${D.connectors.filter(c => c.kind !== 'published').length} counted and ${D.connectors.filter(c => c.kind === 'published').length} published connectors.`],
+  ['Match customers for referrals', 'customers.py flags stores that are already customers and gives every other store its nearest customer within 400 m.',
+    `${D.customers_loaded} of 274 customer records placed on the map; <b>${T.existing_customers}</b> match a storefront; <b>${fmt(T.with_referral)}</b> stores have a customer within 400 m.`],
+  ['Watch for new stores every week', 'watch.py reads new and pending records, diffs against the last run and flags addresses seen in two sources. The DC adapter parses ABCA\'s PDFs.',
+    `<b>${D.watch.total}</b> rows in the first run: ${stage['pre-opening'] || 0} pre-opening, ${stage['owner change'] || 0} owner changes, ${stage['parked or closed'] || 0} parked or closed licenses.`],
+];
+$('steps').innerHTML = STEPS.map(([h, p, dc], i) => `<li><span class="k">${i + 1}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div><div class="dc">${dc}</div></li>`).join('');
+const F = [['Raw public records', raw], ['Candidate records', D.candidates], ['Storefronts', T.locations], ['Not chains', T.in_scope], ['Tier A', T.by_tier.A]];
+$('funnel').innerHTML = F.map(([l, v], i) => `<div class="fr"><span>${esc(l)}</span><div><div class="bar${i === F.length - 1 ? ' s' : ''}" style="width:${(100 * v / raw).toFixed(1)}%"></div></div><span class="v">${fmt(v)}</span></div>`).join('');
+const DR = D.drops.filter(([n]) => n.includes('dropped')).map(([n, v]) => [cap(n.split('dropped, ')[1]), n.split(':')[0], v]).sort((a, b) => b[2] - a[2]);
+const SRCN = {bbl: 'business license', abca: 'alcohol license', snap: 'SNAP list'};
+const dmax = DR[0][2];
+$('drops').innerHTML = DR.map(([why, s, v]) => `<div class="fr"><span style="font-size:14px">${esc(why)} <span class="mute">(${esc(SRCN[s] || s)})</span></span><div><div class="bar" style="width:${(100 * v / dmax).toFixed(1)}%"></div></div><span class="v">${fmt(v)}</span></div>`).join('');
+$('check').innerHTML = `<p class="bt">Check against the hand-built list</p><p style="max-width:76ch">Before writing the engine, I built the DC list with one-off scripts: 829 storefronts. The engine, run from its config, returns 825, and every one of those 825 addresses is in the hand-built list. Of the 4 hand-built rows it lacks, two are a second license holder at the same street address, and two sit at a pair of addresses about 30 m apart on South Capitol St SW (3915 and 3923), which the engine merged because USDA lists near-identical store names at both. Of the 804 addresses that hold one store in both lists, all 804 get the same segment and 800 get the same tier.</p>`;
+
+/* ---------------- counts ---------------- */
+const tierColors = {A: 'var(--sig)', B: 'var(--ink)', C: 'var(--line)'};
+const segRows = order.map(s => seg[s]).filter(Boolean), smax = Math.max(...segRows.map(s => s.total));
+$('segbars').innerHTML = segRows.map(s => `<div class="hr"><span class="lab">${esc(SEGN[s.segment])}</span><div class="track" style="width:${(100 * s.total / smax).toFixed(1)}%">${['A', 'B', 'C'].map(t => s['tier_' + t] ? `<span title="Tier ${t}: ${s['tier_' + t]}" style="flex:${s['tier_' + t]};background:${tierColors[t]}"></span>` : '').join('')}</div><span class="v">${s.total}</span></div>`).join('');
+function bars(id, rows, n, mark) {
+  rows = rows.slice(0, n); const m = Math.max(...rows.map(r => r[1]));
+  const hit = mark || rows.find(r => r[1] === m)[0];
+  $(id).innerHTML = rows.map(([l, v]) => `<div class="hr"><span class="lab">${esc(cap(l))}</span><div class="track" style="width:${(100 * v / m).toFixed(1)}%"><span style="flex:1;background:${l === hit ? 'var(--sig)' : 'var(--ink)'}"></span></div><span class="v">${v}</span></div>`).join('');
+}
+bars('corbars', D.layers.main_street.counts, 12);
+bars('bidbars', D.layers.bid.counts, 8);
+bars('wardbars', [...D.layers.ward.counts].sort((a, b) => a[0].localeCompare(b[0], 'en', {numeric: true})), 8);
+
+/* ---------------- connectors ---------------- */
+const isUrl = s => /^https?:\/\//.test(s);
+$('conn').innerHTML = D.connectors.map(c => {
+  const reach = c.kind === 'published' ? '<span class="r p">Published</span>' : `<span class="r">${fmt(c.reach)}</span>`;
+  const note = c.kind === 'published' ? c.reach_note : `counted: ${c.reach_note}${c.breakdown && c.breakdown.length ? '; most in ' + c.breakdown.slice(0, 3).map(b => `${b[0]} (${b[1]})`).join(', ') : ''}`;
+  const links = String(c.source).split(' ; ').filter(isUrl).map((u, i) => `<a href="${esc(u)}">source${String(c.source).includes(' ; ') ? ' ' + (i + 1) : ''}</a>`).join(', ');
+  return `<tr><td><b>${esc(c.name)}</b>${links ? `<small>${links}</small>` : ''}</td><td>${reach}<small>${esc(note)}</small></td><td>${esc(c.what)}</td><td>${esc(c.play)}</td></tr>`;
+}).join('');
+
+/* ---------------- referrals ---------------- */
+$('reflede').textContent = `The customer file holds 274 DC businesses with public evidence that they use the example product: 6 shops that sell retail goods and 268 restaurants. ${D.customers_loaded} could be placed on the map. ${T.existing_customers} of them match a storefront in the list.`;
+$('anch').innerHTML = D.anchors.map(a => `<tr><td><b>${esc(a.name)}</b>${a.group ? `<br><span class="mute" style="font-size:14px">${esc(a.group)}</span>` : ''}</td><td>${esc(a.kind)}</td><td class="n">${a.prospects_nearby}</td><td class="n">${a.tier_a_nearby}</td></tr>`).join('');
+
+/* ---------------- watch ---------------- */
+const dfmt = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+$('tl').innerHTML = D.watch.timeline.map(r => `<li class="${r.stage === 'pre-opening' ? 'p' : ''}"><span class="d">${esc(dfmt(r.date))}, ${esc(r.stage)}</span><b>${esc(r.name || 'Name not on the certificate')}</b><span>${esc(r.address)}${r.ward ? ', Ward ' + esc(r.ward) : ''}. ${esc(cap(r.signal))} (${esc(r.source)})${r.also ? '. Also in: ' + esc(r.also) : ''}</span></li>`).join('');
+$('tlnote').textContent = `Magenta marks pre-opening. ${D.watch.left_out} owner-change certificates for restaurants and fast-food shops are left out of this list. Dates are the record's own date; for the license layer that is the layer's rebuild date.`;
+bars('stagebars', D.watch.stages, 6, 'pre-opening');
+$('watchlog').textContent = 'Rows by source: ' + D.watch.log.join('; ') + '.';
+
+/* ---------------- second market ---------------- */
+const G = D.gc, gd = Object.fromEntries(G.drops), gseg = Object.fromEntries(G.segments.map(s => [s.segment, s.total]));
+const gsrc = G.sources.find(s => s.id === 'bbl'), gper = G.demand.permits;
+$('gclede').textContent = `The second config points the same code at contractor software, using a construction management software seller as the example. It reads ${fmt(gsrc.rows)} active DC contractor licenses and ${fmt(gper.total)} construction permits issued in 2026, and the run finishes in about 10 seconds from cache.`;
+$('gcfigs').innerHTML = [
+  [fmt(G.totals.locations), 'contractor companies with a DC office'],
+  [fmt(gseg['home improvement contractor'] + gseg['general contractor with home improvement license']), 'hold a home improvement license (tier A)', 1],
+  [fmt(gd['bbl: dropped, premise outside DC (licensed to work in DC, office elsewhere)']), 'license records for firms licensed in DC with an office outside DC'],
+  [fmt(gd['bbl: dropped, sole proprietor or no company name (personal name not used)']), 'sole proprietors left out to keep personal names out'],
+  [fmt(gper.total), '2026 construction permits as a demand layer'],
+  [fmt(G.watch_total), 'new contractor licenses in the last 30 days (companies with a DC office)'],
+].map(([v, l, s]) => `<div><b${s ? ' class="s"' : ''}>${v}</b><span>${esc(l)}</span></div>`).join('');
+{
+  const gw = Object.fromEntries(G.layers.ward.counts), pw = Object.fromEntries(gper.by.ward);
+  const wards = Object.keys(pw).sort((a, b) => a.localeCompare(b, 'en', {numeric: true}));
+  const mg = Math.max(...Object.values(gw)), mp = Math.max(...Object.values(pw));
+  $('gcward').innerHTML = wards.map(w => `<div class="hr"><span class="lab">${esc(w)}</span><div class="track"><span style="width:${(100 * (gw[w] || 0) / mg).toFixed(1)}%;background:var(--ink)"></span></div><span class="v">${gw[w] || 0}</span><div class="track"><span style="width:${(100 * pw[w] / mp).toFixed(1)}%;background:var(--sig)"></span></div><span class="v">${fmt(pw[w])}</span></div>`).join('');
+}
+
+/* ---------------- sources and copy ---------------- */
+$('srclist').innerHTML = D.sources.map(s => `<li><a href="${esc(s.url)}">${esc(s.label)}</a>, ${fmt(s.rows)} rows</li>`).join('') +
+  '<li>DC GIS boundaries: wards (2022), ANCs (2023), neighborhood clusters and labels, Main Street corridors, business improvement districts</li><li>ABCA weekly issuance and placard notice PDFs, DC certificates of occupancy (watch)</li>';
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-copy]'); if (!b) return;
+  navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); }, () => { b.textContent = 'Select text'; });
+});
+addEventListener('claude:export', e => e.detail.setRows('#mapsvg', M.points.map(p => ({Name: p[2], Address: p[3], Segment: SEGN[segIdx[p[4]]] || segIdx[p[4]], Tier: p[5], Neighborhood: p[7]}))));
+/* ---------------- header: hash routing and current section ---------------- */
+const navLinks = [...document.querySelectorAll('nav.toc a[href^="#"]')];
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+  if (el) el.scrollIntoView(); else if (!id) scrollTo(0, 0);
+  if (el) navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id));
+}
+addEventListener('hashchange', route);
+if (location.hash) requestAnimationFrame(route);
+const secs = navLinks.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+let ticking = false;
+function mark() {
+  ticking = false;
+  let cur = null; for (const s of secs) if (s.getBoundingClientRect().top <= 120) cur = s;
+  navLinks.forEach(a => a.setAttribute('aria-current', !!cur && cur.id !== 'top' && a.getAttribute('href') === '#' + cur.id));
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, {passive: true});
+mark();
+}
+</script>
+</body>
+</html>

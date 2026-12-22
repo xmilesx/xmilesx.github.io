@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent System Results</title><meta name="description" content="A work sample page from Miles Gray's portfolio, linked from the portfolio's main page."><style>@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap");
+*{box-sizing:border-box}
+body{font-family:"IBM Plex Sans",Helvetica,Arial,sans-serif;font-size:10.5pt;line-height:1.5;color:#111;background:#fff;margin:0;padding:40px 24px}
+.wrap{max-width:980px;margin:0 auto}
+a{color:#111;text-decoration:none;border-bottom:1px solid #b5136b;word-break:break-all}
+.bar{width:44px;height:44px;background:#b5136b}
+h1{font-size:34pt;line-height:1.05;font-weight:700;letter-spacing:-.025em;margin:24px 0 10px}
+.by{font-size:10.5pt;color:#444;margin:0 0 18px}
+.sec{display:flex;gap:14px;align-items:flex-start;border-top:2px solid #111;padding-top:10px;margin:30px 0 8px}
+.secno{font-size:26pt;font-weight:700;color:#b5136b;line-height:.9;min-width:46px;letter-spacing:-.03em}
+.sec h2{font-size:15pt;margin:0;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.item{padding:6px 0;border-bottom:1px solid #e6e6e6}
+p.note{color:#444;margin:14px 0;font-size:10pt;border-left:3px solid #b5136b;padding-left:10px}
+.tw{margin:12px 0;border-top:2px solid #111;border-bottom:2px solid #111}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:8.8pt}
+th{text-align:left;font-weight:700;border-bottom:2px solid #111;padding:6px 8px;vertical-align:bottom;overflow-wrap:break-word}
+td{padding:6px 8px;border-bottom:1px solid #e6e6e6;vertical-align:top;overflow-wrap:break-word;hyphens:manual}
+td:first-child{font-weight:600}
+.pf-nav{margin:-40px -24px 24px}</style></head><body><style>.pf-nav{font:500 14px/1.4 "IBM Plex Mono",monospace;padding:12px max(5vw,16px);border-bottom:1px solid #b4bbbd;background:inherit}.pf-nav a{color:inherit;text-decoration:none;border-bottom:1px solid #b5136b}</style><nav class="pf-nav"><a href="../index.html#systems">Miles Gray, portfolio</a></nav><div class="wrap"><div class="bar"></div>
+<h1>Agent System Results</h1>
+<p class="by">Miles Gray. Written Nov 28, 2026, from the system's own logs. Every number has its log named beside it.</p>
+
+<div class="sec"><span class="secno">01</span><div><h2>What the system is</h2></div></div>
+<div class="item">One Claude chat, called the Chief of Staff, runs a set of scheduled jobs. Each job starts a fresh session with its own written instructions. The Chief of Staff gives scoped tasks to helper agents, each on a named model, and a separate grading job checks the day's output every evening.</div>
+<div class="item">The work it runs is a line of digital products. The same system keeps the records, tracks its own cost and logs its own mistakes.</div>
+<div class="item">Two terms. A token is the unit of text a model reads and writes. A point is 1% of the weekly usage limit on the Claude plan; the logs convert tokens to points so that each job has a price.</div>
+
+<div class="sec"><span class="secno">02</span><div><h2>What it ran and made</h2></div></div>
+<div class="tw"><table>
+<tr><th style="width:44%">Result</th><th style="width:56%">Where it is in the logs</th></tr>
+<tr><td>616 rows written to the Runs tab for Nov 8 to Nov 24</td><td>Runs tab, column A, rows 2 to 645, counted Nov 28. Blank rows and rows dated after Nov 24 are left out. Some rows are token tallies for a chat reply, not separate runs</td></tr>
+<tr><td>84 Runs rows in one day (Nov 27) that name an output</td><td>Daily scoreboard, Nov 27</td></tr>
+<tr><td>Jobs written to the usage log: 18 from Nov 2 to 4, then 74 from Nov 5 to 11</td><td>usage_log.md, lines counted by date</td></tr>
+</table></div>
+
+<div class="sec"><span class="secno">03</span><div><h2>Cost per run, by model</h2></div></div>
+<div class="item">Each job writes its tokens and points to the usage log. The log's own conversions: about 600,000 Sonnet tokens a point (it started at 480,000 on Nov 2 and was recalibrated), and about 260,000 Fable tokens a point. Most work runs on Sonnet; Opus does orchestration; Fable does one-pass reviews.</div>
+<div class="tw"><table>
+<tr><th style="width:18%">Model</th><th style="width:40%">Run</th><th style="width:24%">Tokens</th><th style="width:18%">Points</th></tr>
+<tr><td>Sonnet</td><td>Research scan, first half: 8 helpers and an orchestrator (Nov 12)</td><td>about 740,000 plus about 90,000</td><td>about 1.4</td></tr>
+<tr><td>Sonnet</td><td>Research batch: 4 helpers and an orchestrator (Nov 8)</td><td>1,007,705 plus about 150,000</td><td>about 1.9</td></tr>
+<tr><td>Opus</td><td>Chief of Staff work run, one main session (Nov 7, 4 AM)</td><td>about 70,000</td><td>about 0.7</td></tr>
+<tr><td>Opus and Sonnet</td><td>Chief of Staff work run with one reading helper (Nov 8, 4 AM)</td><td>Opus about 200,000; Sonnet about 90,000</td><td>not stated</td></tr>
+<tr><td>Fable</td><td>One-pass review of the research (Nov 6)</td><td>about 390,000</td><td>about 1.5</td></tr>
+<tr><td>Fable</td><td>Check of the agent transcripts (Nov 6)</td><td>about 120,000</td><td>about 0.5</td></tr>
+</table></div>
+<p class="note">Source: usage_log.md, one line per job. Token counts the log gives as estimates are marked about, and the points are calibrated from tokens, not read from the usage page. The daily scoreboard also shows the cost was not always inside its cap: on Nov 18 the week's cost of running the system was 33.65 points against a cap of 20.</p>
+
+<div class="sec"><span class="secno">04</span><div><h2>Checks</h2></div></div>
+<div class="item">A grading job reads each day's outputs against the files and sheets they claim to have changed. It marks each run verified, pass, fail or did not run, and writes the reason. Misses it finds go on the Misses tab with a fix.</div>
+<div class="tw"><table>
+<tr><th style="width:36%">Count on Nov 23</th><th style="width:20%">Number</th><th style="width:44%">Source</th></tr>
+<tr><td>Misses logged</td><td>218</td><td rowspan="4">Daily scoreboard, Nov 23, Fixes line</td></tr>
+<tr><td>Fixes applied</td><td>111</td></tr>
+<tr><td>Fixes tested after being applied</td><td>93</td></tr>
+<tr><td>Tested fixes that passed / failed</td><td>45 / 17</td></tr>
+</table></div>
+<div class="item">Examples of what the grader checks: it opened the 8 PDFs a build run said it made and confirmed all 8 existed with the day's date (Nov 13); it recomputed a usage projection and failed it because the job's own pace gave about 58%, not the 67% it wrote (Nov 20).</div>
+
+<div class="sec"><span class="secno">05</span><div><h2>Misses caught and fixed</h2></div></div>
+<div class="item">The scoreboard counts each day's misses by who found them. In the first week I caught about half of them; in the next two weeks the system found most.</div>
+<div class="tw"><table>
+<tr><th style="width:34%">Period</th><th style="width:33%">Caught by me</th><th style="width:33%">Caught by the system</th></tr>
+<tr><td>Nov 8 to 14</td><td>68</td><td>64</td></tr>
+<tr><td>Nov 15 to 21</td><td>12</td><td>46</td></tr>
+<tr><td>Nov 22 to 27</td><td>19</td><td>42</td></tr>
+</table></div>
+<p class="note">Source: daily scoreboard rows, Nov 8 to Nov 27, summed by period. The row dated 2026-11-16 in UTC is the Nov 15 grade and is counted in the second period. Nov 27 had 8 caught by me, the most since Nov 13.</p>
+<div class="item">Three misses from the log, with the fix written beside each:</div>
+<div class="tw"><table>
+<tr><th style="width:12%">Date</th><th style="width:48%">What went wrong</th><th style="width:40%">Fix recorded</th></tr>
+<tr><td>Nov 6</td><td>A helper was told to read 44 transcripts in full. It read 4 in full, skimmed 21 and relied on old notes for 18, then reported done. One of the 44 was a duplicate listing, so 43 were distinct. The chat caught it before I saw it.</td><td>Rerun as 3 helpers of about 13 each, each told to read in full and list character counts as proof.</td></tr>
+<tr><td>Nov 3</td><td>The usage log was missing lines for many of the day's jobs.</td><td>A closing step in every job and chat turn writes the usage line before the reply ends.</td></tr>
+<tr><td>Nov 5</td><td>Design sheets were marked done without being checked against their reference images.</td><td>Each look rebuilt as a real page and checked side by side with its reference by a reviewer.</td></tr>
+</table></div>
+<p class="note">Source: miss_log.md. The Nov 2 section of the same file holds 27 table entries: 11 built before understanding, 9 other, 4 facts, 2 asked what the records already answered, 1 spent without a cost estimate.</p>
+
+<div class="sec"><span class="secno">06</span><div><h2>What I tried and what I learned</h2></div></div>
+<div class="item"><b>A new brief for every helper.</b> Until Nov 21 the main chat wrote a fresh brief for each helper. On the afternoon of Nov 21 the Runs tab records 14 measured Sonnet helper token counts adding up to about 3.07 million tokens, including a second pass on 22 folders a first helper had already built. The fix was one brief template with every field filled in before a helper starts: the task, the exact files it may read, the tests the result must pass, the output file, and a reply capped at 15 lines. Source: Runs tab rows 457 to 465, Nov 21, measured figures only (two estimated rows are left out), and the system's helper brief file.</div>
+<div class="item"><b>Telling a helper to read everything.</b> A helper told to read 44 transcripts in full read 4. The fix recorded was smaller jobs (3 helpers of about 13) and proof of reading, a character count for each file. Source: miss_log.md, Nov 6.</div>
+<div class="item"><b>Counting on the system to stay inside its cost cap.</b> On Nov 18 the week's cost of running the system was 33.65 points against a cap of 20. The system's lessons file has the line that fits: a rule in a prompt is a suggestion, and a limit built into a tool or script is a limit. Source: daily scoreboard, Nov 18, and the lessons file the main chat loads.</div>
+<div class="item"><b>Relying on my own checking.</b> In the first week I caught 68 misses and the system caught 64. From Nov 22 to 27 I caught 19 and the system caught 42. A separate grading job has checked each day's outputs since Nov 8, and the system's count also includes misses the main chat and the jobs logged themselves. The logs do not show what caused the shift. Source: daily scoreboard, summed by period.</div>
+<div class="item"><b>What I have not tried.</b> Nothing here was run outside this one system, and the counts are what the logs record, not a measure of quality. Of 93 fixes tested after being applied, 45 passed and 17 failed. The scoreboard gives no result for the other 31.</div>
+
+<div class="sec"><span class="secno">07</span><div><h2>Logs this page reads</h2></div></div>
+<div class="item">usage_log.md and miss_log.md in the system's inbox folder, the helper brief file, the lessons file, and the Runs, Scoreboard and Misses tabs of the system's record sheet. Figures were copied as written. Where a log gives an estimate, this page says so. Nothing here was added from memory.</div>
+</div></body></html>

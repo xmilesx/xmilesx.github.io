@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change order pricer</title>
+<meta name="description" content="A change order pricing tool for general contractors. Enter the labor, material, subcontractor costs, markups and days added for a change, and it builds a priced change order request with the contract sum and completion date adjustment, ready to send to an owner.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ct.css">
+<style>
+.lines{display:grid;gap:8px;margin-top:6px}
+.ln{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.ln.two{grid-template-columns:minmax(0,2.2fr) minmax(0,1.2fr)}
+.lh{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:13px;color:var(--mute);margin-top:4px}
+.lh.two{grid-template-columns:minmax(0,2.2fr) minmax(0,1.2fr)}
+.doc{border:1px solid var(--ink);padding:clamp(16px,3vw,28px);background:var(--bg)}
+.dhd{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.dhd h2{font-size:clamp(22px,3vw,28px)}
+.dhd small{display:block;color:var(--mute);font-size:13px}
+.sig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.sig div{border-top:1px solid var(--ink);padding-top:6px;font-size:13px;color:var(--mute);min-height:56px}
+.td{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:6px}
+.td div{padding:10px 10px 10px 0}
+.td small{display:block;color:var(--mute);font-size:13px}
+.td b{font:700 clamp(18px,2.4vw,24px)/1.15 "IBM Plex Sans Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.td div:nth-child(2) b{color:var(--sig)}
+td.sub{padding-left:14px;color:var(--mute)}
+@media(max-width:600px){.sig,.td{grid-template-columns:minmax(0,1fr)}.ln,.lh{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ln input:first-child{grid-column:1/-1}.ln.two input{grid-column:1/-1}.lh span:first-child{display:none}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<nav class="crumb"><a href="index.html">Contractor tools</a><span>Tool 6 of 6, when the scope moves</span></nav>
+<h1>Change order pricer</h1>
+<p class="lede">A change that gets built before it gets priced is how margin leaks on a renovation. This turns a field change into the document a GC sends the owner: costed line by line, marked up, with the new contract sum and the new completion date, priced and signed before the work starts.</p>
+
+<p class="jump"><a href="#out">Skip the inputs and see the sample result</a></p>
+
+<div class="tool">
+<form class="form" id="f" onsubmit="return false">
+  <div class="fh"><h2>The change</h2><button type="button" class="btn" id="reset">Reset to sample</button></div>
+  <div class="presets" id="pre">
+    <button type="button" class="chip" data-p="0">Owner moves the sink</button>
+    <button type="button" class="chip" data-p="1">Rotted joists found</button>
+    <button type="button" class="chip" data-p="2">Duct rework, sequencing</button>
+  </div>
+  <div class="fb">
+    <div class="row2">
+      <label class="f">COR number<input id="no" type="text" value="COR-07"></label>
+      <label class="f">Date<input id="dt" type="date" value=""></label>
+    </div>
+    <label class="f">Project<input id="proj" type="text" value="Sample rowhouse renovation"></label>
+    <div class="row2">
+      <label class="f">Requested by
+        <select id="by"><option selected>Owner</option><option>Architect</option><option>General contractor</option><option>Field condition</option></select></label>
+      <label class="f">Reason code
+        <select id="why"><option selected>Owner change</option><option>Design error or omission</option><option>GC layout change</option><option>Sequencing</option><option>Unforeseen condition</option></select></label>
+    </div>
+    <label class="f">Description of the change<textarea id="desc">Relocate the kitchen sink from the perimeter wall to the new island. Open the subfloor, run new supply, drain and vent to the island, add two island circuits, then patch the subfloor and drywall.</textarea></label>
+
+    <span class="lbl">Labor, self-performed</span>
+    <div class="lh"><span>Task</span><span>Hours</span><span>$/hr burdened</span></div>
+    <div class="lines">
+      <div class="ln"><input id="l1d" placeholder="Task" aria-label="Labor task 1" value="Open floor, block, patch subfloor"><input id="l1h" placeholder="Hours" type="number" aria-label="Hours 1" min="0" step="0.5" value="14"><input id="l1r" placeholder="$/hr" type="number" aria-label="Rate 1" min="0" step="1" value="52"></div>
+      <div class="ln"><input id="l2d" placeholder="Task" aria-label="Labor task 2" value="Protection and cleanup"><input id="l2h" placeholder="Hours" type="number" aria-label="Hours 2" min="0" step="0.5" value="4"><input id="l2r" placeholder="$/hr" type="number" aria-label="Rate 2" min="0" step="1" value="52"></div>
+      <div class="ln"><input id="l3d" placeholder="Task" aria-label="Labor task 3" value=""><input id="l3h" placeholder="Hours" type="number" aria-label="Hours 3" min="0" step="0.5" value=""><input id="l3r" placeholder="$/hr" type="number" aria-label="Rate 3" min="0" step="1" value="52"></div>
+    </div>
+    <span class="lbl">Material</span>
+    <div class="lh"><span>Item</span><span>Qty</span><span>Unit cost, $</span></div>
+    <div class="lines">
+      <div class="ln"><input id="m1d" placeholder="Item" aria-label="Material 1" value="3/4 in plywood subfloor, sheet"><input id="m1q" placeholder="Qty" type="number" aria-label="Qty 1" min="0" step="1" value="3"><input id="m1c" placeholder="Unit cost" type="number" aria-label="Unit cost 1" min="0" step="0.01" value="58"></div>
+      <div class="ln"><input id="m2d" placeholder="Item" aria-label="Material 2" value="1/2 in drywall, sheet"><input id="m2q" placeholder="Qty" type="number" aria-label="Qty 2" min="0" step="1" value="2"><input id="m2c" placeholder="Unit cost" type="number" aria-label="Unit cost 2" min="0" step="0.01" value="14"></div>
+      <div class="ln"><input id="m3d" placeholder="Item" aria-label="Material 3" value=""><input id="m3q" placeholder="Qty" type="number" aria-label="Qty 3" min="0" step="1" value=""><input id="m3c" placeholder="Unit cost" type="number" aria-label="Unit cost 3" min="0" step="0.01" value=""></div>
+    </div>
+    <span class="lbl">Subcontractor quotes</span>
+    <div class="lh two"><span>Trade and scope</span><span>Quote, $</span></div>
+    <div class="lines">
+      <div class="ln two"><input id="s1d" placeholder="Trade and scope" aria-label="Sub 1" value="Plumbing: reroute supply, drain, vent to island"><input id="s1a" placeholder="Quote" type="number" aria-label="Quote 1" min="0" step="10" value="1850"></div>
+      <div class="ln two"><input id="s2d" placeholder="Trade and scope" aria-label="Sub 2" value="Electrical: two island circuits, GFCI"><input id="s2a" placeholder="Quote" type="number" aria-label="Quote 2" min="0" step="10" value="640"></div>
+      <div class="ln two"><input id="s3d" placeholder="Trade and scope" aria-label="Sub 3" value=""><input id="s3a" placeholder="Quote" type="number" aria-label="Quote 3" min="0" step="10" value=""></div>
+    </div>
+    <label class="f">Other direct costs at cost, $ (permit revision, dumpster, equipment)<input id="oth" type="number" min="0" step="10" value="0"></label>
+
+    <fieldset><legend>Markup</legend>
+      <div class="row3">
+        <label class="f">Overhead, %<input id="oh" type="number" min="0" step="0.5" value="10"></label>
+        <label class="f">Profit, %<input id="pr" type="number" min="0" step="0.5" value="10"></label>
+        <label class="f">Sub markup, %<input id="sm" type="number" min="0" step="0.5" value="10"></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Schedule and contract</legend>
+      <div class="row2">
+        <label class="f">Days added<input id="days" type="number" min="0" step="1" value="3"></label>
+        <label class="f">General conditions, $ per day<input id="gc" type="number" min="0" step="25" value="400"></label>
+        <label class="f">Original contract sum, $<input id="cs" type="number" min="0" step="1000" value="612000"></label>
+        <label class="f">Approved changes to date, $<input id="prev" type="number" step="100" value="18450"></label>
+        <label class="f">Current completion date<input id="comp" type="date" value="2027-09-30"></label>
+        <label class="f">Price holds for, days<input id="valid" type="number" min="1" step="1" value="14"></label>
+      </div>
+    </fieldset>
+  </div>
+</form>
+
+<section aria-live="polite" id="out">
+  <div class="doc" id="doc">
+    <div class="dhd"><div><small>Change order request</small><h2 id="o_no"></h2></div><div style="text-align:right"><small>This change</small><div class="big s" id="o_tot"></div></div></div>
+    <div class="kv"><span>Project</span><span id="o_proj"></span></div>
+    <div class="kv"><span>Date</span><span id="o_dt"></span></div>
+    <div class="kv"><span>To</span><span>Owner</span></div>
+    <div class="kv"><span>From</span><span>General contractor</span></div>
+    <div class="kv"><span>Requested by</span><span id="o_by"></span></div>
+    <div class="kv"><span>Reason code</span><span id="o_why"></span></div>
+    <div class="kv"><span>Scope</span><span id="o_desc"></span></div>
+
+    <div class="sec"><h3>Cost breakdown</h3><div class="scroll"><table><tbody id="o_tab"></tbody></table></div></div>
+    <div class="sec"><h3>Contract sum</h3><div class="scroll"><table><tbody id="o_cs"></tbody></table></div></div>
+    <div class="sec"><h3>Contract time</h3><div class="td" id="o_time"></div></div>
+    <div class="sec"><h3>Terms</h3><p id="o_terms" style="margin-top:8px;font-size:15px"></p></div>
+    <div class="sig"><div>Owner approval, signature and date</div><div>Contractor, signature and date</div></div>
+  </div>
+  <p class="note">Sample change, filled in so the tool opens with a result. Markups, the general conditions rate, the plywood price and the contract figures are sample values. The $52 burdened labor rate and $14 drywall sheet come from the BBCDC job-costing playbook.</p>
+  <div class="acts"><button type="button" class="btn k" id="cp">Copy change order as text</button><span class="toast" role="status"></span></div>
+  <div class="sec"><h3>How it's priced</h3><ul class="l" id="o_how"></ul></div>
+</section>
+</div>
+
+<footer class="foot"><span>Miles Gray, licensed general contractor, Washington DC</span><span>Reason codes from my change order teardown. Markups are a common structure, set them to your contract.</span></footer>
+</div></main>
+
+<script src="ct.js"></script>
+<script>
+{
+const {$, esc, n, money, fmt, persist, copy, parseD, addDays, showD, today} = CT;
+const c2 = v => Math.round(v*100)/100, m = v => money(v, true);
+const BL = () => { const o = {}; for (const i of [1,2,3]) { o[`l${i}d`]=""; o[`l${i}h`]=""; o[`l${i}r`]=52; o[`m${i}d`]=""; o[`m${i}q`]=""; o[`m${i}c`]=""; o[`s${i}d`]=""; o[`s${i}a`]=""; } return o; };
+const base = {oh:10,pr:10,sm:10,gc:400,cs:612000,prev:18450,comp:"2027-09-30",valid:14,oth:0};
+const PRE = [
+  Object.assign(BL(), base, {no:"COR-07",proj:"Sample rowhouse renovation",by:"Owner",why:"Owner change",desc:"Relocate the kitchen sink from the perimeter wall to the new island. Open the subfloor, run new supply, drain and vent to the island, add two island circuits, then patch the subfloor and drywall.",l1d:"Open floor, block, patch subfloor",l1h:14,l2d:"Protection and cleanup",l2h:4,m1d:"3/4 in plywood subfloor, sheet",m1q:3,m1c:58,m2d:"1/2 in drywall, sheet",m2q:2,m2c:14,s1d:"Plumbing: reroute supply, drain, vent to island",s1a:1850,s2d:"Electrical: two island circuits, GFCI",s2a:640,days:3}),
+  Object.assign(BL(), base, {no:"COR-08",proj:"Sample rowhouse renovation",by:"Field condition",why:"Unforeseen condition",desc:"Demolition exposed rot at four first floor joist ends at the rear bearing wall. Sister four joists, add a bearing plate, and have the structural engineer issue a sketch.",l1d:"Shore, sister four joists, bearing plate",l1h:24,l2d:"Remove rotted material",l2h:6,m1d:"2x10 lumber, 12 ft",m1q:4,m1c:38,m2d:"Joist hangers and fasteners",m2q:1,m2c:120,s1d:"Structural engineer: site visit and sketch",s1a:750,oth:250,days:4}),
+  Object.assign(BL(), base, {no:"COR-09",proj:"Sample rowhouse renovation",by:"General contractor",why:"Sequencing",desc:"Remove and reinstall the basement trunk duct so the ceiling can be boarded first, then reconnect every branch.",s1d:"HVAC: remove and reinstall trunk, reconnect branches",s1a:1600,l1d:"Coordinate and protect",l1h:2,days:2})];
+let text = "";
+
+function render(){
+  const L = [1,2,3].map(i=>[$(`l${i}d`).value, n(`l${i}h`), n(`l${i}r`)]).filter(x=>x[1]>0).map(x=>[...x, c2(x[1]*x[2])]);
+  const M = [1,2,3].map(i=>[$(`m${i}d`).value, n(`m${i}q`), n(`m${i}c`)]).filter(x=>x[1]>0).map(x=>[...x, c2(x[1]*x[2])]);
+  const S = [1,2,3].map(i=>[$(`s${i}d`).value, n(`s${i}a`)]).filter(x=>x[1]>0);
+  const lab = c2(L.reduce((a,x)=>a+x[3],0)), mat = c2(M.reduce((a,x)=>a+x[3],0)), own = c2(lab+mat);
+  const oh = c2(own*n("oh")/100), pr = c2((own+oh)*n("pr")/100);
+  const sub = c2(S.reduce((a,x)=>a+x[1],0)), smk = c2(sub*n("sm")/100);
+  const oth = c2(n("oth")), days = Math.max(0, Math.round(n("days"))), gc = c2(days*n("gc"));
+  const tot = c2(own+oh+pr+sub+smk+oth+gc);
+  const dt = parseD($("dt").value) || parseD(today());
+  const comp = parseD($("comp").value), newComp = comp ? addDays(comp, days) : null;
+
+  $("o_no").textContent = $("no").value || "COR";
+  $("o_tot").textContent = m(tot);
+  $("o_proj").textContent = $("proj").value; $("o_dt").textContent = showD(dt);
+  $("o_by").textContent = $("by").value; $("o_why").textContent = $("why").value; $("o_desc").textContent = $("desc").value;
+
+  const r = (a,b,c="",cls="") => `<tr class="${cls}"><td class="${c}">${a}</td><td class="n">${b}</td></tr>`;
+  let h = "";
+  if (L.length) { h += r("<b>Labor</b>",""); L.forEach(x=>h+=r(`${esc(x[0]||"Labor")}, ${fmt(x[1],1)} hr at ${money(x[2])}`, m(x[3]), "sub")); }
+  if (M.length) { h += r("<b>Material</b>",""); M.forEach(x=>h+=r(`${esc(x[0]||"Material")}, ${fmt(x[1])} at ${m(x[2])}`, m(x[3]), "sub")); }
+  if (own) h += r("Own work subtotal", m(own), "", "t") + r(`Overhead, ${fmt(n("oh"),1)}% of own work`, m(oh)) + r(`Profit, ${fmt(n("pr"),1)}% of own work plus overhead`, m(pr));
+  if (S.length) { h += r("<b>Subcontractors</b>",""); S.forEach(x=>h+=r(esc(x[0]||"Subcontractor"), m(x[1]), "sub")); h += r("Subcontractor subtotal", m(sub), "", "t") + r(`GC markup on subs, ${fmt(n("sm"),1)}%`, m(smk)); }
+  if (oth) h += r("Other direct costs, at cost", m(oth));
+  if (gc) h += r(`Time-related general conditions, ${days} day${days===1?"":"s"} at ${money(n("gc"))}`, m(gc));
+  h += r("Total for this change", m(tot), "", "tt");
+  $("o_tab").innerHTML = h;
+
+  const cs = c2(n("cs")), prev = c2(n("prev", true)), before = c2(cs+prev), after = c2(before+tot);
+  $("o_cs").innerHTML = r("Original contract sum", m(cs)) + r("Net change by approved change orders", m(prev)) + r("Contract sum before this change", m(before), "", "t") + r("This change order", m(tot)) + r("New contract sum", m(after), "", "tt");
+  $("o_time").innerHTML = [["Current completion", comp?showD(comp):"Not set"],["Days added", `${days} calendar day${days===1?"":"s"}`],["Revised completion", newComp?showD(newComp):"Not set"]].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join("");
+  const vd = Math.max(1, Math.round(n("valid")));
+  $("o_terms").textContent = `Work on this change starts only after written approval by the owner. This price holds for ${vd} day${vd===1?"":"s"}, until ${showD(addDays(dt, vd))}. Once approved, the amount is added to the contract sum and billed with the next pay application.`;
+
+  const eff = ((1+n("oh")/100)*(1+n("pr")/100)-1)*100;
+  $("o_how").innerHTML = [`Overhead applies to own labor and material, then profit applies to cost plus overhead. At ${fmt(n("oh"),1)}% and ${fmt(n("pr"),1)}% that compounds to ${fmt(eff,1)}% on own work.`,
+    `Subcontractor quotes carry one GC markup of ${fmt(n("sm"),1)}%. The job-costing playbook puts typical sub markup at 10 to 15%.`,
+    "Days added are priced as the GC's daily general conditions (supervision, site costs) and pushed onto the completion date in calendar days.",
+    "The reason code is logged with every change. Over a whole job, the codes show where the money leaks."].map(x=>`<li>${esc(x)}</li>`).join("");
+
+  text = `CHANGE ORDER REQUEST ${$("o_no").textContent}\nProject: ${$("proj").value}\nDate: ${showD(dt)}\nRequested by: ${$("by").value}\nReason: ${$("why").value}\nScope: ${$("desc").value}\n\n` +
+    L.map(x=>`Labor: ${x[0]||"Labor"}, ${fmt(x[1],1)} hr at ${money(x[2])} = ${m(x[3])}`).concat(M.map(x=>`Material: ${x[0]||"Material"}, ${fmt(x[1])} at ${m(x[2])} = ${m(x[3])}`)).join("\n") +
+    (own?`\nOverhead ${fmt(n("oh"),1)}%: ${m(oh)}\nProfit ${fmt(n("pr"),1)}%: ${m(pr)}`:"") + (S.length?"\n"+S.map(x=>`Sub: ${x[0]||"Subcontractor"} = ${m(x[1])}`).join("\n")+`\nSub markup ${fmt(n("sm"),1)}%: ${m(smk)}`:"") + (oth?`\nOther direct costs: ${m(oth)}`:"") + (gc?`\nGeneral conditions, ${days} days: ${m(gc)}`:"") +
+    `\nTOTAL THIS CHANGE: ${m(tot)}\n\nContract sum before this change: ${m(before)}\nNew contract sum: ${m(after)}\nDays added: ${days}. Revised completion: ${newComp?showD(newComp):"not set"}\n\n${$("o_terms").textContent}\n\nOwner approval: ____________________  Date: ________\nContractor: ____________________  Date: ________`;
+  window.__cor = {lab, mat, own, oh, pr, sub, smk, oth, gc, tot, after};
+}
+if (!$("dt").value) $("dt").value = today();
+const P = persist("ct-cor", render);
+$("pre").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) P.apply(PRE[+c.dataset.p]); });
+copy($("cp"), () => text);
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

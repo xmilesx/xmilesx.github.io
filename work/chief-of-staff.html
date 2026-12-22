@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chief of Staff Agents</title><meta name="description" content="A work sample page from Miles Gray's portfolio, linked from the portfolio's main page.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an operator's field report, plain and exact
+   IDEA: an org chart and a run sheet, the two documents a chief of staff lives by
+   PICTURE: a large system diagram that draws its own wiring: one person, one contact, a staff behind it
+   COLOUR and TYPE: white, ink, one signal red; "IBM Plex Sans" Tight display, "IBM Plex Sans" text
+   LAYOUT: Swiss grid; hero diagram, principles, the day as a run sheet, budget, what broke, what it shows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--panel:light-dark(#f1f3f1,#1a1f21);--red:light-dark(#b5136b,#e0479a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,56px);line-height:1.03;font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.08;font-weight:700;letter-spacing:-.015em}
+h3{font-size:18px;font-weight:700;line-height:1.25}
+p{margin:0}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.band{padding:clamp(32px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{border-top:2px solid var(--ink)}
+.kick{font-size:14px;color:var(--mute);margin-bottom:16px}
+.sq{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:10px;vertical-align:1px}
+.lede{color:var(--mute);font-size:17px;max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.fig{position:relative;min-height:460px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:500 13px "IBM Plex Sans",sans-serif;fill:var(--ink)}
+.fig .sub{fill:var(--mute);font-size:11.5px}
+.fig .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.fig .hot{fill:var(--red);stroke:var(--red)}
+.fig .hotT{fill:#fff;font-weight:600}
+.fig .wire{fill:none;stroke:var(--ink);stroke-width:1.5}
+.fig .wireR{fill:none;stroke:var(--red);stroke-width:1.5;stroke-dasharray:4 4}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px 40px;margin-top:32px}
+.n{font:800 15px "IBM Plex Sans Condensed",sans-serif;color:var(--red);margin-bottom:8px}
+.col p{color:var(--mute);margin-top:8px}
+.sheet{margin-top:28px;border-top:2px solid var(--ink)}
+.slot{display:grid;grid-template-columns:9em minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.slot b{font:700 22px/1.2 "IBM Plex Sans Condensed",sans-serif;white-space:nowrap}
+.slot p{color:var(--mute);margin-top:4px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px}
+.meter{margin-top:14px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 4.5em;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.bar{height:10px;background:var(--panel);position:relative}.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar.r i{background:var(--red)}
+.mrow span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:24px}
+th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600;width:28%}
+.close{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+.pull{font:700 clamp(22px,2.4vw,28px)/1.25 "IBM Plex Sans Condensed",sans-serif;text-wrap:balance}
+.foot{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.hero,.split,.close{grid-template-columns:minmax(0,1fr)}.fig{min-height:520px}}
+@media(max-width:600px){.slot{grid-template-columns:minmax(0,1fr);gap:4px}.fig{min-height:620px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;width:auto}}
+@media(prefers-reduced-motion:no-preference){.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:d 1.4s ease forwards}@keyframes d{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body><style>.pf-nav{font:500 14px/1.4 "IBM Plex Mono",monospace;padding:12px max(5vw,16px);border-bottom:1px solid #b4bbbd;background:inherit}.pf-nav a{color:inherit;text-decoration:none;border-bottom:1px solid #b5136b}</style><nav class="pf-nav"><a href="../index.html#systems">Miles Gray, portfolio</a></nav>
+<header class="band"><div class="wrap hero">
+  <div>
+    <p class="kick"><span class="sq"></span>Case study · Miles Gray</p>
+    <h1>One person, one point of contact, a staff of agents behind it</h1>
+    <p class="lede" style="margin-top:20px">I built an agent system inside Claude that runs a digital product business and my own daily operations. I talk to one chat, the Chief of Staff. Behind it, other agents build, review, budget and deliver on a fixed schedule, and nothing ships until a separate reviewer has checked it.</p>
+  </div>
+  <div class="fig" id="fig"><svg id="sys" role="img" aria-label="System diagram: Miles talks only to the Chief of Staff, which writes changes to a change list. A Reviewer approves them, the scheduled build run applies them, jobs produce work, a final check passes it, and it lands on the Team Board where Miles sees it."></svg></div>
+</div></header>
+
+<section class="band rule"><div class="wrap">
+  <h2>Five rules that made it trustworthy</h2>
+  <p class="lede" style="margin-top:12px">The first version was one big chat that planned, built and checked its own work. It said things were done when they weren't, and it forgot decisions overnight. These rules came out of an exit review of that chat, and the system has run on them since 2026.</p>
+  <div class="cols">
+    <div class="col"><div class="n">Rule 1</div><h3>Done means the file exists and someone opened it</h3><p>An agent can only report done with the file path and the time it read the file back.</p></div>
+    <div class="col"><div class="n">Rule 2</div><h3>The chat that talks doesn't build</h3><p>The Chief of Staff writes a change to a list. A Reviewer approves it. A scheduled run applies it. Proposing, approving and doing are three different agents.</p></div>
+    <div class="col"><div class="n">Rule 3</div><h3>Files over memory</h3><p>Every answer starts from the record: plan, open loops, decisions log, job table. If the file doesn't say, the answer is I don't know, and the agent goes and looks.</p></div>
+    <div class="col"><div class="n">Rule 4</div><h3>Only real decisions reach me</h3><p>Money, anything public, deletions and changes to my rules come to me as one problem line and one solution line. The system decides everything else and logs it in one line.</p></div>
+    <div class="col"><div class="n">Rule 5</div><h3>Fix the step that failed</h3><p>When a mistake repeats, the fix goes into the job that failed and names what it removes. Nobody adds a rule or a check just to show they heard.</p></div>
+  </div>
+</div></section>
+
+<section class="band rule"><div class="wrap split">
+  <div>
+    <h2>The day runs on a run sheet, not on me</h2>
+    <p class="lede" style="margin-top:12px">Repeating jobs get fixed slots on the hour or half hour. One-time work goes in the gaps. Anything that feeds the morning brief finishes before it. Every request gets a real job and a time in the same turn, so nothing sits in a queue waiting for me to remember it.</p>
+  </div>
+  <div class="sheet" id="sheet"></div>
+</div></section>
+
+<section class="band rule"><div class="wrap split">
+  <div>
+    <h2>It runs on a budget, like a crew does</h2>
+    <p class="lede" style="margin-top:12px">Usage is a weekly allowance. A Comptroller agent reports what each job costs and splits it into overhead and production, because most of the spend should go to making things, not to keeping the system running.</p>
+  </div>
+  <div>
+    <div class="cols" style="margin-top:0">
+      <div class="col"><h3>Cheapest worker that passes</h3><p>A script first, then the cheapest model that does the job well. Something bigger only steps in when the work fails a check. Heavy builds run in fresh, small sessions, not in the long chat.</p></div>
+      <div class="col"><h3>Low power mode</h3><p>Near the weekly limit the system cuts back on its own, the way a phone does on low battery. At 99% no new work starts. Work picks back up the minute the weekly reset passes.</p></div>
+      <div class="col"><h3>Trial runs first</h3><p>Any batch job runs small first and gets checked before it runs at full size.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+  <h2>What broke, and what changed</h2>
+  <table class="stack">
+    <thead><tr><th>What broke</th><th>What I changed</th></tr></thead>
+    <tbody id="broke"></tbody>
+  </table>
+</div></section>
+
+<section class="band rule"><div class="wrap close">
+  <div>
+    <p class="pull">Running my own work on agents takes one owner, clear approvals, a record anyone can check, and a budget that holds.</p>
+    <p class="lede" style="margin-top:18px">I ran construction the same way on every job: one point of contact for the client, subs working to a schedule, inspections before anything gets covered up, and a job cost record that tells the truth. This system is that discipline, written down for agents.</p>
+  </div>
+  <div class="col">
+    <h3>Built with</h3>
+    <p>Claude chats, scheduled tasks, Claude artifacts and their databases, Google Drive and Docs, a Mac file record, and plain-text procedure files that each agent loads before it runs.</p>
+    <h3 style="margin-top:24px">See the work</h3>
+    <p>Construction tools: <a href="https://github.com/xmilesx/plomada">github.com/xmilesx/plomada</a>. A public template of this system, with personal details removed: <a href="https://github.com/xmilesx/chief-of-staff-agents">github.com/xmilesx/chief-of-staff-agents</a>.</p>
+  </div>
+</div></section>
+
+<footer class="band rule"><div class="wrap foot">
+  <span>Miles Gray · Washington, DC</span>
+  <span>Rules and schedule as of 2026</span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SLOTS=[
+["4:30 AM","Build run","Applies the approved changes from the change list and builds the morning brief."],
+["5:00 AM","Morning brief ready","One pinned page with the day: appointments, travel, and what's moving."],
+["All day","Chief of Staff","Takes my questions and decisions, answers from the files and logs every decision."],
+["7:00 PM","Evening check","The Reviewer grades the day's work and rewrites the handoff for tomorrow's chat."],
+["8:30 PM","Build run","Second pass on the change list."],
+["Sunday","Senior review","A stronger model reviews the week's output and the system itself, like an outside board member."],
+["Thursday 8 AM","Usage reset","The weekly allowance renews, and paused work starts at 8:01."]];
+$("sheet").innerHTML=SLOTS.map(s=>`<div class="slot"><b>${esc(s[0])}</b><div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div></div>`).join("");
+const BROKE=[
+["Agents said work was done when it wasn't","Done now requires the file path and the time it was read back. A separate check confirms delivery."],
+["One chat planned, built and graded itself","I split it into a Chief of Staff, a Reviewer and a scheduled build run. The chat that talks to me can't change a job."],
+["Decisions got lost between days","Every decision goes into a decisions log in the same turn, and each new chat opens the plan, open loops and decisions log before answering."],
+["Requests sat in a queue with no time on them","Every request gets a job and a time in the same turn. Finished work reaches me when it's done, not at a set hour."],
+["Too much of the budget went to running the system","Itemized costs by job, cheaper models for checks, one final senior check instead of several rounds."],
+["Mistakes came back after being fixed","A miss log names the job or prompt that failed. The fix goes into that step."]];
+$("broke").innerHTML=BROKE.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("");
+const s=$("sys");
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+  const bw=narrow?Math.min(W*.72,250):Math.min(W*.34,220),bh=54;
+  const cx=W/2;
+  let N;
+  if(!narrow){
+    const L=W*.04+bw/2,R=W-W*.04-bw/2;
+    N={me:[cx,40],cos:[cx,140],list:[L,250],rev:[R,250],run:[R,355],jobs:[L,355],chk:[cx,H-60],board:[cx,H-60]};
+    N.chk=[L,H-50];N.board=[R,H-50];
+  }else{
+    const step=(H-60)/7;N={};["me","cos","list","rev","run","jobs","chk","board"].forEach((k,i)=>N[k]=[cx,34+i*step]);
+  }
+  const lab={me:["Miles","one point of contact",1],cos:["Chief of Staff","answers from files, logs decisions",0],list:["Change list","proposed changes wait here",0],rev:["Reviewer","approves or sends back",0],run:["Scheduled build run","4:30 AM and 8:30 PM",0],jobs:["Jobs","research, writing, files, pages",0],chk:["Final check","nothing ships unchecked",1],board:["Team Board","everything finished, in one place",0]};
+  const order=["me","cos","list","rev","run","jobs","chk","board"];
+  let w="";
+  for(let i=0;i<order.length-1;i++){
+    const a=N[order[i]],b=N[order[i+1]];
+    let d;
+    if(narrow)d=`M${a[0]} ${a[1]+bh/2}L${b[0]} ${b[1]-bh/2}`;
+    else if(Math.abs(a[1]-b[1])<5)d=`M${a[0]+(b[0]>a[0]?bw/2:-bw/2)} ${a[1]}L${b[0]+(b[0]>a[0]?-bw/2:bw/2)} ${b[1]}`;
+    else d=`M${a[0]} ${a[1]+bh/2}C${a[0]} ${(a[1]+b[1])/2} ${b[0]} ${(a[1]+b[1])/2} ${b[0]} ${b[1]-bh/2}`;
+    w+=`<path class="wire draw" d="${d}"/>`;
+  }
+  const bd=N.board,me=N.me;
+  let b="";
+  order.forEach(k=>{const [x,y]=N[k],L=lab[k],hot=L[2];
+    b+=`<rect class="box${hot?" hot":""}" x="${x-bw/2}" y="${y-bh/2}" width="${bw}" height="${bh}"/>`+
+    `<text x="${x}" y="${y-3}" text-anchor="middle" class="${hot?"hotT":""}">${esc(L[0])}</text>`+
+    `<text x="${x}" y="${y+15}" text-anchor="middle" class="sub" style="${hot?"fill:#fff;opacity:.85":""}">${esc(L[1])}</text>`});
+  s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  s.innerHTML=w+b;
+  s.querySelectorAll(".draw").forEach(p=>{try{p.style.setProperty("--len",Math.ceil(p.getTotalLength()))}catch(e){}});
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>

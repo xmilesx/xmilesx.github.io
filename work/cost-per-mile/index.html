@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Rig Rules cost per mile demo</title>
+<meta name="description" content="A trucking cost-per-mile calculator for owner-operators. Enter truck payment, insurance, permits, fuel price, miles per gallon, maintenance and miles per year to see fixed and variable cost per mile, total cost per mile and the break-even rate per loaded mile, with a chart of how cost per mile falls as miles rise. Preloaded with labeled sample numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ultra&family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#211c1a);--ink:light-dark(#2B2522,#F3E7D3);--mute:light-dark(#5E524C,#CBBBA6);--rust:light-dark(#9C3B26,#E2876A);--cream:#F3E7D3;--panel:light-dark(#F3E7D3,#2E2724);--line:light-dark(#E5D9C6,#4A3F3A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;color:var(--rust);line-height:1.05;margin:0}
+a{color:var(--rust)}
+.band{padding-block:clamp(22px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:#F3E7D3;color:#2B2522;padding-block:14px;padding-inline:max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.top .brand{display:flex;flex-direction:column;align-items:flex-start}
+.top .brand svg:first-child{width:min(300px,70vw);height:auto;margin-bottom:-14px}
+.top .tl{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:1px;color:#9C3B26;font-size:15px}
+.top .rig{width:min(280px,60vw);height:auto}@media(max-width:600px){.top .rig{width:170px}.top .brand svg:first-child{width:220px}}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.top nav a{font-family:Oswald,sans-serif;font-weight:600;color:#9C3B26;border:2px solid #9C3B26;border-radius:22px;padding:8px 16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top nav a[aria-current]{background:#9C3B26;color:#F3E7D3}
+.note{font-size:14px;color:var(--mute)}
+label{display:flex;flex-direction:column;gap:4px;font-family:Oswald,sans-serif;font-weight:500;color:var(--ink);font-size:15px}
+input,select{font:16px "Source Sans 3",sans-serif;padding:10px 12px;min-height:44px;border:2px solid var(--rust);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+button{font:600 16px Oswald,sans-serif;letter-spacing:.5px;min-height:44px;padding:8px 18px;border-radius:22px;border:2px solid var(--rust);background:var(--rust);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--rust)}
+.foot{border-top:3px solid var(--rust);font-size:14px;color:var(--mute)}
+.foot p{margin:6px 0}
+</style>
+<header class="top"><div class="wrap"><div class="brand"><svg role="img" aria-label="Big Rig Rules" width="360" height="106" viewBox="0 0 580 170" xmlns="http://www.w3.org/2000/svg">
+<path id="harch" d="M30 165 Q290 -25 550 165" fill="none"/>
+<text font-family="Ultra, serif" font-size="50" fill="#9C3B26" letter-spacing="2" text-anchor="middle"><textPath href="#harch" startOffset="50%">BIG RIG RULES</textPath></text></svg><span class="tl">Owner-operator field tools · demo</span></div><svg class="rig" aria-hidden="true" width="300" height="131" viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+<path d="M196 30h22v66h-22z" fill="#9C3B26"/>
+<rect x="4" y="18" width="198" height="78" rx="3" fill="#9C3B26"/><path d="M22 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M38 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M54 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M70 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M86 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M102 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M118 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M134 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M150 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M166 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M182 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/>
+<rect x="10" y="22" width="186" height="70" rx="2" fill="none" stroke="#F3E7D3" stroke-width="2"/>
+<rect x="168" y="96" width="4" height="10" fill="#9C3B26"/>
+<path d="M218 96V36q0-4 4-4h22q3 0 4 3l9 25h36q8 0 9 8v28z" fill="#9C3B26"/>
+<path d="M224 40h20l8 18h-28z" fill="#F3E7D3"/>
+<rect x="296" y="64" width="9" height="24" rx="1" fill="#9C3B26" stroke="#F3E7D3" stroke-width="1.5"/>
+<path d="M298 70h5M298 76h5M298 82h5" stroke="#F3E7D3" stroke-width="1"/>
+<circle cx="290" cy="70" r="3" fill="#F3E7D3"/>
+<rect x="286" y="92" width="22" height="6" rx="2" fill="#9C3B26"/>
+<rect x="246" y="2" width="5" height="34" rx="1" fill="#9C3B26"/>
+<rect x="244" y="0" width="9" height="4" rx="1" fill="#9C3B26"/>
+<rect x="226" y="82" width="26" height="10" rx="5" fill="#F3E7D3" stroke="#9C3B26" stroke-width="2"/>
+<rect x="262" y="90" width="4" height="16" fill="#9C3B26"/>
+<path d="M2 120h316" stroke="#9C3B26" stroke-width="2"/><path d="M14 128h40M70 128h24M120 128h50M200 128h30M250 128h46" stroke="#9C3B26" stroke-width="1.5" stroke-linecap="round"/><circle cx="30" cy="104" r="13" fill="#9C3B26" stroke="#F3E7D3" stroke-width="3"/><circle cx="30" cy="104" r="6" fill="#F3E7D3"/><circle cx="30" cy="104" r="2" fill="#9C3B26"/><circle cx="58" cy="104" r="13" fill="#9C3B26" stroke="#F3E7D3" stroke-width="3"/><circle cx="58" cy="104" r="6" fill="#F3E7D3"/><circle cx="58" cy="104" r="2" fill="#9C3B26"/><circle cx="226" cy="104" r="13" fill="#9C3B26" stroke="#F3E7D3" stroke-width="3"/><circle cx="226" cy="104" r="6" fill="#F3E7D3"/><circle cx="226" cy="104" r="2" fill="#9C3B26"/><circle cx="252" cy="104" r="13" fill="#9C3B26" stroke="#F3E7D3" stroke-width="3"/><circle cx="252" cy="104" r="6" fill="#F3E7D3"/><circle cx="252" cy="104" r="2" fill="#9C3B26"/><circle cx="292" cy="104" r="13" fill="#9C3B26" stroke="#F3E7D3" stroke-width="3"/><circle cx="292" cy="104" r="6" fill="#F3E7D3"/><circle cx="292" cy="104" r="2" fill="#9C3B26"/>
+</svg></div></header>
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.grid>section{order:-1}}
+.title-row h1{font-size:clamp(32px,5vw,48px)}
+fieldset{border:2px solid var(--rust);border-radius:12px;padding:12px 16px 16px;margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+legend{font:700 18px Oswald,sans-serif;color:var(--rust);letter-spacing:1px;padding:0 6px}
+.unit{font:400 13px "Source Sans 3",sans-serif;color:var(--mute)}
+.big{background:var(--rust);color:var(--bg);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.big div span{display:block;font:600 14px Oswald,sans-serif;letter-spacing:1px;opacity:.9}
+.big div b{font:400 clamp(30px,4.5vw,44px)/1.05 Ultra,serif}
+.split{margin-top:16px}
+.bar{display:flex;height:46px;border-radius:10px;overflow:hidden;border:2px solid var(--rust)}
+.bar div{display:flex;align-items:center;padding:0 10px;font:600 14px Oswald,sans-serif;white-space:nowrap;overflow:hidden}
+.bar .fx{background:var(--rust);color:var(--bg)}
+.bar .vr{background:var(--panel);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:16px}
+th{font:600 14px Oswald,sans-serif;letter-spacing:1px;text-align:left;color:var(--rust);border-bottom:2px solid var(--rust);padding:6px 4px}
+td{padding:7px 4px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.sum td{font-weight:700;border-top:2px solid var(--rust)}
+.sens{margin-top:20px}
+.sens h2{font-size:20px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.row .t{height:22px;background:var(--panel);border-radius:6px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--rust)}
+.row.me{font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.how{background:var(--panel);border-radius:12px;padding:14px 18px;margin-top:20px;font-size:15px}
+.how h2{font-size:20px;margin-bottom:6px}
+.how p{margin:6px 0}
+</style>
+<main class="band"><div class="wrap">
+<div class="title-row"><h1>Cost per mile</h1><p class="note" style="margin:6px 0 16px">What one truck costs to run for every mile it drives, split into fixed and variable costs, and the rate per loaded mile that covers them.</p></div>
+<div class="grid">
+<form id="f" onsubmit="return false">
+<div class="actions"><button type="button" id="sample">Load sample numbers</button><button type="button" class="ghost" id="clear">Clear</button></div>
+<p class="note" style="margin-top:0">Sample numbers are loaded. They are made up to show how the math works, not market data. Replace them with your own.</p>
+<fieldset><legend>Fixed costs</legend>
+<label for="pay">Truck payment <span class="unit">$ per month</span><input id="pay" type="number" min="0" step="10" inputmode="decimal"></label>
+<label for="trl">Trailer payment <span class="unit">$ per month</span><input id="trl" type="number" min="0" step="10" inputmode="decimal"></label>
+<label for="ins">Insurance <span class="unit">$ per year</span><input id="ins" type="number" min="0" step="100" inputmode="decimal"></label>
+<label for="per">Permits, plates and taxes <span class="unit">$ per year (IRP, UCR, 2290 and the like)</span><input id="per" type="number" min="0" step="50" inputmode="decimal"></label>
+<label for="oth">Other fixed <span class="unit">$ per month (phone, ELD, parking, accounting)</span><input id="oth" type="number" min="0" step="10" inputmode="decimal"></label>
+</fieldset>
+<fieldset><legend>Variable costs</legend>
+<label for="fuel">Diesel price <span class="unit">$ per gallon</span><input id="fuel" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<label for="mpg">Fuel economy <span class="unit">miles per gallon</span><input id="mpg" type="number" min="1" step="0.1" inputmode="decimal"></label>
+<label for="mnt">Maintenance and repairs <span class="unit">$ per mile</span><input id="mnt" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<label for="tir">Tires <span class="unit">$ per mile</span><input id="tir" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<label for="drv">Driver pay you set for yourself <span class="unit">$ per mile</span><input id="drv" type="number" min="0" step="0.01" inputmode="decimal"></label>
+</fieldset>
+<fieldset><legend>Miles</legend>
+<label for="mi">Miles per year <span class="unit">all miles, loaded and empty</span><input id="mi" type="number" min="1000" step="1000" inputmode="numeric"></label>
+<label for="dh">Empty miles <span class="unit">% of all miles (deadhead)</span><input id="dh" type="number" min="0" max="90" step="1" inputmode="numeric"></label>
+</fieldset>
+</form>
+<section aria-live="polite">
+<div class="big"><div><span>TOTAL COST PER MILE</span><b id="tot">$0</b></div><div><span>BREAK-EVEN PER LOADED MILE</span><b id="be">$0</b></div></div>
+<div class="split"><div class="bar" id="bar"></div></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Cost</th><th class="n">Per year</th><th class="n">Per mile</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="sens"><h2>More miles spread the fixed costs thinner</h2><div id="sens"></div></div>
+<div class="how"><h2>How the numbers are worked out</h2>
+<p>Fixed cost per mile is the year's fixed costs divided by all miles. Variable cost per mile is fuel (diesel price divided by miles per gallon) plus maintenance, tires and driver pay per mile.</p>
+<p>Break-even per loaded mile is the total cost for the year divided by the loaded miles only, since empty miles earn nothing. A load that pays less than this per loaded mile does not cover the year's costs at these numbers.</p>
+<p>This is arithmetic on the numbers entered, not advice. It leaves out income tax, fuel tax credits and anything not entered.</p></div>
+</section>
+</div>
+</div></main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={pay:2200,trl:650,ins:14000,per:2600,oth:450,fuel:4.00,mpg:6.5,mnt:0.18,tir:0.04,drv:0.60,mi:110000,dh:12};
+const ids=Object.keys(S);
+const money=(v,d=2)=>"$"+v.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+const val=id=>Math.max(0,parseFloat($(id).value)||0);
+function calc(mi){
+ const fixed=[["Truck payment",val("pay")*12],["Trailer payment",val("trl")*12],["Insurance",val("ins")],["Permits, plates and taxes",val("per")],["Other fixed",val("oth")*12]];
+ const mpg=Math.max(1,val("mpg"));
+ const vpm=[["Fuel",val("fuel")/mpg],["Maintenance and repairs",val("mnt")],["Tires",val("tir")],["Driver pay",val("drv")]];
+ const F=fixed.reduce((a,b)=>a+b[1],0), V=vpm.reduce((a,b)=>a+b[1],0);
+ return {fixed,vpm,F,V,fpm:F/mi,tpm:F/mi+V};
+}
+function draw(){
+ const mi=Math.max(1,val("mi")), dh=Math.min(90,val("dh"))/100, loaded=mi*(1-dh);
+ const c=calc(mi), total=c.F+c.V*mi;
+ $("tot").textContent=money(c.tpm);
+ $("be").textContent=money(total/loaded);
+ const fp=c.tpm?Math.round(c.fpm/c.tpm*100):0;
+ $("bar").innerHTML=`<div class="fx" style="width:${fp}%">Fixed ${money(c.fpm)}</div><div class="vr" style="width:${100-fp}%">Variable ${money(c.V)}</div>`;
+ const rows=[...c.fixed.map(([n,y])=>[n,y,y/mi]),...c.vpm.map(([n,p])=>[n,p*mi,p])];
+ $("tb").innerHTML=rows.map(([n,y,p])=>`<tr><td>${n}</td><td class="n">${money(y,0)}</td><td class="n">${money(p,3)}</td></tr>`).join("")+`<tr class="sum"><td>Fixed</td><td class="n">${money(c.F,0)}</td><td class="n">${money(c.fpm,3)}</td></tr><tr class="sum"><td>Variable</td><td class="n">${money(c.V*mi,0)}</td><td class="n">${money(c.V,3)}</td></tr><tr class="sum"><td>Total</td><td class="n">${money(total,0)}</td><td class="n">${money(c.tpm,3)}</td></tr>`;
+ const steps=[...new Set([0.6,0.8,1,1.2,1.4].map(k=>Math.round(mi*k/5000)*5000).filter(x=>x>0))];
+ const vals=steps.map(m=>calc(m).tpm), mx=Math.max(...vals);
+ $("sens").innerHTML=steps.map((m,i)=>`<div class="row${m===Math.round(mi/5000)*5000?" me":""}"><span>${m.toLocaleString()} mi</span><span class="t"><i style="width:${(vals[i]/mx*100).toFixed(1)}%"></i></span><span style="text-align:right">${money(vals[i])}</span></div>`).join("");
+}
+function load(o){ids.forEach(k=>$(k).value=o[k]??"");draw()}
+ids.forEach(k=>{$(k).addEventListener("input",draw)});
+$("sample").addEventListener("click",()=>load(S));
+$("clear").addEventListener("click",()=>load({}));
+load(S);
+}
+</script>
+<footer class="band foot"><div class="wrap">
+<p><b>General information only.</b> Not legal, tax or business advice. Each item links to the official page it comes from; the linked page wins if anything here differs. Base states can add their own taxes, permits and dates that are not shown.</p>
+<p>Big Rig Rules · demo build · drawn in code</p></div></footer><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script></body></html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Rig Rules compliance calendar demo</title>
+<meta name="description" content="An owner-operator compliance calendar. Enter a base state, the month operating authority started, fleet size and USDOT number, and it lays out the next twelve months of federal and interstate trucking filings: IFTA quarterly returns, UCR, Form 2290 heavy vehicle use tax, the MCS-150 biennial update, IFTA license renewal and New Entrant audit timing, each linked to its official page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ultra&family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#211c1a);--ink:light-dark(#2B2522,#F3E7D3);--mute:light-dark(#5E524C,#CBBBA6);--rust:light-dark(#9C3B26,#E2876A);--cream:#F3E7D3;--panel:light-dark(#F3E7D3,#2E2724);--line:light-dark(#E5D9C6,#4A3F3A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;color:var(--rust);line-height:1.05;margin:0}
+a{color:var(--rust)}
+.band{padding-block:clamp(22px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:#F3E7D3;color:#2B2522;padding-block:14px;padding-inline:max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.top .brand{display:flex;flex-direction:column;align-items:flex-start}
+.top .brand svg:first-child{width:min(300px,70vw);height:auto;margin-bottom:-14px}
+.top .tl{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:1px;color:#9C3B26;font-size:15px}
+.top .rig{width:min(280px,60vw);height:auto}@media(max-width:600px){.top .rig{width:170px}.top .brand svg:first-child{width:220px}}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.top nav a{font-family:Oswald,sans-serif;font-weight:600;color:#9C3B26;border:2px solid #9C3B26;border-radius:22px;padding:8px 16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top nav a[aria-current]{background:#9C3B26;color:#F3E7D3}
+.note{font-size:14px;color:var(--mute)}
+label{display:flex;flex-direction:column;gap:4px;font-family:Oswald,sans-serif;font-weight:500;color:var(--ink);font-size:15px}
+input,select{font:16px "Source Sans 3",sans-serif;padding:10px 12px;min-height:44px;border:2px solid var(--rust);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+button{font:600 16px Oswald,sans-serif;letter-spacing:.5px;min-height:44px;padding:8px 18px;border-radius:22px;border:2px solid var(--rust);background:var(--rust);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--rust)}
+.foot{border-top:3px solid var(--rust);font-size:14px;color:var(--mute)}
+.foot p{margin:6px 0}
+</style>
+<header class="top"><div class="wrap"><div class="brand"><svg role="img" aria-label="Big Rig Rules" width="360" height="106" viewBox="0 0 580 170" xmlns="http://www.w3.org/2000/svg">
+<path id="harch" d="M30 165 Q290 -25 550 165" fill="none"/>
+<text font-family="Ultra, serif" font-size="50" fill="#9C3B26" letter-spacing="2" text-anchor="middle"><textPath href="#harch" startOffset="50%">BIG RIG RULES</textPath></text></svg><span class="tl">Owner-operator field tools · demo</span></div><svg class="rig" aria-hidden="true" width="300" height="131" viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+<path d="M196 30h22v66h-22z" fill="#9C3B26"/>
+<rect x="4" y="18" width="198" height="78" rx="3" fill="#9C3B26"/><path d="M22 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M38 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M54 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M70 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M86 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M102 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M118 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M134 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M150 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M166 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/><path d="M182 24v68" stroke="#F3E7D3" stroke-width="1.5" opacity="0.55"/>
+<rect x="10" y="22" width="186" height="70" rx="2" fill="none" stroke="#F3E7D3" stroke-width="2"/>
+<rect x="168" y="96" width="4" height="10" fill="#9C3B26"/>
+<path d="M218 96V36q0-4 4-4h22q3 0 4 3l9 25h36q8 0 9 8v28z" fill="#9C3B26"/>
+<path d="M224 40h20l8 18h-28z" fill="#F3E7D3"/>
+<rect x="296" y="64" width="9" height="24" rx="1" fill="#9C3B26" stroke="#F3E7D3" stroke-width="1.5"/>
+<path d="M298 70h5M298 76h5M298 82h5" stroke="#F3E7D3" stroke-width="1"/>
+<circle cx="290" cy="70" r="3" fill="#F3E7D3"/>
+<rect x="286" y="92" width="22" height="6" rx="2" fill="#9C3B26"/>
+<rect x="246" y="2" width="5" height="34" rx="1" fill="#9C3B26"/>
+<rect x="244" y="0" width="9" height="4" rx="1" fill="#9C3B26"/>
+<rect x="226" y="82" width="26" height="10" rx="5" fill="#F3E7D3" stroke="#9C3B26" stroke-width="2"/>
+<rect x="262" y="90" width="4" height="16" fill="#9C3B26"/>
+<path d="M2 120h316" stroke="#9C3B26" stroke-width="2"/><path d="M14 128h40M70 128h24M120 128h50M200 128h30M250 128h46" stroke="#9C3B26" stroke-width="1.5" stroke-linecap="round"/><circle cx="30" cy="104" r="13" fill="#9C3B26" stroke="#F3E7D3" stroke-width="3"/><circle cx="30" cy="104" r="6" fill="#F3E7D3"/><circle cx="30" cy="104" r="2" fill="#9C3B26"/><circle cx="58" cy="104" r="13" fill="#9C3B26" stroke="#F3E7D3" stroke-width="3"/><circle cx="58" cy="104" r="6" fill="#F3E7D3"/><circle cx="58" cy="104" r="2" fill="#9C3B26"/><circle cx="226" cy="104" r="13" fill="#9C3B26" stroke="#F3E7D3" stroke-width="3"/><circle cx="226" cy="104" r="6" fill="#F3E7D3"/><circle cx="226" cy="104" r="2" fill="#9C3B26"/><circle cx="252" cy="104" r="13" fill="#9C3B26" stroke="#F3E7D3" stroke-width="3"/><circle cx="252" cy="104" r="6" fill="#F3E7D3"/><circle cx="252" cy="104" r="2" fill="#9C3B26"/><circle cx="292" cy="104" r="13" fill="#9C3B26" stroke="#F3E7D3" stroke-width="3"/><circle cx="292" cy="104" r="6" fill="#F3E7D3"/><circle cx="292" cy="104" r="2" fill="#9C3B26"/>
+</svg></div></header>
+<style>
+.cal-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;align-items:end}
+.cal-in .chk{flex-direction:row;align-items:center;gap:10px;min-height:44px}
+.cal-in .chk input{width:22px;height:22px;min-height:0}
+.title-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+.title-row h1{font-size:clamp(32px,5vw,48px)}
+.next{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--rust);color:var(--bg);border-radius:14px;padding:16px 20px;margin:18px 0 6px}
+.next b{font-family:Oswald,sans-serif;font-size:clamp(22px,3vw,30px);letter-spacing:.5px}
+.next .days{font-family:Ultra,serif;font-size:clamp(34px,5vw,48px);line-height:1}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.mo{border:2px solid var(--rust);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.mo h3{background:var(--rust);color:var(--bg);padding:8px 14px;font-size:18px;letter-spacing:1.5px;display:flex;justify-content:space-between}
+.mo ul{list-style:none;margin:0;padding:6px 14px 10px;display:flex;flex-direction:column}
+.mo li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+.mo li:last-child{border-bottom:0}
+.mo .none{color:var(--mute);font-size:14px;padding:10px 0}
+.tag{display:inline-block;font:600 12px Oswald,sans-serif;letter-spacing:1px;border:2px solid var(--rust);color:var(--rust);border-radius:12px;padding:0 8px;margin-right:6px}
+.tag.f{background:var(--rust);color:var(--bg)}
+.mo .d{font-weight:700}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px}
+.box{background:var(--panel);border-radius:12px;padding:16px 18px}
+.box h2{font-size:20px;margin-bottom:8px}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:6px 0;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#copied{font-size:14px;color:var(--mute);align-self:center}
+</style>
+<main class="band"><div class="wrap">
+<div class="title-row"><div><h1>Compliance calendar</h1><p class="note" style="margin:6px 0 0">The next twelve months of federal and interstate filings for one owner-operator, each linked to its official page.</p></div></div>
+<form id="f" class="cal-in" onsubmit="return false">
+<label for="st">Base state<select id="st"></select></label>
+<label for="sm">Authority start month<input id="sm" type="month"></label>
+<label for="fl">Trucks in the fleet<input id="fl" type="number" min="1" max="5000" value="1" inputmode="numeric"></label>
+<label for="dot">USDOT number<input id="dot" type="text" inputmode="numeric" maxlength="9" value="1234567"></label>
+<label class="chk" for="hv"><input id="hv" type="checkbox" checked>Truck is 55,000 lb taxable gross weight or more (Form 2290)</label>
+</form>
+<p class="note">Sample entries are loaded so the page opens mid-use: base state Texas, start month three months ago, one truck, USDOT 1234567 (a made-up number). Change any of them.</p>
+<div class="next" id="next"></div>
+<div class="legend"><span class="tag f">FMCSA</span><span class="tag">IFTA</span><span class="tag">UCR</span><span class="tag">IRS 2290</span></div>
+<div class="months" id="months" style="margin-top:12px"></div>
+<div class="actions"><button type="button" id="cp">Copy as a list</button><span id="copied" role="status"></span></div>
+<div class="side">
+<div class="box"><h2>One time, at the start</h2><ul id="once"></ul></div>
+<div class="box"><h2>On your own clock</h2><ul id="roll"></ul></div>
+</div>
+</div></main>
+<script>
+{
+const STATES=["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
+const L={ifta:"https://www.iftach.org/Carriers/",ifta_aa:"https://www.iftach.org/manuals/2026/AA/Articles%20of%20Agreement%20-%2008-26-26.pdf",ucr:"https://plan.ucr.gov/fee-brackets/",hvut:"https://www.irs.gov/instructions/i2290",mcs:"https://www.fmcsa.dot.gov/registration/updating-your-registration",ne:"https://www.fmcsa.dot.gov/safety/new-entrant-safety-assurance-program",op1:"https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/2025-09/OP-1%20Form.pdf",ch:"https://clearinghouse.fmcsa.dot.gov/Learn/News/Item/owner-operator-reminders",q:"https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-382/subpart-G/section-382.701",insp:"https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-396/section-396.17",med:"https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-391/subpart-E/section-391.45",irp:"https://www.irponline.org/page/FAQRegistrat",motus:"https://www.fmcsa.dot.gov/registration/modernization-faqs",mark:"https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-390/subpart-B/section-390.21"};
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const UCR=[[2,55],[5,167],[20,333],[100,1163],[1000,5548],[Infinity,54165]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const last=(y,m)=>new Date(y,m+1,0).getDate();
+const now=new Date();
+$("st").innerHTML=STATES.map(s=>`<option${s==="Texas"?" selected":""}>${s}</option>`).join("");
+const s0=new Date(now.getFullYear(),now.getMonth()-3,1);
+$("sm").value=`${s0.getFullYear()}-${String(s0.getMonth()+1).padStart(2,"0")}`;
+let ROWS=[];
+function draw(){
+ const st=$("st").value, fleet=Math.max(1,parseInt($("fl").value)||1), dot=($("dot").value||"").replace(/\D/g,""), heavy=$("hv").checked;
+ const [sy,smo]=($("sm").value||"").split("-").map(Number); const hasStart=sy&&smo; const start=hasStart?new Date(sy,smo-1,1):null;
+ const y0=now.getFullYear(), m0=now.getMonth();
+ const months=[...Array(12)].map((_,i)=>{const d=new Date(y0,m0+i,1);return{y:d.getFullYear(),m:d.getMonth(),items:[]}});
+ const put=(y,m,day,tag,text,link)=>{const mo=months.find(o=>o.y===y&&o.m===m);if(mo)mo.items.push({day,tag,text,link,date:new Date(y,m,day||1)})};
+ const after=(y,m)=>!start||new Date(y,m,1)>=start;
+ const base=st==="Alaska"||st==="Hawaii"?`${st} (IRP and IFTA do not list ${st} as a member; its own rules apply)`:st;
+ const iftaBase=st==="District of Columbia"?"the base jurisdiction (IFTA, Inc. lists the 48 contiguous states and ten Canadian provinces as its members)":base;
+ months.forEach(({y,m})=>{
+  // IFTA quarterly returns: due last day of month after quarter end
+  const q={3:[1,0],6:[2,3],9:[3,6],0:[4,9]}[m];
+  if(q){const qy=m===0?y-1:y; if(after(qy,q[1]+2)||after(qy,q[1]+1)||after(qy,q[1])) put(y,m,last(y,m),"IFTA",`IFTA ${["1st","2nd","3rd","4th"][q[0]-1]}-quarter return due ${MN[m]} ${last(y,m)}, filed with ${esc(iftaBase)}. A return is generally required even for a quarter with no operations. Next business day if it falls on a weekend or holiday.`,L.ifta);}
+  if(m===10) put(y,m,1,"IFTA","Renewing IFTA carriers may run on next year's license and decals up to two months before their effective date.",L.ifta_aa);
+  if(m===11) put(y,m,31,"IFTA",`IFTA license expires December 31. January and February are the grace period to display the renewal license and decals.`,L.ifta_aa);
+  if(m===9) put(y,m,1,"UCR","UCR registration for the next year opens. The UCR Plan listed October 1 as the opening for the 2027 year.",L.ucr);
+  if(m===11){const fee=UCR.find(b=>fleet<=b[0])[1]; put(y,m,31,"UCR",`UCR for the coming year due before January 1, paid through the carrier's UCR base state. Fee for ${fleet} truck${fleet>1?"s":""} under the 2027 schedule: $${fee.toLocaleString()}.`,L.ucr);}
+  if(heavy&&m===6) put(y,m,1,"IRS 2290","New Heavy Vehicle Use Tax year starts July 1 and runs through June 30.",L.hvut);
+  if(heavy&&m===7) put(y,m,31,"IRS 2290","Form 2290 due August 31 for trucks first used in July. The stamped Schedule 1 is the proof of payment for state registration.",L.hvut);
+ });
+ if(heavy&&start&&start.getMonth()!==6){const d=new Date(start.getFullYear(),start.getMonth()+1,1);put(d.getFullYear(),d.getMonth(),last(d.getFullYear(),d.getMonth()),"IRS 2290",`If the truck was first used in ${MN[start.getMonth()]}, Form 2290 for the partial tax year is due ${MN[d.getMonth()]} ${last(d.getFullYear(),d.getMonth())}.`,L.hvut);}
+ // MCS-150
+ let mcsNote="Enter a USDOT number to place the MCS-150 biennial update.";
+ if(dot.length>=2){const ld=+dot.at(-1),nl=+dot.at(-2),mm=ld===0?9:ld-1,odd=nl%2===1;
+  mcsNote=`MCS-150 update every 24 months, even if nothing changed; no fee. USDOT ending ${nl}${ld}: ${MN[mm]} of ${odd?"odd":"even"}-numbered years.`;
+  months.forEach(({y,m})=>{if(m===mm&&(y%2===1)===odd)put(y,m,last(y,m),"FMCSA",`MCS-150 biennial update due this month (${MN[mm]}, ${odd?"odd":"even"}-numbered year). Missing it leads to deactivation of the USDOT number.`,L.mcs)});}
+ if(start){const a=new Date(start.getFullYear(),start.getMonth()+12,1),e=new Date(start.getFullYear(),start.getMonth()+18,1);
+  put(a.getFullYear(),a.getMonth(),1,"FMCSA","New Entrant safety audit window closes: FMCSA holds the audit within 12 months of the start of operations.",L.ne);
+  put(e.getFullYear(),e.getMonth(),1,"FMCSA","End of the 18-month New Entrant monitoring period.",L.ne);}
+ months.forEach(o=>o.items.sort((a,b)=>a.date-b.date));
+ const tagc=t=>t==="FMCSA"?"tag f":"tag";
+ $("months").innerHTML=months.map(o=>`<section class="mo"><h3><span>${MN[o.m].toUpperCase()}</span><span>${o.y}</span></h3><ul>${o.items.length?o.items.map(i=>`<li><span class="${tagc(i.tag)}">${i.tag}</span><span class="d">${MN[o.m].slice(0,3)} ${i.day}.</span> ${i.text} <a href="${i.link}" target="_blank" rel="noopener">Official page</a></li>`).join(""):`<li class="none">No fixed federal date this month.</li>`}</ul></section>`).join("");
+ const all=months.flatMap(o=>o.items.map(i=>({...i,y:o.y,m:o.m}))).filter(i=>i.date>=new Date(now.getFullYear(),now.getMonth(),now.getDate()));
+ const n=all[0];
+ $("next").innerHTML=n?`<span class="days">${Math.round((n.date-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5)}</span><span>days until<br><b>${esc(n.tag)} · ${MN[n.m]} ${n.day}</b></span><span style="flex:1 1 260px">${n.text}</span>`:"No dated items ahead in this window.";
+ $("once").innerHTML=[
+  [`Operating authority: $300 per type. Insurance (filed by the insurer) and the BOC-3 must be on file within 90 days of publication in the FMCSA Register, or the application is dismissed.`,L.op1],
+  [`The OP-1 instructions say operations may not begin until the authority shows ACTIVE in FMCSA's Licensing and Insurance system.`,L.op1],
+  [`MCS-150 update filed before operations begin.`,L.mcs],
+  [`Clearinghouse: register as an employer and name a consortium or third-party administrator.`,L.ch],
+  [`Truck markings: legal name or one trade name and the USDOT number, both sides, readable from 50 feet.`,L.mark],
+  [`Insurance and BOC-3 filing place during the move to Motus: FMCSA's FAQ carries the current one.`,L.motus]
+ ].map(([t,l])=>`<li>${t} <a href="${l}" target="_blank" rel="noopener">Official page</a></li>`).join("");
+ $("roll").innerHTML=[
+  [mcsNote,L.mcs],
+  ["Periodic inspection: at least once in the preceding 12 months, with proof on the truck.",L.insp],
+  ["Medical certificate: re-examined if not certified in the past 24 months; 12 months for some drivers.",L.med],
+  ["Clearinghouse query: at least once a year for each driver subject to testing.",L.q],
+  [`IRP renewal: ${esc(base)} sets its own registration period.`,L.irp]
+ ].map(([t,l])=>`<li>${t} <a href="${l}" target="_blank" rel="noopener">Official page</a></li>`).join("");
+ ROWS=months.flatMap(o=>o.items.map(i=>({Month:`${MN[o.m]} ${o.y}`,Day:String(i.day),Agency:i.tag,Item:i.text.replace(/<[^>]+>/g,""),Link:i.link})));
+}
+["st","sm","fl","dot","hv"].forEach(id=>{$(id).addEventListener("input",draw);$(id).addEventListener("change",draw)});
+addEventListener("claude:export",e=>e.detail.setRows("#months",ROWS));
+$("cp").addEventListener("click",async()=>{const t=ROWS.map(r=>`${r.Month} ${r.Day} · ${r.Agency} · ${r.Item} (${r.Link})`).join("\n");try{await navigator.clipboard.writeText(t);$("copied").textContent="Copied."}catch(e){$("copied").textContent="Copy was blocked by the browser."}});
+draw();
+}
+</script>
+<footer class="band foot"><div class="wrap">
+<p><b>General information only.</b> Not legal, tax or business advice. Each item links to the official page it comes from; the linked page wins if anything here differs. Base states can add their own taxes, permits and dates that are not shown.</p>
+<p>Big Rig Rules · demo build · drawn in code</p></div></footer><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script></body></html>

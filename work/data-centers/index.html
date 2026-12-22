@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data centers and the substrate · Miles Gray</title>
+<meta name="description" content="How data centers work and get built, read by a licensed general contractor: a 2017 note read back in 2026, the v.2 thesis that power binds first, memory bandwidth next and compute has no ceiling, the physical stack from grid to rack, the build sequence, and the tension between buildouts and the communities around them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same tokens and type as the main portfolio page (../../index.html): white ground, plate, ink, muted, hairline, one magenta signal.
+   IBM Plex Sans Condensed for titles and figures, IBM Plex Sans for reading, IBM Plex Mono only for sheet codes and source tags.
+   A drawing set: each section is a sheet with a code, left aligned, hairline rules, no shadows, no rounded corners.
+   The one loud element is the physical stack, drawn like a building section from the grid up to the rack. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--sigsoft:light-dark(#f7e3ee,#3a1426);--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.mute{color:var(--mute)}
+.sheet{border-top:2px solid var(--ink)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:clamp(20px,3vw,36px)}
+.sh h2{font-size:clamp(30px,4vw,46px);max-width:24ch}
+.sh p{max-width:66ch;margin:10px 0 0;font-size:17px}
+.src{font-size:13.5px;color:var(--mute);margin:0}
+.src a{color:var(--mute)}
+sup.fn{font:500 11px var(--mono);margin-left:1px}
+sup.fn a{text-decoration:none;color:var(--sig)}
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
+.strip span,.strip a{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.band{padding:24px 16px}.node,.layer,.stage,.side li,.mx tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="strip"><a href="../../index.html">Miles Gray · Work file <b>MG-01</b></a><span>Sheet set D · Data centers and the substrate · 2026</span></div>
+
+<!-- D-1 Opening -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(42px,6.6vw,84px);font-weight:700;letter-spacing:-.01em;max-width:13ch}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);max-width:56ch;margin-top:22px}
+.unit{border:1px solid var(--ink);background:var(--plate);padding:16px 18px}
+.unit .eq{font:600 clamp(24px,3vw,34px)/1.15 var(--cond);margin:6px 0 10px}
+.unit p{font-size:14.5px;margin:0}
+.idx{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.idx td{padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+.idx td:first-child{font:500 13px var(--mono);color:var(--mute);width:48px;padding-top:10px}
+.idx a{text-decoration-color:var(--line)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band" id="top"><div class="in hero">
+<div>
+<span class="code">D-1 · Sheet set index</span>
+<h1>Data centers and the substrate</h1>
+<p class="lede">I spent ten years getting buildings permitted, built and inspected in Washington, DC and Maryland. Since 2017 I have also been tracking where electricity goes and what it turns into. Read with both, a data center is a building that turns electrons into tokens, and its hard parts are ones a builder knows: land, power, permits, equipment that arrives last, and the neighbors.</p>
+</div>
+<div>
+<div class="unit"><span class="code">The one unit, as I read it</span><div class="eq">token = compute = electricity</div><p>A token is a small metered unit of AI work. Compute is what produces it, and electricity is what compute burns. The rest of this set follows that chain from the 2017 note down to the transformer.</p></div>
+<table class="idx" aria-label="Sheets in this set"><tbody>
+<tr><td>D-2</td><td><a href="#v1">The 2017 note, read back in 2026</a></td></tr>
+<tr><td>D-3</td><td><a href="#v2">v.2: the order the walls go up</a></td></tr>
+<tr><td>D-4</td><td><a href="#stack">The physical stack, grid to rack</a></td></tr>
+<tr><td>D-5</td><td><a href="#build">How a data center gets built</a></td></tr>
+<tr><td>D-6</td><td><a href="#stuck">Where it is stuck now</a></td></tr>
+<tr><td>D-7</td><td><a href="#tension">Buildouts and the communities around them</a></td></tr>
+</tbody></table>
+</div>
+</div></header>
+
+<!-- D-2 v.1 timeline -->
+<style>
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--ink)}
+.node{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:10px clamp(20px,3vw,44px);padding:0 0 30px 44px}
+.node::before{content:"";position:absolute;left:4px;top:6px;width:16px;height:16px;background:var(--bg);border:2px solid var(--ink)}
+.node:last-child{padding-bottom:0}
+.node .yr{display:block;font:500 13px var(--mono);color:var(--mute);margin-bottom:6px}
+.node .yr b{color:var(--sig);font-weight:500}
+.node blockquote{margin:0}
+.node blockquote p{font:500 clamp(18px,1.8vw,21px)/1.35 var(--cond);margin:0}
+.node .became{font:600 16px/1.3 var(--cond);display:block;margin-bottom:6px;padding-left:16px;position:relative}
+.node .became::before{content:"";position:absolute;left:0;top:.38em;width:9px;height:9px;background:var(--sig)}
+.node .read p{margin:0 0 8px}
+.node .read .src{margin-top:6px}
+.tlend{position:relative;padding:16px 0 0 44px;font-size:15px;color:var(--mute);max-width:72ch}
+@media(max-width:820px){.node{grid-template-columns:minmax(0,1fr);padding-left:38px}.tl::before{left:9px}.node::before{left:2px}.tlend{padding-left:38px}}
+</style>
+<section class="band sheet" id="v1"><div class="in">
+<div class="sh"><span class="code">D-2 · v.1</span><h2>The 2017 note, read back in 2026</h2>
+<p>In 2017 I typed a long note, fast and in lowercase, about where crypto, AI, energy and identity were heading. In 2026 I read it back line by line. Seven of the lines that bear on data centers are below, each with my 2026 reading. The full record of 24 lines, with every mark and source, is on the <a href="../forecast-record/index.html">forecast record</a>.</p></div>
+<ol class="tl">
+<li class="node">
+<blockquote><span class="yr"><b>2017</b> · the note</span><p>&ldquo;companies like ARM will produce increasingly more powerful chips that will decrease in cost, exponentially, to the point of being considered disposable as we get closer to the Singularity&rdquo;</p></blockquote>
+<div class="read"><span class="yr"><b>2026</b> · what it became</span><span class="became">Work so cheap per unit nobody counts it</span>
+<p>the chips did get cheaper per unit of work, though not the way i pictured it. the price of the same model performance has been falling somewhere between 9 and 900 times a year, depending on the task, and now people burn millions of tokens on one job without counting. i call that token-maxxing.</p>
+<p class="src"><a href="https://epoch.ai/data-insights/llm-inference-price-trends">Epoch AI, inference price trends</a> · <a href="../forecast-record/index.html#l01">Record line 01</a></p></div>
+</li>
+<li class="node">
+<blockquote><span class="yr"><b>2017</b> · the note</span><p>&ldquo;a super powerful personal crypto mining system that would maintain blockchains and other decentralized systems and send digital currency to the users digital wallet as a reward / income&rdquo;</p></blockquote>
+<div class="read"><span class="yr"><b>2026</b> · what it became</span><span class="became">Mining became staking; the income half is still a bill</span>
+<p>this is staking too. you lock up coins, help run the network, and the network pays your wallet. i wrote mining because in 2017 that was the only machine i knew of that made value and sent it to you. the bigger shape is here and the mechanism is still unknown: a 2026 senate bill would put a 50% public stake in the largest AI companies into a fund worth about $7 trillion at current valuations, with a dividend its sponsor puts at more than $1,000 a person to start. it's a bill, not a law.</p>
+<p class="src"><a href="https://www.sanders.senate.gov/press-releases/news-sanders-introduces-legislation-to-create-7-trillion-ai-sovereign-wealth-fund/">Senate bill, 2026</a> · <a href="../forecast-record/index.html#l02">Record line 02</a></p></div>
+</li>
+<li class="node">
+<blockquote><span class="yr"><b>2017</b> · the note</span><p>&ldquo;thousands of micro transactions can happen in a day, in the background&hellip; like plugging into a wall socket; a simple UI or UX layered on top of a very complex system&rdquo;</p></blockquote>
+<div class="read"><span class="yr"><b>2026</b> · what it became</span><span class="became">Micro-transactions became the token</span>
+<p>this is the token, and i didn't have the word yet. thousands of tiny metered units move in the background and all you see is the finished answer. that's how AI work is billed now, per million tokens, behind a text box. i called it a micro transaction because crypto was the only metered digital unit i had to point at. the wall socket still works as the picture: you don't think about the grid, you just plug in.</p>
+<p class="src"><a href="https://epoch.ai/data-insights/llm-inference-price-trends">Epoch AI, prices per million tokens</a> · <a href="../forecast-record/index.html#l03">Record line 03</a></p></div>
+</li>
+<li class="node">
+<blockquote><span class="yr"><b>2017</b> · the note</span><p>&ldquo;the 10<sup>17</sup> Watt hours that are used constantly and daily in the background&rdquo;</p></blockquote>
+<div class="read"><span class="yr"><b>2026</b> · what it became</span><span class="became">Electricity became the binding constraint</span>
+<p>i put watt-hours in the same breath as the money. a token is a measured amount of compute, and compute is a measured amount of electricity, which is why the whole world is dealing with the grid now. northern virginia is the largest data center market in the world, and a state study found that unconstrained demand for power in virginia could double within ten years, with data centers as the main driver.</p>
+<p class="src"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">JLARC, Data Centers in Virginia, 2024</a> · <a href="../forecast-record/index.html#l04">Record line 04</a></p></div>
+</li>
+<li class="node">
+<blockquote><span class="yr"><b>2017</b> · the note</span><p>&ldquo;there may be a scenario where high value objects like computers are given away for free in exchange for the use of the data that is produced by using the machines&rdquo;</p></blockquote>
+<div class="read"><span class="yr"><b>2026</b> · what it became</span><span class="became">The trade came back with compute in place of data</span>
+<p>a home electrical panel maker announced in 2026 that it will put liquid-cooled GPU nodes in homes and small buildings and sell the compute to AI cloud providers. the homeowner gets a premium panel, battery backup, and fixed, discounted rates for electricity and internet. it's the trade i wrote down, with compute where i wrote data.</p>
+<p class="src"><a href="https://www.span.io/blog/span-announces-xfra-a-distributed-data-center-solution-to-close-the-speed-to-power-gap-for-ai-compute-demand">Distributed compute announcement, 2026</a> · <a href="../forecast-record/index.html#l12">Record line 12</a></p></div>
+</li>
+<li class="node">
+<blockquote><span class="yr"><b>2017</b> · the note</span><p>&ldquo;larger mining units may harness solar power stored in lithium batteries to power the units and the functions of a fully connected household&rdquo;</p></blockquote>
+<div class="read"><span class="yr"><b>2026</b> · what it became</span><span class="became">The home as a power-first compute node</span>
+<p>i put the power ahead of the compute in that sentence, and the 2026 home design does the same. it runs compute on electrical capacity a building already has and isn't using, so it skips the multi-year wait of a traditional data center. it's not mining, it's inference, but the house is still the node.</p>
+<p class="src"><a href="https://www.span.io/blog/span-announces-xfra-a-distributed-data-center-solution-to-close-the-speed-to-power-gap-for-ai-compute-demand">Distributed compute announcement, 2026</a> · <a href="../forecast-record/index.html#l14">Record line 14</a></p></div>
+</li>
+<li class="node">
+<blockquote><span class="yr"><b>2017</b> · the note</span><p>&ldquo;monetary scale will be measured in trillions and quadrillions or in ways to properly identify electrons as a part of the monetary system&rdquo;</p></blockquote>
+<div class="read"><span class="yr"><b>2026</b> · what it became</span><span class="became">Electrons became token-metered compute</span>
+<p>dollar figures stayed in the trillions. the quadrillions showed up in physical units instead, operations per second and watt-hours, so the two guesses were really one. the electron is what AI ends up priced against, and the token is how it gets counted.</p>
+<p class="src"><a href="../forecast-record/index.html#l23">Record line 23</a></p></div>
+</li>
+</ol>
+<p class="tlend">Quotes keep my 2017 wording. The 2026 readings are my interpretation; the facts inside them come from the linked sources.</p>
+</div></section>
+
+<!-- D-3 v.2 thesis -->
+<style>
+.walls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,28px);align-items:end;border-bottom:2px solid var(--ink);padding-top:44px}
+.wall{position:relative;display:flex;flex-direction:column;justify-content:flex-end}
+.wall .col{position:relative;border:1.5px solid var(--ink);border-bottom:0;background:var(--plate)}
+.w1 .col{height:120px;background:repeating-linear-gradient(135deg,var(--sigsoft) 0 6px,var(--bg) 6px 12px);border-color:var(--sig)}
+.w2 .col{height:190px;background:repeating-linear-gradient(135deg,var(--plate) 0 6px,var(--bg) 6px 12px)}
+.w3 .col{height:260px;border-top:0;background:linear-gradient(to top,var(--plate),var(--bg))}
+.lid{position:absolute;left:-6px;right:-6px;top:-8px;height:8px}
+.w1 .lid{background:var(--sig)}
+.w2 .lid{background:transparent;border-top:3px dashed var(--ink);top:-3px;height:0}
+.w3 .arrow{position:absolute;left:50%;top:-40px;bottom:0;width:2px;margin-left:-1px;background:var(--ink)}
+.w3 .arrow::before{content:"";position:absolute;left:-7px;top:-2px;border:8px solid transparent;border-bottom:12px solid var(--ink);border-top:0}
+.wall .ord{position:absolute;left:10px;bottom:10px;font:700 clamp(30px,4vw,48px)/1 var(--cond)}
+.w1 .ord{color:var(--sig)}
+.wlab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,28px);margin-top:12px}
+.wlab h3{font-size:clamp(18px,2vw,24px);margin-bottom:6px}
+.wlab .st{font:500 13px var(--mono);color:var(--mute);display:block;margin-bottom:6px}
+.wlab .st.now{color:var(--sig)}
+.wlab p{font-size:15px;margin:0}
+.wlab q{quotes:"\201C" "\201D"}
+@media(max-width:600px){.wlab{grid-template-columns:minmax(0,1fr);gap:14px}.wlab>div{border-top:1px solid var(--line);padding-top:10px}}
+.hz{margin-top:clamp(36px,5vw,60px)}
+.hz h3{font-size:22px;margin-bottom:6px}
+.hzt{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+.hzt th,.hzt td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.hzt thead th{font:600 16px var(--cond);border-bottom:2px solid var(--ink)}
+.hzt thead th span{display:block;font:500 12.5px var(--mono);color:var(--mute);margin-top:2px}
+.hzt tbody th{font:600 16px/1.25 var(--cond);width:19%}
+.hzt td{padding-left:10px}
+.hzt thead th:not(:first-child){padding-left:10px}
+.hzt td.pw{background:var(--sigsoft)}
+.hzt td.na{color:var(--mute);font-style:italic}
+@media(max-width:760px){
+ .hzt thead{display:none}
+ .hzt tr{display:grid;grid-template-columns:minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line)}
+ .hzt tbody th{width:auto;border:0;padding:0 0 4px;font-size:17px}
+ .hzt td{border:0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:4px 0}
+ .hzt td::before{content:attr(data-h);font:500 12.5px/1.6 var(--mono);color:var(--mute)}
+ .hzt td.pw{background:none;box-shadow:inset 3px 0 0 var(--sig);padding-left:8px}
+}
+</style>
+<section class="band sheet" id="v2"><div class="in">
+<div class="sh"><span class="code">D-3 · v.2</span><h2>v.2: the order the walls go up</h2>
+<p>v.2 is the forward email I wrote in 2026, nine years after the first note. It reads a century of science fiction as a demand spec: strip the costume off any imagined machine and what is left is a compute, a memory and a power requirement. Sorted on those three, the demand points at one order of constraints, and I put it in one line: <q>power binds first, memory binds next, compute has no ceiling.</q></p></div>
+
+<div class="walls" role="img" aria-label="Three columns, left to right. Power is the shortest, capped by a solid magenta lid: it binds now. Memory bandwidth is taller, capped by a dashed lid: it binds next. Compute is tallest with no lid and an arrow running out the top: no ceiling.">
+<div class="wall w1"><div class="col"><span class="lid"></span><span class="ord">1</span></div></div>
+<div class="wall w2"><div class="col"><span class="lid"></span><span class="ord">2</span></div></div>
+<div class="wall w3"><div class="col"><span class="arrow"></span><span class="ord">3</span></div></div>
+</div>
+<div class="wlab">
+<div><span class="st now">1 · Binds now</span><h3>Power</h3><p>Megawatts, transformers and cooling decide where buildings go. As I put it, the wall <q>isn't chips anymore, it's electrons.</q></p></div>
+<div><span class="st">2 · Binds next</span><h3>Memory bandwidth</h3><p>Once a model is run instead of stored, the question flips from how much memory you can hold to how fast you can read and rewrite it.</p></div>
+<div><span class="st">3 · No ceiling</span><h3>Compute</h3><p>Demand grows with how many minds we run, real or simulated, not with how smart any one of them gets.</p></div>
+</div>
+
+<div class="hz">
+<h3>Nine themes across three horizons</h3>
+<p class="mute" style="max-width:70ch">Each theme is something we keep asking machines to do. The cells follow v.2 and my theme map. The power row is shaded because it is the one binding today.</p>
+<table class="hzt">
+<thead><tr><th scope="col">Theme</th><th scope="col">Near<span>now to a few years</span></th><th scope="col">Mid<span>3 to 8 years</span></th><th scope="col">Far<span>beyond, but readable</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">Machine cognition</th><td data-h="Near">One model answering, then agents that plan and act</td><td data-h="Mid">A world full of embodied agents, each its own compute socket</td><td data-h="Far">Minds that improve themselves, then a model of a whole society, then a simulated world</td></tr>
+<tr><th scope="row">Memory and persistence</th><td data-h="Near">Context, then a lifetime logged</td><td data-h="Mid">A personality stored as model plus state</td><td data-h="Far">A running mind you can fork and copy; an archive of everyone</td></tr>
+<tr><th scope="row">Interconnect</th><td data-h="Near">Copper and optics between chips</td><td data-h="Mid">Light moves onto the chip package itself</td><td data-h="Far">Near-zero-latency fabric binding a cluster the size of a building, then larger</td></tr>
+<tr><th scope="row">Immersive reality</th><td data-h="Near">Headsets and cloud rendering</td><td data-h="Mid">Persistent shared worlds, every user a multiplier on bandwidth</td><td data-h="Far">A live populated simulation that reads as real</td></tr>
+<tr><th scope="row">Embodied machines</th><td data-h="Near">Industrial and automotive edge inference</td><td data-h="Mid">General-purpose robots leave the factory floor</td><td data-h="Far">Embodied agents you can't tell from people</td></tr>
+<tr><th scope="row">Perception and sensing</th><td data-h="Near">Cameras, lidar, radar and sensor fusion multiplying</td><td data-h="Mid">Ambient sensing across fleets and rooms</td><td data-h="Far">Total environmental perception, the input for population-scale prediction</td></tr>
+<tr><th scope="row">Human interface</th><td data-h="Near">Panels, overlays and ambient voice</td><td data-h="Mid">Light-field and projected displays; the screen dissolves</td><td data-h="Far">A holographic presence, then neural input and output</td></tr>
+<tr><th scope="row">Power</th><td class="pw" data-h="Near">The data center power and cooling wall: megawatts, transformers, grid</td><td class="pw" data-h="Mid">Compact dense power, then small reactors and the first fusion-class plants</td><td class="pw" data-h="Far">Planetary, then stellar-scale capture</td></tr>
+<tr><th scope="row">Fabrication</th><td data-h="Near">The foundry and advanced packaging chokepoint</td><td data-h="Mid">Glass substrates, new transistor structures, AI designing the chips</td><td data-h="Far">Compute leaves silicon: quantum, already under construction, then wetware and the trained human mind as the computer</td></tr>
+</tbody></table>
+<p class="src" style="margin-top:12px">Source: my v.2 email and theme map, 2026. Horizons are mine. The substrate map and the slide talk carry the full version: <a href="../substrate-map/index.html">substrate map</a> · <a href="../pdf/substrate-talk.pdf">substrate talk (PDF)</a>. My analysis; not investment advice.</p>
+</div>
+</div></section>
+
+<!-- D-4 Physical stack -->
+<style>
+.sect{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:0 16px}
+.layers{display:flex;flex-direction:column}
+.layer{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:4px 18px;padding:14px 16px 14px 20px;border:1.5px solid var(--ink);margin-top:-1.5px;position:relative;background:var(--bg)}
+.layer h3{font-size:21px}
+@media(min-width:901px){.layer{margin-inline:calc(var(--i)*1.6%)}}
+.layer.grid{border-width:2px 2px 4px}
+.layer .sw{position:absolute;left:0;top:0;bottom:0;width:8px}
+.layer.pw .sw{background:repeating-linear-gradient(135deg,var(--sig) 0 3px,transparent 3px 7px)}
+.layer.mem .sw{background:var(--ink)}
+.layer.cmp .sw{background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 5px);border-right:1px solid var(--ink)}
+.layer .lid2{font:500 13px var(--mono);color:var(--mute);padding-left:6px}
+.layer h3{line-height:1.15}
+.layer p{font-size:14.5px;margin:0}
+.layer .bd{font-size:14.5px}
+.layer .bd b{display:block;font:500 12.5px var(--mono);color:var(--mute);font-weight:500;margin-bottom:2px}
+.layer.now{background:var(--sigsoft)}
+.layer.now .bd b{color:var(--sig)}
+.layer.grid{padding-bottom:22px}
+.ground{height:14px;background:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 8px);border-top:2px solid var(--ink)}
+.rule{position:relative;border-left:1.5px solid var(--ink);margin:8px 0 22px 24px}
+.rule::before,.rule::after{content:"";position:absolute;left:-7px;border:6px solid transparent}
+.rule::before{top:-2px;border-bottom:10px solid var(--ink);border-top:0}
+.rule .rt,.rule .rb{position:absolute;left:8px;font:500 12.5px/1.25 var(--mono);color:var(--mute);width:56px}
+.rule .rt{top:10px}.rule .rb{bottom:4px;color:var(--sig)}
+.skey{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mute);margin:0 0 12px}
+.skey i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;border:1px solid var(--ink)}
+.skey .k1{background:repeating-linear-gradient(135deg,var(--sig) 0 2px,transparent 2px 5px);border-color:var(--sig)}
+.skey .k2{background:var(--ink)}
+.skey .k3{background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 4px)}
+@media(max-width:900px){.layer{grid-template-columns:72px minmax(0,1fr)}.layer .what,.layer .bd{grid-column:2}}
+@media(max-width:520px){.sect{grid-template-columns:minmax(0,1fr) 34px;gap:0 8px}.rule{margin-left:14px}.rule .rt,.rule .rb{writing-mode:vertical-rl;transform:rotate(180deg);left:6px;width:auto}.rule .rt{top:auto;bottom:50%}.rule .rb{display:none}.layer{grid-template-columns:minmax(0,1fr);padding-left:20px}.layer .what,.layer .bd{grid-column:1}.layer .lid2{padding-left:0}}
+</style>
+<section class="band sheet" id="stack"><div class="in">
+<div class="sh"><span class="code">D-4 · Physical stack</span><h2>The physical stack, drawn from the grid up to the rack</h2>
+<p>My framework splits the AI build into layers and reads them the way a builder reads a section drawing: from the foundation up. Seven of those layers carry the build from the transmission line and the foundry to a finished rack. Each one is shown with what it is and where it binds, in my reading.</p></div>
+<div class="skey"><span><i class="k1"></i>Power side</span><span><i class="k2"></i>Memory and bandwidth side</span><span><i class="k3"></i>Compute and build side</span></div>
+<div class="sect">
+<div>
+<div class="layers" role="list">
+<div class="layer cmp" role="listitem" style="--i:6"><span class="sw"></span><span class="lid2">L 4.5</span><h3>Rack integration</h3><p class="what">Chips, memory, network and cooling assembled into racks that can be shipped and installed.</p><div class="bd"><b>Where it binds</b>Turning chips into deployable liquid-cooled racks; v.2 counts the liquid cooling on the power side.</div></div>
+<div class="layer mem" role="listitem" style="--i:5"><span class="sw"></span><span class="lid2">L 3, 3.25</span><h3>Interconnect and cabling</h3><p class="what">Connectors, copper cabling, fiber, network cards and optical assembly between chips and racks.</p><div class="bd"><b>Where it binds</b>As clusters grow past what copper can carry, the link between chips becomes the bottleneck and light moves onto the package.</div></div>
+<div class="layer mem" role="listitem" style="--i:4"><span class="sw"></span><span class="lid2">L 2a</span><h3>Memory</h3><p class="what">DRAM and high-bandwidth memory stacked beside the processor.</p><div class="bd"><b>Where it binds</b>Bandwidth, not capacity. v.2 calls this the sharper wall, with high-bandwidth memory sold out years forward.</div></div>
+<div class="layer mem" role="listitem" style="--i:3"><span class="sw"></span><span class="lid2">L 1.5</span><h3>Advanced packaging</h3><p class="what">Logic and memory fused into one package on a specialty substrate.</p><div class="bd"><b>Where it binds</b>Depends on a specialty substrate film (ABF).</div></div>
+<div class="layer cmp" role="listitem" style="--i:2"><span class="sw"></span><span class="lid2">L 0 to 1</span><h3>Fabrication and materials</h3><p class="what">The tools, materials and foundries that make the chips.</p><div class="bd"><b>Where it binds</b>The foundry and packaging chokepoint; materials qualification is as rigid as packaging.</div></div>
+<div class="layer pw" role="listitem" style="--i:1"><span class="sw"></span><span class="lid2">L 4a-ii</span><h3>Power conversion</h3><p class="what">Power silicon (gallium nitride, silicon carbide) that steps electricity down from the line to the chip.</p><div class="bd"><b>Where it binds</b>v.2 sees the value moving to whoever generates, converts, moves and cools the electrons.</div></div>
+<div class="layer pw now grid" role="listitem" style="--i:0"><span class="sw"></span><span class="lid2">L 4a, 4a-iii</span><h3>Grid and transmission</h3><p class="what">Generation, high-voltage lines, substations, transformers and switchgear.</p><div class="bd"><b>Where it binds · now</b>Transformers, switchgear and interconnection on multi-year lead times. The bottom rung is the one binding today.</div></div>
+</div>
+<div class="ground" aria-hidden="true"></div>
+</div>
+<div class="rule" aria-hidden="true"><span class="rt">tokens out</span><span class="rb">electrons in</span></div>
+</div>
+<p class="src" style="margin-top:14px">Layer codes and binding notes: my framework's physical stack and v.2, 2026. My analysis; not investment advice.</p>
+</div></section>
+
+<!-- D-5 How it gets built -->
+<style>
+.honest{border-left:3px solid var(--sig);padding:4px 0 4px 14px;max-width:70ch;margin:0 0 20px;font-size:15.5px}
+.gh{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,300px);gap:0 22px;font:500 12.5px var(--mono);color:var(--mute);border-bottom:2px solid var(--ink);padding-bottom:6px}
+.gh .ax{display:flex;justify-content:space-between}
+.stage{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,300px);gap:6px 22px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.stage h3{font-size:18px;display:flex;gap:10px;align-items:baseline}
+.stage h3 .n{font:700 20px var(--cond);color:var(--sig);min-width:1.1em}
+.stage .what{font-size:14.5px;margin:6px 0 0}
+.track{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/12));margin-top:4px}
+.bar{position:absolute;top:5px;height:12px;background:var(--ink);left:calc(var(--s)*100%/12);width:calc(var(--w)*100%/12)}
+.bar.crit{background:var(--sig)}
+.bar.ll{background:repeating-linear-gradient(135deg,var(--sig) 0 3px,var(--sigsoft) 3px 6px);border:1px solid var(--sig)}
+.small{font-size:14px;background:var(--plate);border:1px solid var(--line);padding:8px 10px}
+.small b{display:block;font:500 12.5px var(--mono);color:var(--mute);font-weight:500;margin-bottom:2px}
+.gkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:12px 0 0}
+.gkey i{display:inline-block;width:22px;height:10px;margin-right:6px;vertical-align:0}
+@media(max-width:900px){.gh{display:none}.stage{grid-template-columns:minmax(0,1fr)}.track{order:-1;margin:0 0 4px}}
+</style>
+<section class="band sheet" id="build"><div class="in">
+<div class="sh"><span class="code">D-5 · Build sequence</span><h2>How a data center gets built, and the same steps at smaller scale</h2>
+<p>A data center is a building first, and it moves through the same gates as any permitted job at a much larger size, with the power and the long-lead equipment setting the critical path. One building takes about 12 to 18 months to construct, and a campus can take as long as seven years.<sup class="fn"><a href="#s1">1</a></sup></p></div>
+<p class="honest">I have not built or worked on a data center. The note under each stage is the smaller-scale version of that step from my own construction jobs as a licensed general contractor in DC and Maryland.</p>
+<div class="gh" aria-hidden="true"><span>Stage</span><span class="ax"><span>start</span><span>illustrative sequence, not to scale</span><span>handover</span></span><span>At smaller scale</span></div>
+<div class="stage"><div><h3><span class="n">1</span>Site and land</h3><p class="what">Land with power, water and fiber close by, and zoning that allows the use.</p></div><div class="track" aria-hidden="true"><span class="bar" style="--s:0;--w:2.5"></span></div><p class="small"><b>At smaller scale</b>Every job started with what the lot and its zoning allowed, in DC and in Maryland.</p></div>
+<div class="stage"><div><h3><span class="n">2</span>Zoning and entitlements</h3><p class="what">Rezoning or special permits, site plan review and public hearings; local elected officials make the final call.<sup class="fn"><a href="#s1">1</a></sup></p></div><div class="track" aria-hidden="true"><span class="bar" style="--s:1.5;--w:3"></span></div><p class="small"><b>At smaller scale</b>I filed the zoning and historic preservation permit sets myself and pulled permits in DC and Maryland.</p></div>
+<div class="stage"><div><h3><span class="n">3</span>Utility power and interconnection</h3><p class="what">The utility studies the new load, and new substations or lines may come first. A utility can delay connecting a large new load until the transmission to serve it is built.<sup class="fn"><a href="#s1">1</a></sup></p></div><div class="track" aria-hidden="true"><span class="bar crit" style="--s:1.5;--w:8"></span></div><p class="small"><b>At smaller scale</b>I worked around live UPS, generators and switchgear on server room jobs.</p></div>
+<div class="stage"><div><h3><span class="n">4</span>Long-lead equipment</h3><p class="what">Transformers, switchgear and generators are ordered early because they arrive last. US power transformers were forecast to face a 30% supply shortfall in 2025.<sup class="fn"><a href="#s3">3</a></sup></p></div><div class="track" aria-hidden="true"><span class="bar ll" style="--s:3;--w:5.5"></span></div><p class="small"><b>At smaller scale</b>I bought the materials myself (supplier quotes, purchase orders, deliveries) and built the critical-path schedules.</p></div>
+<div class="stage"><div><h3><span class="n">5</span>Shell</h3><p class="what">Clearing, grading, foundations and the building itself, with about 1,500 workers on site at the peak.<sup class="fn"><a href="#s1">1</a></sup></p></div><div class="track" aria-hidden="true"><span class="bar" style="--s:4.5;--w:3.5"></span></div><p class="small"><b>At smaller scale</b>I did the structural and basement underpinning work as the licensed general contractor.</p></div>
+<div class="stage"><div><h3><span class="n">6</span>Mechanical and electrical</h3><p class="what">Power distribution, backup power, cooling and fire protection: most of the work inside the shell.</p></div><div class="track" aria-hidden="true"><span class="bar" style="--s:7;--w:3.5"></span></div><p class="small"><b>At smaller scale</b>I built and renovated server rooms, working around live cooling.</p></div>
+<div class="stage"><div><h3><span class="n">7</span>Commissioning</h3><p class="what">Every system tested under load before the owner takes the building.</p></div><div class="track" aria-hidden="true"><span class="bar" style="--s:10;--w:2"></span></div><p class="small"><b>At smaller scale</b>I passed building, MEP and fire inspections as the licensed general contractor.</p></div>
+<div class="gkey"><span><i style="background:var(--sig)"></i>Power: the critical path</span><span><i style="background:repeating-linear-gradient(135deg,var(--sig) 0 3px,var(--sigsoft) 3px 6px);border:1px solid var(--sig)"></i>Long-lead equipment, ordered early</span><span><i style="background:var(--ink)"></i>Other stages</span></div>
+</div></section>
+
+<!-- D-6 Where it's stuck -->
+<style>
+.stuck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.stuck>div{padding:16px 18px 18px 0;border-bottom:1px solid var(--line)}
+.stuck>div+div{border-left:1px solid var(--line);padding-left:18px}
+.stuck h3{font-size:20px;margin-bottom:10px}
+.fig{font:700 clamp(34px,4.4vw,52px)/1 var(--cond)}
+.fig.sig{color:var(--sig)}
+.stuck p{font-size:15px;margin:6px 0 10px}
+.stuck .two{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+@media(max-width:820px){.stuck{grid-template-columns:minmax(0,1fr)}.stuck>div+div{border-left:0;padding-left:0}}
+</style>
+<section class="band sheet" id="stuck"><div class="in">
+<div class="sh"><span class="code">D-6 · Constraints now</span><h2>Where it is stuck now</h2>
+<p>Three things hold the buildout back today, and they match the bottom of the stack and the critical path above: the power, the equipment that carries it, and opposition from the communities asked to host it.</p></div>
+<div class="stuck">
+<div><h3>Power</h3><div class="fig sig">2&times;</div><p>Unconstrained power demand in Virginia could double within ten years, with data centers the main driver.</p><p class="src"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">JLARC, 2024</a></p>
+<div class="two"><div class="fig">46%</div><p>Share of capacity charges the market monitor ties to data centers: $29.4 billion of $63.6 billion across the last four auctions at PJM, the grid operator serving Virginia and Maryland.</p><p class="src"><a href="https://www.utilitydive.com/news/pjm-data-centers-capacity-auction-imm-bowring/825626/">Utility Dive, 2026</a></p></div></div>
+<div><h3>Equipment backlogs</h3><div class="fig sig">30%</div><p>The forecast US supply shortfall for power transformers in 2025, with costs and lead times rising as supply trails demand.</p><p class="src"><a href="https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025/">Wood Mackenzie, 2025</a></p></div>
+<div><h3>Community pushback</h3><div class="fig sig">$64B</div><p>US data center projects blocked or delayed by local, bipartisan opposition, by one tracker's count.</p><p class="src"><a href="https://www.route-fifty.com/infrastructure/2025/05/report-highlights-community-pushback-stalling-64-billion-data-center-development-nationwide/405480/">Route Fifty, 2025</a></p></div>
+</div>
+</div></section>
+
+<!-- D-7 Buildouts and communities -->
+<style>
+.bal{position:relative;margin-top:8px}
+.beam{position:relative;height:40px;margin:0 0 4px}
+.beam::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:var(--ink)}
+.beam::after{content:"";position:absolute;left:50%;top:14px;margin-left:-14px;border:14px solid transparent;border-bottom:22px solid var(--ink);border-top:0}
+.sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.side{padding:14px 24px 0 0}
+.side+.side{border-left:1px solid var(--ink);padding:14px 0 0 24px}
+.side h3{font-size:22px;margin-bottom:4px}
+.side .sub{font-size:14px;color:var(--mute);margin:0 0 6px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{padding:11px 0;border-top:1px solid var(--line)}
+.side li b{display:block;font:600 16.5px/1.25 var(--cond);margin-bottom:3px}
+.side li p{font-size:14.5px;margin:0}
+.side li .src{margin-top:4px}
+@media(max-width:760px){.sides{grid-template-columns:minmax(0,1fr)}.side{padding-right:0}.side+.side{border-left:0;border-top:2px solid var(--ink);padding:14px 0 0;margin-top:18px}.beam{display:none}}
+.dec{margin-top:clamp(36px,5vw,60px)}
+.dec>h3{font-size:24px;margin-bottom:6px}
+.mx{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px;table-layout:fixed}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:10px 6px;vertical-align:middle}
+.mx thead th{font:600 15.5px/1.2 var(--cond);text-align:center;border-bottom:2px solid var(--ink);vertical-align:bottom}
+.mx thead th:first-child{text-align:left;width:34%}
+.mx tbody th{text-align:left;font:500 15px/1.25 var(--sans)}
+.mx td{text-align:center}
+.mk{display:inline-block;width:16px;height:16px;vertical-align:middle}
+.mk.d{background:var(--sig)}
+.mk.p{background:var(--ink)}
+.mk.c{border:2px solid var(--ink);border-radius:50%}
+.mx tfoot td{font-size:13.5px;text-align:left;vertical-align:top;color:var(--ink);border-bottom:0;padding-top:12px}
+.mx tfoot td b{display:block;font:500 12.5px var(--mono);color:var(--sig);font-weight:500;margin-bottom:4px}
+.mkey{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mute);margin-top:10px}
+.mkey .mk{width:13px;height:13px;margin-right:6px;vertical-align:-1px}
+@media(max-width:600px){.mx{font-size:13.5px}.mx thead th{font-size:13.5px}.mx tbody th{font-size:13.5px}.mx thead th:first-child{width:38%}.mx tfoot{display:none}.coll{display:block!important}}
+.coll{display:none;margin-top:12px}
+.coll p{font-size:14.5px;border-left:3px solid var(--sig);padding-left:10px;margin:0 0 10px}
+.coll p b{font:600 15px var(--cond)}
+.work{margin-top:clamp(36px,5vw,60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px clamp(24px,4vw,56px)}
+.work h3{font-size:24px;margin-bottom:10px}
+.work ol{margin:0;padding:0;list-style:none;counter-reset:w}
+.work li{counter-increment:w;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px;padding:12px 0;border-top:1px solid var(--line)}
+.work li::before{content:counter(w);font:700 20px/1.2 var(--cond);color:var(--sig)}
+.work li b{font:600 16.5px/1.25 var(--cond);display:block;margin-bottom:2px}
+.work li p{font-size:14.5px;margin:0}
+.ex{border:1px solid var(--ink);background:var(--plate);padding:16px 18px;margin-top:16px}
+.ex b{font:600 17px var(--cond);display:block;margin-bottom:4px}
+.ex p{font-size:15px;margin:0 0 8px}
+@media(max-width:820px){.work{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sheet" id="tension"><div class="in">
+<div class="sh"><span class="code">D-7 · Buildouts and communities</span><h2>Buildouts and the communities around them</h2>
+<p>Residents and builders both have real numbers behind them. In Virginia, data centers supply as much as 31% of one locality's total revenue, and almost a third of operating data centers sit within 200 feet of residential zoning.<sup class="fn"><a href="#s1">1</a></sup> This sheet lays the two columns side by side and then shows where the decisions get made.</p></div>
+
+<div class="bal">
+<div class="beam" aria-hidden="true"></div>
+<p class="src" style="margin:0 0 10px">The columns are not weighted by count. One line on either side can outweigh several on the other, depending on the site.</p>
+<div class="sides">
+<div class="side"><h3>What communities raise</h3><p class="sub">Raised by residents, counties and advocates</p><ul>
+<li><b>Electricity rates, and who pays for new grid capacity</b><p>A state study estimated a typical Dominion Energy residential customer in Virginia could see generation and transmission costs rise $14 to $37 a month by 2040, in today's dollars, as the grid is built out for data center demand. The same study found data centers pay their full cost of service today.</p><p class="src"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">JLARC, 2024</a></p></li>
+<li><b>Water for cooling</b><p>Most data centers use about as much water as a large office building or less, but a few use substantially more, and there is less oversight of how a locality shares its water among uses.</p><p class="src"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">JLARC, 2024</a></p></li>
+<li><b>Noise</b><p>The noise is constant and low-frequency, and some nearby residents report that it affects their well-being. It is rarely loud enough to break a noise ordinance, and those ordinances typically carry a maximum civil penalty of $500.</p><p class="src"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">JLARC, 2024</a></p></li>
+<li><b>Diesel backup generators and air permits</b><p>Nearly every site keeps diesel generators for outages. Virginia's air permits limit when and how long they run; in Northern Virginia they make up under 4% of regional nitrogen oxide emissions.</p><p class="src"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">JLARC, 2024</a></p></li>
+<li><b>New transmission lines, farmland and open space</b><p>A proposed 70-mile line across three Maryland counties would put hundreds of acres of permanently protected farmland at risk, a statewide preservation group said in opposing its route.</p><p class="src"><a href="https://preservationmaryland.org/preservation-maryland-opposes-route-of-maryland-piedmont-reliability-project-through-historic-resources-conserved-lands/">Preservation Maryland, 2024</a></p></li>
+<li><b>Truck traffic during construction</b><p>Thousands of workers and heavy truck deliveries over years of work. In one neighborhood the main access road was damaged by heavy vehicles.</p><p class="src"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">JLARC, 2024</a></p></li>
+<li><b>Few permanent jobs per building</b><p>A typical 250,000-square-foot data center may have about 50 full-time workers, about half of them contractors.</p><p class="src"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">JLARC, 2024</a></p></li>
+</ul></div>
+<div class="side"><h3>What the buildouts bring</h3><p class="sub">Raised by developers, operators, counties and grid planners</p><ul>
+<li><b>Tax revenue</b><p>In five Virginia localities with mature markets, data centers supplied anywhere from under 1% to 31% of total local revenue.</p><p class="src"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">JLARC, 2024</a></p></li>
+<li><b>Construction jobs</b><p>About 1,500 workers on site at the height of construction. Statewide, the industry is estimated to support 74,000 jobs and $5.5 billion in labor income a year, mostly from construction.</p><p class="src"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">JLARC, 2024</a></p></li>
+<li><b>Wages</b><p>Data center employees and contractors earn about $100,000 a year on average, and many of the construction jobs pay well without a college degree.</p><p class="src"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">JLARC, 2024</a></p></li>
+<li><b>Grid upgrades</b><p>The grid operator says the Maryland line is needed for data center growth and for more than 11,000 MW of generation that has retired or will retire, and that it relieves a long-congested corridor.</p><p class="src"><a href="https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/fact-sheets/md-piedmont-reliability-project-fact-sheet.pdf">PJM fact sheet, 2025</a></p></li>
+<li><b>Local spending</b><p>Most construction spending likely stays in the state, because much of it goes to in-state businesses supplying materials and services.</p><p class="src"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">JLARC, 2024</a></p></li>
+</ul></div>
+</div>
+</div>
+
+<div class="dec">
+<h3>Where it gets decided</h3>
+<p class="mute" style="max-width:70ch">Three venues settle most of it. Each row shows a stakeholder's usual role in each venue; roles vary by state and county, and this is my reading of how it typically runs. The bottom row names where interests collide in that room.</p>
+<table class="mx">
+<thead><tr><th scope="col">Stakeholder</th><th scope="col">Zoning hearing</th><th scope="col">Utility commission case</th><th scope="col">Air permit</th></tr></thead>
+<tbody>
+<tr><th scope="row">Residents</th><td><span class="mk c" role="img" aria-label="comments"></span></td><td><span class="mk c" role="img" aria-label="comments"></span></td><td><span class="mk c" role="img" aria-label="comments"></span></td></tr>
+<tr><th scope="row">Ratepayers, through the consumer advocate</th><td></td><td><span class="mk p" role="img" aria-label="party"></span></td><td></td></tr>
+<tr><th scope="row">Utility</th><td></td><td><span class="mk p" role="img" aria-label="party"></span></td><td></td></tr>
+<tr><th scope="row">County or zoning board</th><td><span class="mk d" role="img" aria-label="decides"></span></td><td><span class="mk p" role="img" aria-label="party"></span></td><td></td></tr>
+<tr><th scope="row">State regulators (utility commission, environmental agency)</th><td></td><td><span class="mk d" role="img" aria-label="decides"></span></td><td><span class="mk d" role="img" aria-label="decides"></span></td></tr>
+<tr><th scope="row">Developer and operator</th><td><span class="mk p" role="img" aria-label="applicant or party"></span></td><td><span class="mk p" role="img" aria-label="applicant or party"></span></td><td><span class="mk p" role="img" aria-label="applicant or party"></span></td></tr>
+<tr><th scope="row">Workers and trades</th><td><span class="mk c" role="img" aria-label="comments"></span></td><td></td><td></td></tr>
+</tbody>
+<tfoot><tr><td></td><td><b>Collides here</b>Tax base and construction jobs against noise, traffic and industrial use next to homes.</td><td><b>Collides here</b>Reliability and new lines against who pays for the new capacity.</td><td><b>Collides here</b>Backup power for uptime against diesel emissions near homes.</td></tr></tfoot>
+</table>
+<div class="coll">
+<p><b>Zoning hearing.</b> Tax base and construction jobs against noise, traffic and industrial use next to homes.</p>
+<p><b>Utility commission case.</b> Reliability and new lines against who pays for the new capacity.</p>
+<p><b>Air permit.</b> Backup power for uptime against diesel emissions near homes.</p>
+</div>
+<div class="mkey"><span><span class="mk d"></span>Decides</span><span><span class="mk p"></span>Applicant or formal party</span><span><span class="mk c"></span>Public comment or testimony</span></div>
+</div>
+
+<div class="work">
+<div>
+<h3>How I would work the tension</h3>
+<p>I would start early, bring the numbers from both columns, and ask that commitments be written as conditions the approving body can enforce. Under each step is work I have done on my own projects and in DC civic life. I have never worked on a data center, so these are the same steps at a smaller scale.</p>
+<div class="ex"><b>Worked example</b><p>A sample community engagement plan for a proposed 500 kV transmission line in Maryland, built only from public records: the stakeholder map, listening sessions timed to the state's hearings, and how what residents raise gets into the record.</p><p><a href="../pdf/community-engagement-plan.pdf">Open the plan (PDF, sample)</a></p></div>
+</div>
+<ol>
+<li><div><b>Go to the neighbors before the hearing</b><p>I presented BBCDC projects to Advisory Neighborhood Commissions, neighbors and community meetings.</p></div></li>
+<li><div><b>Hold listening sessions</b><p>I ran listening sessions or town halls.</p></div></li>
+<li><div><b>Work through opposition</b><p>I handled community opposition to my projects.</p></div></li>
+<li><div><b>Get through review</b><p>I filed the zoning and historic preservation permit sets myself and pulled permits in DC and Maryland.</p></div></li>
+<li><div><b>Make local hiring real and measured</b><p>I hired and trained local residents, apprentices and returning citizens, and set outcome measures for the training.</p></div></li>
+<li><div><b>Know how the policy gets written</b><p>I helped shape the recommendations of the DC Mayor's Working Group on Jobs, Wages &amp; Benefits.</p></div></li>
+</ol>
+</div>
+</div></section>
+
+<!-- Sources -->
+<style>
+.foot{background:var(--plate);border-top:1px solid var(--line);font-size:14px}
+.foot h2{font-size:22px;margin-bottom:10px}
+.foot ol{margin:0;padding-left:22px;columns:2 340px;column-gap:40px}
+.foot li{margin:0 0 6px;break-inside:avoid}
+.foot .note{color:var(--mute);max-width:80ch;margin-top:16px}
+</style>
+<footer class="band foot"><div class="in">
+<h2>Sources</h2>
+<ol>
+<li id="s1"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">Joint Legislative Audit and Review Commission, Data Centers in Virginia, 2024</a></li>
+<li id="s2"><a href="https://www.utilitydive.com/news/pjm-data-centers-capacity-auction-imm-bowring/825626/">Utility Dive, data centers and capacity auction costs, 2026</a></li>
+<li id="s3"><a href="https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025/">Wood Mackenzie, transformer supply deficits, 2025</a></li>
+<li id="s4"><a href="https://www.route-fifty.com/infrastructure/2025/05/report-highlights-community-pushback-stalling-64-billion-data-center-development-nationwide/405480/">Route Fifty, community pushback stalling $64 billion, 2025</a></li>
+<li id="s5"><a href="https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/fact-sheets/md-piedmont-reliability-project-fact-sheet.pdf">PJM, Maryland transmission line fact sheet, 2025</a></li>
+<li id="s6"><a href="https://preservationmaryland.org/preservation-maryland-opposes-route-of-maryland-piedmont-reliability-project-through-historic-resources-conserved-lands/">Preservation Maryland, statement on the line's route, 2024</a></li>
+<li id="s7"><a href="https://epoch.ai/data-insights/llm-inference-price-trends">Epoch AI, inference price trends, 2025</a></li>
+<li id="s8"><a href="https://www.sanders.senate.gov/press-releases/news-sanders-introduces-legislation-to-create-7-trillion-ai-sovereign-wealth-fund/">US Senate bill on an AI sovereign wealth fund, 2026</a></li>
+<li id="s9"><a href="https://www.span.io/blog/span-announces-xfra-a-distributed-data-center-solution-to-close-the-speed-to-power-gap-for-ai-compute-demand">Distributed home compute announcement, 2026</a></li>
+<li id="s10">My 2017 note, my v.2 email and my framework's physical stack, 2026, read back on the <a href="../forecast-record/index.html">forecast record</a>, <a href="../substrate-map/index.html">substrate map</a> and <a href="../pdf/substrate-talk.pdf">substrate talk</a></li>
+</ol>
+<p class="note">Sources were opened and checked in 2026 against their own text. Readings marked as mine are my analysis, not established fact. Nothing here is investment advice. I have not built or worked on a data center; the construction notes describe my own smaller-scale work.</p>
+<p class="note"><a href="../../index.html">Back to the portfolio</a></p>
+</div></footer>
+</body>
+</html>

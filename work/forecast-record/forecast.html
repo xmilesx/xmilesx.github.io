@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecast record</title>
+<meta name="description" content="A dated 2017 note on crypto, AI, energy and identity, read back line by line in 2026. Each line sits beside what happened by 2026, with source links, and a mark: hit, forming, miss, or warning that came true.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.m{display:inline-block;width:12px;height:12px;flex:none;border:1.5px solid var(--ink);vertical-align:-1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.m.hit{background:var(--ink)}.m.form{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}.m.miss{background:transparent}.m.warn{background:var(--sig);border-color:var(--sig)}
+</style>
+</head>
+<body>
+<div class="strip"><span>Miles Gray · Forecast record <b>FR-01</b></span><span>2026 · <a href="essay.html">Essay: The number I kept circling</a></span></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(36px,5.2vw,60px);font-weight:700;letter-spacing:-.01em;max-width:17ch}
+.hero .frame{max-width:60ch;margin-top:20px}
+.board{border:1px solid var(--ink);background:var(--plate);padding:clamp(14px,2vw,22px)}
+.board .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.cell{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:10px 8px;border:1px solid var(--line);background:var(--bg);text-decoration:none;min-height:56px}
+.cell .m{width:100%;height:22px}
+.cell:hover{border-color:var(--sig)}
+.bar{display:flex;height:10px;margin:18px 0 0;border:1px solid var(--ink)}
+.bar span{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar .hit{background:var(--ink)}.bar .form{background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px)}.bar .warn{background:var(--sig)}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:14px}
+.t{padding:10px 10px 0 0}
+.t b{display:block;font:700 clamp(30px,4vw,44px)/1 var(--cond)}
+.t.warn b{color:var(--sig)}
+.t span{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin-top:4px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tally{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band"><div class="in hero">
+<div>
+<h1>Nine years on, 7 of 24 lines landed and 12 are forming</h1>
+<div class="frame">
+<p>In 2017 I typed a long note, fast and in lowercase, about where I thought crypto, AI, energy, health and identity were heading. In 2026 I found it and read it back line by line, not to grade it but to see what I had noticed before the markets had words for it. This page sets each line beside what happened by 2026, with a source for every fact, and gives it one mark: hit, forming, miss, or, once, a warning that came true. Quotes keep my 2017 wording. Where a point is my reading rather than a checked fact, the page says so.</p>
+</div>
+</div>
+<div class="board" aria-label="Tally of 24 lines">
+<div class="head"><span class="code">Sheet FR-01 · 24 forecast lines</span><span class="code">Tap a cell to jump</span></div>
+<div class="grid"><a class="cell hit" href="#l01" title="Line 1: Hit"><span class="m hit"></span><span class="code">01</span></a><a class="cell form" href="#l02" title="Line 2: Forming"><span class="m form"></span><span class="code">02</span></a><a class="cell hit" href="#l03" title="Line 3: Hit"><span class="m hit"></span><span class="code">03</span></a><a class="cell hit" href="#l04" title="Line 4: Hit"><span class="m hit"></span><span class="code">04</span></a><a class="cell hit" href="#l05" title="Line 5: Hit"><span class="m hit"></span><span class="code">05</span></a><a class="cell miss" href="#l06" title="Line 6: Miss"><span class="m miss"></span><span class="code">06</span></a><a class="cell hit" href="#l07" title="Line 7: Hit"><span class="m hit"></span><span class="code">07</span></a><a class="cell form" href="#l08" title="Line 8: Forming"><span class="m form"></span><span class="code">08</span></a><a class="cell form" href="#l09" title="Line 9: Forming"><span class="m form"></span><span class="code">09</span></a><a class="cell warn" href="#l10" title="Line 10: Warning that came true"><span class="m warn"></span><span class="code">10</span></a><a class="cell miss" href="#l11" title="Line 11: Miss"><span class="m miss"></span><span class="code">11</span></a><a class="cell form" href="#l12" title="Line 12: Forming"><span class="m form"></span><span class="code">12</span></a><a class="cell hit" href="#l13" title="Line 13: Hit"><span class="m hit"></span><span class="code">13</span></a><a class="cell form" href="#l14" title="Line 14: Forming"><span class="m form"></span><span class="code">14</span></a><a class="cell miss" href="#l15" title="Line 15: Miss"><span class="m miss"></span><span class="code">15</span></a><a class="cell form" href="#l16" title="Line 16: Forming"><span class="m form"></span><span class="code">16</span></a><a class="cell form" href="#l17" title="Line 17: Forming"><span class="m form"></span><span class="code">17</span></a><a class="cell form" href="#l18" title="Line 18: Forming"><span class="m form"></span><span class="code">18</span></a><a class="cell hit" href="#l19" title="Line 19: Hit"><span class="m hit"></span><span class="code">19</span></a><a class="cell form" href="#l20" title="Line 20: Forming"><span class="m form"></span><span class="code">20</span></a><a class="cell form" href="#l21" title="Line 21: Forming"><span class="m form"></span><span class="code">21</span></a><a class="cell miss" href="#l22" title="Line 22: Miss"><span class="m miss"></span><span class="code">22</span></a><a class="cell form" href="#l23" title="Line 23: Forming"><span class="m form"></span><span class="code">23</span></a><a class="cell form" href="#l24" title="Line 24: Forming"><span class="m form"></span><span class="code">24</span></a></div>
+<div class="bar" aria-hidden="true"><span class="hit" style="width:29.167%"></span><span class="form" style="width:50.000%"></span><span class="miss" style="width:16.667%"></span><span class="warn" style="width:4.167%"></span></div>
+<div class="tally"><div class="t hit"><b>7</b><span><span class="m hit"></span>Hit</span></div><div class="t form"><b>12</b><span><span class="m form"></span>Forming</span></div><div class="t miss"><b>4</b><span><span class="m miss"></span>Miss</span></div><div class="t warn"><b>1</b><span><span class="m warn"></span>Warning that came true</span></div></div>
+</div>
+</div></header>
+
+<style>
+.list{border-top:1px solid var(--ink)}
+.line{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,40px);padding:24px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.tag{display:flex;flex-direction:column;gap:10px}
+.st{display:flex;gap:8px;align-items:center;font:600 15px/1.2 var(--cond)}
+.st.warn{color:var(--sig)}
+blockquote{margin:0}
+blockquote p{font:500 clamp(18px,1.9vw,21px)/1.35 var(--cond);margin:6px 0 0}
+.now p{margin:6px 0 10px}
+.now p.src{font-size:14px;color:var(--mute);margin:0}
+.line:target{background:var(--plate);box-shadow:-16px 0 0 var(--plate),16px 0 0 var(--plate)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+@media(max-width:860px){.line{grid-template-columns:minmax(0,1fr)}.tag{flex-direction:row;justify-content:space-between}}
+@media print{.line{grid-template-columns:96px minmax(0,1fr) minmax(0,1.25fr);gap:18px;padding:12px 0;font-size:13px}.tag{flex-direction:column;justify-content:flex-start}blockquote p{font-size:15px}.st{font-size:13px}.now p.src{font-size:11.5px}}
+</style>
+<main class="band" style="padding-top:0"><div class="in">
+<div class="sec"><h2>The 2017 note, line by line</h2><span class="code">Order follows my 2026 read-back</span></div>
+<div class="list">
+<article class="line" id="l01">
+<div class="tag"><span class="code">L-01</span><span class="st hit"><span class="m hit"></span>Hit</span></div>
+<blockquote><span class="code">2017 note</span><p>companies like ARM will produce increasingly more powerful chips that will decrease in cost, exponentially, to the point of being considered disposable</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>Arm went from about $32B, the price SoftBank paid in 2016, to about $173B in market value in 2026. Nvidia touched $5T in 2025. The cost of using them fell too: Epoch AI measured the price of the same model performance falling 9 to 900 times a year, depending on the task. My word for what followed is token-maxxing, work so cheap per unit that people burn millions of tokens on one task without counting.</p><p class="src"><a href="https://www.tomshardware.com/uk/news/softbank-buys-arm-holdings-billion,32267.html">SoftBank buys Arm, 2016</a> · <a href="https://stockanalysis.com/stocks/arm/market-cap/">Arm market cap</a> · <a href="https://hothardware.com/news/nvidia-rides-ai-chip-boom-first-5-trillion-company">Nvidia hits $5T</a> · <a href="https://epoch.ai/data-insights/llm-inference-price-trends">Epoch AI price trends</a></p></div>
+</article><article class="line" id="l02">
+<div class="tag"><span class="code">L-02</span><span class="st form"><span class="m form"></span>Forming</span></div>
+<blockquote><span class="code">2017 note</span><p>a super powerful personal crypto mining system that would maintain blockchains and other decentralized systems and send digital currency to the users digital wallet as a reward / income</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>The mechanism shipped. Since Ethereum moved to proof of stake in 2022, people who lock up coins to help run the network get rewards paid to their address. The income-for-everyone half is still a proposal. In 2026 Senator Sanders introduced the American AI Sovereign Wealth Fund Act, which would give the public a stake in the largest AI companies, about $7 trillion at current valuations, and pay a dividend his office projects at more than $1,000 a person.</p><p class="src"><a href="https://ethereum.org/roadmap/merge/">Ethereum: the Merge</a> · <a href="https://www.sanders.senate.gov/press-releases/news-sanders-introduces-legislation-to-create-7-trillion-ai-sovereign-wealth-fund/">Sanders bill</a></p></div>
+</article><article class="line" id="l03">
+<div class="tag"><span class="code">L-03</span><span class="st hit"><span class="m hit"></span>Hit</span></div>
+<blockquote><span class="code">2017 note</span><p>thousands of micro transactions can happen in a day, in the background&hellip; like plugging into a wall socket; a simple UI or UX layered on top of a very complex system</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>This is the token, a word I didn&rsquo;t have in 2017. AI work is metered in small units of text called tokens and billed per million of them, in the background, behind a chat box. Claude&rsquo;s API, for one, lists every price per million tokens.</p><p class="src"><a href="https://claude.com/pricing">Claude API pricing</a></p></div>
+</article><article class="line" id="l04">
+<div class="tag"><span class="code">L-04</span><span class="st hit"><span class="m hit"></span>Hit</span></div>
+<blockquote><span class="code">2017 note</span><p>the 10<sup>17</sup> Watt hours that are used constantly and daily in the background</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>I measured the background in watt-hours in 2017. Data centers used about 415 TWh of electricity in 2024, about 1.5% of the world&rsquo;s, and the International Energy Agency projects about 945 TWh by 2030. Microsoft signed a 20-year deal to restart a Three Mile Island reactor, renamed the Crane Clean Energy Center, to power its data centers, with restart targeted for 2028. My reading is that electricity is now the binding constraint. My shorthand: token = compute = electricity.</p><p class="src"><a href="https://www.iea.org/reports/energy-and-ai/executive-summary">IEA, Energy and AI</a> · <a href="https://www.datacenterdynamics.com/en/news/three-mile-island-nuclear-power-plant-to-return-as-microsoft-signs-20-year-835mw-ai-data-center-ppa/">Three Mile Island deal</a></p></div>
+</article><article class="line" id="l05">
+<div class="tag"><span class="code">L-05</span><span class="st hit"><span class="m hit"></span>Hit</span></div>
+<blockquote><span class="code">2017 note</span><p>people will be brought online in billion person blocks over an almost inconceivably fast wireless data connection</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>The note counted 3 billion people online. About 6 billion were online in 2025, three quarters of the world, per the ITU.</p><p class="src"><a href="https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-Facts-and-Figures.aspx">ITU Facts and Figures 2025</a></p></div>
+</article><article class="line" id="l06">
+<div class="tag"><span class="code">L-06</span><span class="st miss"><span class="m miss"></span>Miss</span></div>
+<blockquote><span class="code">2017 note</span><p>small mining units would be similar to a smart watch or bracelet and would harness power from the body&rsquo;s heat and kinetic movement when solar and other sources are unable</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>The watch is real. No wearable earns currency from body heat. A clean miss, for now.</p></div>
+</article><article class="line" id="l07">
+<div class="tag"><span class="code">L-07</span><span class="st hit"><span class="m hit"></span>Hit</span></div>
+<blockquote><span class="code">2017 note</span><p>biometric based and contains your genomic record, monitors your caloric efficiency, takes ekg readings, blood o2 levels etc</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>All-day body monitoring is a consumer product. Whoop&rsquo;s band takes ECG readings, Oura has sold about 5.5 million rings, and both now sell blood tests. The genomic record lives in separate tests, not on the wrist.</p><p class="src"><a href="https://www.whoop.com">Whoop</a> · <a href="https://www.npr.org/2026/04/14/nx-s1-5780066/oura-function-wearables-blood-testing-bloodwork">NPR on wearables and bloodwork</a></p></div>
+</article><article class="line" id="l08">
+<div class="tag"><span class="code">L-08</span><span class="st form"><span class="m form"></span>Forming</span></div>
+<blockquote><span class="code">2017 note</span><p>an AI system would manage this information and suggest when and what to consume&hellip; as interpreted through biofeedback / a digital avatar that will live forever&hellip; long after a physical death</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>The personal model of you, in two versions. Apple announced Siri AI in 2026, built on AI models licensed from another large tech company; it draws on personal context in mail, messages, calendar and photos and acts inside apps, with a consumer beta due later in the year. The after-death version exists too: HereAfter AI records a person&rsquo;s stories so family can ask about their life later.</p><p class="src"><a href="https://siliconangle.com/2026/06/08/apple-debuts-siri-ai-personal-assistant-built-gemini/">Siri AI, 2026</a> · <a href="https://www.technologyreview.com/2022/10/18/1061320/digital-clones-of-dead-people/">MIT Technology Review on HereAfter</a></p></div>
+</article><article class="line" id="l09">
+<div class="tag"><span class="code">L-09</span><span class="st form"><span class="m form"></span>Forming</span></div>
+<blockquote><span class="code">2017 note</span><p>everyone will have a blockchain based digital identity that will probably replace social security numbers altogether and will provide digital trust keys as access rights to digital systems</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>Government ID moved onto the phone. 21 states and Puerto Rico issue mobile driver&rsquo;s licenses, carried in Apple, Samsung and other phone wallets. REAL ID enforcement at airport checkpoints began in 2025. Proving you are one real human became its own problem once bots could pass as people; World ID verifies people with an Orb that images the face and eyes. None of it runs on a blockchain, and Social Security numbers remain.</p><p class="src"><a href="https://credenceid.com/resources/blog/us-mobile-drivers-license-mdl-state-tracker">mDL state tracker</a> · <a href="https://tsa.gov/news/press/releases/2025/04/11/tsa-begins-real-id-full-enforcement-may-7">TSA on REAL ID</a> · <a href="https://world.org/orb">World Orb</a></p></div>
+</article><article class="line" id="l10">
+<div class="tag"><span class="code">L-10</span><span class="st warn"><span class="m warn"></span>Warning that came true</span></div>
+<blockquote><span class="code">2017 note</span><p>passport information and all things identity related will be associated with this identity, but must be kept decentralized and never under the control of any traditional governmental system</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>I wrote must. That was the warning, not the forecast. The digital ID that shipped is state-issued and lives in corporate wallets, the version I hoped people would guard against.</p><p class="src"><a href="https://credenceid.com/resources/blog/us-mobile-drivers-license-mdl-state-tracker">mDL state tracker</a></p></div>
+</article><article class="line" id="l11">
+<div class="tag"><span class="code">L-11</span><span class="st miss"><span class="m miss"></span>Miss</span></div>
+<blockquote><span class="code">2017 note</span><p>people will get micro-payments via digital currency for anything related to the use and distribution of their personal data including web browsing, search, watching ads, visiting locations etc</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>Per-use payment for personal data never arrived. My reading: the principle, that people should share in the value their data creates, came back in the Sanders proposal as a national dividend instead of pay per click.</p><p class="src"><a href="https://www.sanders.senate.gov/press-releases/news-sanders-introduces-legislation-to-create-7-trillion-ai-sovereign-wealth-fund/">Sanders bill</a></p></div>
+</article><article class="line" id="l12">
+<div class="tag"><span class="code">L-12</span><span class="st form"><span class="m form"></span>Forming</span></div>
+<blockquote><span class="code">2017 note</span><p>there may be a scenario where high value objects like computers are given away for free in exchange for the use of the data that is produced by using the machines</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>SPAN announced XFRA in 2026: liquid-cooled Nvidia GPU nodes installed in homes and small buildings, running on spare capacity in the existing electrical service. The homeowner gets a premium SPAN panel, battery backup, optional solar and discounted electricity and internet. The trade runs on compute rather than data, which is close to the same idea.</p><p class="src"><a href="https://www.span.io/blog/span-announces-xfra-a-distributed-data-center-solution-to-close-the-speed-to-power-gap-for-ai-compute-demand">SPAN XFRA</a></p></div>
+</article><article class="line" id="l13">
+<div class="tag"><span class="code">L-13</span><span class="st hit"><span class="m hit"></span>Hit</span></div>
+<blockquote><span class="code">2017 note</span><p>micro targeting of advertisements becomes 10 fold more powerful, localized and timed by situation and other inputs</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>Meta&rsquo;s stated plan (WSJ, 2025) is an ad where the advertiser supplies a product image and a budget, and AI writes the ad, picks the audience and shows each person a different version in real time. Nobody can measure the tenfold; the direction held.</p><p class="src"><a href="https://www.marketingdive.com/news/meta-plans-to-enable-fully-ai-automated-ads-by-2026/749613/">Marketing Dive on Meta</a></p></div>
+</article><article class="line" id="l14">
+<div class="tag"><span class="code">L-14</span><span class="st form"><span class="m form"></span>Forming</span></div>
+<blockquote><span class="code">2017 note</span><p>larger mining units may harness solar power stored in lithium batteries to power the units and the functions of a fully connected household</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>The home as a powered compute node is the XFRA design: a battery-backed home, solar optional, hosting GPUs on electrical capacity it isn&rsquo;t using. I put power before compute in 2017. My reading is that power-first is why it works, since it skips the wait for new grid capacity.</p><p class="src"><a href="https://www.span.io/blog/span-announces-xfra-a-distributed-data-center-solution-to-close-the-speed-to-power-gap-for-ai-compute-demand">SPAN XFRA</a></p></div>
+</article><article class="line" id="l15">
+<div class="tag"><span class="code">L-15</span><span class="st miss"><span class="m miss"></span>Miss</span></div>
+<blockquote><span class="code">2017 note</span><p>ownership of the home may no longer be seen as a store of value&hellip; as people cycle through living spaces in the way that people cycle through cars today</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>Access replaced ownership in music, film and software through streaming and subscriptions. Housing, in my words, is the holdout. The middleman is under pressure (the National Association of Realtors agreed in 2026 to pay $52.25 million to settle a buyer-side commission suit), but people still buy homes to hold value.</p><p class="src"><a href="https://www.inman.com/2026/04/10/nar-reaches-52-25m-settlement-in-buy-side-commission-case/">Inman on the NAR settlement</a></p></div>
+</article><article class="line" id="l16">
+<div class="tag"><span class="code">L-16</span><span class="st form"><span class="m form"></span>Forming</span></div>
+<blockquote><span class="code">2017 note</span><p>some tech companies which are incredibly large and powerful now, will cease to exist as the internet becomes decentralized and meshed via a network of satellites or the mobile devices are powerful enough to sustain decentralization at scale themselves</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>The satellite mesh is real: more than 10,000 satellites from one network in orbit at once by 2026. On-device AI is growing, but phones can&rsquo;t carry the network alone yet. Some giants did break apart (GE finished its three-way split in 2024), for reasons other than a decentralized internet.</p><p class="src"><a href="https://spaceflightnow.com/?p=72952">Spaceflight Now on the 10,000 mark</a> · <a href="https://www.geaerospace.com/news/press-releases/ge-aerospace-launches-independent-investment-grade-public-company-following">GE split</a></p></div>
+</article><article class="line" id="l17">
+<div class="tag"><span class="code">L-17</span><span class="st form"><span class="m form"></span>Forming</span></div>
+<blockquote><span class="code">2017 note</span><p>EoW comes when chip costs fall dramatically and chips become thousands of times more intelligent than humans while most goods become manufactured via 3D printing; including clothing, food, body organs etc</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>Cheap machine intelligence is here, and in my reading it is why the dividend debate exists. Printed organs are funded, not finished: ARPA-H&rsquo;s $176.8 million PRINT program aims to bioprint kidneys, hearts and livers, and transplant-ready printed organs are still out of reach.</p><p class="src"><a href="https://www.dmagazine.com/healthcare-business/2026/01/ut-southwestern-selected-to-3d-print/">D Magazine on ARPA-H PRINT</a></p></div>
+</article><article class="line" id="l18">
+<div class="tag"><span class="code">L-18</span><span class="st form"><span class="m form"></span>Forming</span></div>
+<blockquote><span class="code">2017 note</span><p>a new form of work emerges to manage Earth systems and off Earth systems</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>Off-Earth work runs at industrial scale: one private network keeps more than 10,000 satellites in orbit at once. The Earth-systems half is forming.</p><p class="src"><a href="https://spaceflightnow.com/?p=72952">Spaceflight Now on the 10,000 mark</a></p></div>
+</article><article class="line" id="l19">
+<div class="tag"><span class="code">L-19</span><span class="st hit"><span class="m hit"></span>Hit</span></div>
+<blockquote><span class="code">2017 note</span><p>the basis of a new form of health care will be cheap, in home and involve almost instantaneous testing, that is paired with constant digital monitoring and genomic knowledge</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>The stack got built and joined up. Function Health reached a $2.5 billion valuation selling twice-yearly lab panels, Oura and Whoop sell blood tests beside their wearables, and Hims &amp; Hers launched testing in late 2025. Patients now get results they struggle to interpret. My reading: that gap is the opening for an AI agent that works over your health data.</p><p class="src"><a href="https://www.npr.org/2026/04/14/nx-s1-5780066/oura-function-wearables-blood-testing-bloodwork">NPR on wearables and bloodwork</a></p></div>
+</article><article class="line" id="l20">
+<div class="tag"><span class="code">L-20</span><span class="st form"><span class="m form"></span>Forming</span></div>
+<blockquote><span class="code">2017 note</span><p>this swarm monitoring will be able to watch the spread of disease and effectively manage large scale treatment protocols and containment as well as genomic activation and editing at population scale</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>Embryo screening is advertised to the public and embryo editing has funded startups; nothing is edited at population scale yet. Nucleus ran a New York subway campaign called Have Your Best Baby for embryo screening in late 2025. Manhattan Genomics and Preventive, two startups, plan to explore editing human embryos. Underneath sits AlphaFold, which predicted the structure of virtually all of the roughly 200 million known proteins and won its makers the 2024 Nobel Prize in Chemistry.</p><p class="src"><a href="https://www.technologyreview.com/2025/12/05/1128755/selling-the-sizzle-of-trait-discrimination/598">MIT Technology Review on Nucleus</a> · <a href="https://crisprmedicinenews.com/news/start-ups-reignite-debate-over-crispr-embryo-editing/">CRISPR Medicine News</a> · <a href="https://www.nobelprize.org/prizes/chemistry/2024/press-release/">Nobel Prize on AlphaFold</a></p></div>
+</article><article class="line" id="l21">
+<div class="tag"><span class="code">L-21</span><span class="st form"><span class="m form"></span>Forming</span></div>
+<blockquote><span class="code">2017 note</span><p>governance of vital systems will built into the code in such a way that resources are efficiently managed and distributed in real time via existing and new autonomous logistics systems and consensus will be used to allow the code to change itself</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>FedEx plans to put AI into more than half of its core workflows by 2028, with software agents handling routing and customer service (WSJ, via SupplyChain247, 2026). Code that changes itself is, in my reading, agentic coding tools writing and revising their own software.</p><p class="src"><a href="https://www.supplychain247.com/article/fedex-ai-agent-workforce-logistics-network">FedEx agent workforce</a></p></div>
+</article><article class="line" id="l22">
+<div class="tag"><span class="code">L-22</span><span class="st miss"><span class="m miss"></span>Miss</span></div>
+<blockquote><span class="code">2017 note</span><p>the end of nation state military proliferation will either come after the use of thermo nuclear weaponry or via general digital consensus among connected individuals</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>The connected battlefield arrived, inside the military. In 2026 the Army folded 120 contracts with one defense technology company into one agreement worth up to $20 billion over ten years, covering its battlefield software and hardware. Nation-state military build-up has not ended.</p><p class="src"><a href="https://breakingdefense.com/2026/04/armys-enterprise-contracting-vehicles-likely-to-speed-procurement-but-not-without-risk/">Breaking Defense on Army enterprise contracts</a></p></div>
+</article><article class="line" id="l23">
+<div class="tag"><span class="code">L-23</span><span class="st form"><span class="m form"></span>Forming</span></div>
+<blockquote><span class="code">2017 note</span><p>monetary scale will be measured in trillions and quadrillions or in ways to properly identify electrons as a part of the monetary system</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>Dollar figures stayed in trillions: Nvidia touched $5 trillion in 2025. My reading: the quadrillions showed up in physical units, operations per second and watt-hours, so the two guesses were one, and the electron is what AI ends up priced against.</p><p class="src"><a href="https://hothardware.com/news/nvidia-rides-ai-chip-boom-first-5-trillion-company">Nvidia hits $5T</a></p></div>
+</article><article class="line" id="l24">
+<div class="tag"><span class="code">L-24</span><span class="st form"><span class="m form"></span>Forming</span></div>
+<blockquote><span class="code">2017 note</span><p>anything that can be made into a set of rules or &ldquo;if, then&rdquo; statements can be digitized and will be placed on a blockchain&hellip; all without need of a lawyer or legal intervening</p></blockquote>
+<div class="now"><span class="code">By 2026</span><p>My reading: smart contracts handled the rigid version, and what now reaches for the trusted third party, the part that needed judgment, is the AI agent.</p></div>
+</article>
+<article class="line" id="close">
+<div class="tag"><span class="code">L-25</span><span class="st">Not scored</span></div>
+<blockquote><span class="code">2017 note</span><p>i think the only way to avoid being in the lower economy of the future, is to understand and be a part of these emerging technologies and their technical aspects right now</p></blockquote>
+<div class="now"><span class="code">2026</span><p>A stance, not a forecast, so it carries no mark. I would write it again unchanged. The curve only got steeper.</p></div>
+</article>
+</div>
+</div></main>
+
+<footer class="band foot"><div class="in">
+<p>How the marks work. Hit: the thing exists at real scale. Forming: parts exist or are funded, the whole has not arrived. Miss: it did not happen. Warning that came true: I wrote what must not happen, and it did. Figures were checked against the linked sources in 2026; corrections from my first read-back (Arm&rsquo;s value, Nvidia&rsquo;s value, REAL ID&rsquo;s date, printed organs, the defense contract count) are applied here.</p>
+<p>Company names describe what happened; this is my analysis, not investment advice.</p>
+</div></footer>
+</body>
+</html>

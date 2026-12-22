@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead qualifier</title>
+<meta name="description" content="A lead scoring tool for a renovation contractor. Enter how a prospect found you, their project, budget, timeline, funding and decision maker to get green and red flags, a verdict and the exact next step, with a reply ready to copy.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ct.css">
+<style>
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:12px}
+.score div{padding:10px 10px 12px 0}
+.score small{display:block;color:var(--mute);font-size:13px}
+.score b{font:700 44px/1 "IBM Plex Sans Condensed",sans-serif}
+.score div+div b{color:var(--sig)}
+.pips{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.pips i{width:16px;height:16px;border:1px solid var(--ink)}
+.pips i.on{background:var(--ink)}
+.pips.r i{border-color:var(--sig);border-radius:50%}
+.pips.r i.on{background:var(--sig)}
+.vd{font:700 clamp(26px,3.6vw,36px)/1.05 "IBM Plex Sans Condensed",sans-serif;margin-top:4px}
+.vd.s{color:var(--sig)}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<nav class="crumb"><a href="index.html">Contractor tools</a><span>Tool 1 of 6, when the phone rings</span></nav>
+<h1>Lead qualifier: is this prospect worth a site visit?</h1>
+<p class="lede">Estimating time is the scarcest thing a small GC has. This is the two-minute gate I ran on every new inquiry at BBCDC: score the lead, catch the deal-breakers, and know the next move before calling back.</p>
+
+<p class="jump"><a href="#out">Skip the inputs and see the sample result</a></p>
+
+<div class="tool">
+<form class="form" id="f" onsubmit="return false">
+  <div class="fh"><h2>Prospect</h2><button type="button" class="btn" id="reset">Reset to sample</button></div>
+  <div class="presets" id="pre">
+    <button type="button" class="chip" data-p="0">Architect referral</button>
+    <button type="button" class="chip" data-p="1">Houzz kitchen, tight budget</button>
+    <button type="button" class="chip" data-p="2">Investor, wants free numbers</button>
+  </div>
+  <div class="fb">
+    <label class="f">How they found you
+      <select id="src">
+        <option value="arch" selected>Architect referral</option>
+        <option value="past">Past client referral</option>
+        <option value="org">Google search or Google Business Profile</option>
+        <option value="ads">Google Ads, specific project</option>
+        <option value="adsv">Google Ads click, no specific project</option>
+        <option value="houzz">Houzz</option>
+        <option value="nd">Nextdoor or a neighborhood app</option>
+        <option value="dir">Direct, no clear source</option>
+      </select></label>
+    <label class="f">Project type
+      <select id="type">
+        <option value="gut3">Gut renovation, 3-story rowhouse</option>
+        <option value="gut2">Gut renovation, 2-story single family</option>
+        <option value="gut4">Gut renovation, 4-story rowhouse</option>
+        <option value="floor">Full floor gut</option>
+        <option value="hist" selected>Historic restoration</option>
+        <option value="under">Basement underpinning + finish</option>
+        <option value="db">Design-build</option>
+        <option value="kb">Kitchen + bath only</option>
+        <option value="bsmt">Basement finish only</option>
+        <option value="add">Addition</option>
+        <option value="hand">Small handyman job</option>
+        <option value="newres">New construction</option>
+        <option value="comm">Commercial renovation</option>
+        <option value="newcomm">New ground-up commercial</option>
+      </select></label>
+    <div class="row2">
+      <label class="f">Location
+        <select id="hood"><option value="dc" selected>DC proper</option><option value="out">Outside DC</option></select></label>
+      <label class="f">Stated budget, $
+        <input id="bud" type="number" inputmode="numeric" min="0" step="5000" value="480000" placeholder="Not stated"></label>
+    </div>
+    <label class="c"><input type="checkbox" id="resist"><span>Won't share a budget range when asked</span></label>
+    <div class="row2">
+      <label class="f">Timeline
+        <select id="tl"><option value="60" selected>Start 60 or more days out</option><option value="30">Start in 30 to 60 days</option><option value="asap">ASAP, no flexibility</option></select></label>
+      <label class="f">Funding
+        <select id="fund"><option value="ok" selected>Confirmed: cash or loan approved</option><option value="pend">Loan or HELOC in process</option><option value="unk">Unclear, no source yet</option></select></label>
+    </div>
+    <label class="f">Decision maker
+      <select id="dm"><option value="yes" selected>Will be at the site visit</option><option value="unc">Unclear, a partner or spouse not involved yet</option><option value="no">Can't make the site visit</option><option value="never">Never available: investor-only, absentee or committee</option></select></label>
+    <label class="f">What they expect on price
+      <select id="est"><option value="paid" selected>Open to paid preconstruction</option><option value="free">Wants a detailed estimate before committing</option><option value="only">Will only engage after a free detailed estimate</option></select></label>
+    <fieldset><legend>Also true</legend>
+      <label class="c"><input type="checkbox" id="dwg" checked><span>Has drawings or is getting them</span></label>
+      <label class="c"><input type="checkbox" id="bids" checked><span>Says they're comparing a few contractors</span></label>
+      <label class="c"><input type="checkbox" id="fired"><span>Fired a previous contractor, or the job already went wrong</span></label>
+    </fieldset>
+  </div>
+</form>
+
+<section aria-live="polite" id="out">
+  <div class="sheet">
+    <div class="sh"><div><small>Lead qualification</small><h2 id="o_t"></h2></div></div>
+    <small class="note" style="display:block">Verdict</small>
+    <div class="vd" id="o_v"></div>
+    <div class="score">
+      <div><small>Green flags</small><b id="o_g"></b><div class="pips" id="o_gp"></div></div>
+      <div><small>Red flags</small><b id="o_r"></b><div class="pips r" id="o_rp"></div></div>
+    </div>
+    <p class="note">Sample prospect, filled in so the tool opens with a result. Change any input.</p>
+    <div class="sec"><h3>Recommended next step</h3><p id="o_step" style="margin-top:8px"></p></div>
+    <div class="sec" id="hdsec"><h3>Hard disqualifiers</h3><ul class="l" id="o_hd"></ul></div>
+    <div class="sec"><h3>Flags</h3><ul class="l" id="o_fl"></ul></div>
+    <div class="sec"><h3>Lead summary</h3><div id="o_sum"></div></div>
+    <div class="sec"><h3>Reply to send</h3><pre class="tpl" id="o_tpl"></pre>
+      <div class="acts"><button type="button" class="btn k" id="cp">Copy reply</button><span class="toast" role="status"></span></div>
+    </div>
+    <div class="sec"><h3>How the verdict is set</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Score</th><th>Verdict</th></tr></thead><tbody id="o_rules"></tbody></table></div>
+      <p class="note" id="o_fill"></p>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer class="foot"><span>Miles Gray, licensed general contractor, Washington DC</span><span>Scoring from the BBCDC lead-qualification playbook</span></footer>
+</div></main>
+
+<script src="ct.js"></script>
+<script>
+{
+const {$, esc, n, k, persist, copy, BASE} = CT;
+const CORE = ["gut2","gut3","gut4","floor","hist","under","db"];
+const OUT = ["hand","newres","comm"];
+const SRC = {arch:["Architect referral","Highest quality. The architect pre-qualifies. Prioritize."],past:["Past client referral","High trust, high conversion. Prioritize."],org:["Google search or Business Profile","Good, high intent. Qualify budget before the site visit."],ads:["Google Ads","Lower average quality in the DC market. Use a stricter budget gate."],adsv:["Google Ads click, no specific project","Lower average quality in the DC market. Use a stricter budget gate."],houzz:["Houzz","Tends toward lower project value. Watch the budget carefully."],nd:["Nextdoor or neighborhood app","Occasional, often smaller scope. Filter quickly."],dir:["Direct","Neutral. Run the full qualification."]};
+const SPEC = {gut2:"Gut renovations",gut3:"Gut renovations",gut4:"Gut renovations",floor:"Full floor gut renovations",hist:"Historic restorations",under:"Basement underpinning projects",db:"Design-build renovations"};
+const TYPES = {hand:"Small handyman job",newres:"New construction",comm:"Commercial renovation",newcomm:"New ground-up commercial"};
+const RULES = [["5 or more green, 0 to 1 red","Priority lead: schedule the site visit now and propose preconstruction at the meeting"],["3 to 4 green, 0 to 2 red","Qualified: schedule the site visit, send the budget alignment script first"],["2 to 3 green, 2 to 3 red","Conditional: confirm budget and decision maker before the site visit"],["Any hard disqualifier","Decline: use the redirect language, no site visit"],["Budget unknown plus other flags","Get budget first: don't schedule until a range is confirmed"]];
+const PRE = [
+  {src:"arch",type:"hist",hood:"dc",bud:480000,tl:"60",fund:"ok",dm:"yes",est:"paid",dwg:1,bids:1},
+  {src:"houzz",type:"kb",hood:"dc",bud:60000,tl:"asap",fund:"pend",dm:"unc",est:"free",bids:1},
+  {src:"adsv",type:"gut3",hood:"dc",bud:"",resist:1,tl:"30",fund:"unk",dm:"never",est:"only"}];
+let reply = "";
+
+function render(){
+  const t = $("type").value, b = BASE[t], src = $("src").value, budRaw = $("bud").value.trim(), bud = n("bud"), stated = !!budRaw && bud > 0;
+  const g = [], r = [], hd = [];
+  let gap = null;
+  if (stated && b) gap = (b[1] - bud) / b[1];
+  if (stated && b && bud >= b[1]) g.push("Budget stated and within the realistic range for this project type");
+  if (stated && b && gap > .20) r.push(`Budget ${Math.round(gap*100)}% below the low end of the realistic range`);
+  if (stated && b && gap > .30) hd.push("Budget more than 30% below the realistic range");
+  if (!stated && $("resist").checked) r.push("Budget not stated and the prospect resists sharing a range");
+  if (src==="arch"||src==="past") g.push("Referred by an architect or a trusted past client");
+  if (src==="adsv") r.push("Low-quality source: an ad click with no specific project");
+  const tl = $("tl").value;
+  if (tl==="60") g.push("Realistic timeline, 60 or more days out");
+  if (tl==="asap") r.push("ASAP timeline with no flexibility");
+  const dm = $("dm").value;
+  if (dm==="yes") g.push("Decision maker will be at the site visit");
+  if (dm==="no") r.push("No decision maker available for the site visit");
+  if (dm==="never") { r.push("No decision maker available for the site visit"); hd.push("No decision maker will ever be available"); }
+  const fund = $("fund").value;
+  if (fund==="ok") g.push("Funding plan confirmed");
+  if (fund==="unk") r.push("Unclear funding, no loan approval or clear cash source");
+  if (CORE.includes(t)) g.push("Project type matches BBCDC's specialty");
+  if (OUT.includes(t)) r.push("Project type outside BBCDC's core work");
+  if (t==="newcomm") { r.push("Project type outside BBCDC's core work"); hd.push("Project type BBCDC doesn't do: new ground-up commercial"); }
+  if ($("hood").value==="dc") g.push("In BBCDC's active market, DC proper");
+  if ($("dwg").checked) g.push("Has drawings or is getting them");
+  if ($("bids").checked) r.push("Comparing several contractors, a low commitment signal");
+  const est = $("est").value;
+  if (est==="free") r.push("Wants a detailed estimate before any commitment");
+  if (est==="only") { r.push("Wants a detailed estimate before any commitment"); hd.push("Wants a free detailed estimate as a condition of engaging"); }
+  if ($("fired").checked) r.push("Previous contractor fired or the project already went wrong, high conflict risk");
+
+  const G = g.length, R = r.length;
+  let v, step, hot = false, fill = "";
+  const later = () => { if (!stated && v !== "Decline" && v !== "Get budget first") step += " The budget isn't stated yet, so confirm a range on the call before booking."; };
+  if (hd.length) { v = "Decline"; step = "Use the redirect language. Don't schedule a site visit."; }
+  else if (!stated && R >= 1) { v = "Get budget first"; step = "Send the budget probe below. Don't schedule the site visit until a budget range is confirmed, or the prospect explicitly asks to discuss it at the visit."; }
+  else if (G >= 5 && R <= 1) { v = "Priority lead"; hot = true; step = "Call back today and schedule the site visit this week. Bring the preconstruction proposal to the meeting."; }
+  else if (G >= 3 && R <= 2) { v = "Qualified"; hot = true; step = "Send the budget alignment message first, then schedule the site visit."; }
+  else if (G >= 2 && R >= 2 && R <= 3) { v = "Conditional"; step = "Confirm the budget range and get the decision maker committed before booking the site visit."; }
+  else { v = "Conditional"; step = "Confirm the budget range and get the decision maker committed before booking the site visit."; fill = `This mix (${G} green, ${R} red) falls outside the playbook's score bands, so the tool treats it as conditional.`; }
+  if (!hd.length && (OUT.includes(t)) && (v === "Priority lead" || v === "Qualified")) { v = "Conditional"; hot = false; step = "Qualify the scope by phone before any visit. This project type is outside the core work."; fill = "The playbook counts an out-of-core project as one red flag. The tool also holds the verdict at conditional, because a high score on the wrong kind of job should not jump the queue. That cap is a tool choice."; }
+  later();
+
+  $("o_t").textContent = (b ? b[0] : TYPES[t]) + ", " + ($("hood").value==="dc"?"DC":"outside DC");
+  $("o_v").textContent = v; $("o_v").className = "vd" + (hot ? " s" : "");
+  $("o_g").textContent = G; $("o_r").textContent = R;
+  $("o_gp").innerHTML = Array.from({length:8},(x,i)=>`<i class="${i<G?"on":""}"></i>`).join("");
+  $("o_rp").innerHTML = Array.from({length:10},(x,i)=>`<i class="${i<R?"on":""}"></i>`).join("");
+  $("o_step").textContent = step;
+  $("hdsec").hidden = !hd.length;
+  $("o_hd").innerHTML = hd.map(x=>`<li class="r">${esc(x)}</li>`).join("");
+  $("o_fl").innerHTML = g.map(x=>`<li class="g">${esc(x)}</li>`).join("") + r.map(x=>`<li class="r">${esc(x)}</li>`).join("");
+  const rng = b ? `${k(b[1])} to ${k(b[3])}` : "No playbook range for this type";
+  const kv = (a,c) => `<div class="kv"><span>${a}</span><span>${c}</span></div>`;
+  $("o_sum").innerHTML = kv("Source", esc(SRC[src][0]) + `<small class="note" style="display:block;margin:2px 0 0">${esc(SRC[src][1])}</small>`) + kv("Stated budget", stated ? "$" + bud.toLocaleString("en-US") : "Not stated") + kv("Realistic range", esc(rng) + (b ? ` <small class="note" style="display:inline">base range, before neighborhood and condition adjustments. <a href="ballpark.html">Run the ballpark</a></small>` : "")) + ((src==="arch"||src==="past") ? kv("Referrer", "Log the referrer: leads sent, conversion and contract value per referrer drive who gets a thank-you note or lunch.") : "");
+
+  const pt = (b ? b[0] : TYPES[t]).toLowerCase();
+  if (v === "Decline" && stated && b && gap > .30) reply = `Thanks for thinking of us for this project. Based on what you've described, projects of this scope in DC typically run between ${k(b[1])} and ${k(b[3])}. That's higher than the budget you mentioned, and I'd rather be upfront now than put us both through a process that doesn't end in a project we can build responsibly. If the budget changes or you want to talk through a more focused scope, I'm happy to revisit. Best of luck with it.`;
+  else if (v === "Decline") reply = "Thanks for reaching out about this project. It isn't a fit for how we work, so I'm going to pass now and not take up more of your time. Best of luck with it.";
+  else if (!stated) reply = `One quick question before we set up a time: do you have a target investment range in mind? I ask because projects of this type in DC can range quite a bit depending on scope, and I'd rather have that conversation upfront than after we've both invested a few hours. No wrong answer, it just helps me come prepared.`;
+  else if (!b) reply = "The playbook has no cost range for this project type, so there is no range to quote back. Qualify the scope by phone before any visit.";
+  else reply = `Thanks for reaching out. ${SPEC[t] ? SPEC[t] + " in DC are exactly the kind of work we specialize in. " : ""}Before we schedule a site visit, I'd like to make sure we're aligned on investment range so we're not wasting each other's time. Projects like yours typically run between ${k(b[1])} and ${k(b[3])} depending on scope and existing conditions. Does that range work for your budget? If so, I'd love to set up a time to walk the property.`;
+  $("o_tpl").textContent = reply;
+  $("o_rules").innerHTML = RULES.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("");
+  $("o_fill").textContent = fill + (v === "Decline" && !(stated && b && gap > .30) ? " The playbook's decline template covers budget gaps only, so the reply for this decline is a short sample." : "");
+}
+const P = persist("ct-lead", render);
+$("pre").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) P.apply(PRE[+c.dataset.p]); });
+copy($("cp"), () => reply);
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

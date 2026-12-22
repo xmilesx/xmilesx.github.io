@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC permit path finder</title>
+<meta name="description" content="A permit route finder for residential renovation in Washington DC. Tick the kinds of work a project involves to see which building, trade, zoning, historic, environmental and public space permits and reviews it likely needs, in order, with links to the official agency pages. General information, not legal advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ct.css">
+<style>
+.warn{border:1px solid var(--ink);border-left:6px solid var(--sig);padding:10px 14px;margin-top:18px;font-size:15px;max-width:80ch}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--line);margin-top:12px}
+.cats div{padding:10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cats small{display:block;font-size:13px;color:var(--mute)}
+.cats b{font:700 15px "IBM Plex Sans Condensed",sans-serif}
+.cats div.on b{color:var(--sig)}
+.route{margin-top:18px;position:relative}
+.stop{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding-bottom:18px;position:relative}
+.stop::before{content:"";position:absolute;left:17px;top:30px;bottom:0;width:2px;background:var(--ink)}
+.stop:last-child::before{display:none}
+.k{width:36px;height:36px;border:2px solid var(--ink);display:grid;place-items:center;font:700 15px "IBM Plex Sans Condensed",sans-serif;background:var(--bg);position:relative}
+.stop.s .k{background:var(--sig);border-color:var(--sig);color:var(--on)}
+.who{font-size:13px;color:var(--mute)}
+.stop p{margin-top:4px;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:14px}
+.meta .t{font-weight:600}
+.meta a{font-weight:500}
+.tag{font-size:13px;border:1px solid var(--ink);padding:1px 6px;margin-left:8px;vertical-align:2px;font-weight:500;font-family:"IBM Plex Sans",sans-serif}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<nav class="crumb"><a href="index.html">Contractor tools</a><span>Tool 3 of 6, before the first drawing</span></nav>
+<h1>DC permit path finder</h1>
+<p class="lede">A DC building permit is rarely one review. Depending on the work it can also need trade permits, zoning relief, historic review, the environment department, public space and notice to the neighbors. Tick what the job involves to see every permit and review it likely needs, in the order to tackle them.</p>
+<p class="warn"><b>General information, not legal or code advice.</b> Rules change. Confirm every step on the agency's own site, linked below, before you file or price the work.</p>
+
+<p class="jump"><a href="#out">Skip the inputs and see the sample result</a></p>
+
+<div class="tool">
+<form class="form" id="f" onsubmit="return false">
+  <div class="fh"><h2>What the job involves</h2><button type="button" class="btn" id="reset">Reset to sample</button></div>
+  <div class="presets" id="pre">
+    <button type="button" class="chip" data-p="0">Kitchen and bath refresh</button>
+    <button type="button" class="chip" data-p="1">Basement dig-out, underpinning</button>
+    <button type="button" class="chip" data-p="2">Historic rear addition</button>
+    <button type="button" class="chip" data-p="3">Third unit conversion</button>
+  </div>
+  <div class="fb" id="qs"></div>
+</form>
+
+<section aria-live="polite" id="out">
+  <div class="sheet">
+    <div class="sh"><div><small>Likely permit route</small><h2 id="o_sum"></h2></div><div class="big s" id="o_n"></div></div>
+    <div class="cats" id="o_cats"></div>
+    <p class="note">Sample project, ticked so the tool opens with a result. Change any box.</p>
+    <div class="route" id="o_route"></div>
+    <div class="acts"><button type="button" class="btn k" id="cp">Copy route as a checklist</button><span class="toast" role="status"></span></div>
+    <div class="sec"><h3>Sources</h3><ul class="l" id="o_src"></ul>
+      <p class="note">Built from my DC Permit Playbook and the DOB, DOEE, DDOT and Office of Planning pages above, as checked in 2026. DCRA's permitting work moved to the Department of Buildings (DOB) in 2022.</p></div>
+  </div>
+</section>
+</div>
+
+<footer class="foot"><span>Miles Gray, licensed general contractor, Washington DC</span><span>A field guide, not legal advice</span></footer>
+</div></main>
+
+<script src="ct.js"></script>
+<script>
+{
+const {$, esc, persist, copy} = CT;
+const U = {
+  pq:["PropertyQuest","https://propertyquest.dc.gov/"],
+  dcoz:["DC Office of Zoning","https://dcoz.dc.gov/"],
+  subE:["Zoning Regulations, Subtitle E","https://dcoz.dc.gov/sites/default/files/dc/sites/dcoz/publication/attachments/SubtitleE.pdf"],
+  zs:["DOB Zoning Services","https://dob.dc.gov/page/zoning-services"],
+  hpo:["Office of Planning, permits and design review","https://planning.dc.gov/page/permits-design-review"],
+  hpr:["Work requiring staff or HPRB review","https://planning.dc.gov/sites/default/files/dc/sites/op/publication/attachments/Work%2520Requiring%2520Full%2520Staff%2520or%2520HPRB%2520Review.pdf"],
+  nn:["DOB, protection of adjoining property","https://dob.dc.gov/node/1613291"],
+  nng:["DOB neighbor notification guide","https://dob.dc.gov/sites/default/files/dc/sites/dob/Neighbor-Notification-Permit-Applicant_V_10-3-2022.pdf"],
+  ip:["DOB Instant Permits","https://dob.dc.gov/instantpermits"],
+  pdx:["DOB ProjectDox","https://dob.dc.gov/projectdox"],
+  ov:["DOB permit process overview","https://dob.dc.gov/page/overview-permitting-process-0"],
+  fee:["DOB permit fees","https://dob.dc.gov/node/1613851"],
+  tr:["DOB trade permit submission requirements","https://dob.dc.gov/sites/default/files/dc/sites/dob/publication/attachments/DOB-Submission-Requirements-for-Trade-Permits_V_10-1-22.pdf"],
+  esc:["DOEE erosion and sediment control","https://doee.dc.gov/esc"],
+  swm:["DOEE stormwater and ESC thresholds","https://doee.dc.gov/node/9132"],
+  pre:["DOEE pre-construction inspection","https://doee.dc.gov/node/20632"],
+  tops:["DDOT TOPS permit system","https://tops.ddot.dc.gov/DDOTPERMITSYSTEM/DDOTPERMITONLINE/Landing.aspx"],
+  psm:["DDOT public space management","https://ddot.dc.gov/page/public-space-management"]};
+const Q = [
+  {id:"small",t:"Small, defined scope only",s:"For example up to 15 windows in kind, up to 1,000 sq ft of non-structural interior demo, one fixture"},
+  {id:"str",t:"Structural work",s:"Removing or changing walls, beams or joists"},
+  {id:"elec",t:"Electrical work",s:"New circuits, a panel, rewiring"},
+  {id:"plmb",t:"Plumbing or gas work",s:"Moving fixtures, new lines, a water heater"},
+  {id:"mech",t:"HVAC or mechanical work",s:"New systems, ductwork, equipment"},
+  {id:"hist",t:"In a historic district or a landmark",s:"Check the address on PropertyQuest"},
+  {id:"ext",t:"Changes the outside of the building",s:"Facade, windows, doors, additions, rooftop"},
+  {id:"bulk",t:"Adds bulk past the zoning limits",s:"In RF-1: over 60% lot occupancy, a rear yard under 20 ft, or taller than 35 ft or 3 stories"},
+  {id:"units",t:"Takes a rowhouse to 3 or more units",s:"A conversion to an apartment house"},
+  {id:"nn",t:"Underpinning, excavation or structural work near a lot line",s:"Party walls, digging out a basement, work within 3 ft of the neighbor"},
+  {id:"dirt",t:"Disturbs 50 sq ft of soil or more",s:"Basement dig-outs, footings, a new slab on soil, landscaping"},
+  {id:"swm",t:"Disturbs 5,000 sq ft of soil or more",s:"Rare on one rowhouse lot"},
+  {id:"ps",t:"Uses the sidewalk, street or alley",s:"Dumpster, scaffold, a new water or sewer tap, a curb cut"}];
+const CATS = ["Zoning","Historic","Neighbors","Building","Trade","Environment","Public space"];
+const instant = s => s.small && !s.ext && !s.nn && !s.dirt && !s.bulk && !s.units && !s.str;
+const trades = s => [s.elec&&"electrical", s.plmb&&"plumbing", s.mech&&"mechanical"].filter(Boolean);
+const STOPS = [
+  {c:"Zoning",when:s=>!instant(s),who:"You, before design",t:"Zone and overlay lookup",p:"Look up the lot's zone, historic district and lot size on PropertyQuest. Every review after this depends on it.",l:["pq"]},
+  {c:"Zoning",when:s=>s.bulk||s.units,who:"Board of Zoning Adjustment",t:"Special exception or variance",p:"Going over lot occupancy, rear yard or height, or converting to 3 or more units in RF-1, takes BZA relief. Lot occupancy, yards and pervious surface can go by special exception under Subtitle E 5201. Extra height or stories can't. Get the BZA order before you finish the permit drawings.",time:"Plan for months, not weeks",l:["dcoz","subE"]},
+  {c:"Historic",when:s=>s.hist&&(s.ext||!s.small),who:"Historic Preservation Office",t:"HPO staff review",p:"In a historic district, the review is an extra step inside the normal permit, not a separate application. HPO handles more than 95% of these. For front alterations, windows and doors, the response usually comes within five business days.",time:"About 5 business days",l:["hpo","hpr"]},
+  {c:"Historic",when:s=>s.hist&&s.small&&!s.ext,who:"Historic Preservation Office",t:"Check before an Instant Permit",p:"A historic property may still need a separate historic permit even when the work fits an Instant Permit. Ask HPO first.",l:["hpo"]},
+  {c:"Historic",when:s=>s.hist&&(s.bulk||s.units),who:"Historic Preservation Review Board",t:"HPRB concept review",p:"Sizable additions and major alterations go to the board. Do concept review first. The board usually hands final permit review back to HPO staff.",time:"Typically 30 to 60 days after filing",l:["hpo","hpr"]},
+  {c:"Neighbors",when:s=>s.nn,who:"Adjoining owners, via DOB",t:"Neighbor notification",p:"Mail the DOB neighbor notification letter to each adjoining owner before you apply. If the work needs access to their property, get the signed access form or a court order. Put the forms and proof of delivery together as one PDF named Neighbor Notification and upload it to plan review. The notice informs the neighbors; it isn't a veto over legal work.",time:"Before the application",l:["nn","nng"]},
+  {c:"Building",when:s=>instant(s),who:"Department of Buildings",t:"Instant Permit",p:"Online and issued right away for defined scopes on one- and two-family homes. The owner applies for building work.",time:"Same day",l:["ip"]},
+  {c:"Building",when:s=>!instant(s),who:"Department of Buildings",t:"Standard building permit through ProjectDox",p:s=>"Apply in the Permit Wizard, then upload drawings and the required checklist to ProjectDox. Plan review routes the drawings through each discipline, zoning, electrical and mechanical/plumbing among them, and each one approves or places a hold. The filing fee is 50% of the permit fee, which is based on total construction cost. The permit is only approved once every discipline and outside agency has stamped the plans."+(s.str?" Structural work adds structural review: my schedule playbook carries 10 to 16 weeks for complex structural or underpinning permits.":""),time:"8 to 12 weeks from a complete application in my schedule playbook, longer with holds",l:["pdx","ov","fee"]},
+  {c:"Trade",when:s=>trades(s).length&&instant(s),who:"Licensed trade contractors",t:s=>"Trade Instant Permits: "+trades(s).join(", "),p:"Electrical, mechanical and plumbing Instant Permits go to licensed contractors, not the owner.",time:"Same day",l:["ip"]},
+  {c:"Trade",when:s=>trades(s).length&&!instant(s),who:"Licensed trade contractors",t:s=>"Trade permits: "+trades(s).join(", "),p:"Each trade files its own permit. The master licensee applies with a copy of the license, or someone else applies with a signed letter of authorization on company letterhead, and every application includes a copy of the associated building permit. DC's construction code requires permitted electrical, plumbing and mechanical work to be done by licensed trades.",time:"After the building permit issues",l:["tr"]},
+  {c:"Environment",when:s=>s.dirt||s.swm,who:"Department of Energy and Environment",t:"Erosion and sediment control plan",p:"Required with the building permit for 50 sq ft or more of land disturbance. A residential job from 50 to 500 sq ft pays the smallest fee tier.",time:"Runs inside plan review",l:["esc","swm"]},
+  {c:"Environment",when:s=>s.swm,who:"Department of Energy and Environment",t:"Stormwater management plan",p:"Required at 5,000 sq ft of land disturbance or more, on top of the erosion and sediment control plan.",time:"Runs inside plan review",l:["swm"]},
+  {c:"Public space",when:s=>s.ps,who:"District Department of Transportation",t:"Public space permit",p:"Any work or equipment in public space, such as a dumpster, scaffold, utility tap or curb cut, needs its own DDOT permit through TOPS. A DOB permit doesn't cover it.",time:"Separate application",l:["tops","psm"]},
+  {c:"Environment",when:s=>s.dirt||s.swm,who:"Department of Energy and Environment",t:"Pre-construction inspection",p:"Before any land disturbance, the owner, permittee or agent has to complete an on-site or virtual DOEE pre-construction inspection. Perimeter controls get inspected before any other digging.",time:"Before the first shovel",l:["pre"]}];
+const PRE = [["small","plmb","elec"],["nn","dirt","ps","str","plmb","elec"],["hist","ext","bulk","nn","dirt","ps","str","elec","plmb","mech"],["units","bulk","ext","dirt","ps","elec","plmb","mech","str"]];
+const val = (x,s) => typeof x === "function" ? x(s) : x;
+
+$("qs").innerHTML = Q.map(q=>`<label class="c"><input type="checkbox" id="q_${q.id}"${PRE[2].includes(q.id)?" checked":""}><span>${esc(q.t)}<small>${esc(q.s)}</small></span></label>`).join("");
+let text = "";
+
+function render(){
+  const s = {}; Q.forEach(q => s[q.id] = $("q_"+q.id).checked);
+  if (s.swm && !s.dirt) { s.dirt = true; $("q_dirt").checked = true; }
+  const any = Object.values(s).some(Boolean);
+  const list = any ? STOPS.filter(x => x.when(s)) : [];
+  $("o_n").textContent = list.length || "0";
+  $("o_sum").textContent = any ? (instant(s) ? "Instant Permit path" : "Standard permit path") + ", " + list.length + (list.length===1?" step":" steps") : "Tick what applies";
+  $("o_cats").innerHTML = CATS.map(c => { const k = list.filter(x=>x.c===c).length; return `<div class="${k?"on":""}"><small>${c}</small><b>${k?"Likely needed":"Not triggered"}</b></div>`; }).join("");
+  $("o_route").innerHTML = list.length ? list.map((x,i)=>`<div class="stop${x.c==="Building"?" s":""}"><div class="k">${i+1}</div><div><div class="who">${esc(x.who)}</div><h3>${esc(val(x.t,s))}<span class="tag">${x.c}</span></h3><p>${esc(val(x.p,s))}</p><div class="meta">${x.time?`<span class="t">${esc(x.time)}</span>`:""}${x.l.map(k=>`<a href="${U[k][1]}" target="_blank" rel="noopener">${esc(U[k][0])}</a>`).join("")}</div></div></div>`).join("") : `<p class="empty">Nothing ticked yet. Start from an example above.</p>`;
+  text = "DC PERMIT ROUTE (general information, not legal advice)\n" + list.map((x,i)=>`${i+1}. [${x.c}] ${val(x.t,s)} (${x.who})${x.time?" - "+x.time:""}\n   ${x.l.map(k=>U[k][1]).join("\n   ")}`).join("\n");
+}
+$("o_src").innerHTML = Object.values(U).map(u=>`<li><a href="${u[1]}" target="_blank" rel="noopener">${esc(u[0])}</a></li>`).join("");
+const P = persist("ct-permits", render);
+$("pre").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; const on = PRE[+c.dataset.p], o = {}; Q.forEach(q => o["q_"+q.id] = on.includes(q.id)); P.apply(o); });
+copy($("cp"), () => text);
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free sheets</title>
+<meta name="description" content="Sign-up page for free Superlative* sheets, Ten Myths and Truths about School Math and state myths and truths sheets. A parent enters an email, a state and a child&#x27;s age stage. The form is a draft placeholder that shows a thank-you and sends nothing.">
+<link rel="preload" href="assets/fonts/sg-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/mark-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+
+<script>document.documentElement.className='js'</script>
+<!-- motion-kit:head --><script>/* motion kit: head. Sets html.js (tabs, progress bar) and html.mo (motion, only without reduced motion). If the end script has not run in 4 s, both come off so nothing stays hidden. */
+(function(d,w){var r=d.documentElement;r.classList.add('js');try{if(!w.matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('mo')}catch(e){}
+w.MO={split:function(el){if(!el||el.dataset.moSplit)return;el.dataset.moSplit=1;var t=d.createTreeWalker(el,4),n=[],x;while(x=t.nextNode())n.push(x);n.forEach(function(tn){var parts=tn.nodeValue.split(/(\s+)/),f=d.createDocumentFragment();parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p))f.appendChild(d.createTextNode(p));else{var s=d.createElement('span');s.className='w';s.textContent=p;f.appendChild(s)}});tn.parentNode.replaceChild(f,tn)})}};
+setTimeout(function(){if(!w.MO_OK)r.classList.remove('js','mo')},4000)})(document,window)</script>
+<style>/* motion kit: styles. Spec Sheet tokens: --bg --plate --ink --mute --line --sig --cond --mono. Transform and opacity only. 200-600 ms. */
+:root{--mo-ease:cubic-bezier(.2,.7,.2,1);--mo-in:520ms;--mo-faint:.16}
+/* word reveal: faint to ink */
+html.mo [data-mo-words]:not([data-mo-split]){opacity:var(--mo-faint)}
+html.mo [data-mo-words] .w{opacity:var(--mo-faint);transition:opacity 380ms var(--mo-ease)}
+html.mo [data-mo-words] .w.on{opacity:1}
+/* enter once: fade and slide 14px */
+html.mo .mo-rv{opacity:0;transform:translateY(14px);transition:opacity var(--mo-in) var(--mo-ease),transform var(--mo-in) var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo .mo-rv.mo-on{opacity:1;transform:none}
+/* bars grow from the left */
+html.mo [data-mo-bars] .t i{transform:scaleX(0);transform-origin:left center;transition:transform 600ms var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo [data-mo-bars].mo-on .t i{transform:none}
+html.mo [data-mo-bars] .st{opacity:0;transform:translateX(-12px);transition:opacity 480ms var(--mo-ease),transform 480ms var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo [data-mo-bars].mo-on .st{opacity:1;transform:none}
+/* map: lines, then dots in a ripple */
+html.mo [data-mo-map] .wd{opacity:0;transition:opacity 500ms var(--mo-ease)}
+html.mo [data-mo-map] .dt circle{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity 320ms var(--mo-ease),transform 320ms var(--mo-ease);transition-delay:var(--mo-d,0ms)}
+html.mo [data-mo-map].mo-on .wd,html.mo [data-mo-map].mo-on .dt circle{opacity:1;transform:none}
+/* skip: everything shown, nothing moves */
+html.mo-skip .w,html.mo-skip .mo-rv,html.mo-skip [data-mo-words],html.mo-skip [data-mo-bars] .t i,html.mo-skip [data-mo-bars] .st,html.mo-skip [data-mo-map] .wd,html.mo-skip [data-mo-map] .dt circle{opacity:1!important;transform:none!important;transition:none!important}
+
+/* tabs: a list without JS, a tabbed panel with it */
+.mo-tabs{display:none}
+html.js .mo-tabs{display:block;border-top:1px solid var(--ink)}
+html.js .mo-tabs:not(.ready) ~ article.case ~ article.case{display:none}
+html.js article.case[hidden]{display:none}
+html.js article.case[hidden=until-found]{display:block;padding:0;border:0;margin:0}
+.mo-tabbar{display:flex;align-items:stretch;justify-content:space-between;gap:12px}
+.mo-tablist{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.mo-tablist::-webkit-scrollbar{display:none}
+.mo-tab{flex:none;display:flex;gap:8px;align-items:baseline;min-height:48px;padding:12px 0;margin-right:22px;background:none;border:0;color:var(--mute);font:600 16.5px/1.2 var(--cond);cursor:pointer;text-align:left}
+.mo-tab span{font:500 12px var(--mono);color:var(--mute)}
+.mo-tab[aria-selected=true]{color:var(--ink)}
+.mo-tab[aria-selected=true] span{color:var(--sig)}
+.mo-tab:hover{color:var(--ink)}
+.mo-tabmark{position:absolute;left:0;bottom:0;width:100px;height:2px;background:var(--sig);transform-origin:left center;pointer-events:none;transition:transform 380ms var(--mo-ease)}
+.mo-tabnav{flex:none;display:flex;align-items:center;gap:6px}
+.mo-tabnav .mo-prev{margin-left:auto}
+.mo-count{font:600 16px var(--cond);color:var(--mute);white-space:nowrap;min-width:5.5ch}
+.mo-count b{color:var(--ink);font-weight:600}
+.mo-tabnav button{width:44px;height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:500 18px/1 var(--sans);cursor:pointer}
+.mo-tabnav button:hover{background:var(--ink);color:var(--bg)}
+html.mo .case.mo-enter{animation:mo-panel 360ms var(--mo-ease)}
+@keyframes mo-panel{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:600px){.mo-tabbar{flex-direction:column-reverse;gap:0}.mo-tabnav{justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}}
+
+/* reading progress: fixed hairline route along the bottom, one segment per sheet */
+.mo-bar{display:none}
+html.js body{padding-bottom:44px}
+html.js .mo-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;height:44px;align-items:center;gap:14px;padding:0 max(5vw,16px);background:var(--bg);border-top:1px solid var(--line)}
+.mo-bar .mo-count{min-width:5.5ch}
+.mo-bar .mo-name{font:500 14px var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:11em;flex:none}
+.mo-route{position:relative;flex:1 1 auto;display:flex;gap:4px;height:44px;align-items:center}
+.mo-route a{flex:1 1 0;display:flex;align-items:center;height:100%}
+.mo-route a i{display:block;width:100%;height:1px;background:var(--line);overflow:hidden;position:relative}
+.mo-route a i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left center}
+.mo-route a:focus-visible{outline-offset:-6px}
+.mo-dot{position:absolute;left:0;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--sig);border-radius:50%;pointer-events:none;transform:translateX(var(--x,0px));will-change:transform}
+.mo-skip{flex:none;min-height:32px;padding:0 12px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:500 14px var(--sans);cursor:pointer}
+.mo-skip:hover,.mo-skip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html:not(.mo):not(.mo-skip) .mo-skip{display:none}
+@media(max-width:600px){html.js .mo-bar{gap:10px}.mo-bar .mo-name{display:none}.mo-skip{padding:0 8px}}
+@media print{.mo-bar,.mo-tabs{display:none!important}html.js body{padding-bottom:0}article.case[hidden]{display:grid!important}}
+</style><style>html.js body{padding-bottom:0}[data-mo-words] span.w{display:inline!important;max-width:none!important;margin:0!important;padding:0!important;grid-template-columns:none!important;width:auto!important}:root{--mo-in:520ms}html.mo .tiles li.mo-rv{transform:translateY(8px);transition-duration:320ms}</style><!-- /motion-kit:head -->
+</head>
+<body>
+<div class="draft" role="note"><b>Draft.</b> The store is not open, the prices are a test, and no button on this site takes payment.</div>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Superlative* home">Superlative<sup>*</sup></a>
+<nav aria-label="Main" id="nav"><button class="menu" type="button" aria-expanded="false" aria-controls="navlist" hidden>Menu</button><ul id="navlist"><li><a href="states.html">Shop by state</a></li><li><a href="products.html">Products</a></li><li><a href="free.html" aria-current=page>Free sheets</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+</div></header>
+<main>
+
+<section class="wrap band two">
+<div>
+<h1 data-mo-words="load" data-mo-site>Free sheets</h1>
+<p class="lede" style="margin-top:18px">Short sheets that answer the first questions parents ask about school. Sign up with your email and the sheets for your state come to your inbox.</p>
+<ul class="sheets">
+<li><h3>Ten Myths and Truths about School Math</h3><p>Ten things parents say about school math and gifted programs, each set against what the evidence shows, with one question to ask. For every state.</p></li>
+<li><h3>Myths and Truths about School in your state</h3><p>Things parents in a state often believe about school, each set against what the law or the school system says. State sheets exist for Washington, DC, Maryland and Virginia.</p></li>
+</ul>
+<div class="share"><span>Know a parent with a child the same age? Send them this page.</span><button class="btn ghost" type="button" id="copy">Copy the link</button><span id="copied" class="mut sm" aria-live="polite"></span></div>
+</div>
+<div>
+<form class="sign" id="sign" novalidate>
+<h2 data-mo-words="scroll" data-mo-site style="border:0;padding:0">Get the free sheets</h2>
+<div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"><p class="err" id="email-err" aria-live="polite"></p></div>
+<div class="f"><label for="state">Your state</label><select id="state" name="state"><option value="">Choose a state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">Washington, DC</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select></div>
+<fieldset><legend>Your child's age stage (pick any)</legend><div class="checks"><label><input type="checkbox" id="age-ey" name="age" value="ey">Early Years <span class="mut">(ages 0 to 6)</span></label><label><input type="checkbox" id="age-el" name="age" value="el">Elementary <span class="mut">(ages 7 to 10)</span></label><label><input type="checkbox" id="age-ms" name="age" value="ms">Middle School <span class="mut">(ages 11 to 13)</span></label><label><input type="checkbox" id="age-hs" name="age" value="hs">High School <span class="mut">(ages 14 to 18)</span></label></div></fieldset>
+<button class="btn" type="submit">Send me the free sheets</button>
+<p class="note">Draft. This form does not send or save anything yet.</p>
+</form>
+<div class="thanks" id="thanks" hidden tabindex="-1"><h3>Thank you.</h3><p>This page is a draft, so no email was sent and nothing was saved. When the sign-up goes live, the sheets for your state will arrive in your inbox.</p>
+<button class="btn ghost" type="button" id="again">Back to the form</button></div>
+</div>
+</section>
+
+</main>
+<footer><div class="wrap">
+<div><a class="logo" href="index.html">Superlative<sup>*</sup></a>
+<p>One map of the schools, programs, tests and rules in your state, from birth through high school.</p>
+<p>Superlative* is independent and is not affiliated with or endorsed by any state education agency, school system or program it names.</p></div>
+<div><h3 class="sm">Shop</h3><ul class="sm"><li><a href="states.html">All 51 editions</a></li><li><a href="state/washington-dc.html">Washington, DC</a></li><li><a href="state/maryland.html">Maryland</a></li><li><a href="state/virginia.html">Virginia</a></li><li><a href="state/north-carolina.html">North Carolina</a></li><li><a href="state/texas.html">Texas</a></li><li><a href="state/california.html">California</a></li><li><a href="state/new-york.html">New York</a></li></ul></div>
+<div><h3 class="sm">Learn</h3><ul class="sm"><li><a href="products.html">Products</a></li><li><a href="free.html">Free sheets</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li><li><a href="../superlative-tools/index.html">Tools demo</a></li></ul></div>
+<div><h3 class="sm">Contact</h3><p class="sm">Email <a href="mailto:hellosuperlative@gmail.com">hellosuperlative@gmail.com</a></p>
+<p class="sm">Draft site. Prices, checkout and sign-up are placeholders until the store opens.</p></div>
+</div></footer>
+<script src="assets/site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<!-- motion-kit:end --><script>/* motion kit: end script. Reads data attributes:
+   [data-mo-words="load"|"scroll"]  words go faint to ink (load: timed; scroll: as the line rises through the view)
+   [data-mo-step="Name"]            a section that gets a segment on the progress route
+   [data-mo-bars]                   chart rows: .t i bars grow, .st stacks slide in
+   [data-mo-map] + data-mo-cx/cy    svg map: .wd lines fade, .dt circles ripple out from cx,cy
+   [data-mo-tabs]                   tab bar for the article.case siblings that follow it
+   MO.reveal(selector)              elements that fade and slide in once */
+(function(d,w){
+var r=d.documentElement;
+if(!r.classList.contains('js'))return; /* failsafe already fired: leave the page static */
+w.MO_OK=true;
+var motion=r.classList.contains('mo');
+var skip=function(){return r.classList.contains('mo-skip')};
+var $$=function(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))};
+var raf=w.requestAnimationFrame.bind(w);
+
+/* 1. words */
+var scrollLines=[];
+$$('[data-mo-words]').forEach(function(el){
+  MO.split(el);
+  var ws=$$('.w',el);
+  if(!motion){ws.forEach(function(x){x.classList.add('on')});return}
+  if(el.dataset.moWords==='load'){
+    var base=+(el.dataset.moDelay||0);
+    ws.forEach(function(x,i){x.style.transitionDelay=(base+i*45)+'ms'});
+    raf(function(){raf(function(){ws.forEach(function(x){x.classList.add('on')})})});
+  } else scrollLines.push({el:el,ws:ws,lit:0});
+});
+function scrub(vh){
+  scrollLines=scrollLines.filter(function(L){
+    var t=L.el.getBoundingClientRect().top;
+    var p=Math.min(1,Math.max(0,(vh*0.92-t)/(vh*0.42)));
+    var k=Math.round(p*L.ws.length);
+    for(var i=L.lit;i<k;i++)L.ws[i].classList.add('on');
+    L.lit=Math.max(L.lit,k);
+    return L.lit<L.ws.length; /* once lit, stays lit */
+  });
+}
+
+/* 2. enter once */
+var io=('IntersectionObserver' in w)&&motion?new IntersectionObserver(function(es){
+  var n=0;
+  es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;
+    if(!el.style.getPropertyValue('--mo-d'))el.style.setProperty('--mo-d',Math.min(n++,4)*70+'ms');
+    el.classList.add('mo-on');io.unobserve(el)});
+},{rootMargin:'0px 0px -8% 0px',threshold:0.01}):null;
+MO.reveal=function(sel){$$(sel).forEach(function(el){if(!io)return;el.classList.add('mo-rv');io.observe(el)})};
+MO.watch=function(el){if(io)io.observe(el);else el.classList.add('mo-on')};
+
+/* 3. charts and map */
+$$('[data-mo-bars]').forEach(function(el){
+  $$('.t i,.st',el).forEach(function(b,i){b.style.setProperty('--mo-d',i*45+'ms')});MO.watch(el)});
+$$('[data-mo-map]').forEach(function(el){
+  if(!motion)return;
+  var cx=+el.dataset.moCx||0,cy=+el.dataset.moCy||0,cs=$$('.dt circle',el),max=1;
+  var ds=cs.map(function(c){var dx=c.cx.baseVal.value-cx,dy=c.cy.baseVal.value-cy,v=Math.sqrt(dx*dx+dy*dy);if(v>max)max=v;return v});
+  cs.forEach(function(c,i){c.style.setProperty('--mo-d',(250+ds[i]/max*750).toFixed(0)+'ms')});
+  MO.watch(el);
+});
+
+/* 4. tabs */
+$$('[data-mo-tabs]').forEach(function(box){
+  var UF='onbeforematch' in d.body,panels=[],s=box.nextElementSibling;
+  while(s){if(s.matches('article.case'))panels.push(s);s=s.nextElementSibling}
+  var tabs=$$('[role=tab]',box),list=box.querySelector('[role=tablist]'),mark=box.querySelector('.mo-tabmark'),cnt=box.querySelector('.mo-count b'),cur=0;
+  if(!panels.length||panels.length!==tabs.length){box.style.display='none';return}
+  panels.forEach(function(p,i){var id=p.id||('mo-case-'+i);p.id=id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',tabs[i].id);p.tabIndex=0;tabs[i].setAttribute('aria-controls',id);
+    p.addEventListener('beforematch',function(){show(i,false)})});
+  function place(){var t=tabs[cur];mark.style.transform='translateX('+t.offsetLeft+'px) scaleX('+t.offsetWidth/100+')'}
+  function show(i,focus){
+    i=(i+tabs.length)%tabs.length;cur=i;
+    tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+    panels.forEach(function(p,j){if(j===i){p.removeAttribute('hidden');if(motion&&!skip()){p.classList.remove('mo-enter');void p.offsetWidth;p.classList.add('mo-enter')}}else p.setAttribute('hidden',UF?'until-found':'')});
+    cnt.textContent=(i<9?'0':'')+(i+1);place();
+    var t=tabs[i],L=list.scrollLeft,W=list.clientWidth;
+    if(t.offsetLeft<L||t.offsetLeft+t.offsetWidth>L+W)list.scrollTo({left:t.offsetLeft-16,behavior:motion&&!skip()?'smooth':'auto'});
+    if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i,false)});
+    t.addEventListener('keydown',function(e){var k=e.key;
+      if(k==='ArrowRight'||k==='ArrowLeft'||k==='Home'||k==='End'){e.preventDefault();show(k==='Home'?0:k==='End'?tabs.length-1:cur+(k==='ArrowRight'?1:-1),true)}})});
+  box.querySelector('.mo-prev').addEventListener('click',function(){show(cur-1,false)});
+  box.querySelector('.mo-next').addEventListener('click',function(){show(cur+1,false)});
+  mark.style.transition='none';show(0,false);
+  panels[0].classList.remove('mo-enter');box.classList.add('ready');
+  raf(function(){place();raf(function(){mark.style.transition=''})});
+  w.addEventListener('resize',place);
+  if(d.fonts&&d.fonts.ready)d.fonts.ready.then(place);
+});
+
+/* 5. progress route */
+var bar=d.querySelector('.mo-bar'),steps=$$('[data-mo-step]'),segs=bar?$$('.mo-route a i',bar):[],dot=bar&&bar.querySelector('.mo-dot'),route=bar&&bar.querySelector('.mo-route'),bnum=bar&&bar.querySelector('.mo-count b'),bname=bar&&bar.querySelector('.mo-name'),last=-2;
+function progress(vh){
+  if(!bar||!steps.length)return;
+  var y=vh*0.35,idx=-1,p=0;
+  for(var i=0;i<steps.length;i++){var b=steps[i].getBoundingClientRect();if(b.top<=y){idx=i;p=Math.min(1,(y-b.top)/Math.max(1,b.height))}}
+  var atEnd=w.innerHeight+w.scrollY>=d.documentElement.scrollHeight-4;
+  if(atEnd){idx=steps.length-1;p=1}
+  segs.forEach(function(s,i){s.style.setProperty('--p',i<idx?1:i===idx?p.toFixed(3):0)});
+  var li=$$('a',route),pos=0;
+  if(idx>=0){var a=li[idx];pos=a.offsetLeft+a.offsetWidth*p}
+  dot.style.setProperty('--x',pos.toFixed(1)+'px');
+  if(idx!==last){last=idx;bnum.textContent=idx<0?'00':((idx<9?'0':'')+(idx+1));bname.textContent=idx<0?'Overview':steps[idx].dataset.moStep}
+}
+
+/* 6. one scroll loop */
+var ticking=false;
+function frame(){ticking=false;var vh=w.innerHeight;scrub(vh);progress(vh)}
+function req(){if(!ticking){ticking=true;raf(frame)}}
+w.addEventListener('scroll',req,{passive:true});w.addEventListener('resize',req);
+frame();
+
+/* 7. skip */
+var sk=d.querySelector('.mo-skip');
+if(sk)sk.addEventListener('click',function(){
+  var on=sk.getAttribute('aria-pressed')!=='true';sk.setAttribute('aria-pressed',on);
+  if(on){r.classList.add('mo-skip');$$('.w').forEach(function(x){x.classList.add('on')});scrollLines=[];$$('.mo-rv,[data-mo-bars],[data-mo-map]').forEach(function(x){x.classList.add('mo-on')})}
+  else r.classList.remove('mo-skip');
+});
+})(document,window);
+</script><script>(function(){if(!window.MO_OK)return;document.querySelectorAll('.tiles li').forEach(function(li){var c=parseInt(li.style.gridColumn)||1,r=parseInt(li.style.gridRow)||1;li.style.setProperty('--mo-d',((c-1)*40+(r-1)*15)+'ms')});MO.reveal('.tiles li,.hero .kick,.hero .lede,.hero .btns,.shero .lede,.shero .btns,.shero .shape,table.path tbody tr,.tnote,.three>div,.line,.ages>section,.allages,.tiers>.tier,.note,.rows>li,article.prod,.slist>li,.sheets>li,form.sign,.share,.faq>details,.two>div,.band.call .wrap>div')})();</script><!-- /motion-kit:end -->
+</body>
+</html>

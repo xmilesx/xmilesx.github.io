@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Military Manuals branch comparer demo</title>
+<meta name="description" content="A branch benefits comparer for the six U.S. military branches. Pick branches and an optional home state to see enlistment bonuses, part-time options, academy and ROTC routes, shared education benefits and sample state benefits side by side. Every value links to an official source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e10);--ink:light-dark(#111111,#f2f2ee);--sub:light-dark(#4a4a4a,#b9bab4);--line:light-dark(#111111,#e9e9e4);--soft:light-dark(#dddddd,#33353a);--grid:light-dark(#f0f0f0,#17181b);--card:light-dark(#ffffff,#141518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding-block:clamp(22px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stripe{display:flex;height:10px}.stripe span{flex:1;position:relative}.stripe i{position:absolute;right:0;top:0;bottom:0;width:18%}
+header.top{border-bottom:1px solid var(--line)}
+.brand{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-1px;margin:14px 0 10px;font-weight:600}
+.intro{max-width:68ch;color:var(--sub);margin:0}
+.flag{display:inline-block;border:1px solid var(--line);padding:2px 8px;font-size:14px;margin-top:12px}
+</style>
+<header class="top">
+ <div class="stripe" id="stripe"></div>
+ <div class="band"><div class="wrap">
+  <div class="brand mono"><span>Military Manuals · FM 0-01 companion</span><span>Demo · general information</span></div>
+  <h1>Compare the branches side by side</h1>
+  <p class="intro">Pick the branches you are weighing and, if you like, a home state. Every value links to the official page it came from. Amounts are as those pages showed when checked in 2026; bonuses change often.</p>
+  <span class="flag mono">Not an official government site · not legal, tax or career advice</span>
+ </div></div>
+</header>
+
+<style>
+.controls{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--line)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip label{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.chip label .sw{width:14px;height:14px;display:inline-block;border:1px solid var(--line)}
+.chip input:checked+label{background:var(--ink);color:var(--bg)}
+.chip input:focus-visible+label{outline:3px solid #2f6fff;outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:end}
+select{font:16px Inter,sans-serif;min-height:44px;width:100%;padding:8px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+select:focus-visible{outline:3px solid #2f6fff;outline-offset:2px}
+label.sl{display:block;font-weight:600;margin-bottom:8px}
+.hint{font-size:14px;color:var(--sub);margin:8px 0 0}
+@media(max-width:760px){.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="controls band">
+ <div class="wrap row2">
+  <fieldset>
+   <legend>Branches</legend>
+   <div class="chips" id="chips"></div>
+  </fieldset>
+  <div>
+   <label class="sl" for="state">Home state (optional)</label>
+   <select id="state">
+    <option value="">No state selected</option>
+    <option value="VA" selected>Virginia</option>
+    <option value="TX">Texas</option>
+    <option value="OTHER">Another state</option>
+   </select>
+   <p class="hint">Sample selection loaded: Army, Navy and Air Force, home state Virginia.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.chart h2,.cards h2,.shared h2,.state h2{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 6px;font-weight:600;letter-spacing:-.3px}
+.lead{color:var(--sub);margin:0 0 18px;max-width:70ch}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.5em;gap:12px;align-items:center}
+.bar b{font-weight:600}
+.track{height:22px;border:1px solid var(--soft);background:var(--card)}
+.fill{height:100%}
+.val{text-align:right;font-size:15px}
+.bnote{font-size:14px;color:var(--sub);margin-top:10px}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 5.5em}.track{grid-column:1/-1;order:3}}
+</style>
+<section class="chart band">
+ <div class="wrap">
+  <h2 id="charttitle">Top enlistment bonus on each official page</h2>
+  <p class="lead">The bars are not like for like: some are combined totals, one is a limited-time headline and one is the largest single bonus. Each card below lists the conditions.</p>
+  <div class="bars" id="bars"></div>
+ </div>
+</section>
+
+<style>
+.cards{border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column}
+.chead{display:flex;height:12px}.chead span{flex:1}.chead i{width:22%}
+.cbody{padding:14px 16px 16px}
+.card h3{font-size:22px;margin:0 0 2px;font-weight:600}
+.dept{font-size:14px;color:var(--sub);margin:0 0 10px}
+dl{margin:0}
+dt{font-size:14px;color:var(--sub);margin-top:12px;border-top:1px solid var(--soft);padding-top:10px}
+dd{margin:2px 0 0}
+dd .big{font-size:20px;font-weight:600;display:block;line-height:1.25}
+.src{font-size:13px;white-space:nowrap}
+.src a{color:var(--sub)}
+.na{color:var(--sub);font-style:italic}
+.empty{border:1px dashed var(--line);padding:24px;color:var(--sub)}
+</style>
+<section class="cards band">
+ <div class="wrap">
+  <h2>Branch by branch</h2>
+  <p class="lead">Bonuses, part-time service, the academy and the college program for each branch you picked.</p>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<style>
+.shared{background:var(--ink);color:var(--bg)}
+.shared .lead{color:inherit;opacity:.8}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:1px solid currentColor}
+.sgrid div{padding:14px 16px 14px 0;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.sgrid b{display:block;font-size:17px}
+.sgrid .src a{color:inherit;opacity:.75}
+</style>
+<section class="shared band">
+ <div class="wrap">
+  <h2>The same in every branch</h2>
+  <p class="lead">These are set by federal law or run by VA and the Defense Department, so picking a different branch does not change them.</p>
+  <div class="sgrid" id="shared"></div>
+ </div>
+</section>
+
+<style>
+.state .panel{border:1px solid var(--line);padding:16px;background:var(--card)}
+.state ul{margin:8px 0 0;padding-left:20px}
+.state li{margin-bottom:8px}
+footer.foot{border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+.srclist{columns:2 320px;font-size:13px;margin:10px 0 0;padding-left:0;list-style:none}
+.srclist li{break-inside:avoid;margin-bottom:6px;overflow-wrap:anywhere}
+</style>
+<section class="state band">
+ <div class="wrap">
+  <h2 id="statetitle">State benefits</h2>
+  <p class="lead">Each state adds its own benefits on top of the federal ones. This demo carries two sample states checked at the state's own pages.</p>
+  <div class="panel" id="statepanel"></div>
+ </div>
+</section>
+
+<footer class="foot band">
+ <div class="wrap">
+  <p>Military Manuals collects what official pages say and links back to them. It is general information, not an official government publication, and no branch or agency produced or endorsed it. The official page always wins.</p>
+  <details><summary>All sources used on this page</summary><ul class="srclist" id="srclist"></ul></details>
+ </div>
+</footer>
+
+<script>
+{
+const S={
+ S1:["Today's Military: Eligibility requirements","https://www.todaysmilitary.com/joining-eligibility/eligibility-requirements"],
+ S2:["U.S. Space Force: Join as an enlisted Guardian","https://www.spaceforce.com/how-to-join/enlisted-guardians"],
+ S3:["U.S. Space Force: Join as an officer","https://www.spaceforce.com/how-to-join/officer"],
+ S4:["10 U.S. Code 651","https://www.law.cornell.edu/uscode/text/10/651"],
+ S5:["Today's Military: ROTC programs","https://www.todaysmilitary.com/education-training/rotc-programs"],
+ S6:["Defense Department: Basic pay","https://militarypay.defense.gov/Pay/Basic-Pay/"],
+ S8:["TRICARE: Eligibility","https://www.tricare.mil/Plans/Eligibility"],
+ S9:["VA: SGLI","https://www.va.gov/life-insurance/options-eligibility/sgli/"],
+ S11:["My Army Benefits: Blended Retirement System","https://myarmybenefits.us.army.mil/Benefit-Library/Federal-Benefits/Blended-Retirement-System?serv=121"],
+ S12:["U.S. Army: Military bonuses","https://www.goarmy.com/benefits/while-you-serve/bonuses"],
+ S13:["U.S. Navy: Enlistment bonuses by position","https://www.navy.com/careers-benefits/pay/enlistment-bonus"],
+ S14:["U.S. Air Force: Air Force bonuses","https://www.airforce.com/pay-and-benefits/bonuses/air-force-bonuses"],
+ S15:["U.S. Air Force: Bonuses overview","https://www.airforce.com/pay-and-benefits/bonuses"],
+ S16:["U.S. Marine Corps: MARADMIN 405/26 (fiscal year 2027 bonuses)","https://www.marines.mil/News/Messages/Messages-Display/Article/4586556/fiscal-year-2027-total-force-enlistment-option-program-and-enlistment-bonuses/"],
+ S17:["U.S. Coast Guard: Hiring incentives","https://www.gocoastguard.com/hiring-incentives"],
+ S18:["VA: Post-9/11 GI Bill","https://www.va.gov/education/about-gi-bill-benefits/post-9-11/"],
+ S19:["VA: Transfer Post-9/11 GI Bill benefits","https://www.va.gov/education/transfer-post-9-11-gi-bill-benefits/"],
+ S21:["Military OneSource: Military Tuition Assistance","https://www.militaryonesource.mil/education-employment/for-service-members/how-to-use-the-military-tuition-assistance-program/"],
+ S22:["West Point: Steps to admission","https://www.westpoint.edu/admissions/steps-to-admission"],
+ S23:["West Point: Admissions FAQ","https://www.westpoint.edu/admissions/frequently-asked-questions"],
+ S24:["U.S. Naval Academy: Apply","https://www.usna.edu/Admissions/Apply/index.php"],
+ S25:["U.S. Naval Academy: Admissions","https://www.usna.edu/Admissions/index.php"],
+ S26:["U.S. Air Force Academy: Admissions","https://www.academyadmissions.com/"],
+ S27:["U.S. Coast Guard Academy: Admissions","https://www.uscga.edu/admissions/"],
+ S28:["U.S. Coast Guard Academy: Cost and tuition","https://www.uscga.edu/cost-and-tuition/"],
+ S33:["Homeland Security: Operational and support components","https://www.dhs.gov/operational-and-support-components"],
+ S34:["National Guard Bureau: About the Guard","https://www.nationalguard.mil/About-the-Guard/"],
+ S35:["Virginia Tax: Military benefits FAQ","https://www.tax.virginia.gov/military-benefits-faq"],
+ S36:["Texas Administrative Code 40 TAC 461.30","https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-461-30"],
+ S37:["VA: External resources (state veterans affairs offices)","https://discover.va.gov/external-resources/"],
+ S39:["37 U.S. Code 203","https://www.law.cornell.edu/uscode/text/37/203"],
+ S40:["37 U.S. Code 101","https://www.law.cornell.edu/uscode/text/37/101"],
+ S41:["Virginia Tax: Military tax tips","https://www.tax.virginia.gov/military-tax-tips"]
+};
+const B=[
+ {id:"army",name:"Army",p:"#1C1C1A",a:"#FFCC01",dept:"One of the six armed forces",top:50000,topLabel:"Up to $50,000",topNote:"combined, for certain jobs",topS:["S12"],
+  bonus:"Depends on skills, entrance test score, job and how soon you can start training. Quick Ship Bonus up to $10,000 for reporting within 30 days in certain jobs. First payments usually come after initial training.",bonusS:["S12"],
+  part:"Army Reserve (enlistment bonus up to $13,000) and the Army National Guard",partS:["S12","S34"],
+  academy:"U.S. Military Academy (West Point). Nomination required. Tuition fully funded. 8 years total: 5 active, 3 reserve.",acadS:["S22","S23"],
+  rotc:"Army ROTC at 1,000+ colleges",rotcS:["S5"]},
+ {id:"navy",name:"Navy",p:"#0B1F5C",a:"#FFC72C",dept:"One of the six armed forces",top:140000,topLabel:"Up to $140,000",topNote:"limited-time headline for active-duty recruits who ship by a set date",topS:["S13"],
+  bonus:"Job (rating) rates run $5,000 to $35,000, and $45,000 for nuclear field submarine volunteers. Shipping bonus up to $25,000. Student loan repayment up to $65,000 in selected ratings. Subject to change.",bonusS:["S13"],
+  part:"Navy Reserve (bonus depends on training program and ship date)",partS:["S13"],
+  academy:"U.S. Naval Academy. Nomination required. Full scholarship. 5 years of active duty after graduation.",acadS:["S24"],
+  rotc:"Naval ROTC at 170+ colleges (Navy and Marine Corps)",rotcS:["S5"]},
+ {id:"usmc",name:"Marine Corps",p:"#B3002D",a:"#FFC72C",dept:"One of the six armed forces",top:15000,topLabel:"$15,000",topNote:"largest single active bonus, fiscal year 2027 message",topS:["S16"],
+  bonus:"One enlistment bonus per active recruit. Shipping bonus $5,000 or $10,000; one added year $7,000, two added years $15,000. Unearned bonus money must be repaid if terms are not met.",bonusS:["S16"],
+  part:"Marine Corps Reserve (bonus listed as $10,000; the same message also says 10,000 or 6,000)",partS:["S16"],
+  academy:"U.S. Naval Academy. Graduates become officers in the Navy or Marine Corps.",acadS:["S24","S25"],
+  rotc:"Naval ROTC at 170+ colleges (Navy and Marine Corps)",rotcS:["S5"]},
+ {id:"usaf",name:"Air Force",p:"#00308F",a:"#FFC72C",dept:"One of the six armed forces",top:40000,topLabel:"Up to $40,000",topNote:"active duty",topS:["S14"],
+  bonus:"Depends on the needs of the Air Force, the career, skill level and how soon you can start. Earned after training and a six-year commitment.",bonusS:["S14","S15"],
+  part:"Air Force Reserve and the Air National Guard, each with its own bonus page",partS:["S15","S34"],
+  academy:"U.S. Air Force Academy. No cost to cadets. Graduates commission in the Air Force or Space Force; commitment depends on career path.",acadS:["S26"],
+  rotc:"Air Force ROTC at 1,100+ colleges",rotcS:["S5"]},
+ {id:"ussf",name:"Space Force",p:"#0B2A4A",a:"#A7A9AC",dept:"One of the six armed forces",top:0,topLabel:"Not stated",topNote:"no bonus figure on the official pages checked",topS:["S2"],
+  bonus:"Enlisted applicants must be 17 to 42, U.S. citizens, with a qualifying ASVAB score, and apply through an Air Force recruiter.",bonusS:["S2"],
+  part:null,partS:[],
+  academy:"U.S. Air Force Academy. No cost to cadets. Graduates commission in the Air Force or Space Force.",acadS:["S26"],
+  rotc:"ROTC and Officer Training School are listed officer routes",rotcS:["S3"]},
+ {id:"uscg",name:"Coast Guard",p:"#003F87",a:"#E35205",dept:"Homeland Security (its only military organization)",top:60000,topLabel:"Up to $60,000",topNote:"for a critical rating (job)",topS:["S17","S33"],
+  bonus:"Up to $15,000 for higher education credits and up to $10,000 to ship quickly. Depends on recruiting needs and changes often.",bonusS:["S17"],
+  part:"Coast Guard Reserve (up to $15,000 for Reserve assignments)",partS:["S17"],
+  academy:"U.S. Coast Guard Academy. No congressional nomination. No cost for tuition, room or board; cadets are paid. 5-year commitment.",acadS:["S27","S28"],
+  rotc:null,rotcS:[]}
+];
+const SHARED=[
+ ["Basic pay","Set by pay grade and years of service, on one federal table for all six branches.",["S6","S39","S40"]],
+ ["Post-9/11 GI Bill","Full public in-state tuition at the full benefit level, plus housing and books. Earned with 90+ days of active duty since 9/11/2001. Usually 36 months.",["S18"]],
+ ["GI Bill transfer","To a spouse or child after 6 years of service, with 4 more agreed. The Defense Department approves.",["S19"]],
+ ["Tuition Assistance","Up to 100% of tuition for classes costing $250 or less per semester hour, while serving.",["S21"]],
+ ["Health care","TRICARE for active duty, retired, Guard and Reserve members and their families in DEERS.",["S8"]],
+ ["Life insurance","SGLI up to $500,000; $26 a month at the maximum.",["S9"]],
+ ["Retirement","Blended Retirement: pension after 20 years, plus 1% automatic and up to 4% matched into the TSP.",["S11"]],
+ ["First term","6 to 8 years total by law, with any non-active part served in a reserve component.",["S4"]]
+];
+const ST={
+ VA:{name:"Virginia",items:[
+  ["Military retirement income","Subtract up to $40,000 a year from Virginia taxable income, tax year 2025 and later ($30,000 for 2024, $20,000 for 2023). Survivor Benefit Plan payments count; TSP withdrawals do not.",["S35"]],
+  ["Active-duty basic pay","On active duty for more than 90 days: subtract up to $15,000 of basic pay, reduced $1 for each $1 above $15,000; none at $30,000 or more.",["S41"]],
+  ["National Guard pay","Grades O-6 and below: subtract up to 39 days of Guard pay or $5,500, whichever is less.",["S41"]]]},
+ TX:{name:"Texas",items:[
+  ["Hazlewood Act college exemption","Public colleges must exempt an eligible person from tuition, mandatory fees and other required charges, up to 150 attempted semester credit hours. Who counts as eligible is set elsewhere in the rules; this demo does not list it.",["S36"]]]},
+ OTHER:{name:"your state",items:[
+  ["Not in this demo yet","VA keeps a list of 55 state veterans affairs offices, with an address, phone number and link for each. This demo has not read the state's own pages.",["S37"]]]}
+};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cite=ids=>ids.length?` <span class="src mono">${ids.map(i=>`<a href="${S[i][1]}" title="${esc(S[i][0])}">[${i}]</a>`).join(" ")}</span>`:"";
+const $=id=>document.getElementById(id);
+$("stripe").innerHTML=B.map(b=>`<span style="background:${b.p}"><i style="background:${b.a}"></i></span>`).join("");
+$("chips").innerHTML=B.map(b=>`<div class="chip"><input type="checkbox" id="b-${b.id}" ${["army","navy","usaf"].includes(b.id)?"checked":""}><label for="b-${b.id}"><span class="sw" style="background:${b.p};box-shadow:inset -4px 0 0 ${b.a}"></span>${b.name}</label></div>`).join("");
+$("shared").innerHTML=SHARED.map(([t,d,s])=>`<div><b>${t}</b>${d}${cite(s)}</div>`).join("");
+$("srclist").innerHTML=Object.entries(S).map(([k,[t,u]])=>`<li><span class="mono">${k}</span> ${esc(t)}<br><a href="${u}">${esc(u)}</a></li>`).join("");
+function draw(){
+ const sel=B.filter(b=>$("b-"+b.id).checked);
+ const max=Math.max(...B.map(b=>b.top));
+ $("bars").innerHTML=sel.length?sel.map(b=>`<div class="bar"><b>${b.name}</b><div class="track"><div class="fill" style="width:${(b.top/max*100).toFixed(1)}%;background:${b.p};border-right:${b.top?8:0}px solid ${b.a}"></div></div><span class="val mono">${b.top?"$"+b.top.toLocaleString("en-US"):"n/a"}</span></div>`).join("")+`<p class="bnote">Scale runs to the largest figure among all six branches ($140,000, Navy).${cite(["S13"])}</p>`:`<div class="empty">Pick at least one branch above.</div>`;
+ $("grid").innerHTML=sel.length?sel.map(b=>`<article class="card"><div class="chead"><span style="background:${b.p}"></span><i style="background:${b.a}"></i></div><div class="cbody">
+  <h3>${b.name}</h3><p class="dept">${b.dept}</p>
+  <dl>
+   <dt>Top bonus on the official page</dt><dd><span class="big">${b.topLabel}</span>${b.topNote}${cite(b.topS)}</dd>
+   <dt>What bonuses depend on</dt><dd>${b.bonus}${cite(b.bonusS)}</dd>
+   <dt>Part-time service</dt><dd>${b.part?b.part+cite(b.partS):'<span class="na">Not found on the official pages checked</span>'}</dd>
+   <dt>Service academy</dt><dd>${b.academy}${cite(b.acadS)}</dd>
+   <dt>College program</dt><dd>${b.rotc?b.rotc+cite(b.rotcS):'<span class="na">Not covered in this demo</span>'}</dd>
+  </dl></div></article>`).join(""):`<div class="empty">No branches selected. Pick one or more above to compare.</div>`;
+ const s=$("state").value;
+ if(!s){$("statetitle").textContent="State benefits";$("statepanel").innerHTML=`<p style="margin:0">No state picked. Choose a home state above to add its benefits.${cite(["S37"])}</p>`;return}
+ const st=ST[s];
+ $("statetitle").textContent=s==="OTHER"?"State benefits":`State benefits: ${st.name}`;
+ $("statepanel").innerHTML=`<ul>${st.items.map(([t,d,c])=>`<li><b>${t}.</b> ${d}${cite(c)}</li>`).join("")}</ul>`;
+}
+document.addEventListener("change",e=>{if(e.target.matches("input,select"))draw()});
+draw();
+addEventListener("claude:export",e=>e.detail.setRows("#grid",B.filter(b=>$("b-"+b.id).checked).map(b=>({Branch:b.name,"Top bonus":b.topLabel+" "+b.topNote,"Depends on":b.bonus,"Part-time":b.part||"Not found",Academy:b.academy,"College program":b.rotc||"Not covered"}))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
