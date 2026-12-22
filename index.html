@@ -378,7 +378,7 @@ td b{font-weight:600}
 .tm-btn{min-height:44px;padding:0 14px}
 .tm-btn[aria-pressed=true]{background:var(--sig);border-color:var(--sig);color:var(--on)}
 .tm-note{font-size:14px;color:var(--mute);margin:8px 0 0;max-width:52ch}
-.tm-hint{font-size:14px;color:var(--mute);margin:10px 0 0}
+.tm-hint{font-size:14px;color:var(--mute);margin:0;padding:10px 0 12px;border-bottom:1px solid var(--line)}
 .tm-hint b{color:var(--ink);font-weight:500}
 html.mo .tm-on [data-mo-map] .dt circle.pA{transform:translateY(-26px) scale(.5);transition:opacity 300ms var(--mo-ease),transform 560ms cubic-bezier(.2,1.5,.45,1);transition-delay:var(--mo-d,0ms)}
 html.mo .tm-on [data-mo-map].mo-on .dt circle.pA{transform:none}
@@ -742,7 +742,7 @@ html.mo .tm-on.tm-settled [data-mo-map] .dt circle{transition:none}
 <p class="bt">One real job, six documents a project manager keeps</p>
 <p>A three-story rowhouse in Northwest DC: a rear addition, a raised attic level and a two-unit conversion, plus a new detached two-story garage with a guest suite above. The hard-cost contract was about $700K. I keep the full set, with names and addresses removed, and share it on request.</p>
 <table class="stack"><thead><tr><th>Document</th><th>What it shows</th></tr></thead><tbody>
-<tr><td><b>Critical-path schedule</b></td><td>My baseline in Microsoft Project, 2024: 201 lines over 242 working days, 49 critical tasks and 13 inspections. Real, anonymized.</td></tr>
+<tr><td><b>Critical-path schedule</b></td><td>My baseline in Microsoft Project, 2024: 201 lines over 242 working days, 49 critical lines (48 tasks plus the project line) and 13 inspections. Real, anonymized.</td></tr>
 <tr><td><b>Estimate by CSI division</b></td><td>A takeoff estimate I commissioned in 2024: about $980K base bid across the main building, the garage and MEP, with markups line by line. Real, anonymized.</td></tr>
 <tr><td><b>Change order with backup</b></td><td>The foundation subcontractor's change order of 2026, after the helical piers failed: about $130K against an original proposal of about $140K. I reconciled it line by line to show the owner the drop was not a saving: unused piers came off, pier fees and deeper underpinning went on, and much of the redesigned foundation was still excluded. Real, anonymized.</td></tr>
 <tr><td><b>RFI log, submittal log, weekly owner report</b></td><td>Rebuilt formats filled with the job's real issues and figures. The owner report lists five decisions the owner had to make, among them a sprinkler determination that could add $40K to $50K or more.</td></tr>
@@ -1362,6 +1362,7 @@ var corrName=function(p){return D.msn[msPaths.indexOf(p)]};
 
 /* ---------- layout ---------- */
 fig.classList.add('tm-on');
+[].forEach.call(plate.querySelectorAll('.cap .k'),function(kEl){var tn=kEl.lastChild;if(tn&&tn.nodeType===3)tn.nodeValue=tn.nodeValue.replace(/,\s*\d+$/,'')});
 var grid=d.createElement('div');grid.className='tm-grid';fig.insertBefore(grid,plate);grid.appendChild(plate);
 var stage=d.createElement('div');stage.className='tm-stage';plate.insertBefore(stage,svg);stage.appendChild(svg);
 stage.insertAdjacentHTML('beforeend','<div class="tm-zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">\u2212</button><button type="button" class="tm-rs" data-z="reset" aria-label="Reset the view">Reset</button></div><div class="tm-lab" aria-hidden="true"></div><div class="tm-toast" aria-hidden="true"></div><div class="tm-card" aria-live="polite"></div>');
@@ -1372,14 +1373,15 @@ var ring=d.createElementNS(NS,'circle');ring.setAttribute('class','tm-ring');rin
 var segOpts='<option value="-1">All segments</option>'+D.seg.map(function(s,i){return '<option value="'+i+'">'+esc(SEGP[s]||s)+'</option>'}).join('');
 var wardOpts='<option value="-1">All wards</option>'+D.ward.map(function(w,i){return '<option value="'+i+'">'+esc(w)+'</option>'}).join('');
 var panel=d.createElement('div');panel.className='tm-panel';
+var coarse=matchMedia('(pointer:coarse)').matches;
 panel.innerHTML=
+ '<p class="tm-hint">'+(coarse?'<b>Tap any dot</b> to see the store, its ward and why it ranks where it does. Pinch to zoom, then drag to pan.':'<b>Hover over any dot</b> to see the store, its ward and why it ranks where it does. Hold Ctrl and scroll to zoom, then drag to pan. On a keyboard, tab to the map and press the arrow keys to step through the stores.')+'</p>'+
  '<div class="tm-sec"><span class="code">T-1.1 \u00b7 Priority</span><div class="tm-chips" role="group" aria-label="Priority">'+
- ['A','B','C'].map(function(t){return '<button type="button" class="tm-chip" data-t="'+t+'" aria-pressed="true"><i></i>'+(t==='A'?'Priority A':t)+' <b>0</b></button>'}).join('')+'</div></div>'+
+ ['A','B','C'].map(function(t){return '<button type="button" class="tm-chip" data-t="'+t+'" aria-pressed="true"><i></i>'+t+' <b>0</b></button>'}).join('')+'</div></div>'+
  '<div class="tm-sec tm-sels"><label><span class="code">T-1.2 \u00b7 Segment</span><select data-f="seg">'+segOpts+'</select></label><label><span class="code">T-1.3 \u00b7 Ward</span><select data-f="ward">'+wardOpts+'</select></label></div>'+
  '<div class="tm-sec" aria-live="polite"><span class="code">T-1.4 \u00b7 Live count</span><div class="tm-big"><div><b data-o="shown">825</b><span>stores shown</span></div><div class="a"><b data-o="a">114</b><span>priority A shown</span></div></div></div>'+
  '<div class="tm-sec"><span class="code">T-1.5 \u00b7 Top wards by priority A stores per square mile</span><ol class="tm-top"></ol></div>'+
- '<div class="tm-sec"><span class="code">T-1.6 \u00b7 Field day</span><div class="tm-row"><button type="button" class="tm-btn" data-f="route" aria-pressed="false">Draw a walking order</button></div><p class="tm-note" data-o="rnote">Links the priority A stores in the densest ward, each to its nearest neighbor. An illustration, not a planned route.</p></div>'+
- '<p class="tm-hint"><b>Hover or tap any dot</b> for the store, its ward and what its rank rests on. '+(matchMedia('(pointer:coarse)').matches?'Pinch to zoom and drag to pan.':'Hold Ctrl and scroll to zoom, then drag to pan. With a keyboard, tab to the map and use the arrow keys to step through the stores shown.')+'</p>';
+ '<div class="tm-sec"><span class="code">T-1.6 \u00b7 Field day, illustration</span><div class="tm-row"><button type="button" class="tm-btn" data-f="route" aria-pressed="false">Draw a walking order</button></div><p class="tm-note" data-o="rnote"></p></div>';
 grid.appendChild(panel);
 var chips=[].slice.call(panel.querySelectorAll('.tm-chip')),selSeg=panel.querySelector('[data-f=seg]'),selWard=panel.querySelector('[data-f=ward]');
 var outShown=panel.querySelector('[data-o=shown]'),outA=panel.querySelector('[data-o=a]'),topList=panel.querySelector('.tm-top'),btnRoute=panel.querySelector('[data-f=route]'),rnote=panel.querySelector('[data-o=rnote]');
@@ -1409,7 +1411,7 @@ function apply(){
   var dens=D.ward.map(function(w,k){return {k:k,n:aw[k],v:aw[k]/D.area[k]}}).sort(function(p,q){return q.v-p.v||q.n-p.n});
   var mx=dens[0].v||1;
   topList.innerHTML=dens.slice(0,3).map(function(o){return '<li'+(o.k===ward?' class="tm-cur"':'')+'><span>'+esc(D.ward[o.k])+'</span><span class="t"><i style="width:'+(100*o.v/mx).toFixed(1)+'%"></i></span><span>'+o.v.toFixed(1)+'</span></li>'}).join('')+
-    '<li style="display:block;color:var(--mute);font-size:13px;padding-top:6px">'+(dens[1].v>0?esc(D.ward[dens[0].k])+' has '+(dens[0].v/dens[1].v).toFixed(1)+' times the density of the next ward. ':'')+(seg<0?'All segments':esc(SEGP[D.seg[seg]]))+'. Area includes water inside ward lines.</li>';
+    '<li style="display:block;color:var(--mute);font-size:13px;padding-top:6px">'+(dens[1].v>0&&dens[0].v/dens[1].v>=1.1?esc(D.ward[dens[0].k])+' has about '+(dens[0].v/dens[1].v).toFixed(1).replace(/\.0$/,'')+' times the priority A density of the next ward. ':'')+(seg<0?'All segments':esc(SEGP[D.seg[seg]]))+'. Area includes water inside ward lines.</li>';
   wardPaths.forEach(function(p){p.classList.toggle('tm-sel',ward>=0&&wardIdx(p)===ward)});
   btnRoute.disabled=false;
   drawRoute();
@@ -1426,8 +1428,9 @@ function clampVB(v){var w=Math.min(BASE.w,Math.max(BASE.w/KMAX,v.w)),h=w*BASE.h/
   var x=Math.min(BASE.w-w,Math.max(0,v.x)),y=Math.min(BASE.h-h,Math.max(0,v.y));return {x:x,y:y,w:w,h:h}}
 function setVB(v){vb=clampVB(v);svg.setAttribute('viewBox',vb.x.toFixed(2)+' '+vb.y.toFixed(2)+' '+vb.w.toFixed(2)+' '+vb.h.toFixed(2));
   if(!raf)raf=requestAnimationFrame(sizeDots);
-  stage.classList.toggle('tm-zoomed',k()>1.01);positionCard()}
-var lastK=1;
+  var z=k()>1.01;if(z&&!wasZ&&coarseP&&!toldPan){toldPan=true;toast('Drag moves the map. Reset to scroll the page.',3200)}wasZ=z;
+  stage.classList.toggle('tm-zoomed',z);positionCard()}
+var lastK=1,wasZ=false,toldPan=false,coarseP=matchMedia('(pointer:coarse)').matches;
 function sizeDots(){raf=0;var kk=k();svg.style.setProperty('--tm-k',kk.toFixed(3));if(Math.abs(kk-lastK)<0.01&&kk!==1)return;lastK=kk;
   var f=Math.pow(kk,-0.6);for(var i=0;i<N;i++)dots[i].setAttribute('r',(R0[i]*f).toFixed(2));
   if(cardI>=0)ring.setAttribute('r',(R0[cardI]*f*2.4).toFixed(2));
@@ -1447,7 +1450,7 @@ stage.querySelector('.tm-zoom').addEventListener('click',function(e){var b=e.tar
   if(b.dataset.z==='reset'){animTo(BASE);return}
   var f=b.dataset.z==='in'?1.6:1/1.6,p=toSvg(cx,cy);animTo({x:p.x-(p.x-vb.x)/f,y:p.y-(p.y-vb.y)/f,w:vb.w/f,h:vb.h/f})});
 var engaged=false,toastT=0,toastAt=0;
-function toast(m){toastEl.textContent=m;toastEl.classList.add('tm-show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('tm-show')},1400)}
+function toast(m,ms){toastEl.textContent=m;toastEl.classList.add('tm-show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('tm-show')},ms||1400)}
 stage.addEventListener('wheel',function(e){
   if(!(e.ctrlKey||e.metaKey)){if(Date.now()-toastAt>8000){toastAt=Date.now();toast('Hold Ctrl and scroll to zoom')}return}
   e.preventDefault();cancelAnimationFrame(anim);var dy=e.deltaMode===1?e.deltaY*16:e.deltaY;zoomAt(e.clientX,e.clientY,Math.exp(-dy*(e.ctrlKey?0.01:0.0022)))},{passive:false});
@@ -1505,7 +1508,7 @@ function showCard(i,pin){cardI=i;pinned=!!pin;var t=T[i],c=D.corr[D.c[i]];
   var why=D.r[i].filter(function(r){return D.seg.indexOf(D.rs[r])<0}).map(function(r){var s=D.rs[r],j=s.indexOf(':');return '<span>'+esc(j>0?s.slice(0,j):s)+'</span>'}).join('');
   card.innerHTML='<button type="button" class="tm-x" aria-label="Close">\u00d7</button><p class="tm-ch"><b>'+esc(D.n[i].replace(/\\+$/,''))+'</b><span class="tm-pr '+(t==='A'?'a':t==='C'?'c':'')+'">Priority '+t+'</span></p>'+
    '<p class="tm-ad">'+esc(D.a[i])+'</p><dl><dt>Segment</dt><dd>'+esc(SEGN[D.seg[S[i]]]||D.seg[S[i]])+'</dd><dt>Ward</dt><dd>'+esc(D.ward[W[i]])+', '+esc(D.nb[D.nbi[i]])+'</dd>'+
-   '<dt>Corridor</dt><dd>'+(c?esc(c):'None on record')+'</dd><dt>Scored on</dt><dd class="tm-why">'+why+'</dd></dl>';
+   '<dt>Corridor</dt><dd>'+(c?esc(c):'Not on a Main Street or BID')+'</dd><dt>Scored on</dt><dd class="tm-why">'+why+'</dd></dl>';
   card.classList.toggle('tm-a',t==='A');card.classList.add('tm-show');card.classList.toggle('tm-pin',pinned);
   ring.style.display='';ring.setAttribute('cx',X[i]);ring.setAttribute('cy',Y[i]);ring.setAttribute('r',(R0[i]*Math.pow(k(),-0.6)*2.4).toFixed(2));
   positionCard()}
@@ -1535,7 +1538,8 @@ stage.addEventListener('keydown',function(e){if(e.target!==stage)return;var key=
 
 /* ---------- field day: nearest-neighbor order, an illustration ---------- */
 function drawRoute(){routeG.textContent='';
-  if(!routeOn){rnote.textContent='Links the priority A stores in the densest ward, each to its nearest neighbor. An illustration, not a planned route.';return}
+  btnRoute.textContent=routeOn?'Clear the walking order':'Draw a walking order';
+  if(!routeOn){rnote.textContent='Links the priority A stores in '+(ward<0?'the densest ward':D.ward[ward])+', each to its nearest neighbor. An illustration, not a planned route.';return}
   var w=ward,list=[];for(var i=0;i<N;i++)if(T[i]==='A'&&W[i]===w&&okSeg(i))list.push(i);
   if(list.length<2){rnote.textContent='Fewer than two priority A stores match in '+D.ward[w]+'. Widen the segment filter.';return}
   var best=null,bl=1e18;
