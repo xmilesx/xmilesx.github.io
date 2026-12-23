@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMPLE guaranteed maximum price (GMP) estimate, five-story office and lab building · Miles Gray</title>
+<meta name="description" content="A SAMPLE GMP estimate for an invented five-story, 150,000 sq ft office and lab building: 31 trade packages by CSI division, general conditions, allowances, alternates, contingency, insurance and bonds, and fee, built from leveled bids, with live recalculation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--on:#ffffff;--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.mute{color:var(--mute)}
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center}
+.strip span{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+.strip a{font:500 13px/1.4 var(--mono)}
+.thm{font:500 12px var(--mono);background:none;border:1px solid var(--line);color:var(--ink);padding:4px 10px;cursor:pointer;min-height:32px}
+.sheet{border-top:2px solid var(--ink)}
+.sh{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 20px;align-items:baseline;margin-bottom:clamp(20px,3vw,36px)}
+.sh .code{font-size:15px;color:var(--sig)}
+.sh h1{font-size:clamp(36px,5.4vw,64px);font-weight:700}
+.sh h2{font-size:clamp(30px,4vw,46px)}
+.sh p{grid-column:2;max-width:68ch;margin:14px 0 0;font-size:17px}
+.sh .note{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.sh{grid-template-columns:minmax(0,1fr)}.sh p{grid-column:1}}
+h3{font-size:clamp(21px,2.3vw,27px);margin-bottom:12px}
+.tag{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.04em;padding:5px 8px;border:1px solid var(--ink);margin:0 6px 6px 0;vertical-align:middle}
+.tag.s{border-color:var(--sig);color:var(--sig)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.figs div+div{padding-left:14px;border-left:1px solid var(--line)}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1 var(--cond)}
+.figs span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li>span{font:700 22px/1.1 var(--cond);color:var(--sig)}
+.steps b{display:block;font:600 18px/1.3 var(--cond);margin-bottom:2px}
+.steps p{margin:0;font-size:15.5px}
+.bt{font:700 clamp(20px,2vw,23px)/1.25 var(--cond);margin:0 0 10px}
+.src{font-size:14px;color:var(--mute);margin-top:10px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font:500 13px var(--mono);color:var(--mute);padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+td b{font-weight:600}
+.rec{background:var(--plate);border:1px solid var(--line)}
+.rec dl{display:grid;grid-template-columns:minmax(110px,32%) minmax(0,1fr);margin:0}
+.rec dt,.rec dd{margin:0;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.rec dt{font:500 13px/1.5 var(--mono);color:var(--mute)}
+.rech{padding:10px 12px;border-bottom:1px solid var(--ink);font:600 17px var(--cond)}
+.box{border:1px solid var(--line);padding:14px 16px;background:var(--plate)}
+.box.sig{border-left:3px solid var(--sig)}
+.foot{border-top:1px solid var(--ink);padding:16px max(5vw,16px);font:500 13px/1.5 var(--mono);color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.thm,.ctl{display:none}.band{padding:24px 16px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:12px}
+.ctl fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl legend,.ctl label.l{font:500 12px var(--mono);color:var(--mute);padding:0;margin-bottom:6px;display:block;width:100%}
+.seg button,.btn{font:500 14px var(--sans);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:6px 12px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.go{background:var(--sig);border-color:var(--sig);color:var(--on);font-weight:600}
+select,input[type=number]{font:15px var(--sans);background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:6px 8px;min-height:38px;border-radius:0}
+select{max-width:100%;width:min(420px,100%)}
+.samp{display:inline-block;font:700 12px/1 var(--mono);letter-spacing:.08em;color:var(--on);background:var(--sig);padding:5px 8px;vertical-align:middle;margin-right:6px}
+.nw{white-space:nowrap}
+.note p{font-size:16px;max-width:66ch}
+.sm{font-size:14.5px}
+.mt{margin-top:clamp(28px,4vw,44px)}
+.r{text-align:right;white-space:nowrap}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);background:var(--plate);padding:14px 16px;margin-bottom:16px}
+.panel h3{font-size:21px;margin-bottom:10px}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.pr label{flex:1 1 auto}
+.pr span{flex:none;white-space:nowrap;font:500 14px var(--mono);color:var(--mute)}
+.pr input{width:120px}
+.pr input#in-cont,.pr input#in-fee{width:84px}
+.panel .btn{margin-top:10px}
+.ck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.ck input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--sig)}
+.ck b{font:500 14px var(--mono);white-space:nowrap}
+.sum{position:sticky;top:12px}
+@media(max-width:900px){.sum{position:static}}
+.sumt td{font-size:15px;padding:7px 8px 7px 0}
+.sumt tr.sub td{border-top:1px solid var(--ink);font-weight:600}
+.sumt tr.tot td{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font:700 20px/1.2 var(--cond);color:var(--sig)}
+.bar{display:flex;height:16px;margin:14px 0 8px;border:1px solid var(--ink)}
+.bar i{display:block;height:100%}
+.p1{background:var(--ink)}.p2{background:var(--mute)}.p3{background:var(--line)}.p4{background:var(--sig)}.p5{background:light-dark(#f7e3ee,#3a1426)}
+.bkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mute)}
+.bkey span{display:inline-flex;align-items:center;gap:6px}
+.bkey i{display:inline-block;width:12px;height:12px;border:1px solid var(--ink)}
+#delta{margin-top:10px}
+.trades tr.dv td{border-top:1px solid var(--ink)}
+.trades tr.alt td{color:var(--sig)}
+table tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--ink)}
+.lev{min-width:560px}
+.lev td.lo{color:var(--sig);font-weight:600}
+.lev td.add{font-family:var(--mono);font-size:14px}
+.out1{margin-top:12px;max-width:78ch}
+#sav h3{font-size:22px}
+#sav label.l{display:block;font:500 12px var(--mono);color:var(--mute);margin:12px 0 6px}
+#sav input[type=range]{width:100%;accent-color:var(--sig)}
+.rng{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--mute)}
+#sav select{width:100%}
+#sav .out .big{font:600 19px/1.3 var(--cond)}
+#sav .out .big b{color:var(--sig)}
+.steps{margin-bottom:clamp(20px,3vw,32px)}
+</style>
+<style id="pfb-style">/* Back-to-portfolio bar. Spec Sheet tokens, set here so every page template gets the same bar. */body>nav.pfb{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:0;padding:0 max(5vw,16px);box-sizing:border-box;width:auto;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:0;border-bottom:1px solid #b4bbbd;border-bottom-color:light-dark(#b4bbbd,#3a4245);font:500 14px/1.3 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:left}body>nav.pfb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none}body>nav.pfb svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>nav.pfb a:hover,body>nav.pfb a:focus-visible{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>nav.pfb a:focus-visible{outline:2px solid #b5136b;outline-offset:2px}@media print{body>nav.pfb{display:none}}body>a.pfb-fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(var(--pfb-b,16px) + env(safe-area-inset-bottom));z-index:18;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:44px;min-height:44px;margin:0;padding:0 18px 0 15px;border-radius:22px;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:1px solid #14181a;border-color:light-dark(#14181a,#e9eceb);box-shadow:0 2px 8px rgba(20,24,26,.18);font:500 14px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}body>a.pfb-fab.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}body>a.pfb-fab svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>a.pfb-fab:hover{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>a.pfb-fab:focus-visible{outline:2px solid #b5136b;outline-offset:2px}body>a.pfb-fab[data-side=right]{left:auto;right:max(16px,env(safe-area-inset-right))}@media (prefers-reduced-motion:reduce){body>a.pfb-fab,body>a.pfb-fab.on{transition:none;transform:none}}@media print{body>a.pfb-fab{display:none}}</style>
+</head>
+<body>
+<nav class="pfb" aria-label="Back links"><a href="../../index.html#construction"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back to portfolio</a></nav><a class="pfb-fab" data-side="right" href="../../index.html#construction" aria-label="Back to portfolio"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back</a><script>(function(){var n=document.querySelector("nav.pfb"),b=document.querySelector("a.pfb-fab");if(!n||!b||!("IntersectionObserver"in window))return;function lift(){b.style.removeProperty("--pfb-b");var y=innerHeight-6,o=16;[24,innerWidth>600?140:100].forEach(function(x){document.elementsFromPoint(x,y).forEach(function(e){for(var p=e;p&&p!==document.body;p=p.parentElement){if(p===b)return;var s=getComputedStyle(p);if(s.position==="fixed"&&s.visibility!=="hidden"&&s.display!=="none"){o=Math.max(o,innerHeight-p.getBoundingClientRect().top+12);return}}})});if(o>16)b.style.setProperty("--pfb-b",o+"px")}new IntersectionObserver(function(e){var off=!e[0].isIntersecting;if(off)lift();b.classList.toggle("on",off)}).observe(n);addEventListener("resize",function(){if(b.classList.contains("on"))lift()})})()</script>
+<div class="strip"><span>Miles Gray · Work sample <b>BC-12</b> · SAMPLE · Interactive</span><button class="thm" type="button" id="thm">Light / dark</button></div>
+
+<header class="band"><div class="in">
+<div class="sh"><span class="code">BC-12</span><h1>Guaranteed maximum price (GMP) estimate for a 150,000 sq ft office and lab building</h1>
+<p>The same invented five-story office and lab building as the <a href="../cpm-sample/index.html">BC-6 critical-path schedule</a>, priced as a GMP: 31 trade packages under 21 CSI divisions, general conditions for the 430 working days in that schedule, owner allowances, five alternates, contractor's contingency, insurance and bonds, and the fee. Change an allowance, the contingency percentage or the fee, or accept an alternate, and every total below recalculates.</p>
+<p>I did commercial estimating for more than seven years, on GMP and negotiated bids, and managed estimators. This page shows the method.</p>
+<p><span class="samp">SAMPLE</span> The building, the bidders and every number on this page are invented. No figure comes from a real bid or a real job.</p>
+</div>
+<div class="figs">
+<div><b id="f-gmp">$0</b><span>guaranteed maximum price, as set below</span></div>
+<div><b id="f-sf">$0</b><span>per gross sq ft, on 150,000 sq ft</span></div>
+<div><b>31</b><span>trade packages under 21 CSI divisions</span></div>
+<div><b id="f-bids">0</b><span>subcontractor bids leveled to set the trade numbers</span></div>
+</div>
+</div></header>
+
+<main>
+<section class="band sheet" aria-labelledby="w-h"><div class="in">
+<div class="sh"><span class="code">BC-12.1</span><h2 id="w-h">What a GMP is, and who keeps the savings</h2></div>
+<div class="two">
+<div class="note">
+<p>Under a GMP contract the owner pays the contractor's actual cost of the work plus a fee, up to a ceiling: the guaranteed maximum price. If the job costs more than the ceiling, the contractor pays the overrun. The ceiling moves only when the owner changes the scope by change order, or when an allowance comes in above or below its amount.</p>
+<p>If the job costs less than the GMP, the contract splits the savings. Owners often take the larger share, and the contractor's share is its reason to buy out the trades well and to keep the job on schedule. This sample splits savings 75 percent to the owner and 25 percent to the contractor and keeps the fee fixed once the GMP is signed.</p>
+<p>The owner sees every cost: subcontracts, general conditions and invoices are open to audit, which is the main difference from a lump-sum bid.</p>
+<p>Two lines in the GMP hold money for things nobody can price yet. An <b>allowance</b> is a set amount for known scope that is not designed yet, such as signage. When the real cost comes in, the GMP goes up or down by the difference. The <b>contractor's contingency</b> covers costs inside the contract scope that the estimate missed, such as a buyout gap or a coordination fix. It is not for owner changes, and in this sample any of it left at the end counts as savings.</p>
+</div>
+<div class="box sig" id="sav">
+<h3>Savings split</h3>
+<label class="l" for="sv-r">Final cost, fee included, as a share of the GMP</label>
+<input id="sv-r" type="range" min="92" max="104" step="0.5" value="97" aria-describedby="sv-out">
+<div class="rng"><span>92%</span><span>100%</span><span>104%</span></div>
+<label class="l" for="sv-s">Owner's share of savings</label>
+<select id="sv-s"><option value="100">100% owner</option><option value="75" selected>75% owner, 25% contractor</option><option value="50">50% owner, 50% contractor</option></select>
+<div class="out" id="sv-out" aria-live="polite"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="e-h"><div class="in">
+<div class="sh"><span class="code">BC-12.2</span><h2 id="e-h">The estimate</h2>
+<p class="note">Change any input. The summary, the figures at the top and the savings split follow.</p></div>
+
+<div class="split">
+<div>
+<div class="panel">
+<h3>Owner allowances</h3>
+<div id="alw"></div>
+</div>
+<div class="panel">
+<h3>Contingency and fee</h3>
+<div class="pr"><label for="in-cont">Contractor's contingency, % of cost of work, allowances and general conditions</label><span><input id="in-cont" type="number" min="0" max="15" step="0.25" value="3"> %</span></div>
+<div class="pr"><label for="in-fee">Fee, % of everything above it</label><span><input id="in-fee" type="number" min="0" max="12" step="0.25" value="3.25"> %</span></div>
+<button class="btn" type="button" id="reset">Reset to the sample's numbers</button>
+</div>
+<div class="panel">
+<h3>Alternates</h3>
+<p class="mute sm">Each alternate is priced with the bids and accepted or not before the GMP is signed.</p>
+<div id="alt"></div>
+</div>
+</div>
+<div>
+<div class="panel sum">
+<h3>How the GMP adds up</h3>
+<table class="sumt" id="sumt"></table>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<div class="bkey" id="bkey"></div>
+<p class="mute sm" id="delta" aria-live="polite"></p>
+</div>
+</div>
+</div>
+
+<h3 class="mt">Cost of the work by CSI division and trade</h3>
+<p class="mute sm">Each trade number is the leveled low bid (BC-12.3) unless the basis says it is the contractor's own estimate. Accepted alternates show as their own line.</p>
+<table class="stack trades" id="trades"><thead><tr><th>Division</th><th>Trade package</th><th>Basis</th><th class="r">Carried</th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<section class="band sheet" aria-labelledby="b-h"><div class="in">
+<div class="sh"><span class="code">BC-12.3</span><h2 id="b-h">From bid leveling to the GMP</h2>
+<p>The low bid as submitted is rarely the low bid. Each sub prices its own reading of the drawings, so the bids leave out different work. Leveling puts every bid on the same scope before anyone picks a number to carry.</p></div>
+<ol class="steps">
+<li><span>1</span><div><b>Bid packages</b><p>The scope is split into trade packages, each with its drawings, spec sections and a scope sheet that says who furnishes, installs and hoists what. Three or four qualified subs bid each package.</p></div></li>
+<li><span>2</span><div><b>Scope line-up</b><p>Every bid is read against the scope sheet. Each exclusion gets a price added back at the contractor's own number, and wrong quantities or wrong allowances get corrected, so the totals compare the same work.</p></div></li>
+<li><span>3</span><div><b>Carried number</b><p>The leveled low goes into the GMP. If the leveled low sub is not qualified for the job, the next one is carried and the reason goes in the file.</p></div></li>
+<li><span>4</span><div><b>Buyout</b><p>After the GMP is signed, each subcontract is written to the leveled scope. Anything the buyout saves against the carried number is savings under BC-12.1.</p></div></li>
+</ol>
+
+<div class="ctl">
+<fieldset class="seg" id="ex-seg"><legend>Worked example</legend>
+<button type="button" data-x="cw" aria-pressed="true">Unitized curtain wall</button>
+<button type="button" data-x="hv" aria-pressed="false">HVAC, lab exhaust and controls</button>
+</fieldset>
+</div>
+<div class="tw"><table class="lev" id="lev"></table></div>
+<p class="out1" id="lev-out"></p>
+<p class="src">The <a href="https://github.com/xmilesx/construction-doc-reader">BC-5 bid leveler</a> does this line-up on quote files.</p>
+
+<h3 class="mt">Every trade: low as submitted, and what was carried</h3>
+<table class="stack trades" id="levall"><thead><tr><th>Trade package</th><th class="r">Bids</th><th class="r">Low as submitted</th><th class="r">Carried, leveled</th><th class="r">Added by leveling</th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<section class="band sheet" aria-labelledby="g-h"><div class="in">
+<div class="sh"><span class="code">BC-12.4</span><h2 id="g-h">General conditions</h2>
+<p>General conditions are the contractor's cost of running the job: staff, field office, temporary facilities, hoisting and cleanup. Time drives most of it, so it is priced from the schedule. The BC-6 schedule runs 430 working days, about 20 months.</p></div>
+<table class="stack" id="gc"><thead><tr><th>Item</th><th>Basis</th><th class="r">Amount</th></tr></thead><tbody></tbody></table>
+</div></section>
+</main>
+<div class="foot">Miles Gray · Work sample <span class="nw">BC-12</span> · SAMPLE estimate, invented project · 2026</div>
+<script>
+const $=id=>document.getElementById(id);
+const fm=n=>(n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');
+const fk=n=>'$'+(n/1e6).toFixed(2)+'M';
+const GSF=150000;
+// [division, division name, trade, bids received, low as submitted, carried (leveled low), basis]
+const TR=[
+['02','Existing conditions','Demolition and abandoned utilities',3,398000,421500],
+['03','Concrete','Foundations, walls and slab on grade',4,3612000,3884000],
+['03','Concrete','Concrete on metal deck, five levels',3,1948000,2036000],
+['04','Masonry','Masonry at stair and elevator shafts',3,588000,612400],
+['05','Metals','Structural steel, deck and studs, erected',4,9120000,9486000],
+['05','Metals','Miscellaneous metals and stairs',3,1184000,1262000],
+['06','Wood, plastics and composites','Rough carpentry and blocking',0,0,296000,'Contractor estimate'],
+['07','Thermal and moisture protection','Roofing and roof insulation',3,1512000,1598000],
+['07','Thermal and moisture protection','Below-grade waterproofing and air barrier',3,744000,781000],
+['07','Thermal and moisture protection','Spray fireproofing',3,986000,1041000],
+['07','Thermal and moisture protection','Firestopping and joint sealants',2,302000,318500],
+['08','Openings','Unitized curtain wall',3,11420000,11936000],
+['08','Openings','Doors, frames and hardware',3,1288000,1342000],
+['08','Openings','Storefront and interior glazing',3,598000,626000],
+['09','Finishes','Metal framing, drywall and ceilings',4,6350000,6618000],
+['09','Finishes','Flooring and tile',3,1540000,1602000],
+['09','Finishes','Painting and wall coverings',3,684000,711000],
+['10','Specialties','Toilet partitions, accessories and lockers',3,362000,381000],
+['11','Equipment','Fume hoods and lab equipment',2,1860000,1904000],
+['12','Furnishings','Lab casework and countertops',3,3310000,3422000],
+['14','Conveying equipment','Elevators, four cars',2,1690000,1746000],
+['21','Fire suppression','Sprinklers and standpipes',3,2040000,2112000],
+['22','Plumbing','Plumbing, lab waste, lab gases and pure water',4,7420000,7688000],
+['23','HVAC','HVAC, lab exhaust and controls',4,16250000,16934000],
+['26','Electrical','Electrical, switchgear to devices',4,10880000,11214000],
+['26','Electrical','Emergency generator and transfer switches',3,1210000,1262000],
+['27','Communications','Communications cabling and pathways',3,1512000,1566000],
+['28','Electronic safety and security','Fire alarm and access control',3,1084000,1126000],
+['31','Earthwork','Excavation, sheeting, shoring and tiebacks',3,4180000,4402000],
+['32','Exterior improvements','Paving, curbs and landscaping',3,1148000,1203000],
+['33','Utilities','Site utilities to the building',3,1412000,1486000]
+];
+const ALW=[
+['a1','Rock excavation beyond the geotechnical report',250000],
+['a2','Utility connections for owner-selected lab equipment',400000],
+['a3','Utility company fees and service charges',350000],
+['a4','Exterior signage and wayfinding',120000],
+['a5','Lobby feature finishes',300000],
+['a6','Dewatering beyond the base design',180000]
+];
+const ALT=[
+['t1','Alternate 1, deduct: polished concrete in place of resilient flooring in lab corridors',-215000],
+['t2','Alternate 2, add: vegetated roof on the level 5 terrace',640000],
+['t3','Alternate 3, deduct: owner-furnished lab casework, installed by the contractor',-1050000],
+['t4','Alternate 4, add: standby generator sized for the full lab load',310000],
+['t5','Alternate 5, deduct: stick-built storefront in place of curtain wall units at level 1',-390000]
+];
+// [item, basis, months or quantity, rate]
+const GC=[
+['Project staff','Executive, two project managers, two superintendents, project engineers, MEP coordinator, safety and admin; 20 months',20,142000],
+['Field office, utilities, phones and IT','20 months',20,14000],
+['Temporary facilities','Toilets, temporary power, water and heat, fence upkeep; 20 months',20,22000],
+['Tower crane and operator','Steel and envelope; 8 months',8,68000],
+['Material and personnel hoist','Interiors; 10 months',10,18000],
+['Daily cleanup and dumpsters','20 months',20,16000],
+['Safety program and supplies','20 months',20,6500],
+['Surveying and layout','Lump sum',1,185000],
+['Final cleaning','150,000 sq ft at $0.45',1,67500]
+];
+const GCT=GC.reduce((s,g)=>s+g[2]*g[3],0);
+const INS=[['General liability insurance',0.0095,'B'],["Builder's risk insurance",0.0018,'B'],['Subcontractor default insurance',0.0115,'T']];
+const BOND=0.0062;
+const LEV={
+cw:{name:'Unitized curtain wall',bidders:['Bidder A','Bidder B','Bidder C'],base:[11420000,11688000,12240000],
+rows:[['Performance mock-up and lab water test',[185000,0,0]],['Field water testing of installed units',[46000,0,0]],['Hoisting and crane time',[210000,210000,0]],['Perimeter sealant at metal panel',[38000,38000,0]],['Sunshades at the south elevation',[164000,0,0]]]},
+hv:{name:'HVAC, lab exhaust and controls',bidders:['Bidder A','Bidder B','Bidder C','Bidder D'],base:[16250000,16620000,16880000,17310000],
+rows:[['Lab airflow controls tied into building automation',[468000,0,0,0]],['Test and balance support',[58000,0,0,0]],['Temporary heat during close-in',[120000,120000,0,0]],['Crane for rooftop units and fans',[94000,94000,94000,0]],['Duct cleaning before turnover',[0,100000,0,0]]]}
+};
+const st={alw:Object.fromEntries(ALW.map(a=>[a[0],a[2]])),alt:{},cont:3,fee:3.25};
+const base=JSON.parse(JSON.stringify(st));
+let BASEGMP=null,GMP=0;
+
+// Allowance and alternate inputs
+$('alw').innerHTML=ALW.map(a=>`<div class="pr"><label for="${a[0]}">${a[1]}</label><span>$ <input id="${a[0]}" class="money" type="number" min="0" step="10000" value="${a[2]}"></span></div>`).join('');
+$('alt').innerHTML=ALT.map(a=>`<label class="ck"><input type="checkbox" id="${a[0]}"> <span>${a[1]}</span><b>${a[2]>0?'+':''}${fm(a[2])}</b></label>`).join('');
+ALW.forEach(a=>$(a[0]).addEventListener('input',e=>{const v=parseFloat(e.target.value);st.alw[a[0]]=isFinite(v)&&v>=0?v:0;calc()}));
+ALT.forEach(a=>$(a[0]).addEventListener('change',e=>{st.alt[a[0]]=e.target.checked;calc()}));
+$('in-cont').addEventListener('input',e=>{const v=parseFloat(e.target.value);st.cont=isFinite(v)&&v>=0?v:0;calc()});
+$('in-fee').addEventListener('input',e=>{const v=parseFloat(e.target.value);st.fee=isFinite(v)&&v>=0?v:0;calc()});
+$('reset').onclick=()=>{st.alw={...base.alw};st.alt={};st.cont=base.cont;st.fee=base.fee;ALW.forEach(a=>$(a[0]).value=a[2]);ALT.forEach(a=>$(a[0]).checked=false);$('in-cont').value=st.cont;$('in-fee').value=st.fee;calc()};
+
+function compute(s){
+  const trades=TR.reduce((t,r)=>t+r[5],0);
+  const alts=ALT.reduce((t,a)=>t+(s.alt[a[0]]?a[2]:0),0);
+  const work=trades+alts;
+  const alw=Object.values(s.alw).reduce((t,v)=>t+v,0);
+  const A=work+alw+GCT;
+  const cont=A*s.cont/100;
+  const B=A+cont;
+  const ins=INS.map(i=>[i[0],(i[2]==='T'?work:B)*i[1]]);
+  const insT=ins.reduce((t,i)=>t+i[1],0);
+  const C=B+insT;
+  const fee=C*s.fee/100;
+  const bond=(C+fee)*BOND;
+  return {trades,alts,work,alw,gc:GCT,A,cont,B,ins,insT,C,fee,bond,gmp:C+fee+bond};
+}
+function calc(){
+  const r=compute(st);GMP=r.gmp;
+  if(BASEGMP===null)BASEGMP=r.gmp;
+  $('f-gmp').textContent=fk(r.gmp);
+  $('f-sf').textContent='$'+Math.round(r.gmp/GSF);
+  const rows=[
+    ['Cost of the work, 31 trade packages',r.trades,'w'],
+    ...(r.alts?[['Accepted alternates',r.alts,'w']]:[]),
+    ['Owner allowances',r.alw,'a'],
+    ['General conditions',r.gc,'g'],
+    ['Subtotal',r.A,'sub'],
+    [`Contractor's contingency, ${st.cont}%`,r.cont,'c'],
+    ...r.ins.map(i=>[i[0],i[1],'i']),
+    [`Fee, ${st.fee}%`,r.fee,'f'],
+    [`Payment and performance bond, ${(BOND*100).toFixed(2)}%`,r.bond,'i'],
+    ['Guaranteed maximum price',r.gmp,'tot']
+  ];
+  $('sumt').innerHTML=rows.map(x=>`<tr class="${x[2]==='sub'||x[2]==='tot'?x[2]:''}"><td>${x[0]}</td><td class="r">${fm(x[1])}</td></tr>`).join('')+`<tr><td class="mute">Per gross sq ft</td><td class="r mute">$${(r.gmp/GSF).toFixed(2)}</td></tr>`;
+  const parts=[['Cost of the work',r.work,'p1'],['Allowances',r.alw,'p2'],['General conditions',r.gc,'p3'],['Contingency',r.cont,'p4'],['Insurance, bond and fee',r.insT+r.fee+r.bond,'p5']];
+  $('bar').innerHTML=parts.map(p=>`<i class="${p[2]}" style="width:${(p[1]/r.gmp*100).toFixed(2)}%"></i>`).join('');
+  $('bkey').innerHTML=parts.map(p=>`<span><i class="${p[2]}"></i>${p[0]} ${(p[1]/r.gmp*100).toFixed(1)}%</span>`).join('');
+  const d=r.gmp-BASEGMP;
+  $('delta').textContent=Math.abs(d)<1?'At the sample\'s starting numbers.':`${d>0?'Up':'Down'} ${fm(Math.abs(d))} from the sample's starting GMP of ${fm(BASEGMP)}.`;
+  // trade table
+  const tb=$('trades').tBodies[0];let h='',last='';
+  for(const t of TR){
+    const dv=t[0]!==last;last=t[0];
+    h+=`<tr${dv?' class="dv"':''}><td data-l="Division">${dv?t[0]+' '+t[1]:''}</td><td data-l="Trade">${t[2]}</td><td data-l="Basis">${t[6]||'Leveled bid, '+t[3]+' bids'}</td><td class="r" data-l="Carried">${fm(t[5])}</td></tr>`;
+  }
+  for(const a of ALT)if(st.alt[a[0]])h+=`<tr class="dv alt"><td data-l="Division">Alternate</td><td data-l="Trade">${a[1].replace(/^Alternate \d, (add|deduct): /,'')}</td><td data-l="Basis">Accepted alternate</td><td class="r" data-l="Carried">${fm(a[2])}</td></tr>`;
+  h+=`<tr class="tot"><td data-l="Division"></td><td data-l="Trade">Cost of the work</td><td data-l="Basis"></td><td class="r" data-l="Carried">${fm(r.work)}</td></tr>`;
+  tb.innerHTML=h;
+  sav();
+}
+function sav(){
+  const p=parseFloat($('sv-r').value)/100,sh=parseFloat($('sv-s').value)/100;
+  const fin=GMP*p,d=GMP-fin;
+  let t;
+  if(d>=0)t=`<p class="big">Final cost ${fm(fin)}: <b>${fm(d)}</b> under the GMP.</p><p>The owner keeps ${fm(d*sh)}${sh<1?` and the contractor earns ${fm(d*(1-sh))}`:''}. The owner pays ${fm(fin+d*(1-sh))} in all.</p>`;
+  else t=`<p class="big">Final cost ${fm(fin)}: <b>${fm(-d)}</b> over the GMP.</p><p>The owner pays the GMP, ${fm(GMP)}. The contractor absorbs the ${fm(-d)} overrun, because no owner change caused it.</p>`;
+  $('sv-out').innerHTML=t;
+}
+$('sv-r').addEventListener('input',sav);$('sv-s').addEventListener('change',sav);
+
+// leveling
+function lev(k){
+  const L=LEV[k];
+  const tot=L.base.map((b,i)=>b+L.rows.reduce((s,r)=>s+r[1][i],0));
+  const lowS=Math.min(...L.base),lowL=Math.min(...tot);
+  const iS=L.base.indexOf(lowS),iL=tot.indexOf(lowL);
+  let h=`<thead><tr><th>Scope item</th>${L.bidders.map(b=>`<th class="r">${b}</th>`).join('')}</tr></thead><tbody>`;
+  h+=`<tr><td>Base bid as submitted</td>${L.base.map((b,i)=>`<td class="r${i===iS?' lo':''}">${fm(b)}</td>`).join('')}</tr>`;
+  for(const r of L.rows)h+=`<tr><td>${r[0]}</td>${r[1].map(v=>v?`<td class="r add">+${fm(v)}</td>`:`<td class="r mute">Included</td>`).join('')}</tr>`;
+  h+=`<tr class="tot"><td>Leveled total</td>${tot.map((t,i)=>`<td class="r${i===iL?' lo':''}">${fm(t)}</td>`).join('')}</tr></tbody>`;
+  $('lev').innerHTML=h;
+  $('lev-out').innerHTML=`${L.bidders[iS]} was low as submitted at ${fm(lowS)}. Leveled, ${L.bidders[iL]} is low at <b>${fm(lowL)}</b>, and that is the number the GMP carries for ${L.name.toLowerCase()}. Added-back items are priced at the contractor's own number, the same for every bidder.`;
+  document.querySelectorAll('#ex-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x===k));
+}
+document.querySelectorAll('#ex-seg button').forEach(b=>b.onclick=()=>lev(b.dataset.x));
+lev('cw');
+// all trades leveling table
+{
+  let h='',bids=0;
+  for(const t of TR){bids+=t[3];h+=`<tr><td data-l="Trade">${t[2]}</td><td class="r" data-l="Bids">${t[3]||'None'}</td><td class="r" data-l="Low as submitted">${t[3]?fm(t[4]):'Contractor estimate'}</td><td class="r" data-l="Carried">${fm(t[5])}</td><td class="r" data-l="Added">${t[3]?'+'+fm(t[5]-t[4]):''}</td></tr>`}
+  const a=TR.reduce((s,t)=>s+(t[3]?t[4]:0),0),c=TR.reduce((s,t)=>s+(t[3]?t[5]:0),0);
+  h+=`<tr class="tot"><td data-l="Trade">30 bid packages</td><td class="r" data-l="Bids">${bids}</td><td class="r" data-l="Low as submitted">${fm(a)}</td><td class="r" data-l="Carried">${fm(c)}</td><td class="r" data-l="Added">+${fm(c-a)}</td></tr>`;
+  $('levall').tBodies[0].innerHTML=h;$('f-bids').textContent=bids;
+}
+// general conditions
+$('gc').tBodies[0].innerHTML=GC.map(g=>`<tr><td data-l="Item">${g[0]}</td><td data-l="Basis">${g[1]}${g[2]>1?`, ${fm(g[3])} a month`:''}</td><td class="r" data-l="Amount">${fm(g[2]*g[3])}</td></tr>`).join('')+`<tr class="tot"><td data-l="Item">General conditions</td><td data-l="Basis"></td><td class="r" data-l="Amount">${fm(GCT)}</td></tr>`;
+calc();
+$('thm').onclick=()=>{const r=document.documentElement,d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d==='dark'?'light':'dark'};
+</script>
+</body>
+</html>
