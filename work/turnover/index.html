@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMPLE commissioning, turnover and move-in plan, five-story office and lab building · Miles Gray</title>
+<meta name="description" content="A SAMPLE opening-day tracker for an invented five-story, 150,000 sq ft office and lab building: commissioning and functional tests for eight systems, the turnover package with as-builts, O&amp;M manuals, warranties, attic stock, training and an asset register, the punch list by floor and trade, and a phased move-in plan with readiness gates and sign-offs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--on:#ffffff;--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.mute{color:var(--mute)}
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center}
+.strip span{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+.strip a{font:500 13px/1.4 var(--mono)}
+.thm{font:500 12px var(--mono);background:none;border:1px solid var(--line);color:var(--ink);padding:4px 10px;cursor:pointer;min-height:32px}
+.sheet{border-top:2px solid var(--ink)}
+.sh{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 20px;align-items:baseline;margin-bottom:clamp(20px,3vw,36px)}
+.sh .code{font-size:15px;color:var(--sig)}
+.sh h1{font-size:clamp(36px,5.4vw,64px);font-weight:700}
+.sh h2{font-size:clamp(30px,4vw,46px)}
+.sh p{grid-column:2;max-width:68ch;margin:14px 0 0;font-size:17px}
+.sh .note{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.sh{grid-template-columns:minmax(0,1fr)}.sh p{grid-column:1}}
+h3{font-size:clamp(21px,2.3vw,27px);margin-bottom:12px}
+.tag{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.04em;padding:5px 8px;border:1px solid var(--ink);margin:0 6px 6px 0;vertical-align:middle}
+.tag.s{border-color:var(--sig);color:var(--sig)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.figs div+div{padding-left:14px;border-left:1px solid var(--line)}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1 var(--cond)}
+.figs span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li>span{font:700 22px/1.1 var(--cond);color:var(--sig)}
+.steps b{display:block;font:600 18px/1.3 var(--cond);margin-bottom:2px}
+.steps p{margin:0;font-size:15.5px}
+.bt{font:700 clamp(20px,2vw,23px)/1.25 var(--cond);margin:0 0 10px}
+.src{font-size:14px;color:var(--mute);margin-top:10px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font:500 13px var(--mono);color:var(--mute);padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+td b{font-weight:600}
+.rec{background:var(--plate);border:1px solid var(--line)}
+.rec dl{display:grid;grid-template-columns:minmax(110px,32%) minmax(0,1fr);margin:0}
+.rec dt,.rec dd{margin:0;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.rec dt{font:500 13px/1.5 var(--mono);color:var(--mute)}
+.rech{padding:10px 12px;border-bottom:1px solid var(--ink);font:600 17px var(--cond)}
+.box{border:1px solid var(--line);padding:14px 16px;background:var(--plate)}
+.box.sig{border-left:3px solid var(--sig)}
+.foot{border-top:1px solid var(--ink);padding:16px max(5vw,16px);font:500 13px/1.5 var(--mono);color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.thm,.ctl{display:none}.band{padding:24px 16px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:12px}
+.ctl fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl legend,.ctl label.l{font:500 12px var(--mono);color:var(--mute);padding:0;margin-bottom:6px;display:block;width:100%}
+.seg button,.btn{font:500 14px var(--sans);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:6px 12px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.go{background:var(--sig);border-color:var(--sig);color:var(--on);font-weight:600}
+select,input[type=number]{font:15px var(--sans);background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:6px 8px;min-height:38px;border-radius:0}
+select{max-width:100%;width:min(420px,100%)}
+.samp{display:inline-block;font:700 12px/1 var(--mono);letter-spacing:.08em;color:var(--on);background:var(--sig);padding:5px 8px;vertical-align:middle;margin-right:6px}
+.nw{white-space:nowrap}
+.note p{font-size:16px;max-width:66ch}
+.sm{font-size:14.5px}
+.mt{margin-top:clamp(28px,4vw,44px)}
+.r{text-align:right;white-space:nowrap}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);background:var(--plate);padding:14px 16px;margin-bottom:16px}
+.panel h3{font-size:21px;margin-bottom:10px}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.pr label{flex:1 1 auto}
+.pr span{flex:none;white-space:nowrap;font:500 14px var(--mono);color:var(--mute)}
+.pr input{width:120px}
+.pr input#in-cont,.pr input#in-fee{width:84px}
+.panel .btn{margin-top:10px}
+.ck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.ck input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--sig)}
+.ck b{font:500 14px var(--mono);white-space:nowrap}
+.sum{position:sticky;top:12px}
+@media(max-width:900px){.sum{position:static}}
+.sumt td{font-size:15px;padding:7px 8px 7px 0}
+.sumt tr.sub td{border-top:1px solid var(--ink);font-weight:600}
+.sumt tr.tot td{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font:700 20px/1.2 var(--cond);color:var(--sig)}
+.bar{display:flex;height:16px;margin:14px 0 8px;border:1px solid var(--ink)}
+.bar i{display:block;height:100%}
+.p1{background:var(--ink)}.p2{background:var(--mute)}.p3{background:var(--line)}.p4{background:var(--sig)}.p5{background:light-dark(#f7e3ee,#3a1426)}
+.bkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mute)}
+.bkey span{display:inline-flex;align-items:center;gap:6px}
+.bkey i{display:inline-block;width:12px;height:12px;border:1px solid var(--ink)}
+#delta{margin-top:10px}
+.trades tr.dv td{border-top:1px solid var(--ink)}
+.trades tr.alt td{color:var(--sig)}
+table tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--ink)}
+.lev{min-width:560px}
+.lev td.lo{color:var(--sig);font-weight:600}
+.lev td.add{font-family:var(--mono);font-size:14px}
+.out1{margin-top:12px;max-width:78ch}
+#sav h3{font-size:22px}
+#sav label.l{display:block;font:500 12px var(--mono);color:var(--mute);margin:12px 0 6px}
+#sav input[type=range]{width:100%;accent-color:var(--sig)}
+.rng{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--mute)}
+#sav select{width:100%}
+#sav .out .big{font:600 19px/1.3 var(--cond)}
+#sav .out .big b{color:var(--sig)}
+.steps{margin-bottom:clamp(20px,3vw,32px)}
+.ckl{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:38px;cursor:pointer}
+.ckl input{width:18px;height:18px;accent-color:var(--sig)}
+.cnt{font:500 13px var(--mono);color:var(--mute);margin:0 0 8px}
+.rd{border-top:1px solid var(--ink)}
+.rd button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;width:100%;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.rd button:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.rd button[aria-pressed=true] .nm{color:var(--sig);font-weight:600}
+.rd .tr{height:14px;border:1px solid var(--ink);background:var(--bg)}
+.rd .tr i{display:block;height:100%;background:var(--ink)}
+.rd .tr i.full{background:var(--sig)}
+.rd .pc{font:500 14px var(--mono);text-align:right}
+.rd button.all{border-bottom:1px solid var(--ink)}
+.rd button.all .nm{font-weight:600}
+@media(max-width:600px){.rd button{grid-template-columns:minmax(0,1fr) 4.2em;row-gap:4px}.rd .tr{grid-column:1/-1;grid-row:2}}
+.grp{margin-top:22px}
+.grp h3{font-size:21px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.grp h3 span{font:500 13px var(--mono);color:var(--mute)}
+.ck b.cd{color:var(--mute);font-weight:500}
+.ck.done span{color:var(--mute)}
+.wt td.fl{color:var(--sig)}
+.wt td input,.at td input{width:18px;height:18px;accent-color:var(--sig);margin:0}
+.mx{min-width:640px}
+.mx th,.mx td{text-align:center;padding:7px 4px}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx td.z{color:var(--mute)}
+.mx td.h{color:var(--sig);font-weight:600}
+.gate{list-style:none;margin:0;padding:0}
+.gate li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.gate li b{font:500 12px/1.9 var(--mono);text-align:center;border:1px solid var(--ink);height:fit-content}
+.gate li b.ok{background:var(--ink);color:var(--bg)}
+.gate li b.no{border-color:var(--sig);color:var(--sig)}
+.gate small{display:block;color:var(--mute);font-size:13.5px}
+.ph{border:1px solid var(--line);background:var(--plate);padding:14px 16px}
+.ph h3{font-size:21px;margin-bottom:4px}
+.ph .st{font:600 15px var(--mono);margin:6px 0 8px}
+.ph .st.ok{color:var(--ink)}.ph .st.no{color:var(--sig)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
+</style>
+<style id="pfb-style">/* Back-to-portfolio bar. Spec Sheet tokens, set here so every page template gets the same bar. */body>nav.pfb{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:0;padding:0 max(5vw,16px);box-sizing:border-box;width:auto;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:0;border-bottom:1px solid #b4bbbd;border-bottom-color:light-dark(#b4bbbd,#3a4245);font:500 14px/1.3 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:left}body>nav.pfb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none}body>nav.pfb svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>nav.pfb a:hover,body>nav.pfb a:focus-visible{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>nav.pfb a:focus-visible{outline:2px solid #b5136b;outline-offset:2px}@media print{body>nav.pfb{display:none}}body>a.pfb-fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(var(--pfb-b,16px) + env(safe-area-inset-bottom));z-index:18;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:44px;min-height:44px;margin:0;padding:0 18px 0 15px;border-radius:22px;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:1px solid #14181a;border-color:light-dark(#14181a,#e9eceb);box-shadow:0 2px 8px rgba(20,24,26,.18);font:500 14px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}body>a.pfb-fab.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}body>a.pfb-fab svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>a.pfb-fab:hover{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>a.pfb-fab:focus-visible{outline:2px solid #b5136b;outline-offset:2px}body>a.pfb-fab[data-side=right]{left:auto;right:max(16px,env(safe-area-inset-right))}@media (prefers-reduced-motion:reduce){body>a.pfb-fab,body>a.pfb-fab.on{transition:none;transform:none}}@media print{body>a.pfb-fab{display:none}}</style>
+</head>
+<body>
+<nav class="pfb" aria-label="Back links"><a href="../../index.html#construction"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back to portfolio</a></nav><a class="pfb-fab" data-side="right" href="../../index.html#construction" aria-label="Back to portfolio"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back</a><script>(function(){var n=document.querySelector("nav.pfb"),b=document.querySelector("a.pfb-fab");if(!n||!b||!("IntersectionObserver"in window))return;function lift(){b.style.removeProperty("--pfb-b");var y=innerHeight-6,o=16;[24,innerWidth>600?140:100].forEach(function(x){document.elementsFromPoint(x,y).forEach(function(e){for(var p=e;p&&p!==document.body;p=p.parentElement){if(p===b)return;var s=getComputedStyle(p);if(s.position==="fixed"&&s.visibility!=="hidden"&&s.display!=="none"){o=Math.max(o,innerHeight-p.getBoundingClientRect().top+12);return}}})});if(o>16)b.style.setProperty("--pfb-b",o+"px")}new IntersectionObserver(function(e){var off=!e[0].isIntersecting;if(off)lift();b.classList.toggle("on",off)}).observe(n);addEventListener("resize",function(){if(b.classList.contains("on"))lift()})})()</script>
+<div class="strip"><span>Miles Gray · Work sample <b>BC-14</b> · SAMPLE · Interactive</span><button class="thm" type="button" id="thm">Light / dark</button></div>
+
+<header class="band"><div class="in">
+<div class="sh"><span class="code">BC-14</span><h1>Opening day: commissioning, turnover and move-in</h1>
+<p>The last stretch of the <a href="../cpm-sample/index.html">BC-6 critical-path schedule</a> for the same invented five-story, 150,000 sq ft office and lab building, from equipment startup (activity 6.11) to the certificate of occupancy (7.9). This is where the building stops being a jobsite and becomes the owner's: every system is tested, the owner gets what it needs to run the place, and people move in only when each gate for their floor has passed.</p>
+<p>On my own jobs I handled closeout and obtained the certificates of occupancy as the licensed general contractor, and I built and renovated server rooms while working around live UPS, generators, switchgear and cooling. I mark up drawings in Bluebeam Revu.</p>
+<p><span class="samp">SAMPLE</span> The building, the equipment, the makes and models and every status on this page are invented. The page is taken on working day 395 of the BC-6 schedule, ten working days before the temporary certificate of occupancy (TCO). Tick an item done and every percentage and gate follows.</p>
+</div>
+<div class="figs">
+<div><b id="f-all">0%</b><span id="f-n">ready overall</span></div>
+<div><b id="f-cx">0%</b><span>of commissioning tests passed</span></div>
+<div><b id="f-pun">0</b><span>punch items still open</span></div>
+<div><b id="f-ph">0 of 3</b><span>move-in phases with every gate passed</span></div>
+</div>
+</div></header>
+
+<main>
+<section class="band sheet" aria-labelledby="a-h"><div class="in">
+<div class="sh"><span class="code">BC-14.1</span><h2 id="a-h">Three jobs at the end of the schedule</h2></div>
+<div class="three note">
+<div><h3>Commissioning</h3><p>Commissioning proves each system does what the design says, in every mode, before anyone depends on it. Startup and checklists come first, then the commissioning agent watches functional tests: the air handler is failed on purpose to see the standby take over, the power is cut to see the generator pick up the life safety load in time. A test passes only when the agent signs it.</p></div>
+<div><h3>Turnover</h3><p>Turnover hands the owner what it needs to run the building on its own: drawings that show what was really built, operation and maintenance (O&amp;M) manuals, warranties with their start and end dates, spare stock, training for its staff and an asset register that lists every piece of equipment with its tag, location and service interval. The asset register feeds the maintenance calendar in <a href="../post-occupancy/index.html">BC-15</a>.</p></div>
+<div><h3>Move-in</h3><p>Move-in runs in phases, floor by floor. Each phase has readiness gates, such as life safety accepted, air balanced, badges working and network live, and a named person signs each one. A floor whose labs have not been certified can still take office staff, but not researchers.</p></div>
+</div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="r-h"><div class="in">
+<div class="sh"><span class="code">BC-14.2</span><h2 id="r-h">Readiness by system</h2>
+<p class="note">Each bar counts the commissioning tests, turnover items, asset records and punch items for that system. Pick a system to filter every list below to it.</p></div>
+<div class="rd" id="rd"></div>
+<div class="tools"><button class="btn" type="button" id="reset">Reset to working day 395</button><button class="btn" type="button" id="allon">Tick everything for the picked system</button></div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="c-h"><div class="in">
+<div class="sh"><span class="code">BC-14.3</span><h2 id="c-h">Commissioning and functional testing</h2>
+<p class="note">Codes in grey are the BC-6 activities each test belongs to.</p></div>
+<p class="cnt" id="cx-cnt" aria-live="polite"></p>
+<div id="cx"></div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="t-h"><div class="in">
+<div class="sh"><span class="code">BC-14.4</span><h2 id="t-h">The turnover package</h2>
+<p class="note">Activity 7.8 in BC-6 gives the package 15 working days. The owner's facilities director accepts it, and the last payment waits for it.</p></div>
+<div class="two">
+<div class="grp"><h3>As-built drawings <span id="c-asb"></span></h3><div id="asb"></div></div>
+<div class="grp"><h3>O&amp;M manuals <span id="c-om"></span></h3><div id="om"></div></div>
+<div class="grp"><h3>Training sign-offs <span id="c-trn"></span></h3><div id="trn"></div></div>
+<div class="grp"><h3>Attic stock <span id="c-att"></span></h3><div id="att"></div></div>
+</div>
+<div class="grp"><h3>Warranties <span id="c-war"></span></h3>
+<p class="mute sm">SC is substantial completion. A warranty that started at equipment startup runs out early, so the contractor asks the maker for a letter that restarts it at SC. Rows in pink still need that letter; tick one to see its end date move.</p>
+<table class="stack wt" id="wt"><thead><tr><th>Letter in</th><th>Item</th><th>Trade package</th><th>Starts</th><th>Ends</th><th>Length</th></tr></thead><tbody></tbody></table>
+</div>
+<div class="grp"><h3>Asset register <span id="c-ast"></span></h3>
+<p class="mute sm">Each line is checked in the field: the tag on the equipment matches the register and the make, model and location are right. Tick when verified.</p>
+<table class="stack at" id="at"><thead><tr><th>Verified</th><th>Tag</th><th>Equipment</th><th>Location</th><th>Make and model</th><th>Service interval</th></tr></thead><tbody></tbody></table>
+</div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="p-h"><div class="in">
+<div class="sh"><span class="code">BC-14.5</span><h2 id="p-h">Punch list by floor and trade</h2>
+<p class="note">The architect and the owner walk each floor and list what is unfinished or wrong. Activity 7.7 gives the trades 25 working days to close it. The grid counts open items; pick a cell to filter the list.</p></div>
+<div class="tw"><table class="mx" id="mx"></table></div>
+<div class="ctl mt">
+<div><label class="l" for="pf">Floor</label><select id="pf"></select></div>
+<div><label class="l" for="pt">Trade</label><select id="pt"></select></div>
+<label class="ckl"><input type="checkbox" id="po"> Open only</label>
+<button class="btn" type="button" id="pclr">Clear filters</button>
+</div>
+<p class="cnt" id="p-cnt" aria-live="polite"></p>
+<div id="pun"></div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="m-h"><div class="in">
+<div class="sh"><span class="code">BC-14.6</span><h2 id="m-h">The move-in plan</h2>
+<p class="note">Three phases. Each gate reads its status from the lists above, and the person named signs it. A phase moves in only when all of its gates have passed.</p></div>
+<div class="three" id="ph"></div>
+</div></section>
+</main>
+<div class="foot">Miles Gray · Work sample <span class="nw">BC-14</span> · SAMPLE closeout tracker, invented project · 2026</div>
+<script>
+// Asset register, shared with BC-14 and BC-15.
+// [tag, system, description, location, make and model, service interval in months, warranty start (months from substantial completion, SC), warranty length in months, trade package from BC-12]
+const ASSETS=[
+['AHU-1','hvac','Air handling unit, all outside air, lab floors','Roof','Mfr A, OA-60',3,-3,12,'HVAC, lab exhaust and controls'],
+['AHU-2','hvac','Air handling unit, all outside air, lab floors','Roof','Mfr A, OA-60',3,-3,12,'HVAC, lab exhaust and controls'],
+['AHU-3','hvac','Air handling unit, office floors','Roof','Mfr A, VA-40',3,0,12,'HVAC, lab exhaust and controls'],
+['CH-1','hvac','Air-cooled chiller, 400 tons','Roof','Mfr C, AC-400',3,0,60,'HVAC, lab exhaust and controls'],
+['B-1','hvac','Condensing boiler','Level 1 mechanical room','Mfr D, CB-2000',6,-3,12,'HVAC, lab exhaust and controls'],
+['B-2','hvac','Condensing boiler','Level 1 mechanical room','Mfr D, CB-2000',6,-3,12,'HVAC, lab exhaust and controls'],
+['P-1','hvac','Heating hot water pumps, lead and standby','Level 1 mechanical room','Mfr E, IL-15',6,0,12,'HVAC, lab exhaust and controls'],
+['EF-1','lab','Lab exhaust fan, high plume','Roof','Mfr B, HP-36',1,0,24,'HVAC, lab exhaust and controls'],
+['EF-2','lab','Lab exhaust fan, high plume','Roof','Mfr B, HP-36',1,0,24,'HVAC, lab exhaust and controls'],
+['EF-3','lab','Lab exhaust fan, high plume, standby','Roof','Mfr B, HP-36',1,0,24,'HVAC, lab exhaust and controls'],
+['LAV-1','lab','Lab airflow valves and controllers, 180 rooms and hoods','Levels 2 to 5','Mfr M, AV-12',6,0,24,'HVAC, lab exhaust and controls'],
+['FH-1','lab','Fume hoods, 64 in all','Levels 2 to 5 labs','Mfr N, FH-6',12,0,12,'Fume hoods and lab equipment'],
+['GM-1','lab','Lab gas manifold, nitrogen and carbon dioxide','Level 1 gas room','Mfr P, GM-2',3,0,12,'Plumbing, lab waste, lab gases and pure water'],
+['RO-1','lab','Pure water system, reverse osmosis','Level 1 mechanical room','Mfr Q, RO-20',3,0,12,'Plumbing, lab waste, lab gases and pure water'],
+['NT-1','lab','Lab waste neutralization tank and pH monitor','Below the level 1 slab','Mfr R, NT-1500',3,0,12,'Plumbing, lab waste, lab gases and pure water'],
+['SWGR-1','elec','Main switchgear, 4,000 A','Level 1 main electrical room','Mfr F, LV-4000',12,0,12,'Electrical, switchgear to devices'],
+['UPS-1','elec','UPS for the IT room and telecom rooms','Level 2 IT room','Mfr H, UP-80',6,0,24,'Electrical, switchgear to devices'],
+['LC-1','elec','Lighting control panels and sensors','All levels','Mfr T, LC-8',12,0,12,'Electrical, switchgear to devices'],
+['GEN-1','gnr','Diesel generator, 1,000 kW','Level 1 generator room','Mfr G, DG-1000',1,-4,60,'Emergency generator and transfer switches'],
+['ATS-1','gnr','Automatic transfer switch, life safety','Level 1 generator room','Mfr G, TS-400',3,-4,12,'Emergency generator and transfer switches'],
+['ATS-2','gnr','Automatic transfer switch, lab standby','Level 1 generator room','Mfr G, TS-800',3,-4,12,'Emergency generator and transfer switches'],
+['FACP-1','fire','Fire alarm control panel and devices','Level 1 fire command room','Mfr J, FA-3',12,0,12,'Fire alarm and access control'],
+['FP-1','fire','Fire pump, 750 gpm, and controller','Level 1 fire pump room','Mfr K, FP-750',1,0,12,'Sprinklers and standpipes'],
+['SPR-1','fire','Sprinkler risers, valves and flow switches','Stairs A and B','Various',3,0,12,'Sprinklers and standpipes'],
+['BAS-1','bas','Building automation server, front end and controllers','Level 1 engineer\'s office','Mfr L, BX-5',12,0,24,'HVAC, lab exhaust and controls'],
+['ACS-1','sec','Access control head-end and 96 card readers','Level 1 security office','Mfr S, AC-9',6,0,12,'Fire alarm and access control'],
+['VID-1','sec','Video cameras and recorder','Level 1 security office','Mfr S, VR-64',6,0,12,'Fire alarm and access control'],
+['TR-1','it','Telecom rooms, racks and cabling, six rooms','Levels 1 to 5','Various',12,0,240,'Communications cabling and pathways']
+];
+const SYS={hvac:'HVAC',elec:'Electrical',fire:'Fire alarm and sprinkler',gnr:'Generator',bas:'Building automation',sec:'Security and access',it:'IT and low voltage',lab:'Lab gases and exhaust',bld:'Building and general'};
+
+const $=id=>document.getElementById(id);
+const SK=Object.keys(SYS);
+// Commissioning tests: [system, test, BC-6 code, done at working day 395]
+const CX=[
+['hvac','Pre-functional checklists, air handlers, pumps and boilers','6.11',1],
+['hvac','Startup reports, chiller and boilers','6.11',1],
+['hvac','Test and balance report accepted','6.13',1],
+['hvac','Functional tests, air handler sequences in every mode','7.1',1],
+['hvac','Functional tests, heating plant and chiller staging','7.1',0],
+['elec','Switchgear testing and protective settings report','6.3',1],
+['elec','Permanent power energized and metered','6.5',1],
+['elec','Infrared scan of switchgear and panels under load','7.1',0],
+['elec','Lighting controls functional test, every floor','7.1',1],
+['elec','UPS battery and load test','7.1',1],
+['fire','Sprinkler hydrostatic tests and flushing certificates','6.10',1],
+['fire','Fire pump acceptance test','6.16',1],
+['fire','Fire alarm device-by-device test','6.10',1],
+['fire','Fire alarm acceptance inspection','6.16',1],
+['fire','Integrated fire and life safety systems test','7.2',0],
+['gnr','Generator startup report','6.8',1],
+['gnr','Load bank test, special inspection','6.14',1],
+['gnr','Transfer test, life safety switch, within 10 seconds','7.1',1],
+['gnr','Transfer test, lab standby switch','7.1',0],
+['gnr','Full-building loss of power test','7.2',0],
+['bas','Point-to-point checkout','6.12',1],
+['bas','Trend logs running for 14 days','7.1',1],
+['bas','Alarms routed to the front end and the engineers\' phones','7.1',0],
+['bas','Graphics match the as-built systems','7.1',1],
+['sec','Card readers tested door by door','7.1',1],
+['sec','Door release on fire alarm tested','7.2',0],
+['sec','Cameras aimed and recording','7.1',1],
+['sec','Owner\'s badge database loaded','7.1',0],
+['it','Cable test reports for every drop','7.1',1],
+['it','Telecom rooms cooled and on UPS','7.1',1],
+['it','Wireless coverage survey','7.1',0],
+['it','Carrier circuits live','7.1',0],
+['lab','Fume hood face velocity and containment tests','7.1',0],
+['lab','Lab room pressure and air change tests','7.1',1],
+['lab','Exhaust fan stack velocity test','7.1',1],
+['lab','Lab gas purity and pressure tests','7.1',0],
+['lab','Pure water quality test','7.1',1],
+['lab','Neutralization tank pH alarm test','7.1',1],
+['lab','Emergency eyewash and shower tests','7.1',1]
+];
+const ASB=[['bld','Architectural',1],['bld','Structural',1],['hvac','Mechanical',0],['lab','Plumbing and lab gases',0],['elec','Electrical',1],['fire','Fire protection and fire alarm',1],['it','Low voltage, IT and security',0],['bld','Civil and site',1]];
+const OM=[['hvac','HVAC equipment and sequences',1],['elec','Electrical distribution and UPS',1],['fire','Fire alarm, sprinkler and fire pump',1],['gnr','Generator and transfer switches',1],['bas','Building automation',0],['sec','Access control and video',0],['it','Telecom rooms and cabling',1],['lab','Lab exhaust, airflow, gases and pure water',0]];
+const TRN=[['hvac','HVAC and plant, 16 hours',1],['bas','Building automation, 8 hours',0],['elec','Electrical and UPS, 4 hours',1],['gnr','Generator and transfer switches, 4 hours',1],['fire','Fire alarm and fire pump, 4 hours',1],['sec','Access control and video, 4 hours',0],['lab','Lab airflow, hoods and gases, 8 hours',0],['it','Telecom rooms, 2 hours',1]];
+const ATT=[['bld','Ceiling tile, 2 percent of each type',1],['bld','Carpet tile and resilient flooring, 2 percent',1],['bld','Paint, one gallon of each color',1],['hvac','Filters, one full change for every air handler',0],['fire','Spare sprinkler heads and wrench cabinet',1],['bld','Door lock cores and keys, 5 percent',0],['elec','Light fixtures and lamps, 2 percent of each type',1],['lab','Fume hood sash parts and airflow monitors',0]];
+// Building warranties not tied to one asset: [item, trade package, start, length]
+const BW=[['Roof membrane and insulation','Roofing and roof insulation',0,240],['Unitized curtain wall, water and finish','Unitized curtain wall',0,120],['Below-grade waterproofing','Below-grade waterproofing and air barrier',0,60],['Elevators, four cars','Elevators, four cars',0,12],['General warranty, all work','General contractor',0,12]];
+const WOK={'AHU-1':0,'AHU-2':0,'B-1':1,'B-2':1,'GEN-1':0,'ATS-1':1,'ATS-2':1,'CH-1':1,'EF-1':0,'EF-2':0,'EF-3':0,'LAV-1':0,'BAS-1':0,'TR-1':1};
+const AOK=new Set(['AHU-1','AHU-2','AHU-3','CH-1','B-1','B-2','P-1','SWGR-1','UPS-1','GEN-1','ATS-1','ATS-2','FACP-1','FP-1','SPR-1','EF-1','EF-2','EF-3','TR-1','VID-1']);
+// Punch: [floor, trade, item, closed at day 395]
+const FL=['Level 1','Level 2','Level 3','Level 4','Level 5','Roof','Site'];
+const PT=['Drywall and ceilings','Painting','Flooring','Doors and hardware','HVAC','Electrical','Plumbing','Fire protection','Lab casework','Curtain wall'];
+const PSYS={'HVAC':'hvac','Electrical':'elec','Plumbing':'lab','Fire protection':'fire','Lab casework':'lab'};
+const PUN=[
+['Level 1','Doors and hardware','Lobby entrance door closer slams',1],
+['Level 1','Flooring','Lobby stone tile cracked at the security desk',0],
+['Level 1','Painting','Touch up at the elevator lobby corners',1],
+['Level 1','Electrical','Exit sign not lit at stair B door',1],
+['Level 1','Fire protection','Escutcheon missing at two lobby sprinkler heads',1],
+['Level 1','Curtain wall','Scratched glass at the north entrance',0],
+['Level 2','Drywall and ceilings','Stained ceiling tiles in the open office, 6',1],
+['Level 2','Painting','Touch up at corridor walls after casework',1],
+['Level 2','Electrical','Receptacle covers missing in two offices',1],
+['Level 2','HVAC','Diffuser misaligned in conference room 204',1],
+['Level 2','Doors and hardware','Card reader door 2-12 does not latch',0],
+['Level 2','Lab casework','Drawer pulls missing at lab 210',1],
+['Level 3','Lab casework','Countertop seam open at lab 305',0],
+['Level 3','Plumbing','Eyewash drain slow at lab 312',0],
+['Level 3','HVAC','Airflow monitor reads low at hood 3-07',0],
+['Level 3','Drywall and ceilings','Access panel missing above valve in corridor',1],
+['Level 3','Flooring','Resilient flooring seam lifting at lab 301',1],
+['Level 3','Fire protection','Sprinkler head too close to light fixture in lab 308',0],
+['Level 3','Electrical','Panel directory not typed, panel 3LA',1],
+['Level 4','Painting','Lab wall finish incomplete at lab 402',0],
+['Level 4','Lab casework','Shelf brackets missing at lab 410',0],
+['Level 4','Doors and hardware','Door 4-03 rubs the frame',0],
+['Level 4','HVAC','Thermostat label missing in office 418',1],
+['Level 4','Plumbing','Lab sink faucet drips at lab 406',1],
+['Level 4','Drywall and ceilings','Ceiling grid out of level in corridor 4C',0],
+['Level 4','Electrical','Under-cabinet light out at lab 412',0],
+['Level 5','Flooring','Base not installed in lab 503 and 505',0],
+['Level 5','Painting','Doors not painted, 6',0],
+['Level 5','Lab casework','Fume hood trim panel loose at lab 508',0],
+['Level 5','Doors and hardware','Hardware not installed on four doors',0],
+['Level 5','HVAC','Duct insulation torn above lab 510',0],
+['Level 5','Fire protection','Firestopping incomplete at the shaft penetration',0],
+['Level 5','Electrical','Emergency light test switch missing',1],
+['Level 5','Drywall and ceilings','Ceiling tiles not set in corridor 5B',0],
+['Roof','HVAC','Exhaust fan EF-3 belt guard missing',1],
+['Roof','Curtain wall','Coping sealant gap at the northeast corner',0],
+['Roof','Electrical','Disconnect label missing at AHU-3',1],
+['Roof','Plumbing','Roof drain dome missing near EF-2',0],
+['Site','Curtain wall','Sealant missing at the level 1 storefront sill',1],
+['Site','Electrical','Site light pole 4 out',0],
+['Site','Plumbing','Cleanout cover missing at the sidewalk',1],
+['Site','Doors and hardware','Service yard gate latch',0]
+];
+// Build the item list
+let IT=[];
+function build(){
+  IT=[];
+  CX.forEach((c,i)=>IT.push({id:'cx'+i,k:'cx',sys:c[0],t:c[1],cd:c[2],d0:!!c[3]}));
+  ASB.forEach((c,i)=>IT.push({id:'asb'+i,k:'asb',sys:c[0],t:c[1],d0:!!c[2]}));
+  OM.forEach((c,i)=>IT.push({id:'om'+i,k:'om',sys:c[0],t:c[1],d0:!!c[2]}));
+  TRN.forEach((c,i)=>IT.push({id:'trn'+i,k:'trn',sys:c[0],t:c[1],d0:!!c[2]}));
+  ATT.forEach((c,i)=>IT.push({id:'att'+i,k:'att',sys:c[0],t:c[1],d0:!!c[2]}));
+  ASSETS.forEach(a=>IT.push({id:'war-'+a[0],k:'war',sys:a[1],t:a[0]+' '+a[2],tp:a[8],s:a[6],len:a[7],d0:a[6]<0?false:(a[0] in WOK?!!WOK[a[0]]:true)}));
+  BW.forEach((b,i)=>IT.push({id:'warb'+i,k:'war',sys:'bld',t:b[0],tp:b[1],s:b[2],len:b[3],d0:i!==1}));
+  ASSETS.forEach(a=>IT.push({id:'ast-'+a[0],k:'ast',sys:a[1],a,d0:AOK.has(a[0])}));
+  PUN.forEach((p,i)=>IT.push({id:'pun'+i,k:'pun',sys:PSYS[p[1]]||'bld',fl:p[0],tr:p[1],t:p[2],d0:!!p[3]}));
+}
+build();
+const done={};
+function reset(){IT.forEach(x=>done[x.id]=x.d0)}
+reset();
+let pick='all',pF='',pT='',pO=false;
+const pct=a=>a.length?Math.round(a.filter(x=>done[x.id]).length/a.length*100):100;
+const inSys=x=>pick==='all'||x.sys===pick;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function ck(x,text,meta){return `<label class="ck${done[x.id]?' done':''}"><input type="checkbox" data-id="${x.id}"${done[x.id]?' checked':''}> <span>${text}</span><b class="cd">${meta||''}</b></label>`}
+function cnt(a){return `${a.filter(x=>done[x.id]).length} of ${a.length} done`}
+function render(){
+  // readiness bars
+  const all=IT;
+  let h=`<button type="button" class="all" data-s="all" aria-pressed="${pick==='all'}"><span class="nm">Whole building</span><span class="tr"><i class="${pct(all)===100?'full':''}" style="width:${pct(all)}%"></i></span><span class="pc">${pct(all)}%</span></button>`;
+  for(const s of SK){const a=IT.filter(x=>x.sys===s),p=pct(a);h+=`<button type="button" data-s="${s}" aria-pressed="${pick===s}"><span class="nm">${SYS[s]}</span><span class="tr"><i class="${p===100?'full':''}" style="width:${p}%"></i></span><span class="pc">${p}%</span></button>`}
+  $('rd').innerHTML=h;
+  $('allon').disabled=pick==='all';$('allon').style.opacity=pick==='all'?.5:1;
+  // figures
+  $('f-all').textContent=pct(all)+'%';$('f-n').textContent='ready overall, across all '+all.length+' items';
+  $('f-cx').textContent=pct(IT.filter(x=>x.k==='cx'))+'%';
+  $('f-pun').textContent=IT.filter(x=>x.k==='pun'&&!done[x.id]).length;
+  // commissioning grouped
+  const cx=IT.filter(x=>x.k==='cx'&&inSys(x));
+  $('cx-cnt').textContent=cnt(cx)+(pick==='all'?'':' for '+SYS[pick]);
+  let c='';
+  for(const s of SK){const a=cx.filter(x=>x.sys===s);if(!a.length)continue;c+=`<div class="grp"><h3>${SYS[s]} <span>${cnt(a)}</span></h3>${a.map(x=>ck(x,x.t,x.cd)).join('')}</div>`}
+  $('cx').innerHTML=c||'<p class="mute">No commissioning tests for this system.</p>';
+  // simple lists
+  for(const k of ['asb','om','trn','att']){const a=IT.filter(x=>x.k===k&&inSys(x));$('c-'+k).textContent=cnt(a);$(k).innerHTML=a.map(x=>ck(x,x.t,SYS[x.sys])).join('')||'<p class="mute sm">None for this system.</p>'}
+  // warranties
+  const w=IT.filter(x=>x.k==='war'&&inSys(x));$('c-war').textContent=cnt(w)+', letters in';
+  $('wt').tBodies[0].innerHTML=w.map(x=>{const early=x.s<0,end=x.s+x.len;return `<tr><td data-l="Letter in"><input type="checkbox" data-id="${x.id}" aria-label="Warranty letter in: ${esc(x.t)}"${done[x.id]?' checked':''}></td><td data-l="Item">${x.t}</td><td data-l="Trade package">${x.tp}</td><td data-l="Starts"${early&&!done[x.id]?' class="fl"':''}>${early?(done[x.id]?'SC, restart letter in':`At startup, ${-x.s} months before SC`):'SC'}</td><td class="nw${early&&!done[x.id]?' fl':''}" data-l="Ends">SC + ${early&&done[x.id]?x.len:end} months</td><td class="nw" data-l="Length">${x.len>=24&&x.len%12===0?x.len/12+' years':x.len+' months'}</td></tr>`}).join('');
+  // asset register
+  const as=IT.filter(x=>x.k==='ast'&&inSys(x));$('c-ast').textContent=cnt(as)+', verified';
+  $('at').tBodies[0].innerHTML=as.map(x=>{const a=x.a;return `<tr><td data-l="Verified"><input type="checkbox" data-id="${x.id}" aria-label="Verified ${a[0]}"${done[x.id]?' checked':''}></td><td data-l="Tag"><b>${a[0]}</b></td><td data-l="Equipment">${a[2]}</td><td data-l="Location">${a[3]}</td><td data-l="Make and model">${a[4]}</td><td data-l="Service interval">${a[5]===1?'Monthly':a[5]===3?'Quarterly':a[5]===6?'Every 6 months':'Annual'}</td></tr>`}).join('');
+  // punch matrix
+  const pu=IT.filter(x=>x.k==='pun'&&inSys(x));
+  let m=`<thead><tr><th>Open items</th>${FL.map(f=>`<th>${f.replace('Level ','L')}</th>`).join('')}<th>Total</th></tr></thead><tbody>`;
+  for(const t of PT){const row=FL.map(f=>pu.filter(x=>x.tr===t&&x.fl===f&&!done[x.id]).length);const tot=row.reduce((a,b)=>a+b,0);if(!pu.some(x=>x.tr===t))continue;m+=`<tr><td>${t}</td>${row.map((n,i)=>`<td class="${n?'h':'z'}">${n?`<a href="#pun" data-f="${FL[i]}" data-t="${t}">${n}</a>`:'0'}</td>`).join('')}<td><b>${tot}</b></td></tr>`}
+  const ft=FL.map(f=>pu.filter(x=>x.fl===f&&!done[x.id]).length);
+  m+=`<tr class="tot"><td>All trades</td>${ft.map(n=>`<td>${n}</td>`).join('')}<td>${ft.reduce((a,b)=>a+b,0)}</td></tr></tbody>`;
+  $('mx').innerHTML=m;
+  const pl=pu.filter(x=>(!pF||x.fl===pF)&&(!pT||x.tr===pT)&&(!pO||!done[x.id]));
+  $('p-cnt').textContent=`${pl.length} items shown, ${pl.filter(x=>!done[x.id]).length} open`;
+  $('pun').innerHTML=pl.map(x=>ck(x,x.t,x.fl+', '+x.tr)).join('')||'<p class="mute">No punch items match.</p>';
+  phases();
+}
+// Move-in gates
+const isAll=f=>{const a=IT.filter(f);return {ok:a.every(x=>done[x.id]),open:a.filter(x=>!done[x.id]).length}};
+const G={
+  life:{t:'Life safety accepted',w:'Fire marshal; owner\'s facilities director',f:x=>(x.sys==='fire'||x.sys==='gnr')&&x.k==='cx'},
+  air:{t:'Air and comfort: HVAC and building automation tests passed',w:'Commissioning agent',f:x=>(x.sys==='hvac'||x.sys==='bas')&&x.k==='cx'},
+  sec:{t:'Badges and doors working',w:'Owner\'s security lead',f:x=>x.sys==='sec'&&x.k==='cx'},
+  it:{t:'Network live',w:'Owner\'s IT lead',f:x=>x.sys==='it'&&x.k==='cx'},
+  lab:{t:'Labs certified: hoods, room pressures, gases and water',w:'Owner\'s environmental health and safety officer',f:x=>x.sys==='lab'&&x.k==='cx'},
+  pkg:{t:'Turnover package accepted',w:'Owner\'s facilities director',f:x=>['asb','om','trn','att','war','ast'].includes(x.k)}
+};
+const PH=[
+ {n:'Phase 1',t:'Building operations, security and office staff on levels 1 and 2',fl:['Level 1','Level 2','Site'],pl:'levels 1 and 2 and the site',g:['life','air','sec','it'],when:'At TCO, BC-6 activity 7.6'},
+ {n:'Phase 2',t:'Lab groups on levels 3 and 4',fl:['Level 3','Level 4'],pl:'levels 3 and 4',g:['life','air','sec','it','lab'],when:'10 working days after TCO'},
+ {n:'Phase 3',t:'Level 5 labs and the roof',fl:['Level 5','Roof'],pl:'level 5 and the roof',g:['life','air','sec','it','lab','pkg'],when:'At the certificate of occupancy, BC-6 activity 7.9'}
+];
+function phases(){
+  let ready=0;
+  $('ph').innerHTML=PH.map(p=>{
+    const gs=p.g.map(k=>({...G[k],...isAll(G[k].f)}));
+    const pz=isAll(x=>x.k==='pun'&&p.fl.includes(x.fl));
+    gs.push({t:'Punch closed on '+p.pl,w:'Architect; contractor\'s project manager',...pz});
+    const ok=gs.every(g=>g.ok);if(ok)ready++;
+    return `<div class="ph"><span class="code">${p.n} · ${p.when}</span><h3>${p.t}</h3><p class="st ${ok?'ok':'no'}">${ok?'Ready to move in':gs.filter(g=>!g.ok).length+' of '+gs.length+' gates open'}</p><ul class="gate">${gs.map(g=>`<li><b class="${g.ok?'ok':'no'}">${g.ok?'Passed':g.open+' open'}</b><span>${g.t}<small>Signs: ${g.w}</small></span></li>`).join('')}</ul></div>`;
+  }).join('');
+  $('f-ph').textContent=ready+' of 3';
+}
+// events
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.id;if(id){done[id]=e.target.checked;render()}});
+$('rd').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.dataset.s;render()}});
+$('reset').onclick=()=>{reset();render()};
+$('allon').onclick=()=>{if(pick==='all')return;IT.forEach(x=>{if(x.sys===pick)done[x.id]=true});render()};
+$('pf').innerHTML='<option value="">All floors</option>'+FL.map(f=>`<option>${f}</option>`).join('');
+$('pt').innerHTML='<option value="">All trades</option>'+PT.map(f=>`<option>${f}</option>`).join('');
+$('pf').onchange=e=>{pF=e.target.value;render()};$('pt').onchange=e=>{pT=e.target.value;render()};$('po').onchange=e=>{pO=e.target.checked;render()};
+$('pclr').onclick=()=>{pF=pT='';pO=false;$('pf').value='';$('pt').value='';$('po').checked=false;render()};
+$('mx').addEventListener('click',e=>{const a=e.target.closest('a[data-f]');if(!a)return;e.preventDefault();pF=a.dataset.f;pT=a.dataset.t;$('pf').value=pF;$('pt').value=pT;render();$('p-cnt').scrollIntoView({behavior:'smooth',block:'start'})});
+render();
+$('thm').onclick=()=>{const r=document.documentElement,d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d==='dark'?'light':'dark'};
+</script>
+</body>
+</html>

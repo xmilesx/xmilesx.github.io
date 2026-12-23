@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMPLE pay applications, retainage, accruals, cash flow and cost history, five-story office and lab building · Miles Gray</title>
+<meta name="description" content="A SAMPLE cost control model for an invented five-story, 150,000 sq ft office and lab building: the schedule of values from the BC-12 GMP, eleven monthly pay applications, retainage held and released, a lien waiver tracker, month-end accruals, a cash flow forecast and a cost history in dollars per sq ft by CSI division, with a download that builds the whole model as an Excel workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--on:#ffffff;--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.mute{color:var(--mute)}
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center}
+.strip span{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+.strip a{font:500 13px/1.4 var(--mono)}
+.thm{font:500 12px var(--mono);background:none;border:1px solid var(--line);color:var(--ink);padding:4px 10px;cursor:pointer;min-height:32px}
+.sheet{border-top:2px solid var(--ink)}
+.sh{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 20px;align-items:baseline;margin-bottom:clamp(20px,3vw,36px)}
+.sh .code{font-size:15px;color:var(--sig)}
+.sh h1{font-size:clamp(36px,5.4vw,64px);font-weight:700}
+.sh h2{font-size:clamp(30px,4vw,46px)}
+.sh p{grid-column:2;max-width:68ch;margin:14px 0 0;font-size:17px}
+.sh .note{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.sh{grid-template-columns:minmax(0,1fr)}.sh p{grid-column:1}}
+h3{font-size:clamp(21px,2.3vw,27px);margin-bottom:12px}
+.tag{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.04em;padding:5px 8px;border:1px solid var(--ink);margin:0 6px 6px 0;vertical-align:middle}
+.tag.s{border-color:var(--sig);color:var(--sig)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.figs div+div{padding-left:14px;border-left:1px solid var(--line)}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1 var(--cond)}
+.figs span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li>span{font:700 22px/1.1 var(--cond);color:var(--sig)}
+.steps b{display:block;font:600 18px/1.3 var(--cond);margin-bottom:2px}
+.steps p{margin:0;font-size:15.5px}
+.bt{font:700 clamp(20px,2vw,23px)/1.25 var(--cond);margin:0 0 10px}
+.src{font-size:14px;color:var(--mute);margin-top:10px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font:500 13px var(--mono);color:var(--mute);padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+td b{font-weight:600}
+.rec{background:var(--plate);border:1px solid var(--line)}
+.rec dl{display:grid;grid-template-columns:minmax(110px,32%) minmax(0,1fr);margin:0}
+.rec dt,.rec dd{margin:0;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.rec dt{font:500 13px/1.5 var(--mono);color:var(--mute)}
+.rech{padding:10px 12px;border-bottom:1px solid var(--ink);font:600 17px var(--cond)}
+.box{border:1px solid var(--line);padding:14px 16px;background:var(--plate)}
+.box.sig{border-left:3px solid var(--sig)}
+.foot{border-top:1px solid var(--ink);padding:16px max(5vw,16px);font:500 13px/1.5 var(--mono);color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.thm,.ctl{display:none}.band{padding:24px 16px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:12px}
+.ctl fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl legend,.ctl label.l{font:500 12px var(--mono);color:var(--mute);padding:0;margin-bottom:6px;display:block;width:100%}
+.seg button,.btn{font:500 14px var(--sans);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:6px 12px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.go{background:var(--sig);border-color:var(--sig);color:var(--on);font-weight:600}
+select,input[type=number]{font:15px var(--sans);background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:6px 8px;min-height:38px;border-radius:0}
+select{max-width:100%;width:min(420px,100%)}
+.samp{display:inline-block;font:700 12px/1 var(--mono);letter-spacing:.08em;color:var(--on);background:var(--sig);padding:5px 8px;vertical-align:middle;margin-right:6px}
+.nw{white-space:nowrap}
+.note p{font-size:16px;max-width:66ch}
+.sm{font-size:14.5px}
+.mt{margin-top:clamp(28px,4vw,44px)}
+.r{text-align:right;white-space:nowrap}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);background:var(--plate);padding:14px 16px;margin-bottom:16px}
+.panel h3{font-size:21px;margin-bottom:10px}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.pr label{flex:1 1 auto}
+.pr span{flex:none;white-space:nowrap;font:500 14px var(--mono);color:var(--mute)}
+.pr input{width:120px}
+.pr input#in-cont,.pr input#in-fee{width:84px}
+.panel .btn{margin-top:10px}
+.ck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.ck input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--sig)}
+.ck b{font:500 14px var(--mono);white-space:nowrap}
+.sum{position:sticky;top:12px}
+@media(max-width:900px){.sum{position:static}}
+.sumt td{font-size:15px;padding:7px 8px 7px 0}
+.sumt tr.sub td{border-top:1px solid var(--ink);font-weight:600}
+.sumt tr.tot td{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font:700 20px/1.2 var(--cond);color:var(--sig)}
+.bar{display:flex;height:16px;margin:14px 0 8px;border:1px solid var(--ink)}
+.bar i{display:block;height:100%}
+.p1{background:var(--ink)}.p2{background:var(--mute)}.p3{background:var(--line)}.p4{background:var(--sig)}.p5{background:light-dark(#f7e3ee,#3a1426)}
+.bkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mute)}
+.bkey span{display:inline-flex;align-items:center;gap:6px}
+.bkey i{display:inline-block;width:12px;height:12px;border:1px solid var(--ink)}
+#delta{margin-top:10px}
+.trades tr.dv td{border-top:1px solid var(--ink)}
+.trades tr.alt td{color:var(--sig)}
+table tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--ink)}
+.lev{min-width:560px}
+.lev td.lo{color:var(--sig);font-weight:600}
+.lev td.add{font-family:var(--mono);font-size:14px}
+.out1{margin-top:12px;max-width:78ch}
+#sav h3{font-size:22px}
+#sav label.l{display:block;font:500 12px var(--mono);color:var(--mute);margin:12px 0 6px}
+#sav input[type=range]{width:100%;accent-color:var(--sig)}
+.rng{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--mute)}
+#sav select{width:100%}
+#sav .out .big{font:600 19px/1.3 var(--cond)}
+#sav .out .big b{color:var(--sig)}
+.steps{margin-bottom:clamp(20px,3vw,32px)}
+.ckl{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:38px;cursor:pointer}
+.ckl input,td input[type=checkbox]{width:18px;height:18px;accent-color:var(--sig);margin:0}
+.cnt{font:500 13px var(--mono);color:var(--mute);margin:0 0 8px}
+.g703{min-width:1080px}
+.g703 td,.g703 th{font-size:14px;padding-right:12px}
+.g703 td.d{font:500 13px var(--mono);color:var(--mute)}
+td.hold{color:var(--sig);font-weight:600}
+.dl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px}
+.dl .btn.go{min-height:44px;padding:8px 18px;font-size:15.5px}
+.chart{border:1px solid var(--line);background:var(--bg);padding:8px 8px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font:500 12px var(--mono);fill:var(--mute)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:8px 0 0}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{display:inline-block;width:22px;height:0;border-top:3px solid var(--ink)}
+.lg i.a{border-color:var(--sig)}.lg i.f{border-top:3px dashed var(--sig)}.lg i.p{border-color:var(--mute);border-top-style:dotted}
+.ch td input[type=number]{width:96px}
+td.lo,td.hi{color:var(--sig);font-weight:600}
+.cfl{min-width:760px}
+.ret{min-width:760px}
+.acc{min-width:760px}
+.sm2{font-size:14px}
+.sh .dl{grid-column:2}
+@media(max-width:600px){.sh .dl{grid-column:1}}
+</style>
+<style id="pfb-style">/* Back-to-portfolio bar. Spec Sheet tokens, set here so every page template gets the same bar. */body>nav.pfb{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:0;padding:0 max(5vw,16px);box-sizing:border-box;width:auto;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:0;border-bottom:1px solid #b4bbbd;border-bottom-color:light-dark(#b4bbbd,#3a4245);font:500 14px/1.3 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:left}body>nav.pfb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none}body>nav.pfb svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>nav.pfb a:hover,body>nav.pfb a:focus-visible{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>nav.pfb a:focus-visible{outline:2px solid #b5136b;outline-offset:2px}@media print{body>nav.pfb{display:none}}body>a.pfb-fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(var(--pfb-b,16px) + env(safe-area-inset-bottom));z-index:18;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:44px;min-height:44px;margin:0;padding:0 18px 0 15px;border-radius:22px;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:1px solid #14181a;border-color:light-dark(#14181a,#e9eceb);box-shadow:0 2px 8px rgba(20,24,26,.18);font:500 14px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}body>a.pfb-fab.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}body>a.pfb-fab svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>a.pfb-fab:hover{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>a.pfb-fab:focus-visible{outline:2px solid #b5136b;outline-offset:2px}body>a.pfb-fab[data-side=right]{left:auto;right:max(16px,env(safe-area-inset-right))}@media (prefers-reduced-motion:reduce){body>a.pfb-fab,body>a.pfb-fab.on{transition:none;transform:none}}@media print{body>a.pfb-fab{display:none}}</style>
+</head>
+<body>
+<nav class="pfb" aria-label="Back links"><a href="../../index.html#construction"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back to portfolio</a></nav><a class="pfb-fab" data-side="right" href="../../index.html#construction" aria-label="Back to portfolio"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back</a><script>(function(){var n=document.querySelector("nav.pfb"),b=document.querySelector("a.pfb-fab");if(!n||!b||!("IntersectionObserver"in window))return;function lift(){b.style.removeProperty("--pfb-b");var y=innerHeight-6,o=16;[24,innerWidth>600?140:100].forEach(function(x){document.elementsFromPoint(x,y).forEach(function(e){for(var p=e;p&&p!==document.body;p=p.parentElement){if(p===b)return;var s=getComputedStyle(p);if(s.position==="fixed"&&s.visibility!=="hidden"&&s.display!=="none"){o=Math.max(o,innerHeight-p.getBoundingClientRect().top+12);return}}})});if(o>16)b.style.setProperty("--pfb-b",o+"px")}new IntersectionObserver(function(e){var off=!e[0].isIntersecting;if(off)lift();b.classList.toggle("on",off)}).observe(n);addEventListener("resize",function(){if(b.classList.contains("on"))lift()})})()</script>
+<div class="strip"><span>Miles Gray · Work sample <b>BC-16</b> · SAMPLE · Interactive</span><button class="thm" type="button" id="thm">Light / dark</button></div>
+
+<header class="band"><div class="in">
+<div class="sh"><span class="code">BC-16</span><h1>Cost control: pay applications, cash flow and cost history</h1>
+<p>The money side of the same invented office and lab building. The <a href="../gmp-estimate/index.html">BC-12 GMP</a> becomes a schedule of values, the line-by-line breakdown every monthly bill is measured against. Eleven months into the <a href="../cpm-sample/index.html">BC-6 schedule</a>, this page shows each pay application, the retainage held back, the lien waivers that unlock each payment, the month-end accruals finance books for work done but not yet billed, the cash the owner will need through the end of the job, and how closed costs become the unit costs that check the next estimate.</p>
+<p>I billed by schedule of values, managed retainage and lender draws, and collected lien waivers. The books ran in QuickBooks.</p>
+<p><span class="samp">SAMPLE</span> The building, the numbers and every payment are invented. Months count from notice to proceed; pay application 11 is the latest. Download the model as an Excel workbook to work it yourself.</p>
+<div class="dl"><button class="btn go" type="button" id="xl">Download as Excel</button><span class="mute sm" id="xl-s">Six tabs, with formulas: SOV, Pay apps, Retainage and waivers, Accruals, Cash flow, Cost history.</span></div>
+</div>
+<div class="figs">
+<div><b id="f-cs">$0</b><span>contract sum with approved change orders</span></div>
+<div><b id="f-pc">0%</b><span>completed and stored, pay application 11</span></div>
+<div><b id="f-rt">$0</b><span>retainage held today</span></div>
+<div><b id="f-hd">$0</b><span>payments held for missing lien waivers</span></div>
+</div>
+</div></header>
+
+<main>
+<section class="band sheet" aria-labelledby="s-h"><div class="in">
+<div class="sh"><span class="code">BC-16.1</span><h2 id="s-h">The schedule of values and the pay applications</h2>
+<p>Each month every trade reports work completed and materials stored on site, the owner's representative checks it on a walk, and the contractor bills the change. Pick a pay application to see it line by line, in the layout of the standard continuation sheet.</p></div>
+<div class="ctl">
+<div><label class="l" for="pa">Pay application</label><select id="pa"></select></div>
+<p class="mute sm" id="pa-s" style="margin:0" aria-live="polite"></p>
+</div>
+<div class="tw"><table class="g703" id="g703"></table></div>
+<p class="src">Retainage is 10 percent of each bill until the job passes 50 percent complete, then 5 percent on what is billed after that. Insurance and the bond carry no retainage.</p>
+</div></section>
+
+<section class="band sheet" aria-labelledby="r-h"><div class="in">
+<div class="sh"><span class="code">BC-16.2</span><h2 id="r-h">Retainage and lien waivers</h2>
+<p>A lien waiver is a sub's signed release of its right to file a lien for money already paid. This model releases no payment until its waivers are in: a conditional waiver for this payment, and an unconditional waiver for the last one. Tick the waivers as they come in and watch held payments release.</p></div>
+<h3>Waivers for pay application 11</h3>
+<p class="cnt" id="lw-c" aria-live="polite"></p>
+<div class="tw"><table class="stack ret" id="lw"><thead><tr><th>Trade package</th><th class="r">Payment due, net of retainage</th><th>Conditional, this payment</th><th>Unconditional, last payment</th><th>Payment</th></tr></thead><tbody></tbody></table></div>
+<h3 class="mt">Retainage on finished trades</h3>
+<p class="mute sm">A trade that is fully complete can have its retainage released before the job ends, once its final unconditional waiver is in.</p>
+<div class="tw"><table class="stack ret" id="rr"><thead><tr><th>Trade package</th><th class="r">Retainage held</th><th>Final waiver in</th><th class="r">Released</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="a-h"><div class="in">
+<div class="sh"><span class="code">BC-16.3</span><h2 id="a-h">Month-end accruals</h2>
+<p>A pay application closes on the 25th, but work goes on to the end of the month. Finance books that unbilled work as an accrual at month end and reverses it the next month, when the bill arrives, so each month's cost shows the work that was really done. Change how many working days fall after the cutoff and the accruals follow.</p></div>
+<div class="ctl"><div><label class="l" for="cd">Working days after the cutoff, of 22 in a month</label><input id="cd" type="number" min="0" max="10" step="1" value="4"></div></div>
+<div class="tw"><table class="stack acc" id="ac"><thead><tr><th>Month</th><th class="r">Billed this month</th><th class="r">Accrued, work after cutoff</th><th class="r">Last month's accrual reversed</th><th class="r">Cost of work booked</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="c-h"><div class="in">
+<div class="sh"><span class="code">BC-16.4</span><h2 id="c-h">Cash flow forecast</h2>
+<p>The owner pays each pay application, less retainage, the month after it is billed, and its lender funds the draw once its inspector has checked the work. The plan line is the baseline from the BC-6 schedule. Add months of delay to the finish to see the remaining cash spread out.</p></div>
+<div class="ctl"><div><label class="l" for="sl">Months of delay to the finish</label><input id="sl" type="number" min="0" max="6" step="1" value="1"></div><p class="mute sm" id="cf-s" style="margin:0" aria-live="polite"></p></div>
+<div class="chart"><svg id="cf" viewBox="0 0 960 360" role="img" aria-labelledby="cf-t"><title id="cf-t">Cumulative payments to the contractor by month: plan, actual and forecast</title></svg></div>
+<div class="lg"><span>Months from notice to proceed</span><span><i class="p"></i>Plan</span><span><i class="a"></i>Actual</span><span><i class="f"></i>Forecast</span></div>
+<h3 class="mt">By month</h3>
+<div class="tw"><table class="stack cfl" id="ct"><thead><tr><th>Month</th><th class="r">Plan</th><th class="r">Actual or forecast</th><th class="r">Cumulative plan</th><th class="r">Cumulative actual or forecast</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="h-h"><div class="in">
+<div class="sh"><span class="code">BC-16.5</span><h2 id="h-h">Cost history: closed costs become unit costs</h2>
+<p>When a job or a trade package closes, its final cost goes into the history by CSI division, divided by the gross area, so it reads in dollars per sq ft. Three earlier office and lab buildings are closed, and on this job sitework, demolition and site utilities have closed. Each is brought to this year's dollars at the escalation rate you set. The next estimate's numbers are checked against the range: anything outside it gets a second look before it goes to an owner.</p></div>
+<div class="ctl">
+<div><label class="l" for="es">Escalation, percent a year</label><input id="es" type="number" min="0" max="10" step="0.5" value="4"></div>
+<button class="btn" type="button" id="nx-r">Reset the next estimate</button>
+<p class="mute sm" id="ch-s" style="margin:0" aria-live="polite"></p>
+</div>
+<div class="tw"><table class="ch" id="ch" style="min-width:980px"></table></div>
+<p class="src">Closed jobs A, B and C are invented office and lab buildings of 96,000, 132,000 and 118,000 sq ft, closed in 2023, 2024 and 2025. The next estimate is an invented 120,000 sq ft office and lab building. Type a number in its column to test it.</p>
+<div class="dl"><button class="btn go" type="button" id="xl2">Download as Excel</button><span class="mute sm">The same workbook as the button at the top.</span></div>
+</div></section>
+</main>
+<div class="foot">Miles Gray · Work sample <span class="nw">BC-16</span> · SAMPLE cost model, invented project · 2026</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<script>
+const $=id=>document.getElementById(id);
+const fm=n=>(n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');
+const fk=n=>'$'+(n/1e6).toFixed(2)+'M';
+const GSF=150000,NOW=11,END=20;
+// Trades from BC-12: [division, division name, trade, carried], with the months each trade bills and how far behind (+) or ahead (-) of plan it runs, in months
+const TR=[
+['02','Existing conditions','Demolition and abandoned utilities',421500,1,2,0],
+['03','Concrete','Foundations, walls and slab on grade',3884000,4,8,0.2],
+['03','Concrete','Concrete on metal deck, five levels',2036000,9,12,0.3],
+['04','Masonry','Masonry at stair and elevator shafts',612400,9,13,0],
+['05','Metals','Structural steel, deck and studs, erected',9486000,6,12,0.3],
+['05','Metals','Miscellaneous metals and stairs',1262000,10,15,0],
+['06','Wood, plastics and composites','Rough carpentry and blocking',296000,12,18,0],
+['07','Thermal and moisture protection','Roofing and roof insulation',1598000,12,14,0],
+['07','Thermal and moisture protection','Below-grade waterproofing and air barrier',781000,5,7,0],
+['07','Thermal and moisture protection','Spray fireproofing',1041000,11,13,0.3],
+['07','Thermal and moisture protection','Firestopping and joint sealants',318500,13,19,0],
+['08','Openings','Unitized curtain wall',11936000,8,16,0.6],
+['08','Openings','Doors, frames and hardware',1342000,14,19,0],
+['08','Openings','Storefront and interior glazing',626000,15,18,0],
+['09','Finishes','Metal framing, drywall and ceilings',6618000,12,19,0],
+['09','Finishes','Flooring and tile',1602000,15,19,0],
+['09','Finishes','Painting and wall coverings',711000,15,20,0],
+['10','Specialties','Toilet partitions, accessories and lockers',381000,17,19,0],
+['11','Equipment','Fume hoods and lab equipment',1904000,15,19,0],
+['12','Furnishings','Lab casework and countertops',3422000,15,19,0],
+['14','Conveying equipment','Elevators, four cars',1746000,11,15,0],
+['21','Fire suppression','Sprinklers and standpipes',2112000,11,18,0],
+['22','Plumbing','Plumbing, lab waste, lab gases and pure water',7688000,5,19,-0.2],
+['23','HVAC','HVAC, lab exhaust and controls',16934000,8,20,0],
+['26','Electrical','Electrical, switchgear to devices',11214000,5,20,0],
+['26','Electrical','Emergency generator and transfer switches',1262000,10,12,0],
+['27','Communications','Communications cabling and pathways',1566000,13,19,0],
+['28','Electronic safety and security','Fire alarm and access control',1126000,14,19,0],
+['31','Earthwork','Excavation, sheeting, shoring and tiebacks',4402000,1,5,0],
+['32','Exterior improvements','Paving, curbs and landscaping',1203000,17,19,0],
+['33','Utilities','Site utilities to the building',1486000,4,6,0]
+];
+// Materials stored on site and not yet installed, by trade and month
+const STORED={'Structural steel, deck and studs, erected':{5:1400000,6:900000,7:350000},'Unitized curtain wall':{8:1200000,9:1500000,10:1100000,11:800000},'Electrical, switchgear to devices':{11:650000},'HVAC, lab exhaust and controls':{11:420000},'Emergency generator and transfer switches':{10:380000}};
+// Other lines of the GMP: [name, value, kind]
+const OT=[['Owner allowances',1600000,'alw'],['General conditions',4986500,'gc'],["Contractor's contingency",3228117,'cont'],['Insurance',2414102,'ins'],['Payment and performance bond',724945,'bond'],['Fee',3680499,'fee']];
+const CO=[['CO-01 Added lab gas outlets, level 3',186400,6,9],['CO-02 Cooling for the owner\'s IT room',92750,9,12]];
+const cosc=x=>x<=0?0:x>=1?1:(1-Math.cos(Math.PI*x))/2;
+const win=(m,s,e,lag)=>cosc((m-lag-(s-1))/(e-s+1));
+// Build lines
+const L=[];
+TR.forEach(t=>L.push({div:t[0],dn:t[1],n:t[2],sv:t[3],s:t[4],e:t[5],lag:t[6],k:'tr'}));
+CO.forEach(c=>L.push({div:'CO',dn:'Change order',n:c[0],sv:c[1],s:c[2],e:c[3],lag:0,k:'co'}));
+OT.forEach(o=>L.push({div:'',dn:'',n:o[0],sv:o[1],k:o[2]}));
+const CS=L.reduce((s,l)=>s+l.sv,0);
+const BASE=L.filter(l=>l.k!=='co').reduce((s,l)=>s+l.sv,0);
+// Planned and actual cumulative fraction for month m (0..END)
+function frac(l,m,act){
+  if(l.k==='tr'||l.k==='co'){if(l.k==='co'&&m<l.s)return 0;return win(m,l.s,l.e,act?l.lag:0)}
+  if(l.k==='alw')return win(m,3,19,0);
+  if(l.k==='gc')return Math.min(1,m/END);
+  if(l.k==='cont')return act?Math.min(1,Math.max(0,(m-2)*0.042)):Math.min(1,m/END);
+  if(l.k==='ins'||l.k==='bond')return m>=1?1:0;
+  return 0;
+}
+// Fee bills with the cost of the work
+function build(){
+  const W=L.map(()=>Array(END+1).fill(0)),P=L.map(()=>Array(END+1).fill(0)),S=L.map(()=>Array(END+1).fill(0));
+  const fi=L.findIndex(l=>l.k==='fee');
+  for(let m=0;m<=END;m++){
+    let cw=0,pw=0,cb=0;
+    L.forEach((l,i)=>{if(l.k==='fee')return;W[i][m]=Math.round(l.sv*frac(l,m,true));P[i][m]=Math.round(l.sv*frac(l,m,false));const st=(STORED[l.n]||{})[m]||0;S[i][m]=Math.min(st,l.sv-W[i][m]);if(l.k!=='ins'&&l.k!=='bond'){cw+=W[i][m];pw+=P[i][m];cb+=l.sv}});
+    W[fi][m]=Math.round(L[fi].sv*cw/cb);P[fi][m]=Math.round(L[fi].sv*pw/cb);
+  }
+  return {W,P,S};
+}
+const M=build();
+// Completed and stored to date, by line and month
+const T=(i,m)=>m<=0?0:M.W[i][m]+M.S[i][m];
+const billed=(i,m)=>T(i,m)-T(i,m-1);
+const totT=m=>L.reduce((s,l,i)=>s+T(i,m),0);
+// Retainage rate for each pay application
+const RATE=[0];for(let m=1;m<=END;m++)RATE[m]=totT(m)/CS<=0.5?0.10:0.05;
+const noRet=l=>l.k==='ins'||l.k==='bond';
+const retL=(i,m)=>{if(noRet(L[i]))return 0;let r=0;for(let k=1;k<=m;k++)r+=billed(i,k)*RATE[k];return r};
+const retT=m=>L.reduce((s,l,i)=>s+retL(i,m),0);
+// Pay application view
+$('pa').innerHTML=Array.from({length:NOW},(_,i)=>`<option value="${i+1}"${i+1===NOW?' selected':''}>Pay application ${i+1}, month ${i+1}</option>`).join('');
+function g703(){
+  const m=+$('pa').value;
+  let h=`<thead><tr><th>Div.</th><th>Description of work</th><th class="r">Scheduled value</th><th class="r">From previous</th><th class="r">This period</th><th class="r">Materials stored now</th><th class="r">Completed and stored</th><th class="r">%</th><th class="r">Balance to finish</th><th class="r">Retainage</th></tr></thead><tbody>`;
+  let tot=[0,0,0,0,0,0,0];
+  L.forEach((l,i)=>{const prev=m>1?M.W[i][m-1]:0,now=T(i,m),st=M.S[i][m],thisP=M.W[i][m]-prev;
+    const r=retL(i,m);tot=[tot[0]+l.sv,tot[1]+prev,tot[2]+thisP,tot[3]+st,tot[4]+now,tot[5]+l.sv-now,tot[6]+r];
+    h+=`<tr><td class="d">${l.div}</td><td>${l.n}</td><td class="r">${fm(l.sv)}</td><td class="r">${fm(prev)}</td><td class="r">${fm(thisP)}</td><td class="r">${st?fm(st):''}</td><td class="r">${fm(now)}</td><td class="r">${(now/l.sv*100).toFixed(0)}%</td><td class="r">${fm(l.sv-now)}</td><td class="r">${r?fm(r):''}</td></tr>`});
+  h+=`<tr class="tot"><td></td><td>Totals</td>${tot.slice(0,5).map(v=>`<td class="r">${fm(v)}</td>`).join('')}<td class="r">${(tot[4]/tot[0]*100).toFixed(1)}%</td><td class="r">${fm(tot[5])}</td><td class="r">${fm(tot[6])}</td></tr></tbody>`;
+  $('g703').innerHTML=h;
+  const due=(totT(m)-retT(m))-(totT(m-1)-retT(m-1));
+  $('pa-s').textContent=`Billed this period ${fm(totT(m)-totT(m-1))}, retainage ${(RATE[m]*100).toFixed(0)}% on it, payment due ${fm(due)}.`;
+}
+$('pa').onchange=g703;
+// Waivers for the latest pay application, by trade package with a payment due
+const subs=L.map((l,i)=>({i,n:l.n,k:l.k,due:billed(i,NOW)*(1-RATE[NOW])})).filter(x=>(x.k==='tr'||x.k==='co'||x.k==='gc'||x.k==='fee'||x.k==='alw')&&x.due>1);
+const MISS={'Unitized curtain wall':[1,0],'HVAC, lab exhaust and controls':[0,1],'Elevators, four cars':[0,1]};
+subs.forEach(s=>s.first=billed(s.i,NOW-1)<=1);
+const wv={};subs.forEach(s=>{const d=MISS[s.n]||[1,1];wv[s.n]=[!!d[0],s.first||!!d[1]]});
+function waivers(){
+  let held=0,paid=0;
+  $('lw').tBodies[0].innerHTML=subs.map(s=>{const w=wv[s.n],ok=w[0]&&w[1];if(ok)paid+=s.due;else held+=s.due;return `<tr><td data-l="Trade package">${s.k==='gc'||s.k==='fee'||s.k==='alw'?s.n+' (general contractor)':s.n}</td><td class="r" data-l="Payment due">${fm(s.due)}</td><td data-l="Conditional"><input type="checkbox" data-w="${s.n}" data-x="0" aria-label="Conditional waiver in: ${s.n}"${w[0]?' checked':''}></td><td data-l="Unconditional">${s.first?'<span class="mute sm">First payment, none due</span>':`<input type="checkbox" data-w="${s.n}" data-x="1" aria-label="Unconditional waiver in: ${s.n}"${w[1]?' checked':''}>`}</td><td data-l="Payment" class="${ok?'':'hold'}">${ok?'Release':'Hold'}</td></tr>`}).join('');
+  $('lw-c').textContent=`${fm(paid)} released to ${subs.filter(s=>wv[s.n][0]&&wv[s.n][1]).length} payees; ${fm(held)} held for ${subs.filter(s=>!(wv[s.n][0]&&wv[s.n][1])).length} missing waivers.`;
+  $('f-hd').textContent=fk(held);
+}
+$('lw').addEventListener('change',e=>{const n=e.target.dataset.w;if(n){wv[n][+e.target.dataset.x]=e.target.checked;waivers()}});
+// Finished trades
+const fin=L.map((l,i)=>({i,n:l.n,r:retL(i,NOW)})).filter(x=>L[x.i].k==='tr'&&T(x.i,NOW)>=L[x.i].sv);
+const fw={};fin.forEach((f,j)=>fw[f.n]=j<2);
+function release(){
+  let rel=0;
+  $('rr').tBodies[0].innerHTML=fin.map(f=>{const ok=fw[f.n];if(ok)rel+=f.r;return `<tr><td data-l="Trade package">${f.n}</td><td class="r" data-l="Retainage held">${fm(f.r)}</td><td data-l="Final waiver in"><input type="checkbox" data-f="${f.n}" aria-label="Final waiver in: ${f.n}"${ok?' checked':''}></td><td class="r" data-l="Released">${ok?fm(f.r):'Held'}</td></tr>`}).join('')+`<tr class="tot"><td data-l="Trade package">Released early</td><td class="r" data-l="Retainage held">${fm(fin.reduce((s,f)=>s+f.r,0))}</td><td data-l=""></td><td class="r" data-l="Released">${fm(rel)}</td></tr>`;
+  $('f-rt').textContent=fk(retT(NOW)-rel);
+  return rel;
+}
+$('rr').addEventListener('change',e=>{const n=e.target.dataset.f;if(n){fw[n]=e.target.checked;release()}});
+// Accruals
+function accr(){
+  const d=Math.max(0,Math.min(10,+$('cd').value||0)),f=d/22;
+  const wk=m=>L.reduce((s,l,i)=>s+(M.W[i][m]-(M.W[i][m-1]||0)),0);
+  let h='',prev=0;
+  for(let m=1;m<=NOW;m++){const b=totT(m)-totT(m-1),a=wk(m+1)*f,c=b+a-prev;h+=`<tr><td data-l="Month">${m}</td><td class="r" data-l="Billed">${fm(b)}</td><td class="r" data-l="Accrued">${fm(a)}</td><td class="r" data-l="Reversed">${prev?'-'+fm(prev):''}</td><td class="r" data-l="Booked">${fm(c)}</td></tr>`;prev=a}
+  $('ac').tBodies[0].innerHTML=h;
+  return f;
+}
+$('cd').oninput=accr;
+// Cash flow: paid the month after billing, less retainage; retainage paid two months after the finish
+function cash(){
+  const sl=Math.max(0,Math.min(6,+$('sl').value||0)),fe=END+sl,last=fe+2;
+  const net=m=>(totT(m)-retT(m))-(totT(m-1)-retT(m-1));
+  const plT=m=>m<=0?0:L.reduce((s,l,i)=>l.k==='co'?s:s+M.P[i][Math.min(m,END)],0);
+  const plRB=m=>m<=0?0:L.reduce((s,l,i)=>l.k==='co'||noRet(l)?s:s+M.P[i][Math.min(m,END)]-M.P[i][Math.min(m-1,END)],0);
+  const plRC=[0];for(let k=1;k<=END;k++)plRC[k]=plRC[k-1]+plRB(k)*(plT(k)/BASE<=0.5?0.10:0.05);
+  const plR=m=>plRC[Math.max(0,Math.min(m,END))];
+  const pl=[],ac=[];
+  for(let m=1;m<=last;m++){
+    // plan
+    let p=m===1||m>END+1?0:(plT(m-1)-plR(m-1))-(plT(m-2)-plR(m-2));
+    if(m===END+2)p+=plR(END);
+    pl.push(p);
+    // actual and forecast
+    let a;
+    if(m<=NOW)a=m===1?0:net(m-1);
+    else if(m===NOW+1)a=net(NOW);
+    else{const rem=CS-totT(NOW),rm=fe-NOW;const sh=k=>cosc((k-NOW)/rm*0.5+0.5);const bill=k=>rem*((sh(k)-sh(k-1))/(1-sh(NOW)));const bm=m-1;a=bm>NOW&&bm<=fe?bill(bm)*(1-0.05):0;if(m===last)a+=retT(NOW)+(rem*0.05)}
+    ac.push(a);
+  }
+  // chart
+  const nar=$('cf').parentNode.clientWidth<600,W=nar?440:960,H=nar?300:360,l=nar?50:70,r=12,t=14,b=30,mx=Math.max(...[pl,ac].map(s=>s.reduce((x,y)=>x+y,0)))*1.05;
+  const X=m=>l+(m-1)/(last-1)*(W-l-r),Y=v=>t+(1-v/mx)*(H-t-b);
+  const cum=s=>{let c=0;return s.map(v=>c+=v)};
+  const cp=cum(pl),ca=cum(ac);
+  const path=(arr,a,z)=>arr.slice(a,z).map((v,k)=>`${k?'L':'M'}${X(a+k+1).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  let g='';
+  for(let v=0;v<=mx;v+=20e6)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity=".15"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">$${v/1e6}M</text>`;
+  $('cf').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  for(let m=1;m<=last;m++)if(m===1||m%(nar?4:2)===0)g+=`<text x="${X(m)}" y="${H-12}" text-anchor="middle">${m}</text>`;
+  g+=`<line x1="${X(NOW+1)}" x2="${X(NOW+1)}" y1="${t}" y2="${H-b}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/><text x="${X(NOW+1)+6}" y="${t+12}">today</text>`;
+  const ink=getComputedStyle(document.body).color,sig=getComputedStyle(document.documentElement).getPropertyValue('--sig').trim()||'#b5136b';
+  $('cf').innerHTML=`<title id="cf-t">Cumulative payments to the contractor by month: plan, actual and forecast</title><g style="color:${ink}">${g}</g>
+  <path d="${path(cp,0,Math.min(last,END+2))}" fill="none" stroke="${ink}" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+  <path d="${path(ca,0,NOW+1)}" fill="none" stroke="${sig}" stroke-width="3"/>
+  <path d="${path(ca,NOW,last)}" fill="none" stroke="${sig}" stroke-width="2.5" stroke-dasharray="7 5"/>
+`;
+  $('ct').tBodies[0].innerHTML=Array.from({length:last},(_,k)=>`<tr><td data-l="Month">${k+1}${k+1<=NOW+1?'':' (forecast)'}</td><td class="r" data-l="Plan">${k<END+2?fm(pl[k]):''}</td><td class="r" data-l="Actual or forecast">${fm(ac[k])}</td><td class="r" data-l="Cumulative plan">${k<END+2?fm(cp[k]):''}</td><td class="r" data-l="Cumulative actual or forecast">${fm(ca[k])}</td></tr>`).join('');
+  $('cf-s').textContent=`Paid through month ${NOW+1}: ${fk(ca[NOW])}. Last payment, the retainage, in month ${last}.`;
+  return {pl,ac,last};
+}
+$('sl').oninput=cash;
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(cash,150)});
+// Cost history
+const DIV=[...new Map(TR.map(t=>[t[0],t[1]])).entries()];
+const dsum=d=>TR.filter(t=>t[0]===d).reduce((s,t)=>s+t[3],0);
+// Closed jobs: [name, year, sq ft, factor on this job's $ per sq ft by division]
+const JOBS=[['Closed job A',2023,96000,[1.08,0.94,0.98,1.02,0.96,1.10,0.97,0.95,1.03,0.92,0.99,0.93,1.01,0.95,0.97,0.96,1.04,0.99,0.98,1.06,0.95]],['Closed job B',2024,132000,[0.97,1.01,1.04,0.99,1.03,0.96,1.05,1.02,0.98,1.04,0.96,1.02,0.97,1.03,0.99,1.01,0.98,1.03,1.02,0.97,1.01]],['Closed job C',2025,118000,[1.02,0.99,0.96,1.05,1.00,0.98,1.01,1.04,1.00,0.99,1.03,0.98,1.04,0.99,1.02,0.98,1.00,0.97,1.01,1.00,0.98]]];
+// This job's closed packages: division and final cost
+const CLOSED={'02':418200,'31':4459300,'33':1471500};
+// Closed jobs are stored in their own year's dollars and brought to this year at the escalation rate
+const HV=DIV.map(([d],j)=>{const base=dsum(d)/GSF;return JOBS.map(J=>base*J[3][j]/Math.pow(1.04,2026-J[1]))});
+const NX0=DIV.map(([d],j)=>{const base=dsum(d)/GSF*1.04;const k={'08':1.22,'23':0.78,'12':1.35}[d]||[1,0.98,1.02,1.01,0.99][j%5];return Math.round(base*k*100)/100});
+let NX=[...NX0];
+function hist(){
+  const e=(+$('es').value||0)/100;
+  let h=`<thead><tr><th>Division</th>${JOBS.map(j=>`<th class="r">${j[0]}, ${j[1]}</th>`).join('')}<th class="r">This job, closed, 2026</th><th class="r">Low</th><th class="r">Average</th><th class="r">High</th><th class="r">Next estimate</th><th>Check</th></tr></thead><tbody>`;
+  let flags=0,tn=0,ta=0;
+  DIV.forEach(([d,n],j)=>{
+    const base=dsum(d)/GSF;
+    const vals=HV[j].map((v,k)=>v*Math.pow(1+e,2026-JOBS[k][1]));
+    if(CLOSED[d])vals.push(CLOSED[d]/GSF);
+    const lo=Math.min(...vals),hi=Math.max(...vals),av=vals.reduce((a,b)=>a+b,0)/vals.length;
+    const x=NX[j],f=x<lo*0.95?'lo':x>hi*1.05?'hi':'';if(f)flags++;tn+=x;ta+=av;
+    h+=`<tr><td>${d} ${n}</td>${JOBS.map((J,k)=>`<td class="r">$${vals[k].toFixed(2)}</td>`).join('')}<td class="r">${CLOSED[d]?'$'+(CLOSED[d]/GSF).toFixed(2):''}</td><td class="r">$${lo.toFixed(2)}</td><td class="r">$${av.toFixed(2)}</td><td class="r">$${hi.toFixed(2)}</td><td class="r"><input type="number" step="0.5" min="0" value="${x}" data-nx="${j}" aria-label="Next estimate, division ${d}, dollars per sq ft"></td><td class="${f}">${f==='lo'?'Below every closed job':f==='hi'?'Above every closed job':'In range'}</td></tr>`});
+  h+=`<tr class="tot"><td>All divisions, per sq ft</td><td colspan="4"></td><td></td><td class="r">$${ta.toFixed(2)}</td><td></td><td class="r">$${tn.toFixed(2)}</td><td>${flags} to check</td></tr></tbody>`;
+  $('ch').innerHTML=h;
+  $('ch-s').textContent=`${flags} division${flags===1?'':'s'} of the next estimate fall outside the range, by more than 5 percent.`;
+}
+$('es').oninput=hist;
+$('ch').addEventListener('change',e=>{const j=e.target.dataset.nx;if(j!=null){NX[+j]=+e.target.value||0;hist()}});
+$('nx-r').onclick=()=>{NX=[...NX0];hist()};
+// Figures
+$('f-cs').textContent=fk(CS);
+$('f-pc').textContent=(totT(NOW)/CS*100).toFixed(1)+'%';
+g703();waivers();release();accr();cash();hist();
+// Excel workbook
+function cell(v,z){return typeof v==='object'&&v!==null?v:(typeof v==='number'?{t:'n',v,z:z||'#,##0'}:{t:'s',v:String(v)})}
+function F(f,v,z){return {t:'n',f,v:v||0,z:z||'#,##0'}}
+function sheet(rows,cols){const ws=XLSX.utils.aoa_to_sheet(rows.map(r=>r.map(c=>c==null?null:cell(c))));ws['!cols']=cols.map(w=>({wch:w}));return ws}
+const col=n=>XLSX.utils.encode_col(n);
+function workbook(){
+  const wb=XLSX.utils.book_new();
+  const n=L.length,m=+$('pa').value,sum=a=>a.reduce((x,y)=>x+y,0);
+  // SOV
+  const sov=[['SAMPLE schedule of values, invented five-story 150,000 sq ft office and lab building (BC-16)'],[],['Line','Division','Description of work','Scheduled value']];
+  L.forEach((l,i)=>sov.push([i+1,l.div||'',l.n,l.sv]));
+  sov.push(['','','Contract sum',F(`SUM(D4:D${3+n})`,CS)]);
+  XLSX.utils.book_append_sheet(wb,sheet(sov,[6,10,52,16]),'SOV');
+  // Pay apps: continuation sheet for the pay application picked on the page, then billing by month
+  const r0=4,rows=L.map((l,i)=>{const prev=m>1?M.W[i][m-1]:0,st=M.S[i][m],thisP=M.W[i][m]-prev,g=prev+thisP+st;return {l,prev,st,thisP,g,ret:Math.round(retL(i,m))}});
+  const pa=[[`SAMPLE pay application ${m}, continuation sheet`],['Retainage rate this period',{t:'n',v:RATE[m],z:'0%'}],[],['Line','Description of work','Scheduled value','From previous','This period','Materials stored now','Completed and stored','% complete','Balance to finish','Retainage']];
+  rows.forEach((x,i)=>{const R=r0+1+i;pa.push([i+1,x.l.n,F(`SOV!D${4+i}`,x.l.sv),x.prev,x.thisP,x.st,F(`D${R}+E${R}+F${R}`,x.g),F(`IF(C${R}=0,0,G${R}/C${R})`,x.g/x.l.sv,'0.0%'),F(`C${R}-G${R}`,x.l.sv-x.g),x.ret])});
+  const tr=r0+1+n,tg=sum(rows.map(x=>x.g)),tret=sum(rows.map(x=>x.ret));
+  const tv={C:CS,D:sum(rows.map(x=>x.prev)),E:sum(rows.map(x=>x.thisP)),F:sum(rows.map(x=>x.st)),G:tg};
+  pa.push(['','Totals',...['C','D','E','F','G'].map(c=>F(`SUM(${c}${r0+1}:${c}${tr-1})`,tv[c])),F(`G${tr}/C${tr}`,tg/CS,'0.0%'),F(`SUM(I${r0+1}:I${tr-1})`,CS-tg),F(`SUM(J${r0+1}:J${tr-1})`,tret)]);
+  const pr=Math.round(retT(m-1)),prT=Math.round(totT(m-1));
+  pa.push([],['','Completed and stored through the last pay application',prT],['','Retainage held through the last pay application',pr],['','Payment due this period',F(`(G${tr}-C${tr+2})-(J${tr}-C${tr+3})`,(tg-prT)-(tret-pr))],[]);
+  const mr=pa.length+1;
+  pa.push(['Billing by month, completed and stored this period']);
+  pa.push(['Line','Description of work',...Array.from({length:NOW},(_,k)=>'Month '+(k+1)),'Total billed']);
+  L.forEach((l,i)=>{const R=mr+2+i;pa.push([i+1,l.n,...Array.from({length:NOW},(_,k)=>billed(i,k+1)),F(`SUM(C${R}:${col(1+NOW)}${R})`,T(i,NOW))])});
+  const mt=mr+2+n;
+  pa.push(['','Total',...Array.from({length:NOW+1},(_,k)=>F(`SUM(${col(2+k)}${mr+2}:${col(2+k)}${mt-1})`,k<NOW?totT(k+1)-totT(k):totT(NOW)))]);
+  XLSX.utils.book_append_sheet(wb,sheet(pa,[6,52,...Array(12).fill(15)]),'Pay apps');
+  // Retainage and waivers
+  const rw=[['SAMPLE retainage and lien waivers, pay application '+NOW],['A payment is released only when both waivers are in.'],[],['Trade package','Payment due, net of retainage','Conditional waiver, this payment','Unconditional waiver, last payment','Payment']];
+  let rel=0,hld=0;
+  subs.forEach((s,k)=>{const R=5+k,a=Math.round(s.due),c1=wv[s.n][0],c2=s.first||wv[s.n][1],ok=c1&&c2;if(ok)rel+=a;else hld+=a;rw.push([s.n,a,c1?'Yes':'No',c2?'Yes':'No',{t:'s',f:`IF(AND(C${R}="Yes",D${R}="Yes"),"Release","Hold")`,v:ok?'Release':'Hold'}])});
+  const we=5+subs.length;
+  rw.push(['Released',F(`SUMIF(E5:E${we-1},"Release",B5:B${we-1})`,rel)],['Held',F(`SUMIF(E5:E${we-1},"Hold",B5:B${we-1})`,hld)],[]);
+  const rs=rw.length+2;
+  rw.push(['Retainage by line'],['Trade package','Retainage held','Final waiver in','Released early','Still held']);
+  let rh=0,rr=0;
+  L.forEach((l,i)=>{const R=rs+1+i,f=fin.find(x=>x.i===i),ok=!!(f&&fw[l.n]),h=Math.round(retL(i,NOW)),r=ok?h:0;rh+=h;rr+=r;rw.push([l.n,h,f?(ok?'Yes':'No'):'Not finished',F(`IF(C${R}="Yes",B${R},0)`,r),F(`B${R}-D${R}`,h-r)])});
+  const re=rs+1+n;
+  rw.push(['Totals',F(`SUM(B${rs+1}:B${re-1})`,rh),'',F(`SUM(D${rs+1}:D${re-1})`,rr),F(`SUM(E${rs+1}:E${re-1})`,rh-rr)]);
+  XLSX.utils.book_append_sheet(wb,sheet(rw,[52,18,22,22,16]),'Retainage and waivers');
+  // Accruals
+  const days=Math.max(0,Math.min(10,+$('cd').value||0));
+  const wk=k=>L.reduce((s,l,i)=>s+(M.W[i][k]-(M.W[i][k-1]||0)),0);
+  const ac=[['SAMPLE month-end accruals'],['Working days after the cutoff',{t:'n',v:days,z:'0'}],['Working days in a month',{t:'n',v:22,z:'0'}],[],['Month','Billed this month','Next month\'s work, estimated','Accrued, work after cutoff','Last month\'s accrual reversed','Cost of work booked']];
+  let pv=0;
+  for(let k=1;k<=NOW;k++){const R=5+k,b=totT(k)-totT(k-1),nx=wk(k+1),a=nx*days/22;ac.push([k,b,nx,F(`C${R}*$B$2/$B$3`,a),k===1?0:F(`D${R-1}`,pv),F(`B${R}+D${R}-E${R}`,b+a-pv)]);pv=a}
+  XLSX.utils.book_append_sheet(wb,sheet(ac,[34,18,24,22,24,20]),'Accruals');
+  // Cash flow
+  const c=cash();
+  const cf=[['SAMPLE cash flow, payments to the contractor by month'],['Months of delay to the finish',{t:'n',v:+$('sl').value||0,z:'0'}],[],['Month','Plan','Actual or forecast','Cumulative plan','Cumulative actual or forecast']];
+  let cp=0,ca=0;
+  for(let k=1;k<=c.last;k++){const R=4+k,p=Math.round(c.pl[k-1]||0),a=Math.round(c.ac[k-1]);cp+=p;ca+=a;cf.push([k,p,a,k===1?F(`B${R}`,cp):F(`D${R-1}+B${R}`,cp),k===1?F(`C${R}`,ca):F(`E${R-1}+C${R}`,ca)])}
+  XLSX.utils.book_append_sheet(wb,sheet(cf,[10,16,20,18,26]),'Cash flow');
+  // Cost history
+  const e=(+$('es').value||0)/100;
+  const hs=[['SAMPLE cost history, dollars per gross sq ft by CSI division'],['Escalation, per year',{t:'n',v:e,z:'0.0%'}],['Current year',{t:'n',v:2026,z:'0'}],[],['Division','Closed job A, own-year $','Year A','Closed job B, own-year $','Year B','Closed job C, own-year $','Year C','This job closed, 2026 $','A in 2026 $','B in 2026 $','C in 2026 $','Low','Average','High','Next estimate','Check']];
+  let sa=0,sn=0,nf=0;
+  DIV.forEach(([d,nm],j)=>{const R=6+j,cl=CLOSED[d]?CLOSED[d]/GSF:null,es=HV[j].map((v,k)=>v*Math.pow(1+e,2026-JOBS[k][1])),vals=cl==null?es:[cl,...es],lo=Math.min(...vals),hi=Math.max(...vals),av=sum(vals)/vals.length,x=NX[j],fl=x<lo*0.95?'Below every closed job':x>hi*1.05?'Above every closed job':'In range';sa+=av;sn+=x;if(fl!=='In range')nf++;
+    hs.push([d+' '+nm,{t:'n',v:HV[j][0],z:'0.00'},JOBS[0][1],{t:'n',v:HV[j][1],z:'0.00'},JOBS[1][1],{t:'n',v:HV[j][2],z:'0.00'},JOBS[2][1],cl==null?null:{t:'n',v:cl,z:'0.00'},F(`B${R}*(1+$B$2)^($B$3-C${R})`,es[0],'0.00'),F(`D${R}*(1+$B$2)^($B$3-E${R})`,es[1],'0.00'),F(`F${R}*(1+$B$2)^($B$3-G${R})`,es[2],'0.00'),F(`MIN(H${R}:K${R})`,lo,'0.00'),F(`AVERAGE(H${R}:K${R})`,av,'0.00'),F(`MAX(H${R}:K${R})`,hi,'0.00'),{t:'n',v:x,z:'0.00'},{t:'s',f:`IF(O${R}<L${R}*0.95,"Below every closed job",IF(O${R}>N${R}*1.05,"Above every closed job","In range"))`,v:fl}])});
+  const he=6+DIV.length;
+  hs.push(['All divisions','','','','','','','','','','','',F(`SUM(M6:M${he-1})`,sa,'0.00'),'',F(`SUM(O6:O${he-1})`,sn,'0.00'),{t:'s',f:`COUNTIF(P6:P${he-1},"<>In range")&" to check"`,v:nf+' to check'}]);
+  XLSX.utils.book_append_sheet(wb,sheet(hs,[38,14,8,14,8,14,8,16,12,12,12,10,10,10,14,24]),'Cost history');
+  return wb;
+}
+function download(){
+  if(typeof XLSX==='undefined'){$('xl-s').textContent='The spreadsheet library did not load. Check the connection and try again.';return}
+  XLSX.writeFile(workbook(),'SAMPLE BC-16 cost control model.xlsx',{compression:true});
+}
+$('xl').onclick=download;$('xl2').onclick=download;
+$('thm').onclick=()=>{const r=document.documentElement,d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d==='dark'?'light':'dark';cash()};
+</script>
+</body>
+</html>

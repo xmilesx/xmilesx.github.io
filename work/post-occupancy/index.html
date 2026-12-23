@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMPLE service log, preventive maintenance and change requests after move-in, five-story office and lab building · Miles Gray</title>
+<meta name="description" content="A SAMPLE post-occupancy record for an invented five-story, 150,000 sq ft office and lab building: a service log with emergency, urgent and routine response targets, work orders with filters, a preventive maintenance calendar built from the asset register, warranty claims routed to the right subcontractor before expiry, and a queue of occupant change requests, each scoped, priced and scheduled.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--on:#ffffff;--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.mute{color:var(--mute)}
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center}
+.strip span{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+.strip a{font:500 13px/1.4 var(--mono)}
+.thm{font:500 12px var(--mono);background:none;border:1px solid var(--line);color:var(--ink);padding:4px 10px;cursor:pointer;min-height:32px}
+.sheet{border-top:2px solid var(--ink)}
+.sh{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 20px;align-items:baseline;margin-bottom:clamp(20px,3vw,36px)}
+.sh .code{font-size:15px;color:var(--sig)}
+.sh h1{font-size:clamp(36px,5.4vw,64px);font-weight:700}
+.sh h2{font-size:clamp(30px,4vw,46px)}
+.sh p{grid-column:2;max-width:68ch;margin:14px 0 0;font-size:17px}
+.sh .note{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.sh{grid-template-columns:minmax(0,1fr)}.sh p{grid-column:1}}
+h3{font-size:clamp(21px,2.3vw,27px);margin-bottom:12px}
+.tag{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.04em;padding:5px 8px;border:1px solid var(--ink);margin:0 6px 6px 0;vertical-align:middle}
+.tag.s{border-color:var(--sig);color:var(--sig)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.figs div+div{padding-left:14px;border-left:1px solid var(--line)}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1 var(--cond)}
+.figs span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li>span{font:700 22px/1.1 var(--cond);color:var(--sig)}
+.steps b{display:block;font:600 18px/1.3 var(--cond);margin-bottom:2px}
+.steps p{margin:0;font-size:15.5px}
+.bt{font:700 clamp(20px,2vw,23px)/1.25 var(--cond);margin:0 0 10px}
+.src{font-size:14px;color:var(--mute);margin-top:10px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font:500 13px var(--mono);color:var(--mute);padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+td b{font-weight:600}
+.rec{background:var(--plate);border:1px solid var(--line)}
+.rec dl{display:grid;grid-template-columns:minmax(110px,32%) minmax(0,1fr);margin:0}
+.rec dt,.rec dd{margin:0;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.rec dt{font:500 13px/1.5 var(--mono);color:var(--mute)}
+.rech{padding:10px 12px;border-bottom:1px solid var(--ink);font:600 17px var(--cond)}
+.box{border:1px solid var(--line);padding:14px 16px;background:var(--plate)}
+.box.sig{border-left:3px solid var(--sig)}
+.foot{border-top:1px solid var(--ink);padding:16px max(5vw,16px);font:500 13px/1.5 var(--mono);color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.thm,.ctl{display:none}.band{padding:24px 16px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:12px}
+.ctl fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl legend,.ctl label.l{font:500 12px var(--mono);color:var(--mute);padding:0;margin-bottom:6px;display:block;width:100%}
+.seg button,.btn{font:500 14px var(--sans);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:6px 12px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.go{background:var(--sig);border-color:var(--sig);color:var(--on);font-weight:600}
+select,input[type=number]{font:15px var(--sans);background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:6px 8px;min-height:38px;border-radius:0}
+select{max-width:100%;width:min(420px,100%)}
+.samp{display:inline-block;font:700 12px/1 var(--mono);letter-spacing:.08em;color:var(--on);background:var(--sig);padding:5px 8px;vertical-align:middle;margin-right:6px}
+.nw{white-space:nowrap}
+.note p{font-size:16px;max-width:66ch}
+.sm{font-size:14.5px}
+.mt{margin-top:clamp(28px,4vw,44px)}
+.r{text-align:right;white-space:nowrap}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);background:var(--plate);padding:14px 16px;margin-bottom:16px}
+.panel h3{font-size:21px;margin-bottom:10px}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.pr label{flex:1 1 auto}
+.pr span{flex:none;white-space:nowrap;font:500 14px var(--mono);color:var(--mute)}
+.pr input{width:120px}
+.pr input#in-cont,.pr input#in-fee{width:84px}
+.panel .btn{margin-top:10px}
+.ck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.ck input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--sig)}
+.ck b{font:500 14px var(--mono);white-space:nowrap}
+.sum{position:sticky;top:12px}
+@media(max-width:900px){.sum{position:static}}
+.sumt td{font-size:15px;padding:7px 8px 7px 0}
+.sumt tr.sub td{border-top:1px solid var(--ink);font-weight:600}
+.sumt tr.tot td{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font:700 20px/1.2 var(--cond);color:var(--sig)}
+.bar{display:flex;height:16px;margin:14px 0 8px;border:1px solid var(--ink)}
+.bar i{display:block;height:100%}
+.p1{background:var(--ink)}.p2{background:var(--mute)}.p3{background:var(--line)}.p4{background:var(--sig)}.p5{background:light-dark(#f7e3ee,#3a1426)}
+.bkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mute)}
+.bkey span{display:inline-flex;align-items:center;gap:6px}
+.bkey i{display:inline-block;width:12px;height:12px;border:1px solid var(--ink)}
+#delta{margin-top:10px}
+.trades tr.dv td{border-top:1px solid var(--ink)}
+.trades tr.alt td{color:var(--sig)}
+table tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--ink)}
+.lev{min-width:560px}
+.lev td.lo{color:var(--sig);font-weight:600}
+.lev td.add{font-family:var(--mono);font-size:14px}
+.out1{margin-top:12px;max-width:78ch}
+#sav h3{font-size:22px}
+#sav label.l{display:block;font:500 12px var(--mono);color:var(--mute);margin:12px 0 6px}
+#sav input[type=range]{width:100%;accent-color:var(--sig)}
+.rng{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--mute)}
+#sav select{width:100%}
+#sav .out .big{font:600 19px/1.3 var(--cond)}
+#sav .out .big b{color:var(--sig)}
+.steps{margin-bottom:clamp(20px,3vw,32px)}
+.ckl{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:38px;cursor:pointer}
+.ckl input{width:18px;height:18px;accent-color:var(--sig)}
+.cnt{font:500 13px var(--mono);color:var(--mute);margin:0 0 8px}
+.pri{display:inline-block;font:500 12px/1 var(--mono);padding:4px 6px;border:1px solid var(--ink);white-space:nowrap}
+.pri.e{background:var(--sig);border-color:var(--sig);color:var(--on)}
+.pri.u{border-color:var(--sig);color:var(--sig)}
+td.miss{color:var(--sig);font-weight:600}
+.wo{min-width:900px}
+.mo{display:flex;flex-wrap:wrap;gap:6px}
+.mo button{font:500 13px var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--line);min-width:52px;min-height:38px;cursor:pointer;padding:4px 6px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.mo button small{font-size:11px;color:var(--mute)}
+.mo button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mo button[aria-pressed=true] small{color:var(--bg)}
+.mo button.now{border-color:var(--sig)}
+.ck b.cd{color:var(--mute);font-weight:500}
+.ck.done span{color:var(--mute)}
+.ctab td .btn{min-height:32px;padding:3px 10px;font-size:13.5px}
+.crl{border-top:1px solid var(--ink)}
+.crl button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:4px 12px;width:100%;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.crl button:focus-visible{outline:2px solid var(--sig);outline-offset:-2px}
+.crl button[aria-pressed=true]{background:var(--plate);box-shadow:inset 3px 0 0 var(--sig)}
+.crl .id{font:500 13px var(--mono);color:var(--sig)}
+.crl .stg{font:500 12px var(--mono);color:var(--mute);white-space:nowrap}
+.crl .ty{grid-column:2/-1;font-size:13.5px;color:var(--mute)}
+.det h3{font-size:24px}
+.stages{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 14px;padding:0;list-style:none}
+.stages li{font:500 12px/1 var(--mono);padding:6px 8px;border:1px solid var(--line);color:var(--mute)}
+.stages li.on{border-color:var(--ink);color:var(--ink)}
+.stages li.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gant{border-top:1px solid var(--ink);margin-top:10px;overflow-x:auto}
+.gant .gr{display:grid;grid-template-columns:5em minmax(380px,1fr);gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font:500 13px var(--mono)}
+.gant .tk{position:relative;height:16px}
+.gant .tk i{position:absolute;top:0;height:100%;background:var(--ink)}
+.gant .tk i.n{background:var(--sig)}
+.gant .ax{position:relative;height:18px;font-size:11px;color:var(--mute)}
+.gant .ax span{position:absolute;transform:translateX(-50%)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px}
+.kv div{padding:6px 0;border-top:1px solid var(--line)}
+.kv .t{border-top:2px solid var(--ink);font-weight:600}
+</style>
+<style id="pfb-style">/* Back-to-portfolio bar. Spec Sheet tokens, set here so every page template gets the same bar. */body>nav.pfb{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:0;padding:0 max(5vw,16px);box-sizing:border-box;width:auto;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:0;border-bottom:1px solid #b4bbbd;border-bottom-color:light-dark(#b4bbbd,#3a4245);font:500 14px/1.3 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:left}body>nav.pfb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none}body>nav.pfb svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>nav.pfb a:hover,body>nav.pfb a:focus-visible{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>nav.pfb a:focus-visible{outline:2px solid #b5136b;outline-offset:2px}@media print{body>nav.pfb{display:none}}body>a.pfb-fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(var(--pfb-b,16px) + env(safe-area-inset-bottom));z-index:18;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:44px;min-height:44px;margin:0;padding:0 18px 0 15px;border-radius:22px;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:1px solid #14181a;border-color:light-dark(#14181a,#e9eceb);box-shadow:0 2px 8px rgba(20,24,26,.18);font:500 14px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}body>a.pfb-fab.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}body>a.pfb-fab svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>a.pfb-fab:hover{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>a.pfb-fab:focus-visible{outline:2px solid #b5136b;outline-offset:2px}body>a.pfb-fab[data-side=right]{left:auto;right:max(16px,env(safe-area-inset-right))}@media (prefers-reduced-motion:reduce){body>a.pfb-fab,body>a.pfb-fab.on{transition:none;transform:none}}@media print{body>a.pfb-fab{display:none}}</style>
+</head>
+<body>
+<nav class="pfb" aria-label="Back links"><a href="../../index.html#construction"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back to portfolio</a></nav><a class="pfb-fab" data-side="right" href="../../index.html#construction" aria-label="Back to portfolio"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back</a><script>(function(){var n=document.querySelector("nav.pfb"),b=document.querySelector("a.pfb-fab");if(!n||!b||!("IntersectionObserver"in window))return;function lift(){b.style.removeProperty("--pfb-b");var y=innerHeight-6,o=16;[24,innerWidth>600?140:100].forEach(function(x){document.elementsFromPoint(x,y).forEach(function(e){for(var p=e;p&&p!==document.body;p=p.parentElement){if(p===b)return;var s=getComputedStyle(p);if(s.position==="fixed"&&s.visibility!=="hidden"&&s.display!=="none"){o=Math.max(o,innerHeight-p.getBoundingClientRect().top+12);return}}})});if(o>16)b.style.setProperty("--pfb-b",o+"px")}new IntersectionObserver(function(e){var off=!e[0].isIntersecting;if(off)lift();b.classList.toggle("on",off)}).observe(n);addEventListener("resize",function(){if(b.classList.contains("on"))lift()})})()</script>
+<div class="strip"><span>Miles Gray · Work sample <b>BC-15</b> · SAMPLE · Interactive</span><button class="thm" type="button" id="thm">Light / dark</button></div>
+
+<header class="band"><div class="in">
+<div class="sh"><span class="code">BC-15</span><h1>After move-in: service, preventive maintenance and changes</h1>
+<p>The same invented office and lab building as <a href="../cpm-sample/index.html">BC-6</a>, seven months after substantial completion (SC). People work in it now, so every call has a response target, every piece of equipment in the <a href="../turnover/index.html">BC-14 asset register</a> has its maintenance on a calendar, warranty problems go back to the subcontractor who installed the work before the warranty runs out, and the occupants' requests for changes get scoped, priced and scheduled around them.</p>
+<p>I ran a maintenance service contract with set response times and managed a building after handover. For work in occupied buildings I wrote method statements, job hazard analyses and site safety plans.</p>
+<p><span class="samp">SAMPLE</span> The building, the calls, the claims and every number are invented. Months count from SC. Subcontractors are named by their BC-12 trade package.</p>
+</div>
+<div class="figs">
+<div><b id="f-e">0%</b><span>emergency calls closed on target</span></div>
+<div><b id="f-u">0%</b><span>urgent calls closed on target</span></div>
+<div><b id="f-r">0%</b><span>routine calls closed on target</span></div>
+<div><b id="f-w">0</b><span>warranty items still open</span></div>
+</div>
+</div></header>
+
+<main>
+<section class="band sheet" aria-labelledby="t-h"><div class="in">
+<div class="sh"><span class="code">BC-15.1</span><h2 id="t-h">Priority levels and response targets</h2>
+<p>Every call gets a priority when it comes in, and the priority sets two clocks: how fast someone is on site, and how fast the problem is fixed. A call meets its target only when it beats both clocks.</p></div>
+<table class="stack" id="tg"><thead><tr><th>Priority</th><th>What it covers</th><th class="r">On site within</th><th class="r">Closed within</th><th class="r">Closed on target</th><th class="r">Mean time to close</th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<section class="band sheet" aria-labelledby="l-h"><div class="in">
+<div class="sh"><span class="code">BC-15.2</span><h2 id="l-h">The service log</h2>
+<p class="note">Every work order since move-in, with how long it took to get someone there and to close it. Open calls past their target count as missed.</p></div>
+<div class="ctl">
+<div><label class="l" for="w-p">Priority</label><select id="w-p"><option value="">All</option><option value="E">Emergency</option><option value="U">Urgent</option><option value="R">Routine</option></select></div>
+<div><label class="l" for="w-s">System</label><select id="w-s"></select></div>
+<div><label class="l" for="w-o">Status</label><select id="w-o"><option value="">All</option><option value="open">Open</option><option value="closed">Closed</option></select></div>
+<div><label class="l" for="w-m">Target</label><select id="w-m"><option value="">All</option><option value="met">Met</option><option value="miss">Missed</option></select></div>
+<label class="ckl"><input type="checkbox" id="w-w"> Warranty only</label>
+<button class="btn" type="button" id="w-c">Clear filters</button>
+</div>
+<p class="cnt" id="w-cnt" aria-live="polite"></p>
+<div class="tw"><table class="stack wo" id="wo"><thead><tr><th>Work order</th><th>Month</th><th>Priority</th><th>System</th><th>Asset or place</th><th>Call</th><th class="r">On site, hours</th><th class="r">Closed, hours</th><th>Target</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="p-h"><div class="in">
+<div class="sh"><span class="code">BC-15.3</span><h2 id="p-h">Preventive maintenance calendar</h2>
+<p class="note">Built from the service interval of every asset in BC-14. Pick a month to see what is due; tick each task as the technician closes it. Month 7 is now.</p></div>
+<div class="ctl">
+<fieldset class="mo" id="pm-mo"><legend class="l" style="font:500 12px var(--mono);color:var(--mute);width:100%;margin-bottom:6px">Month after SC</legend></fieldset>
+<div><label class="l" for="pm-s">System</label><select id="pm-s"></select></div>
+</div>
+<p class="cnt" id="pm-cnt" aria-live="polite"></p>
+<div id="pm"></div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="c-h"><div class="in">
+<div class="sh"><span class="code">BC-15.4</span><h2 id="c-h">Warranty claims</h2>
+<p>A failure inside its warranty goes back to the subcontractor that installed the work, under the BC-12 trade package that bought it, and the claim has to be filed before the warranty ends. Move the date forward to see which open claims run short of time.</p></div>
+<div class="box" style="margin-bottom:14px"><label class="l" for="c-m" style="font:500 12px var(--mono);color:var(--mute)">As of month after SC: <b id="c-mv">7</b></label><input id="c-m" type="range" min="7" max="12" step="1" value="7" style="width:100%;accent-color:var(--sig)"></div>
+<p class="cnt" id="c-cnt" aria-live="polite"></p>
+<table class="stack ctab" id="ct"><thead><tr><th>Claim</th><th>Asset</th><th>Problem</th><th>Goes to</th><th class="r">Warranty ends</th><th class="r">Months left</th><th>Status</th><th>Next step</th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<section class="band sheet" aria-labelledby="q-h"><div class="in">
+<div class="sh"><span class="code">BC-15.5</span><h2 id="q-h">Change requests from occupants</h2>
+<p>Once people are in, the building keeps changing: a team needs a lab where offices were, a new freezer bank needs standby power, a secure room needs to grow. Each request is scoped, priced, approved and scheduled around the people working next to it. Pick a request to see its scope and price, and move it to its next stage.</p></div>
+<div class="ctl">
+<div><label class="l" for="q-t">Type</label><select id="q-t"></select></div>
+<div><label class="l" for="q-s">Stage</label><select id="q-s"></select></div>
+</div>
+<div class="split">
+<div class="crl" id="crl"></div>
+<div class="panel det" id="det" aria-live="polite"></div>
+</div>
+<h3 class="mt">Approved and scheduled work, months after SC</h3>
+<p class="mute sm">Pink bars are approved or scheduled; black bars are complete. Moving a request to Approved puts it on this chart.</p>
+<div class="gant" id="gant"></div>
+</div></section>
+</main>
+<div class="foot">Miles Gray · Work sample <span class="nw">BC-15</span> · SAMPLE service and change record, invented project · 2026</div>
+<script>
+// Asset register, shared with BC-14 and BC-15.
+// [tag, system, description, location, make and model, service interval in months, warranty start (months from substantial completion, SC), warranty length in months, trade package from BC-12]
+const ASSETS=[
+['AHU-1','hvac','Air handling unit, all outside air, lab floors','Roof','Mfr A, OA-60',3,-3,12,'HVAC, lab exhaust and controls'],
+['AHU-2','hvac','Air handling unit, all outside air, lab floors','Roof','Mfr A, OA-60',3,-3,12,'HVAC, lab exhaust and controls'],
+['AHU-3','hvac','Air handling unit, office floors','Roof','Mfr A, VA-40',3,0,12,'HVAC, lab exhaust and controls'],
+['CH-1','hvac','Air-cooled chiller, 400 tons','Roof','Mfr C, AC-400',3,0,60,'HVAC, lab exhaust and controls'],
+['B-1','hvac','Condensing boiler','Level 1 mechanical room','Mfr D, CB-2000',6,-3,12,'HVAC, lab exhaust and controls'],
+['B-2','hvac','Condensing boiler','Level 1 mechanical room','Mfr D, CB-2000',6,-3,12,'HVAC, lab exhaust and controls'],
+['P-1','hvac','Heating hot water pumps, lead and standby','Level 1 mechanical room','Mfr E, IL-15',6,0,12,'HVAC, lab exhaust and controls'],
+['EF-1','lab','Lab exhaust fan, high plume','Roof','Mfr B, HP-36',1,0,24,'HVAC, lab exhaust and controls'],
+['EF-2','lab','Lab exhaust fan, high plume','Roof','Mfr B, HP-36',1,0,24,'HVAC, lab exhaust and controls'],
+['EF-3','lab','Lab exhaust fan, high plume, standby','Roof','Mfr B, HP-36',1,0,24,'HVAC, lab exhaust and controls'],
+['LAV-1','lab','Lab airflow valves and controllers, 180 rooms and hoods','Levels 2 to 5','Mfr M, AV-12',6,0,24,'HVAC, lab exhaust and controls'],
+['FH-1','lab','Fume hoods, 64 in all','Levels 2 to 5 labs','Mfr N, FH-6',12,0,12,'Fume hoods and lab equipment'],
+['GM-1','lab','Lab gas manifold, nitrogen and carbon dioxide','Level 1 gas room','Mfr P, GM-2',3,0,12,'Plumbing, lab waste, lab gases and pure water'],
+['RO-1','lab','Pure water system, reverse osmosis','Level 1 mechanical room','Mfr Q, RO-20',3,0,12,'Plumbing, lab waste, lab gases and pure water'],
+['NT-1','lab','Lab waste neutralization tank and pH monitor','Below the level 1 slab','Mfr R, NT-1500',3,0,12,'Plumbing, lab waste, lab gases and pure water'],
+['SWGR-1','elec','Main switchgear, 4,000 A','Level 1 main electrical room','Mfr F, LV-4000',12,0,12,'Electrical, switchgear to devices'],
+['UPS-1','elec','UPS for the IT room and telecom rooms','Level 2 IT room','Mfr H, UP-80',6,0,24,'Electrical, switchgear to devices'],
+['LC-1','elec','Lighting control panels and sensors','All levels','Mfr T, LC-8',12,0,12,'Electrical, switchgear to devices'],
+['GEN-1','gnr','Diesel generator, 1,000 kW','Level 1 generator room','Mfr G, DG-1000',1,-4,60,'Emergency generator and transfer switches'],
+['ATS-1','gnr','Automatic transfer switch, life safety','Level 1 generator room','Mfr G, TS-400',3,-4,12,'Emergency generator and transfer switches'],
+['ATS-2','gnr','Automatic transfer switch, lab standby','Level 1 generator room','Mfr G, TS-800',3,-4,12,'Emergency generator and transfer switches'],
+['FACP-1','fire','Fire alarm control panel and devices','Level 1 fire command room','Mfr J, FA-3',12,0,12,'Fire alarm and access control'],
+['FP-1','fire','Fire pump, 750 gpm, and controller','Level 1 fire pump room','Mfr K, FP-750',1,0,12,'Sprinklers and standpipes'],
+['SPR-1','fire','Sprinkler risers, valves and flow switches','Stairs A and B','Various',3,0,12,'Sprinklers and standpipes'],
+['BAS-1','bas','Building automation server, front end and controllers','Level 1 engineer\'s office','Mfr L, BX-5',12,0,24,'HVAC, lab exhaust and controls'],
+['ACS-1','sec','Access control head-end and 96 card readers','Level 1 security office','Mfr S, AC-9',6,0,12,'Fire alarm and access control'],
+['VID-1','sec','Video cameras and recorder','Level 1 security office','Mfr S, VR-64',6,0,12,'Fire alarm and access control'],
+['TR-1','it','Telecom rooms, racks and cabling, six rooms','Levels 1 to 5','Various',12,0,240,'Communications cabling and pathways']
+];
+const SYS={hvac:'HVAC',elec:'Electrical',fire:'Fire alarm and sprinkler',gnr:'Generator',bas:'Building automation',sec:'Security and access',it:'IT and low voltage',lab:'Lab gases and exhaust',bld:'Building and general'};
+
+const $=id=>document.getElementById(id);
+const fm=n=>'$'+Math.round(n).toLocaleString('en-US');
+const NOW=7;
+const PRI={E:{n:'Emergency',c:'e',on:1,cl:24,w:'Life safety, a lab hazard, loss of power, water or air to a floor, or a door that will not secure'},U:{n:'Urgent',c:'u',on:4,cl:72,w:'A failure that stops work in one room or lab, with no hazard'},R:{n:'Routine',c:'r',on:48,cl:240,w:'Comfort, finishes, adjustments and anything that can wait for a planned visit'}};
+// Work orders: [number, month, priority, system, asset or place, call, hours to on site, hours to close (null if open), age in hours if open, warranty]
+const WO=[
+['WO-0001',1,'U','hvac','Lab 305','Room too warm, reads 79 F',2,20,0,1],
+['WO-0002',1,'R','bld','Level 2 conference room 204','Door closer adjustment',30,52,0,0],
+['WO-0003',1,'E','lab','Hood 3-07','Fume hood airflow alarm',0.5,6,0,1],
+['WO-0004',1,'R','elec','Level 4 corridor','Two lights flicker',40,120,0,1],
+['WO-0005',1,'U','sec','Door 2-12','Card reader will not unlock',3,26,0,1],
+['WO-0006',2,'E','gnr','GEN-1','Generator failed its weekly test run',0.75,18,0,1],
+['WO-0007',2,'R','hvac','Office 418','Thermostat reads 3 degrees high',44,96,0,0],
+['WO-0008',2,'U','lab','RO-1','Pure water quality alarm',3,30,0,1],
+['WO-0009',2,'R','bld','Lobby','Stone tile replaced at the security desk',46,200,0,1],
+['WO-0010',2,'U','it','TR-1, level 3','Telecom room too warm',2,10,0,0],
+['WO-0011',2,'R','lab','Lab 312','Eyewash drain slow',36,150,0,1],
+['WO-0012',3,'E','fire','FP-1','Fire pump controller trouble signal',0.75,9,0,1],
+['WO-0013',3,'U','hvac','AHU-2','Supply fan vibration alarm',5,40,0,1],
+['WO-0014',3,'R','elec','Lab 412','Under-cabinet light out',20,48,0,0],
+['WO-0015',3,'R','bld','Level 5 restroom','Toilet partition door sags',50,90,0,1],
+['WO-0016',3,'U','lab','GM-1','Nitrogen pressure low at level 4 outlets',3.5,30,0,0],
+['WO-0017',3,'E','elec','Level 2 IT room','UPS on battery after a breaker trip',0.5,4,0,0],
+['WO-0018',4,'R','hvac','Level 3 open office','Drafts at the window wall',30,260,0,0],
+['WO-0019',4,'U','sec','Loading dock','Overhead door will not close',2.5,60,0,0],
+['WO-0020',4,'R','bas','BAS-1','Graphic shows the wrong room number',24,30,0,0],
+['WO-0021',4,'E','lab','EF-2','Exhaust fan stopped, standby fan took over',0.75,26,0,1],
+['WO-0022',4,'U','elec','Lab 503','Receptacle circuit trips',3,20,0,0],
+['WO-0023',4,'R','bld','Level 1 lobby','Entrance door sticks in the rain',40,180,0,1],
+['WO-0024',5,'U','hvac','B-1','Boiler lockout',2,8,0,1],
+['WO-0025',5,'R','lab','Lab 406','Faucet drips',20,40,0,0],
+['WO-0026',5,'E','fire','Level 3','Sprinkler head leaking above lab 308',0.4,3,0,1],
+['WO-0027',5,'R','it','Level 5','Weak wireless signal in two offices',48,220,0,0],
+['WO-0028',5,'U','bas','LAV-1, level 4','Room pressure alarms at three labs',4,70,0,1],
+['WO-0029',5,'R','bld','Level 4 corridor','Ceiling tile stained',26,60,0,0],
+['WO-0030',6,'E','elec','SWGR-1','Main breaker alarm',0.5,5,0,0],
+['WO-0031',6,'U','lab','NT-1','pH alarm at the neutralization tank',6,30,0,1],
+['WO-0032',6,'R','hvac','Office 210','Noisy diffuser',40,72,0,0],
+['WO-0033',6,'U','sec','VID-1','Two cameras offline',3,50,0,0],
+['WO-0034',6,'R','elec','Site','Site light pole 4 out',45,120,0,1],
+['WO-0035',7,'U','hvac','AHU-1','Filter differential alarm',2,null,18,0],
+['WO-0036',7,'R','bld','Level 5','Door rubs the frame at 5-07',30,null,140,0],
+['WO-0037',7,'E','lab','Lab 502','Gas cylinder room exhaust alarm',0.6,5,0,0],
+['WO-0038',7,'R','hvac','Lab 410','Room runs cool in the morning',36,null,260,1],
+['WO-0039',7,'U','elec','UPS-1','Battery string warning',3,null,90,1],
+['WO-0040',7,'R','sec','Door 4-03','Card reader slow to read',20,null,60,0]
+];
+// Warranty claims: [claim, asset tag, problem, reported month, start status]
+const CL=[
+['WC-01','AHU-2','Supply fan bearing worn early, replaced under warranty',3,'Closed'],
+['WC-02','GEN-1','Failed weekly test: fuel pressure switch',2,'Closed'],
+['WC-03','EF-2','Exhaust fan motor stopped',4,'Repaired'],
+['WC-04','B-1','Boiler lockouts, ignition control',5,'Sent to sub'],
+['WC-05','LAV-1','Room pressure alarms, three valves on level 4',5,'Sent to sub'],
+['WC-06','NT-1','pH probe drifts',6,'Open'],
+['WC-07','UPS-1','Battery string warning, string 2',7,'Open'],
+['WC-08','FP-1','Controller trouble signal returns',7,'Open'],
+['WC-09','ACS-1','Door controllers drop offline',6,'Open']
+];
+const ST=['Open','Sent to sub','Repaired','Closed'];
+const AS=Object.fromEntries(ASSETS.map(a=>[a[0],a]));
+const cs=Object.fromEntries(CL.map(c=>[c[0],c[4]]));
+function woMet(w){const p=PRI[w[2]];if(w[7]==null)return w[8]>p.cl||w[6]>p.on?false:null;return w[6]<=p.on&&w[7]<=p.cl}
+function targets(){
+  let e={};
+  $('tg').tBodies[0].innerHTML=Object.entries(PRI).map(([k,p])=>{const c=WO.filter(w=>w[2]===k&&w[7]!=null);const met=c.filter(woMet).length;const pc=c.length?Math.round(met/c.length*100):0;const mt=c.reduce((s,w)=>s+w[7],0)/(c.length||1);e[k]=pc;return `<tr><td data-l="Priority"><span class="pri ${p.c}">${p.n}</span></td><td data-l="Covers">${p.w}</td><td class="r" data-l="On site within">${p.on} hour${p.on>1?'s':''}</td><td class="r" data-l="Closed within">${p.cl<=72?p.cl+' hours':p.cl/24+' days'}</td><td class="r" data-l="On target">${pc}%, ${met} of ${c.length}</td><td class="r" data-l="Mean to close">${mt.toFixed(1)} hours</td></tr>`}).join('');
+  $('f-e').textContent=e.E+'%';$('f-u').textContent=e.U+'%';$('f-r').textContent=e.R+'%';
+}
+const wf={p:'',s:'',o:'',m:'',w:false};
+$('w-s').innerHTML='<option value="">All</option>'+Object.entries(SYS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+function log(){
+  const r=WO.filter(w=>(!wf.p||w[2]===wf.p)&&(!wf.s||w[3]===wf.s)&&(!wf.o||(wf.o==='open'?w[7]==null:w[7]!=null))&&(!wf.m||(wf.m==='met'?woMet(w)===true:woMet(w)===false))&&(!wf.w||w[9]));
+  const cl=r.filter(w=>w[7]!=null);
+  $('w-cnt').textContent=`${r.length} of ${WO.length} work orders shown. Mean time to close for those shown: ${cl.length?(cl.reduce((s,w)=>s+w[7],0)/cl.length).toFixed(1)+' hours':'none closed'}.`;
+  $('wo').tBodies[0].innerHTML=r.map(w=>{const p=PRI[w[2]],m=woMet(w);return `<tr><td data-l="Work order"><b>${w[0]}</b>${w[9]?' <span class="mute sm">warranty</span>':''}</td><td data-l="Month">${w[1]}</td><td data-l="Priority"><span class="pri ${p.c}">${p.n}</span></td><td data-l="System">${SYS[w[3]]}</td><td data-l="Asset or place">${w[4]}</td><td data-l="Call">${w[5]}</td><td class="r${w[6]>p.on?' miss':''}" data-l="On site, hours">${w[6]}</td><td class="r${(w[7]??w[8])>p.cl?' miss':''}" data-l="Closed, hours">${w[7]==null?'Open, '+w[8]+' so far':w[7]}</td><td data-l="Target" class="nw${m===false?' miss':''}">${m===true?'Met':m===false?'Missed':'Open, on time'}</td></tr>`}).join('')||'<tr><td colspan="9">No work orders match.</td></tr>';
+}
+[['w-p','p'],['w-s','s'],['w-o','o'],['w-m','m']].forEach(([id,k])=>$(id).onchange=e=>{wf[k]=e.target.value;log()});
+$('w-w').onchange=e=>{wf.w=e.target.checked;log()};
+$('w-c').onclick=()=>{Object.assign(wf,{p:'',s:'',o:'',m:'',w:false});['w-p','w-s','w-o','w-m'].forEach(i=>$(i).value='');$('w-w').checked=false;log()};
+// Preventive maintenance
+const TASK={hvac:{1:'',3:'Filters, belts, drain pans and coil check',6:'Burner, heat exchanger and safety controls',12:'Full annual service'},lab:{1:'Belt, bearing and vibration check, stack velocity',3:'Probe calibration, media and alarm check',6:'Valve calibration and room pressure check',12:'Face velocity test and certification, every hood'},elec:{6:'Battery inspection and load test',12:'Infrared scan, torque check and breaker exercise'},gnr:{1:'Run test under building load, 30 minutes',3:'Transfer test and controls check'},fire:{1:'Fire pump churn test',3:'Valve, flow switch and tamper inspection',12:'Annual fire alarm inspection and test'},bas:{12:'Software backup, sensor calibration and trend review'},sec:{6:'Reader, lock and camera check, door by door'},it:{12:'Telecom room cooling, UPS and cable plant inspection'}};
+const OVR={'P-1':'Seals, bearings and alignment check','GM-1':'Regulators, leak test and alarm check','LC-1':'Sensor and schedule check, every floor','CH-1':'Refrigerant, oil and condenser coil check'};
+const PM=[];
+for(let m=1;m<=12;m++)for(const a of ASSETS){if(m%a[5]===0)PM.push({id:a[0]+'-'+m,m,a,t:OVR[a[0]]||TASK[a[1]][a[5]]||'Scheduled service'})}
+const pmd={};PM.forEach(x=>pmd[x.id]=x.m<NOW||(x.m===NOW&&x.a[5]>1));
+let pmM=NOW,pmS='';
+$('pm-s').innerHTML='<option value="">All</option>'+Object.entries(SYS).filter(([k])=>k!=='bld').map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+function pm(){
+  let h='<legend class="l" style="font:500 12px var(--mono);color:var(--mute);width:100%;margin-bottom:6px">Month after SC</legend>';
+  for(let m=1;m<=12;m++){const n=PM.filter(x=>x.m===m&&(!pmS||x.a[1]===pmS)).length;h+=`<button type="button" data-m="${m}" aria-pressed="${m===pmM}" class="${m===NOW?'now':''}">${m}<small>${n} tasks</small></button>`}
+  $('pm-mo').innerHTML=h;
+  const r=PM.filter(x=>x.m===pmM&&(!pmS||x.a[1]===pmS));
+  $('pm-cnt').textContent=`Month ${pmM}${pmM===NOW?' (now)':pmM<NOW?' (past)':' (ahead)'}: ${r.length} tasks, ${r.filter(x=>pmd[x.id]).length} closed.`;
+  $('pm').innerHTML=r.map(x=>`<label class="ck${pmd[x.id]?' done':''}"><input type="checkbox" data-pm="${x.id}"${pmd[x.id]?' checked':''}> <span><b>${x.a[0]}</b> ${x.a[2]}: ${x.t}</span><b class="cd">${x.a[5]===1?'Monthly':x.a[5]===3?'Quarterly':x.a[5]===6?'Every 6 months':'Annual'}</b></label>`).join('')||'<p class="mute">Nothing due for this system this month.</p>';
+}
+$('pm-mo').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pmM=+b.dataset.m;pm()}});
+$('pm-s').onchange=e=>{pmS=e.target.value;pm()};
+$('pm').addEventListener('change',e=>{const id=e.target.dataset.pm;if(id){pmd[id]=e.target.checked;pm()}});
+// Warranty claims
+function claims(){
+  const m=+$('c-m').value;$('c-mv').textContent=m;
+  let open=0,short=0;
+  $('ct').tBodies[0].innerHTML=CL.map(c=>{const a=AS[c[1]],end=a[7],left=end-m,st=cs[c[0]];const live=st!=='Closed'&&st!=='Repaired';if(st!=='Closed')open++;const warn=live&&left<=3;if(warn)short++;
+    const nx=st==='Open'?`<button class="btn" type="button" data-c="${c[0]}">Route to sub</button>`:st==='Sent to sub'?`<button class="btn" type="button" data-c="${c[0]}">Mark repaired</button>`:st==='Repaired'?`<button class="btn" type="button" data-c="${c[0]}">Close claim</button>`:'Done';
+    return `<tr><td class="nw" data-l="Claim"><b>${c[0]}</b></td><td data-l="Asset">${a[0]}, ${a[2]}</td><td data-l="Problem">${c[2]}, reported month ${c[3]}</td><td data-l="Goes to">${a[8]} subcontractor</td><td class="r" data-l="Warranty ends">Month ${end}</td><td class="r${warn?' miss':''}" data-l="Months left">${left<=0?'Expired':left}${warn&&left>0?', file now':''}</td><td data-l="Status">${st}</td><td data-l="Next step">${nx}</td></tr>`}).join('');
+  $('f-w').textContent=open;
+  $('c-cnt').textContent=`${open} of ${CL.length} claims still open. ${short?short+' open claim'+(short>1?'s have':' has')+' three months or less of warranty left.':'None is within three months of its warranty end.'}`;
+}
+$('c-m').oninput=claims;
+$('ct').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const k=b.dataset.c;cs[k]=ST[Math.min(ST.indexOf(cs[k])+1,3)];claims()});
+// Change requests: [id, type, title, requester, place, stage, scope lines [desc, cost], weeks, hours, start month, how it runs around occupants]
+const CT=['Reconfiguration','New equipment','Secure room expansion','MEP upgrade','Occupied-building phasing'];
+const SG=['Received','Scoped','Priced','Approved','Scheduled','Complete'];
+const CR=[
+['CR-01','Reconfiguration','Turn a 6,000 sq ft open office bay on level 2 into two dry labs','Research operations','Level 2, east bay','Priced',[['Demolition of furniture power and ceilings',38000],['Partitions, doors and finishes',212000],['Supply and exhaust boxes tied into the building automation system',268000],['Power, lab benches and data',174000],['Sprinkler and fire alarm relocations',46000],['Lab casework',190000]],10,'Normal hours, walled off from the open office',9,'Dust walls and negative air at the work area; noisy work before 9 and after 5'],
+['CR-02','New equipment','Freezer bank of twelve ultra-low freezers on lab standby power','Biology group','Level 3, room 330','Approved',[['Circuits from the lab standby transfer switch (ATS-2)',84000],['Added cooling for the heat load',96000],['Floor reinforcement check and leveling',12000],['Temperature alarms into the building automation system',18000]],4,'Nights for the electrical shutdown',8,'One planned overnight shutdown of the level 3 lab standby panel, with temporary power for running freezers'],
+['CR-03','Secure room expansion','Grow the level 4 secure room by 1,200 sq ft','Program office','Level 4, north side','Scoped',[['Walls full height to the deck above, sound rated',148000],['Sound-rated doors and hardware',64000],['Access control, intrusion alarm and cameras',92000],['Separate HVAC zone and duct penetrations sealed',118000],['Power and data inside the room',56000]],8,'Normal hours, escorted crews',10,'Work inside the existing room only with the room\'s owner present; new room tested before the old wall comes down'],
+['CR-04','MEP upgrade','Second cooling unit for the level 2 IT room, so one can fail','IT','Level 2 IT room','Scheduled',[['Cooling unit, piping and condensate',118000],['Power from the UPS-backed panel and controls',42000],['Building automation points and alarms',14000]],3,'Weekends',8,'The IT room stays live; tie-ins on two weekend windows with the owner\'s IT staff on site'],
+['CR-05','Occupied-building phasing','Renovate the level 1 restrooms in two phases at night','Facilities','Level 1 core','Received',[['Phase 1: men\'s room, demolition to finish',96000],['Phase 2: women\'s room, demolition to finish',98000],['Temporary signage and a trailer for overflow',12000]],8,'Nights, one room open at all times',11,'One set of restrooms stays open; work 6 p.m. to 5 a.m.; daily cleaning before occupants arrive'],
+['CR-06','New equipment','Autoclave for the level 5 lab','Microbiology group','Level 5, lab 512','Priced',[['Steam generator, water and drain',62000],['Exhaust canopy and duct to the lab exhaust riser',38000],['Power and controls',22000],['Floor drain and patching',14000]],3,'Normal hours',10,'Lab 512 closed for three weeks; neighbors keep working'],
+['CR-07','Reconfiguration','Add four private offices to the level 3 open office','Research operations','Level 3, west bay','Complete',[['Partitions, doors and glass fronts',88000],['Supply diffusers, return paths and thermostats',36000],['Lights, power and data',28000],['Sprinkler head relocations',9000]],4,'Nights',5,'Furniture moved by the owner; noisy work after 6 p.m.'],
+['CR-08','MEP upgrade','Variable speed control on the lab exhaust fans, run by a wind sensor','Facilities','Roof','Approved',[['Drives for EF-1, EF-2 and EF-3',72000],['Wind sensor and controls sequence',26000],['Commissioning of the new sequence',18000]],3,'Early mornings, one fan at a time',9,'Standby fan always available; one fan out of service at a time']
+];
+const MK={gc:0.08,cont:0.05,fee:0.06};
+const crs=Object.fromEntries(CR.map(c=>[c[0],c[5]]));
+let crSel='CR-01',qT='',qS='';
+$('q-t').innerHTML='<option value="">All</option>'+CT.map(t=>`<option>${t}</option>`).join('');
+$('q-s').innerHTML='<option value="">All</option>'+SG.map(t=>`<option>${t}</option>`).join('');
+function price(c){const w=c[6].reduce((s,l)=>s+l[1],0),gc=w*MK.gc,co=(w+gc)*MK.cont,fe=(w+gc+co)*MK.fee;return {w,gc,co,fe,t:w+gc+co+fe}}
+function queue(){
+  const r=CR.filter(c=>(!qT||c[1]===qT)&&(!qS||crs[c[0]]===qS));
+  if(!r.some(c=>c[0]===crSel)&&r.length)crSel=r[0][0];
+  $('crl').innerHTML=r.map(c=>`<button type="button" data-q="${c[0]}" aria-pressed="${c[0]===crSel}"><span class="id">${c[0]}</span><span>${c[2]}</span><span class="stg">${crs[c[0]]}</span><span class="ty">${c[1]} · ${c[4]} · ${SG.indexOf(crs[c[0]])>=2?fm(price(c).t):'not priced yet'}</span></button>`).join('')||'<p class="mute" style="padding:10px 0">No requests match.</p>';
+  const c=CR.find(x=>x[0]===crSel);
+  if(!c||!r.length){$('det').innerHTML='<p class="mute">No request matches these filters.</p>';gant();return}
+  const st=crs[c[0]],si=SG.indexOf(st),p=price(c);
+  const priced=si>=2;
+  $('det').innerHTML=`<span class="code">${c[0]} · ${c[1]}</span><h3>${c[2]}</h3><p class="mute sm">Requested by ${c[3]}. ${c[4]}.</p>
+  <ol class="stages">${SG.map((s,i)=>`<li class="${i<si?'on':i===si?'cur':''}">${s}</li>`).join('')}</ol>
+  <p class="sm"><b>How it runs around the occupants:</b> ${c[10]}. Before work starts, a method statement and a job hazard analysis go to the owner's facilities director.</p>
+  <div class="kv">${c[6].map(l=>`<div>${l[0]}</div><div class="r">${priced?fm(l[1]):'In scope'}</div>`).join('')}
+  ${priced?`<div>Cost of the work</div><div class="r">${fm(p.w)}</div><div>General conditions, 8%</div><div class="r">${fm(p.gc)}</div><div>Contingency, 5%</div><div class="r">${fm(p.co)}</div><div>Fee, 6%</div><div class="r">${fm(p.fe)}</div><div class="t">Price to the owner</div><div class="t r">${fm(p.t)}</div>`:`<div class="t">Price</div><div class="t r">After scoping</div>`}</div>
+  <p class="sm" style="margin-top:10px">Schedule: ${c[7]} weeks, ${c[8].charAt(0).toLowerCase()+c[8].slice(1)}, starting month ${c[9]}.</p>
+  ${si<5?`<button class="btn go" type="button" id="adv">Move to ${SG[si+1]}</button>`:'<p class="mute sm">Done and closed out.</p>'}`;
+  const a=$('adv');if(a)a.onclick=()=>{crs[c[0]]=SG[si+1];queue()};
+  gant();
+}
+function gant(){
+  const r=CR.filter(c=>SG.indexOf(crs[c[0]])>=3);
+  const M0=5,M1=14,span=M1-M0,x=m=>((m-M0)/span*100).toFixed(2)+'%';
+  let h=`<div class="gr"><span></span><div class="ax">${Array.from({length:span},(_,i)=>`<span style="left:${(i+0.5)/span*100}%">${M0+i}</span>`).join('')}</div></div>`;
+  h+=r.map(c=>{const s=c[9],e=c[9]+c[7]/4.33;return `<div class="gr"><span>${c[0]}</span><div class="tk" title="${c[2]}"><i class="${crs[c[0]]==='Complete'?'':'n'}" style="left:${x(s)};width:calc(${x(e)} - ${x(s)})"></i></div></div>`}).join('');
+  $('gant').innerHTML=r.length?h:'<p class="mute">Nothing approved yet.</p>';
+}
+$('crl').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(b){crSel=b.dataset.q;queue()}});
+$('q-t').onchange=e=>{qT=e.target.value;queue()};$('q-s').onchange=e=>{qS=e.target.value;queue()};
+targets();log();pm();claims();queue();
+$('thm').onclick=()=>{const r=document.documentElement,d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d==='dark'?'light':'dark'};
+</script>
+</body>
+</html>
