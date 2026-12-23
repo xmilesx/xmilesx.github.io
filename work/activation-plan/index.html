@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activation production plan sample · Miles Gray</title>
+<meta name="description" content="A sample production plan for a 5,000 guest city showcase at a major festival: a live budget by line, run of show by hour, staffing and creator teams, contracts, permits and safety, and the load-in and load-out schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--on:#ffffff;--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.mute{color:var(--mute)}
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center}
+.strip span{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+.strip a{font:500 13px/1.4 var(--mono)}
+.thm{font:500 12px var(--mono);background:none;border:1px solid var(--line);color:var(--ink);padding:4px 10px;cursor:pointer;min-height:32px}
+.sheet{border-top:2px solid var(--ink)}
+.sh{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 20px;align-items:baseline;margin-bottom:clamp(20px,3vw,36px)}
+.sh .code{font-size:15px;color:var(--sig)}
+.sh h1{font-size:clamp(36px,5.4vw,64px);font-weight:700}
+.sh h2{font-size:clamp(30px,4vw,46px)}
+.sh p{grid-column:2;max-width:68ch;margin:14px 0 0;font-size:17px}
+.sh .note{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.sh{grid-template-columns:minmax(0,1fr)}.sh p{grid-column:1}}
+h3{font-size:clamp(21px,2.3vw,27px);margin-bottom:12px}
+.tag{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.04em;padding:5px 8px;border:1px solid var(--ink);margin:0 6px 6px 0;vertical-align:middle}
+.tag.s{border-color:var(--sig);color:var(--sig)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.figs div+div{padding-left:14px;border-left:1px solid var(--line)}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1 var(--cond)}
+.figs span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li>span{font:700 22px/1.1 var(--cond);color:var(--sig)}
+.steps b{display:block;font:600 18px/1.3 var(--cond);margin-bottom:2px}
+.steps p{margin:0;font-size:15.5px}
+.bt{font:700 clamp(20px,2vw,23px)/1.25 var(--cond);margin:0 0 10px}
+.src{font-size:14px;color:var(--mute);margin-top:10px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font:500 13px var(--mono);color:var(--mute);padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+td b{font-weight:600}
+.rec{background:var(--plate);border:1px solid var(--line)}
+.rec dl{display:grid;grid-template-columns:minmax(110px,32%) minmax(0,1fr);margin:0}
+.rec dt,.rec dd{margin:0;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.rec dt{font:500 13px/1.5 var(--mono);color:var(--mute)}
+.rech{padding:10px 12px;border-bottom:1px solid var(--ink);font:600 17px var(--cond)}
+.box{border:1px solid var(--line);padding:14px 16px;background:var(--plate)}
+.box.sig{border-left:3px solid var(--sig)}
+.foot{border-top:1px solid var(--ink);padding:16px max(5vw,16px);font:500 13px/1.5 var(--mono);color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.thm,.ctl{display:none}.band{padding:24px 16px}}
+
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink)}
+.map div{padding:12px 12px 14px 0;border-bottom:1px solid var(--line)}
+.map div+div{padding-left:12px;border-left:1px solid var(--line)}
+.map b{display:block;font:600 17px/1.25 var(--cond);margin-bottom:4px}
+.map .code{color:var(--sig);display:block;margin-bottom:6px}
+.map p{font-size:14.5px;margin:0}
+@media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}.map div+div{padding-left:0;border-left:0}}
+.num{font:600 16px var(--cond);white-space:nowrap}
+.funnel .r{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.funnel .t{height:14px;background:var(--plate)}
+.funnel .t i{display:block;height:100%;background:var(--ink)}
+.funnel .r.hi .t i{background:var(--sig)}
+.funnel .n{font:600 16px var(--cond);text-align:right}
+@media(max-width:600px){.funnel .r{grid-template-columns:110px minmax(0,1fr) 54px}}
+.q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.q div{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+.q div+div{padding-left:12px;border-left:1px solid var(--line)}
+.q b{font:600 17px var(--cond);display:block}
+.q p{font-size:14.5px;margin:4px 0 0}
+@media(max-width:760px){.q{grid-template-columns:repeat(2,minmax(0,1fr))}.q div:nth-child(3){padding-left:0;border-left:0}}
+.nw{white-space:nowrap}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 14px;background:var(--plate);border:1px solid var(--line);margin:0 0 18px}
+.ctl label{font:500 13px/1.3 var(--mono);color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctl output{font:600 18px var(--cond);color:var(--ink)}
+input[type=number],select{font:500 15px var(--mono);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 8px;min-height:38px;border-radius:0}
+input[type=number]{width:7.5em}
+input[type=range]{accent-color:var(--sig);width:min(260px,60vw);min-height:32px}
+input[type=checkbox]{accent-color:var(--sig);width:20px;height:20px;margin:0;vertical-align:middle}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 13px var(--mono);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 11px;min-height:38px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rbtn{font:500 13px var(--mono);border:1px solid var(--ink);background:none;color:var(--ink);padding:6px 11px;min-height:38px;cursor:pointer}
+.tot td{border-bottom:1px solid var(--ink);font-weight:600}
+.tot td.num{font-size:18px}
+tr.off td{color:var(--mute)}
+tr.off td.num{text-decoration:line-through}
+.st{display:inline-block;font:500 12px/1 var(--mono);padding:4px 7px;border:1px solid var(--line);white-space:nowrap}
+.st.ok{border-color:var(--ink)}
+.st.sg{border-color:var(--sig);color:var(--sig)}
+.st.wt{border-style:dashed}
+.bar{height:12px;background:var(--plate);min-width:60px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.bar.pk i{background:var(--sig)}
+.live{font:500 13px var(--mono);color:var(--mute);margin:10px 0 0}
+.gantt{border-top:1px solid var(--ink)}
+.gantt .gh,.gantt .gr{display:grid;grid-template-columns:minmax(150px,26%) minmax(0,1fr);align-items:center}
+.gantt .gt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center}
+.gantt .gh span{font:500 12px/1.3 var(--mono);color:var(--mute);padding:8px 4px;border-bottom:1px solid var(--ink);display:block}
+.gantt .gt span+span{border-left:1px solid var(--line)}
+.gantt .gr{border-bottom:1px solid var(--line);min-height:40px}
+.gantt .gl{font-size:14.5px;padding:7px 10px 7px 0;line-height:1.3}
+.gantt .gl small{display:block;font:500 12px var(--mono);color:var(--mute)}
+.gantt .gb{height:16px;background:var(--ink);margin:0 2px}
+.gantt .gb.out{background:var(--sig)}
+@media(max-width:600px){.gantt .gh,.gantt .gr{grid-template-columns:minmax(0,1fr)}.gantt .gh>span{display:none}.gantt .gl{padding-bottom:4px}.gantt .gr{padding-bottom:10px}.gantt .gh span{font-size:11px;padding:6px 2px}}
+.chk{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.chk li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk label{cursor:pointer}
+.chk b{font-weight:600}
+.chk span{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.stack td.num::before{font:400 13px/1.55 var(--sans)}
+#bt tr{grid-template-columns:minmax(0,1fr) auto 28px;gap:4px 12px;align-items:center}
+#bt td{padding-inline-start:0!important}
+#bt td::before{display:none}
+#bt td:nth-child(1){grid-column:1/-1}
+#bt td:nth-child(2){grid-column:1;grid-row:2;font-size:13.5px;color:var(--mute)}
+#bt td:nth-child(4){grid-column:2/-1;grid-row:2;text-align:end;font:500 13px var(--mono);color:var(--mute)}
+#bt td:nth-child(4)::before{display:inline;float:none;width:auto;margin:0;content:"Qty "}
+#bt td:nth-child(3){grid-column:1;grid-row:3}
+#bt td:nth-child(5){grid-column:2;grid-row:3;text-align:end}
+#bt td:nth-child(6){grid-column:3;grid-row:3}
+#bt tr.tot td:first-child{grid-column:1;grid-row:1}
+#bt tr.tot td.num{grid-column:2/-1;grid-row:1;color:var(--ink);font:600 18px var(--cond);text-align:end}
+#bt input[type=number]{width:9em}}
+@media(max-width:600px){.stack td.num{font-size:15px}
+#lt tr{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+#lt td{padding-inline-start:0!important}
+#lt td::before{display:none}
+#lt td:nth-child(1){grid-column:1;grid-row:1}
+#lt td:nth-child(5){grid-column:2;grid-row:1;text-align:end}
+#lt td:nth-child(2){grid-column:1;grid-row:2;font-size:13.5px;color:var(--mute)}
+#lt td:nth-child(3){grid-column:1;grid-row:3;font-size:13.5px;color:var(--mute)}
+#lt td:nth-child(4){grid-column:2;grid-row:2/4;text-align:end}
+#lt td[colspan]{grid-column:1/-1}}
+</style>
+<style id="pfb-style">/* Back-to-portfolio bar. Spec Sheet tokens, set here so every page template gets the same bar. */body>nav.pfb{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:0;padding:0 max(5vw,16px);box-sizing:border-box;width:auto;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:0;border-bottom:1px solid #b4bbbd;border-bottom-color:light-dark(#b4bbbd,#3a4245);font:500 14px/1.3 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:left}body>nav.pfb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none}body>nav.pfb svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>nav.pfb a:hover,body>nav.pfb a:focus-visible{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>nav.pfb a:focus-visible{outline:2px solid #b5136b;outline-offset:2px}@media print{body>nav.pfb{display:none}}body>a.pfb-fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(var(--pfb-b,16px) + env(safe-area-inset-bottom));z-index:18;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:44px;min-height:44px;margin:0;padding:0 18px 0 15px;border-radius:22px;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:1px solid #14181a;border-color:light-dark(#14181a,#e9eceb);box-shadow:0 2px 8px rgba(20,24,26,.18);font:500 14px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}body>a.pfb-fab.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}body>a.pfb-fab svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>a.pfb-fab:hover{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>a.pfb-fab:focus-visible{outline:2px solid #b5136b;outline-offset:2px}body>a.pfb-fab[data-side=right]{left:auto;right:max(16px,env(safe-area-inset-right))}@media (prefers-reduced-motion:reduce){body>a.pfb-fab,body>a.pfb-fab.on{transition:none;transform:none}}@media print{body>a.pfb-fab{display:none}}</style>
+</head>
+<body>
+<nav class="pfb" aria-label="Back links"><a href="../../index.html#events"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back to portfolio</a></nav><a class="pfb-fab" href="../../index.html#events" aria-label="Back to portfolio"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back</a><script>(function(){var n=document.querySelector("nav.pfb"),b=document.querySelector("a.pfb-fab");if(!n||!b||!("IntersectionObserver"in window))return;function lift(){b.style.removeProperty("--pfb-b");var y=innerHeight-6,o=16;[24,innerWidth>600?140:100].forEach(function(x){document.elementsFromPoint(x,y).forEach(function(e){for(var p=e;p&&p!==document.body;p=p.parentElement){if(p===b)return;var s=getComputedStyle(p);if(s.position==="fixed"&&s.visibility!=="hidden"&&s.display!=="none"){o=Math.max(o,innerHeight-p.getBoundingClientRect().top+12);return}}})});if(o>16)b.style.setProperty("--pfb-b",o+"px")}new IntersectionObserver(function(e){var off=!e[0].isIntersecting;if(off)lift();b.classList.toggle("on",off)}).observe(n);addEventListener("resize",function(){if(b.classList.contains("on"))lift()})})()</script>
+<div class="strip"><span>Miles Gray · Work file <b>MM-3</b> · Sample plan</span><button class="thm" type="button" id="thm">Light / dark</button></div>
+<header class="band"><div class="in">
+<div class="sh"><span class="code">MM-3</span><h1>Sample activation production plan: 5,000 guests</h1>
+<p>I was lead consultant to the Washington DC Economic Partnership on its SXSW activation, with a budget of about $2M and about 5,000 guests. I managed 50 content creators at the Billboard Music Awards activation and about 50 for SXSW over three years. I have produced events professionally since 2005, and I negotiated the sponsorship, venue, vendor and talent deals for them, pricing and contract terms included.</p>
+<p>This page is a sample production plan for a city showcase of that size at a major spring music and tech festival. The client is Port Calder, a made-up city whose economic development council wants founders, investors and visitors to see it as a place to build a company. Change the guest count or any budget line and the budget, run of show and staffing all recalculate.</p>
+<p><span class="tag s">SAMPLE PLAN</span><span class="tag">BUILT ON REAL WORK, MILLENNIAL MINDSHARE, 2012 TO 2020</span></p>
+</div>
+<div class="figs">
+<div><b>~$2M</b><span>budget for the Washington DC Economic Partnership's SXSW activation (real)</span></div>
+<div><b>~5,000</b><span>guests at that activation (real)</span></div>
+<div><b id="f-tot">$1.74M</b><span>this plan's budget with contingency, at the guest count below (sample)</span></div>
+<div><b id="f-pg">$348</b><span>cost per guest at that count (sample)</span></div>
+</div>
+</div></header>
+<main>
+<section class="band sheet" aria-labelledby="b-h"><div class="in">
+<div class="sh"><span class="code">MM-3.1</span><h2 id="b-h">Budget by line</h2>
+<p>Fixed lines cost the same at any size. Per guest lines scale with the count, and staffing lines buy one unit for every so many guests, rounded up. Edit a unit cost, switch a line off, or move the guest count.</p></div>
+<div class="ctl">
+<label for="hc">Guests <input type="range" id="hc" min="1000" max="10000" step="250" value="5000"></label>
+<label for="hcn">Exact count <input type="number" id="hcn" min="500" max="15000" step="50" value="5000"></label>
+<label for="cg">Contingency % <input type="number" id="cg" min="0" max="30" step="1" value="10"></label>
+<button class="rbtn" type="button" id="rst">Reset sample</button>
+</div>
+<table class="stack" id="bt">
+<thead><tr><th>Line</th><th>Basis</th><th>Unit cost</th><th>Qty</th><th>Total</th><th>On</th></tr></thead>
+<tbody></tbody></table>
+<p class="live" id="b-live" aria-live="polite"></p>
+</div></section>
+
+<section class="band sheet" aria-labelledby="r-h"><div class="in">
+<div class="sh"><span class="code">MM-3.2</span><h2 id="r-h">Run of show, show day</h2>
+<p>Guests on site is the share of the day's guests expected inside at once, set by the guest count above. The peak sets the security posts, bar lines and restroom count, and has to stay under the occupancy the fire marshal signs.</p></div>
+<table class="stack" id="rt">
+<thead><tr><th>Time</th><th>Main stage</th><th>Floor and sponsor spaces</th><th>VIP and talent</th><th>Guests on site</th><th>Load</th></tr></thead>
+<tbody></tbody></table>
+</div></section>
+
+<section class="band sheet" aria-labelledby="s-h"><div class="in">
+<div class="sh"><span class="code">MM-3.3</span><h2 id="s-h">Staffing and creator team</h2>
+<p>Ratio roles grow with the guest count. One producer owns each zone, and every person on the floor knows which producer they answer to.</p></div>
+<table class="stack" id="stt">
+<thead><tr><th>Role</th><th>Basis</th><th>Count</th><th>Answers to</th></tr></thead>
+<tbody></tbody></table>
+<p class="bt" style="margin-top:30px">Creator team: 50 creators in 5 pods</p>
+<p style="max-width:68ch">Each pod has a lead, a zone and a posting window, so the feed covers the whole day without ten people filming the same set. Pod leads clear every post against the sponsor deliverables sheet before it goes up.</p>
+<table class="stack">
+<thead><tr><th>Pod</th><th>Covers</th><th>Creators</th><th>Posting window</th><th>Each creator delivers</th></tr></thead>
+<tbody>
+<tr><td><b>1 Arrivals</b></td><td>Lines, check-in, the city welcome</td><td class="num">10</td><td>1 PM to 5 PM</td><td>3 posts, 8 stories</td></tr>
+<tr><td><b>2 Main stage</b></td><td>Every set, crowd shots, the headliner</td><td class="num">10</td><td>3 PM to 10 PM</td><td>3 posts, 8 stories</td></tr>
+<tr><td><b>3 Sponsor spaces</b></td><td>Each sponsor's space, on that sponsor's brief</td><td class="num">10</td><td>2 PM to 9 PM</td><td>3 posts, 8 stories</td></tr>
+<tr><td><b>4 VIP and talent</b></td><td>The dinner, green room access, artist moments</td><td class="num">10</td><td>5 PM to 11 PM</td><td>3 posts, 8 stories</td></tr>
+<tr><td><b>5 City story</b></td><td>Founder pitches, local food, the people behind the city</td><td class="num">10</td><td>2 PM to 8 PM</td><td>3 posts, 8 stories</td></tr>
+<tr class="tot"><td colspan="2"><b>Total from the creator team</b></td><td class="num">50</td><td></td><td class="num">150 posts, 400 stories</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band sheet" aria-labelledby="c-h"><div class="in">
+<div class="sh"><span class="code">MM-3.4</span><h2 id="c-h">Vendor and venue contracts</h2>
+<p>Every contract shows its value, where it stands and when its deposit is due. Filter by status to see what still needs a signature.</p></div>
+<div class="ctl"><div class="chips" role="group" aria-label="Filter contracts by status" id="cf"></div></div>
+<table class="stack" id="ct">
+<thead><tr><th>Contract</th><th>Type</th><th>Value</th><th>Status</th><th>Deposit due</th><th>Key terms</th></tr></thead>
+<tbody></tbody></table>
+<p class="live" id="c-live" aria-live="polite"></p>
+</div></section>
+
+<section class="band sheet" aria-labelledby="p-h"><div class="in">
+<div class="sh"><span class="code">MM-3.5</span><h2 id="p-h">Permits and safety</h2>
+<p>Each item has the office that signs it and the lead time it needs. Tick an item as it clears.</p></div>
+<p class="live" id="p-live" aria-live="polite" style="margin:0 0 10px"></p>
+<div class="two">
+<div><p class="bt">Permits and sign-offs</p><ul class="chk" id="pl"></ul></div>
+<div><p class="bt">Safety plan</p><ul class="chk" id="sl"></ul></div>
+</div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="l-h"><div class="in">
+<div class="sh"><span class="code">MM-3.6</span><h2 id="l-h">Load-in and load-out</h2>
+<p>The venue is ours for five days. Load-in runs three days out to show morning, and load-out ends the day after, when the venue walk releases the damage deposit.</p></div>
+<div class="ctl"><div class="chips" role="group" aria-label="Show load-in or load-out" id="lf"></div></div>
+<div class="gantt" id="gt"></div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="w-h"><div class="in">
+<div class="sh"><span class="code">MM-3.7</span><h2 id="w-h">What I bring, and what is sample</h2></div>
+<div class="two">
+<div class="box sig"><p class="bt">What I bring</p>
+<p style="margin:0">I was lead consultant to the Washington DC Economic Partnership on its SXSW activation, with about a $2M budget and about 5,000 guests. I managed 50 content creators at the Billboard Music Awards activation and about 50 for SXSW over three years. I have produced events professionally since 2005, and I negotiated the sponsorship, venue, vendor and talent deals for them, pricing and contract terms included. I handled the floorplans and sponsor deliverables, built event financial models and forecasts, and worked with the city agencies involved.</p></div>
+<div class="box"><p class="bt">Sample, for this page</p>
+<p style="margin:0">Port Calder, its council, the festival, every budget line and unit cost, the ratios, the run of show, the pods, the contracts and their status, the permit list and the load schedule. They show how I would structure a production of this size, not report one.</p></div>
+</div>
+</div></section>
+</main>
+<div class="foot">Miles Gray · Millennial Mindshare, 2012 to 2020 · Work sample <span class="nw">MM-3</span> · Sample plan · 2026</div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function short(n){return n>=1e6?'$'+(n/1e6).toFixed(2)+'M':'$'+Math.round(n/1000)+'K'}
+function label(t){var h=t.rows[0].cells;for(var r=1;r<t.rows.length;r++){var i=0;for(var c of t.rows[r].cells){c.setAttribute('data-l',h[i]?h[i].textContent:'');i+=c.colSpan}}}
+document.querySelectorAll('table.stack').forEach(label);
+
+var BASE=[
+{id:'venue',n:'Venue license and house staff',b:'fixed',u:185000},
+{id:'stage',n:'Stage, sound, lighting and video',b:'fixed',u:210000},
+{id:'talent',n:'Talent: headliner and three supporting acts',b:'fixed',u:240000},
+{id:'build',n:'Production design, fabrication and sponsor spaces',b:'fixed',u:260000},
+{id:'cre',n:'Creator program: 50 creators and 5 pod leads',b:'fixed',u:95000},
+{id:'photo',n:'Photo and video crew, on-site edit',b:'fixed',u:55000},
+{id:'crew',n:'Load-in and load-out crew',b:'fixed',u:64000},
+{id:'sign',n:'Signage, print and wayfinding',b:'fixed',u:38000},
+{id:'trans',n:'Trucking, shuttles and talent transport',b:'fixed',u:42000},
+{id:'ins',n:'Event insurance',b:'fixed',u:28000},
+{id:'perm',n:'Permits, inspections and city fees',b:'fixed',u:12500},
+{id:'food',n:'Food',b:'guest',u:28},
+{id:'bev',n:'Beverage product',b:'guest',u:14},
+{id:'cred',n:'Credentials and wristbands',b:'guest',u:1.5},
+{id:'sec',n:'Security officers, two shifts',b:'ratio',per:100,u:960},
+{id:'foh',n:'Guest services staff',b:'ratio',per:50,u:420},
+{id:'bar',n:'Bartenders',b:'ratio',per:150,u:380},
+{id:'ems',n:'EMS teams of two',b:'ratio',per:1000,min:2,u:3200},
+{id:'rr',n:'Restroom units',b:'ratio',per:75,u:220}
+];
+var L,G=5000;
+function reset(){L=BASE.map(function(x){return Object.assign({on:true},x)});G=5000;$('#hc').value=5000;$('#hcn').value=5000;$('#cg').value=10}
+function qty(x){if(x.b==='fixed')return 1;if(x.b==='guest')return G;return Math.max(x.min||0,Math.ceil(G/x.per))}
+function basis(x){if(x.b==='fixed')return 'Fixed';if(x.b==='guest')return 'Per guest';return '1 per '+x.per.toLocaleString('en-US')+' guests'+(x.min?', at least '+x.min:'')}
+function buildBudget(){
+ var tb=$('#bt tbody');tb.innerHTML='';
+ L.forEach(function(x,i){
+  var tr=document.createElement('tr');tr.id='bl-'+x.id;
+  tr.innerHTML='<td><b>'+x.n+'</b></td><td>'+basis(x)+'</td><td><input type="number" min="0" step="'+(x.b==='fixed'?500:(x.u<10?0.5:1))+'" value="'+x.u+'" aria-label="Unit cost, '+x.n+'" data-i="'+i+'"></td><td class="num q"></td><td class="num t"></td><td><input type="checkbox" checked aria-label="Include '+x.n+'" data-c="'+i+'"></td>';
+  tb.appendChild(tr)});
+ ['Subtotal','Contingency','Total','Cost per guest'].forEach(function(k,j){var tr=document.createElement('tr');tr.className='tot';tr.innerHTML='<td colspan="4"><b>'+k+'</b></td><td class="num" id="bt'+j+'"></td><td></td>';tb.appendChild(tr)});
+ label($('#bt'));
+}
+function calc(){
+ var sub=0;
+ L.forEach(function(x){var tr=$('#bl-'+x.id),q=qty(x),t=q*x.u;tr.querySelector('.q').textContent=q.toLocaleString('en-US');tr.querySelector('.t').textContent=money(t);tr.classList.toggle('off',!x.on);if(x.on)sub+=t});
+ var cp=Math.max(0,+$('#cg').value||0)/100,c=sub*cp,tot=sub+c;
+ $('#bt0').textContent=money(sub);$('#bt1').textContent=money(c);$('#bt2').textContent=money(tot);$('#bt3').textContent=money(tot/G);
+ $('#f-tot').textContent=short(tot);$('#f-pg').textContent=money(tot/G);
+ $('#b-live').textContent=G.toLocaleString('en-US')+' guests · total '+money(tot)+' · '+money(tot/G)+' a guest';
+ runShow();staff();
+}
+$('#bt').addEventListener('input',function(e){var i=e.target.dataset.i;if(i!==undefined){L[i].u=Math.max(0,+e.target.value||0);calc()}});
+$('#bt').addEventListener('change',function(e){var i=e.target.dataset.c;if(i!==undefined){L[i].on=e.target.checked;calc()}});
+$('#hc').addEventListener('input',function(){G=+this.value;$('#hcn').value=G;calc()});
+$('#hcn').addEventListener('input',function(){var v=Math.round(+this.value);if(v>=500&&v<=15000){G=v;$('#hc').value=Math.min(10000,Math.max(1000,v));calc()}});
+$('#cg').addEventListener('input',calc);
+$('#rst').addEventListener('click',function(){reset();buildBudget();calc()});
+
+var RS=[
+['8 AM','Sound check, all acts','Sponsor spaces dressed and lit','Green room stocked',0],
+['11 AM','Final walk with the fire marshal','Occupancy and egress sign-off','Talent advance call',0],
+['1 PM','Creator pods briefed','Staff check-in and radios out','VIP check-in desk opens',.02],
+['2 PM','Doors, DJ set','Sponsor spaces open','',.22],
+['3 PM','Welcome from the city','Civic panel, side stage','',.38],
+['4 PM','Supporting act 1','Founder showcase, round one','Investor lounge opens',.5],
+['5 PM','Supporting act 2','Founder showcase, finals','VIP dinner seating',.6],
+['6 PM','Changeover','Sponsor product moments','VIP dinner',.64],
+['7 PM','Supporting act 3','Peak bar service','Artist meet and greet',.68],
+['8 PM','Headliner','Floor at peak','VIP viewing deck',.72],
+['9:30 PM','Headliner ends','Sponsor spaces close','Afterparty, VIP lounge',.5],
+['11 PM','Last call','Guest exit by zone','Talent out',.2],
+['12 AM','Doors closed','Clear and sweep','',0]
+];
+function runShow(){
+ var tb=$('#rt tbody'),mx=Math.max.apply(null,RS.map(function(r){return r[4]}));tb.innerHTML='';
+ RS.forEach(function(r){var n=Math.round(G*r[4]),tr=document.createElement('tr');
+  tr.innerHTML='<td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td class="num">'+n.toLocaleString('en-US')+'</td><td><div class="bar'+(r[4]===mx?' pk':'')+'"><i style="width:'+(r[4]/mx*100)+'%"></i></div></td>';tb.appendChild(tr)});
+ label($('#rt'));
+}
+var ST=[
+['Executive producer','Fixed',function(){return 1},'Client lead'],
+['Zone producers: stage, floor, VIP, guests','Fixed',function(){return 4},'Executive producer'],
+['Stage managers','Fixed',function(){return 3},'Stage producer'],
+['Production crew','Fixed',function(){return 40},'Stage producer'],
+['Security officers','1 per 100 guests',function(){return Math.ceil(G/100)},'Security lead, then guest producer'],
+['Guest services staff','1 per 50 guests',function(){return Math.ceil(G/50)},'Guest producer'],
+['Bartenders','1 per 150 guests',function(){return Math.ceil(G/150)},'Floor producer'],
+['EMS, teams of two','1 team per 1,000 guests, at least 2',function(){return 2*Math.max(2,Math.ceil(G/1000))},'Guest producer'],
+['Creator pod leads','Fixed',function(){return 5},'Executive producer'],
+['Content creators','Fixed',function(){return 50},'Their pod lead'],
+['Photo and video crew','Fixed',function(){return 8},'Executive producer']
+];
+function staff(){
+ var tb=$('#stt tbody'),sum=0;tb.innerHTML='';
+ ST.forEach(function(s){var n=s[2]();sum+=n;var tr=document.createElement('tr');tr.innerHTML='<td><b>'+s[0]+'</b></td><td>'+s[1]+'</td><td class="num">'+n.toLocaleString('en-US')+'</td><td>'+s[3]+'</td>';tb.appendChild(tr)});
+ var tr=document.createElement('tr');tr.className='tot';tr.innerHTML='<td colspan="2"><b>People on the show day team</b></td><td class="num">'+sum.toLocaleString('en-US')+'</td><td></td>';tb.appendChild(tr);
+ label($('#stt'));
+}
+
+var CT=[
+['Venue license','Venue',185000,'Signed','Paid','50% deposit paid; balance 14 days out; damage deposit back after the venue walk'],
+['Stage, sound, lighting and video','Production vendor',210000,'Signed','30 days out','Includes crew and backline; overtime billed after 14 hours'],
+['Headliner','Talent',160000,'Signed','Paid','50% deposit; rider capped; 60 minute set; content rights for 30 days'],
+['Supporting acts, three','Talent',80000,'Out for signature','30 days out','Shared backline; 40 minute sets'],
+['Fabrication and sponsor spaces','Production vendor',260000,'Signed','45 days out','Three payments; sponsor art locked 21 days out'],
+['Catering','Food and drink',140000,'In negotiation','21 days out','Per guest price held to final count 7 days out'],
+['Beverage service and bartenders','Food and drink',82920,'Signed','21 days out','Licensed server holds the liquor license for the event'],
+['Security firm','Safety',48000,'Signed','14 days out','Licensed officers; post plan approved by the fire marshal'],
+['EMS','Safety',16000,'Signed','14 days out','Two ambulances on standby at peak'],
+['Restroom units','Site services',14740,'In negotiation','14 days out','Delivery two days out; service at 6 PM'],
+['Photo and video crew','Content',55000,'Signed','30 days out','Full rights to the client; sponsor cuts within 48 hours'],
+['Trucking and shuttles','Logistics',42000,'On hold','21 days out','Hold on six trucks and two shuttle loops'],
+['Event insurance','Risk',28000,'Signed','Paid','General liability and liquor liability; venue and city named as insured']
+];
+var CS=['All','Signed','Out for signature','In negotiation','On hold'],cur='All';
+CS.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=s;b.setAttribute('aria-pressed',s===cur);b.onclick=function(){cur=s;document.querySelectorAll('#cf .chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});contracts()};$('#cf').appendChild(b)});
+function stc(s){return s==='Signed'?'ok':s==='On hold'?'wt':'sg'}
+function contracts(){
+ var tb=$('#ct tbody'),n=0,v=0;tb.innerHTML='';
+ CT.forEach(function(c){if(cur!=='All'&&c[3]!==cur)return;n++;v+=c[2];var tr=document.createElement('tr');tr.innerHTML='<td><b>'+c[0]+'</b></td><td>'+c[1]+'</td><td class="num">'+money(c[2])+'</td><td><span class="st '+stc(c[3])+'">'+c[3]+'</span></td><td>'+c[4]+'</td><td>'+c[5]+'</td>';tb.appendChild(tr)});
+ label($('#ct'));
+ $('#c-live').textContent=n+' contract'+(n===1?'':'s')+' · '+money(v)+(cur==='All'?' in all':' '+cur.toLowerCase());
+}
+
+var PL=[
+['Special event permit','City special events office','90 days',1],
+['Temporary occupancy and floorplan approval','Fire marshal','30 days',1],
+['Temporary structures: stage and sponsor builds','Building department','30 days',1],
+['Temporary food service permits','Health department','21 days',0],
+['Temporary liquor license','State alcohol board, through the licensed server','30 days',1],
+['Street closure and loading zones','Transportation department','45 days',1],
+['Amplified sound variance to midnight','City noise office','30 days',0],
+['Police detail for traffic and the exit','Police department','21 days',0]
+];
+var SL=[
+['Crowd management plan','Zones, line design, entry rate per lane, and the trigger to hold the doors',1],
+['Occupancy count at every door','Counters report to the guest producer every 15 minutes',1],
+['Egress and fire lanes kept clear','Walked and signed by the fire marshal on show morning',0],
+['Medical plan','EMS posts, first aid room and the nearest emergency room route',1],
+['Severe weather plan','Who calls a hold, where guests shelter, how the show resumes',0],
+['Accessible entry, viewing and restrooms','A raised viewing platform and a staffed accessible entry',1],
+['Radio channels and incident log','One channel per zone; every incident logged with time and owner',1],
+['Lost child and lost guest point','One staffed point, announced from the stage',0]
+];
+function checklist(id,rows,meta){var ul=$(id);rows.forEach(function(r,i){var li=document.createElement('li'),k=id.slice(1)+i;li.innerHTML='<input type="checkbox" id="'+k+'"'+(r[r.length-1]?' checked':'')+'><label for="'+k+'"><b>'+r[0]+'</b><span>'+meta(r)+'</span></label>';ul.appendChild(li)})}
+checklist('#pl',PL,function(r){return r[1]+' · '+r[2]+' lead time'});
+checklist('#sl',SL,function(r){return r[1]});
+function pcount(){var p=document.querySelectorAll('#pl input:checked').length,s=document.querySelectorAll('#sl input:checked').length;$('#p-live').textContent='Permits cleared: '+p+' of '+PL.length+' · Safety items done: '+s+' of '+SL.length}
+document.querySelectorAll('.chk').forEach(function(u){u.addEventListener('change',pcount)});pcount();
+
+var DAYS=['3 days out','2 days out','1 day out','Show day','Day after'];
+var LD=[
+['in','Trucks in, floor marked','6 AM to 2 PM',0,1],
+['in','Stage and rigging','Day and night crews',0,2],
+['in','Sponsor space builds','8 AM to 10 PM',1,3],
+['in','Sound, lighting and video','Focus and program',1,3],
+['in','Furniture, bars and signage','8 AM to 6 PM',2,3],
+['in','Inspections and final walk','Fire, building, health',2,4],
+['out','Doors close, sponsor spaces struck overnight','12 AM to 6 AM',3,4],
+['out','Stage and rigging out','Day crew',4,5],
+['out','Trucks out, venue walk','Damage deposit release',4,5]
+];
+var LS=['All','Load-in','Load-out'],lcur='All';
+LS.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=s;b.setAttribute('aria-pressed',s===lcur);b.onclick=function(){lcur=s;document.querySelectorAll('#lf .chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});gantt()};$('#lf').appendChild(b)});
+function gantt(){
+ var g=$('#gt'),h='<div class="gh"><span>Task</span><div class="gt">'+DAYS.map(function(d){return '<span>'+d+'</span>'}).join('')+'</div></div>';
+ LD.forEach(function(t){if(lcur==='Load-in'&&t[0]!=='in')return;if(lcur==='Load-out'&&t[0]!=='out')return;
+  h+='<div class="gr"><div class="gl">'+t[1]+'<small>'+t[2]+' · '+DAYS[t[3]]+(t[4]-t[3]>1?' to '+DAYS[t[4]-1].toLowerCase():'')+'</small></div><div class="gt"><div class="gb'+(t[0]==='out'?' out':'')+'" style="grid-column:'+(t[3]+1)+'/'+(t[4]+1)+'" title="'+t[1]+'"></div></div></div>'});
+ g.innerHTML=h;
+}
+reset();buildBudget();calc();contracts();gantt();
+document.getElementById('thm').onclick=function(){var r=document.documentElement,d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d==='dark'?'light':'dark'};
+})();
+</script>
+</body>
+</html>
