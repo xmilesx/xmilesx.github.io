@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAMPLE large commercial permitting and life-safety path, DC · Miles Gray</title>
+<meta name="description" content="A SAMPLE path for an invented five-story, 150,000 sq ft office and lab building in Washington, DC: zoning and BZA, DOB plan review with fire review, sprinkler and fire alarm shop drawings, IBC Chapter 17 special inspections, acceptance tests, the final inspections and the certificate of occupancy, with what a stop-work order or a failed life-safety inspection costs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same tokens and type as the main portfolio page: white ground, plate, ink, muted, hairline, one magenta signal.
+   A drawing set: each section is a sheet with a code. Hairline rules, no shadows, no rounded corners. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--sigsoft:light-dark(#f7e3ee,#3a1426);--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.sheet{border-top:2px solid var(--ink)}
+.sh{margin-bottom:clamp(20px,3vw,36px)}
+.sh h2{font-size:clamp(30px,4vw,46px);max-width:26ch;margin-top:6px}
+.sh p{max-width:68ch;margin:12px 0 0;font-size:17px}
+.src{font-size:13.5px;color:var(--mute);margin:0}
+sup.fn{font:500 11px var(--mono);margin-left:1px}
+sup.fn a{text-decoration:none;color:var(--sig)}
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:center}
+.strip span{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+.back{font:500 14px/1.4 var(--mono);display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);text-decoration:none}
+.back:hover{border-color:var(--sig);color:var(--sig)}
+.tag{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.06em;padding:6px 9px;background:var(--sig);color:#fff;vertical-align:middle}
+.honest{border-left:3px solid var(--sig);padding:4px 0 4px 14px;max-width:72ch;margin:0 0 20px;font-size:15.5px}
+
+/* Opening */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(38px,5.8vw,74px);font-weight:700;letter-spacing:-.01em;max-width:18ch;margin-top:12px}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);max-width:58ch;margin-top:22px}
+.unit{border:1px solid var(--ink);background:var(--plate);padding:16px 18px}
+.unit h3{font-size:22px;margin:6px 0 10px}
+.unit dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14.5px}
+.unit dt{font:500 12.5px/1.5 var(--mono);color:var(--mute)}
+.unit dd{margin:0}
+.idx{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.idx td{padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+.idx td:first-child{font:500 13px var(--mono);color:var(--mute);width:48px;padding-top:10px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* Swimlane */
+.lanes-scroll{overflow-x:auto;border:1.5px solid var(--ink);-webkit-overflow-scrolling:touch}
+.lanes{min-width:900px;position:relative}
+.axis,.lane{display:grid;grid-template-columns:170px minmax(0,1fr)}
+.axis{border-bottom:2px solid var(--ink);background:var(--plate)}
+.axis .lh{font:500 12px var(--mono);color:var(--mute);padding:8px 10px}
+.ticks{position:relative;height:34px}
+.ticks span{position:absolute;top:8px;font:500 11.5px var(--mono);color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.ticks .pre{transform:none;left:6px}
+.lane{border-bottom:1px solid var(--line)}
+.lane:last-child{border-bottom:0}
+.axis .lh,.lane .lh{position:sticky;left:0;z-index:3;background:var(--bg)}
+.axis .lh{background:var(--plate)}
+@media(max-width:900px){.axis,.lane{grid-template-columns:118px minmax(0,1fr)}.lane .lh{font-size:14px;box-shadow:2px 0 0 var(--ink)}.lanes{min-width:980px}}
+.lane .lh{font:600 15px/1.2 var(--cond);padding:10px;border-right:1px solid var(--line);display:flex;align-items:center}
+.track{position:relative;min-height:58px}
+.track::before{content:"";position:absolute;top:0;bottom:0;left:0;width:var(--prew);background:repeating-linear-gradient(135deg,transparent 0 6px,light-dark(#e6e9e7,#20262a) 6px 7px)}
+.grid{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.55}
+.grid.ntp{background:var(--ink);opacity:1;width:2px}
+.bar,.ms{all:unset;position:absolute;cursor:pointer;box-sizing:border-box}
+.bar{height:22px;border:1.5px solid var(--ink);background:var(--bg);font:500 11.5px/19px var(--mono);padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ol{position:absolute;font:500 11.5px/18px var(--mono);color:var(--mute);white-space:nowrap;pointer-events:none}
+.bar.win{border-style:dashed;background:transparent}
+.bar.crit{background:var(--sigsoft);border-color:var(--sig)}
+.ms{width:16px;height:16px;margin-left:-8px;transform:rotate(45deg);background:var(--ink);border:2px solid var(--bg)}
+.ms.crit{background:var(--sig)}
+
+.bar:hover,.bar[aria-pressed=true]{outline:2.5px solid var(--sig);outline-offset:1px}
+.ms:hover,.ms[aria-pressed=true]{outline:2.5px solid var(--sig);outline-offset:2px}
+.bar:focus-visible,.ms:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.lkey{display:flex;flex-wrap:wrap;gap:6px 20px;font:500 12.5px var(--mono);color:var(--mute);margin:10px 0 0}
+.lkey i{display:inline-block;width:20px;height:11px;border:1.5px solid var(--ink);margin-right:6px;vertical-align:-1px}
+.lkey i.c{background:var(--sigsoft);border-color:var(--sig)}
+.lkey i.w{border-style:dashed}
+.lkey i.d{width:11px;transform:rotate(45deg);background:var(--ink);border:0}
+.lkey i.p{background:repeating-linear-gradient(135deg,transparent 0 4px,var(--line) 4px 5px)}
+.swipe{display:none;font:500 13px var(--mono);color:var(--mute);margin:0 0 8px}
+@media(max-width:900px){.swipe{display:block}}
+.detail{border:1.5px solid var(--ink);border-top:6px solid var(--sig);padding:16px 18px;margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 28px}
+.detail h3{font-size:24px;margin:4px 0 0}
+.detail .when{font:500 13px var(--mono);color:var(--sig);margin-top:8px}
+.detail p{font-size:15.5px}
+@media(max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}}
+
+/* Gates table */
+.gt{width:100%;border-collapse:collapse;font-size:15px}
+.gt th,.gt td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.gt thead th{font:600 16px var(--cond);border-bottom:2px solid var(--ink)}
+.gt tbody th{font:600 17px/1.25 var(--cond);width:19%}
+.gt td.n{font:700 22px/1 var(--cond);color:var(--sig);width:40px}
+.gt td.who{width:20%}
+.gt td.s{font:500 12.5px/1.5 var(--mono);color:var(--mute);width:15%}
+@media(max-width:760px){
+ .gt thead{display:none}
+ .gt tr{display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+ .gt th,.gt td{border:0;padding:0;width:auto!important}
+ .gt td.n{grid-row:1/span 4}
+ .gt td.who::before{content:"Signs off: ";color:var(--mute)}
+}
+
+/* Costs */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.cost{border-top:2px solid var(--ink);padding-top:14px}
+.cost h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
+.cost .fig{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line);padding:8px 0}
+.cost .fig b{font:700 clamp(26px,3vw,36px)/1 var(--cond);color:var(--sig);min-width:4.2em}
+.cost .fig span{font-size:15px}
+.cost h4{font:600 13px var(--mono);color:var(--mute);margin:18px 0 6px;letter-spacing:.02em}
+.cost ol{margin:0;padding-left:20px;font-size:15.5px}
+.cost li{margin-bottom:6px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* Bridge */
+.map{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.map th,.map td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+.map thead th{font:600 16px var(--cond);border-bottom:2px solid var(--ink)}
+.map td:first-child{width:42%}
+@media(max-width:700px){.map thead{display:none}.map tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.map td{border:0;padding:2px 0;width:auto!important}.map td:first-child{font-weight:600}.map td+td::before{content:"Secure room: ";color:var(--mute)}}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);font:600 16px var(--cond);text-decoration:none;margin-top:18px}
+.go:hover{border-color:var(--sig);color:var(--sig)}
+
+.foot{background:var(--plate);border-top:1px solid var(--line);font-size:14px}
+.foot h2{font-size:22px;margin-bottom:10px}
+.foot ol{margin:0;padding-left:22px;columns:2 340px;column-gap:40px}
+.foot li{margin:0 0 6px;break-inside:avoid}
+.foot .note{color:var(--mute);max-width:84ch;margin-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.band{padding:24px 16px}.lanes-scroll{overflow:visible}.gt tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="strip"><a class="back" href="../../index.html#permitting">Back to the portfolio, P-1</a><span>Miles Gray · Work file <b>MG-01</b> · Sheet set P · Commercial permitting and life safety · SAMPLE</span></div>
+
+<!-- P-2 Opening -->
+<header class="band" id="top"><div class="in hero">
+<div>
+<span class="code">P-2 · Sheet set index</span> <span class="tag">SAMPLE</span>
+<h1>A large commercial building, from zoning to the certificate of occupancy</h1>
+<p class="lede">In DC, a new commercial building can't be occupied until the fire protection systems are tested and accepted, the special inspections are closed out, and every final inspection has passed. This sheet set follows one invented building through that path, from zoning and plan review to the certificate of occupancy, and shows where a stop-work order or a failed life-safety inspection would hit the schedule.</p>
+</div>
+<div>
+<div class="unit"><span class="code">The sample building (invented)</span><h3>Five-story office and lab building</h3>
+<dl>
+<dt>Size</dt><dd>150,000 sq ft, steel frame, curtain wall</dd>
+<dt>Life safety</dt><dd>Sprinklered throughout, fire alarm, emergency generator, elevators</dd>
+<dt>Schedule</dt><dd>430 working days from notice to proceed (NTP) to the certificate of occupancy (CO), from the <a href="../cpm-sample/index.html">C-6 sample schedule</a></dd>
+<dt>Place</dt><dd>An invented lot in Washington, DC</dd>
+</dl></div>
+<table class="idx" aria-label="Sheets in this set"><tbody>
+<tr><td>P-3</td><td><a href="#path">The path, lane by lane</a></td></tr>
+<tr><td>P-4</td><td><a href="#gates">The gates, in order</a></td></tr>
+<tr><td>P-5</td><td><a href="#costs">What a stop-work order or a failed life-safety inspection costs</a></td></tr>
+<tr><td>P-6</td><td><a href="#secure">How this carries to secure-facility work</a></td></tr>
+</tbody></table>
+</div>
+</div></header>
+
+<!-- P-3 Swimlane -->
+<section class="band sheet" id="path"><div class="in">
+<div class="sh"><span class="code">P-3 · Swimlane</span><h2>The path, lane by lane</h2>
+<p>Each lane is a desk the building has to clear. Plan review starts before the first shovel, the special inspections follow the structure up, and most of the fire and life-safety tests land in the last six weeks, where they sit on the critical path. Days are working days from the C-6 sample schedule, and the hatched band before notice to proceed covers work that varies by site. Tap any bar or diamond for what happens, who signs off and the source.</p></div>
+<p class="swipe">Swipe the chart sideways to see all 430 days.</p>
+<div class="lanes-scroll" tabindex="0" aria-label="Swimlane chart, scrolls sideways">
+<div class="lanes" id="lanes"></div>
+</div>
+<div class="lkey"><span><i class="c"></i>On or near the critical path</span><span><i></i>Other work</span><span><i class="w"></i>A window, not a fixed duration</span><span><i class="d"></i>Inspection, test or approval</span><span><i class="p"></i>Before notice to proceed</span></div>
+<div class="detail" id="detail" aria-live="polite"><div><span class="code" id="dlane"></span><h3 id="dtitle"></h3><p class="when" id="dwhen"></p></div><div><p id="dbody"></p><p class="src" id="dsrc"></p></div></div>
+</div></section>
+
+<!-- P-4 Gates -->
+<section class="band sheet" id="gates"><div class="in">
+<div class="sh"><span class="code">P-4 · Gates</span><h2>The gates, in order</h2>
+<p>A gate is a point where the work can't go forward until someone outside the contractor signs. The general contractor's job is to get each one cleared before the work behind it is due, and to keep the paper that proves it.</p></div>
+<table class="gt">
+<thead><tr><th></th><th scope="col">Gate</th><th scope="col">What has to be true</th><th scope="col">Who signs off</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><th scope="row">Zoning</th><td>The design fits the zone, or the Board of Zoning Adjustment (BZA) has granted relief. A BZA order takes effect 10 days after it is published, and permit review checks the drawings against its conditions.</td><td class="who">Office of Zoning Administration; the BZA if relief is needed</td><td class="s">DOB BZA guide (2022)</td></tr>
+<tr><td class="n">2</td><th scope="row">Building permit</th><td>Every review discipline has stamped the drawings: zoning, building, fire, structural, mechanical and plumbing, electrical, green and energy, plus outside agencies such as DC Water, DDOT and DOEE. The drawing set carries the code analysis, egress plans and occupant loads, fire separation details, and the fire alarm, sprinkler and smoke control details.</td><td class="who">DOB plan review</td><td class="s">DOB permit overview · DOB plan checklist (2022)</td></tr>
+<tr><td class="n">3</td><th scope="row">Special inspection program</th><td>The design professional's statement of special inspections is accepted, the owner has hired an independent special inspections engineer, and the minutes of the required pre-construction meeting are accepted. DOB won't issue the permit without those minutes.</td><td class="who">DOB</td><td class="s">DOB special inspection manual (2023)</td></tr>
+<tr><td class="n">4</td><th scope="row">Fire protection shop drawings</th><td>Sprinkler and fire alarm shop drawings are filed in ProjectDox with the issued building permit and the trade permits behind them, and approved before the sprinkler pipe goes up.</td><td class="who">DOB</td><td class="s">DOB shop drawings page</td></tr>
+<tr><td class="n">5</td><th scope="row">Work before it is covered</th><td>Each special inspection and each above-ceiling inspection is passed before the slab is poured or the ceiling closes. Deficiencies are corrected and inspected again.</td><td class="who">Special inspections engineer; DOB or an approved third-party agency</td><td class="s">DOB special inspection manual · DOB third-party manual (2023)</td></tr>
+<tr><td class="n">6</td><th scope="row">Acceptance tests</th><td>The sprinkler contractor's material and test certificate (NFPA 13 and 24), the fire alarm completion form (NFPA 72), the generator's acceptance load test (NFPA 110), elevator acceptance, and smoke control testing where the building has smoke control.</td><td class="who">DOB inspectors; the special inspections engineer for smoke control</td><td class="s">DOB CO checklist · DOB special inspection manual · Columbus NFPA 110 memo</td></tr>
+<tr><td class="n">7</td><th scope="row">Final report and final inspections</th><td>The final report of special inspections is approved first: no final building inspection happens without it. Then the final building, MEP and fire inspections, and an approved fire safety and evacuation plan where the occupancy needs one.</td><td class="who">DOB; Fire and EMS for evacuation plans</td><td class="s">DOB special inspection manual · FEMS evacuation plan guidelines</td></tr>
+<tr><td class="n">8</td><th scope="row">Certificate of occupancy</th><td>The CO inspection finds every permit finaled, the job card complete with third-party and special inspection records, the approved drawings on site, fire systems monitored, rated assemblies and egress paths continuous, emergency egress lighting working, and the BZA order's conditions met.</td><td class="who">DOB</td><td class="s">DOB CO checklist</td></tr>
+</tbody></table>
+</div></section>
+
+<!-- P-5 Costs -->
+<section class="band sheet" id="costs"><div class="in">
+<div class="sh"><span class="code">P-5 · When it goes wrong</span><h2>What a stop-work order or a failed life-safety inspection costs</h2>
+<p>Both cost money, but the larger cost is time on the critical path. The day counts below come from running the C-6 sample schedule's own forward and backward pass with each delay added.</p></div>
+<div class="two">
+<div class="cost">
+<h3>Stop-work order</h3>
+<div class="fig"><b>$2,000</b><span>DOB fine per infraction for work without a permit, outside a permit's scope, or outside allowed hours; up to $4,000 per infraction for repeat violations.<sup class="fn"><a href="#s6">6</a></sup></span></div>
+<div class="fig"><b>15 days</b><span>Calendar days after posting to file an appeal. The reviewing official affirms, modifies or reverses it within 10 working days; after that the case can go to the Office of Administrative Hearings.<sup class="fn"><a href="#s6">6</a></sup></span></div>
+<div class="fig"><b>1 for 1</b><span>On the sample, an order that holds bulk excavation, which has zero float, moves the CO one working day for every day it stands.</span></div>
+<h4>HOW IT GETS CLEARED</h4>
+<ol><li>Stop work at once and contact DOB, as the order requires.<sup class="fn"><a href="#s7">7</a></sup></li><li>Find the cause: a missing permit, work past the approved drawings, or work outside allowed hours.</li><li>File the permit or the revision, and pay the permit fee; DOB won't release the order until it is paid.<sup class="fn"><a href="#s6">6</a></sup></li><li>If the order is wrong, appeal within the 15 days rather than wait.</li><li>Re-sequence the trades around the hold and show the owner the new dates.</li></ol>
+</div>
+<div class="cost">
+<h3>Failed life-safety inspection</h3>
+<div class="fig"><b>10 days</b><span>On the sample, a failed final fire inspection that takes 10 working days to correct and re-inspect moves the temporary CO and the CO by 10 working days. That inspection has zero float.</span></div>
+<div class="fig"><b>4 days</b><span>A failed fire alarm acceptance inspection with the same 10-day fix moves the CO by 4, because that test has 6 days of float on the sample.</span></div>
+<div class="fig"><b>Hourly</b><span>Once the building is in use, if a fire alarm or sprinkler system is out of service for 4 hours or more, Fire and EMS calls for a fire watch: the entire building patrolled at least hourly by a contracted monitoring or security company, until the department authorizes its end in writing.<sup class="fn"><a href="#s11">11</a></sup></span></div>
+<h4>HOW IT GETS CLEARED</h4>
+<ol><li>Get the deficiency list in writing and assign each item to a trade with a date.</li><li>Correct the work, then retest it in the same form the code calls for: the NFPA 72 completion form for the alarm, the NFPA 13 material and test certificate for sprinklers.<sup class="fn"><a href="#s8">8</a></sup></li><li>Request the re-inspection through Tertius, DOB's inspection marketplace.<sup class="fn"><a href="#s4">4</a></sup></li><li>Book the integrated life-safety test with float in front of it, so one failure doesn't land on the CO date.</li><li>Add the corrected report to the job card, which the CO inspection checks.<sup class="fn"><a href="#s8">8</a></sup></li></ol>
+</div>
+</div>
+</div></section>
+
+<!-- P-6 Secure work -->
+<section class="band sheet" id="secure"><div class="in">
+<div class="sh"><span class="code">P-6 · Secure facilities</span><h2>How this carries to secure-facility work</h2>
+<p>A SCIF or SAPF still answers to the building code. Its perimeter doors still have to meet the building code, safety and accessibility rules the local authority enforces, and its emergency exit doors are alarmed around the clock.<sup class="fn"><a href="#s12">12</a></sup> Accreditation then adds a second approval track on top of the permit track, and it runs on the same discipline: approve the design before building, inspect before covering, and keep a record that proves what is inside the wall.</p></div>
+<p class="honest">I have not built, accredited or worked in a SCIF or SAPF, and I hold no clearance and no OSHA, LEED or fire credential. What I have done, as the licensed general contractor in DC and in Prince George's and Montgomery counties in Maryland: filed hundreds of permits myself, took cases through the BZA and the Historic Preservation Review Board, had third-party and special inspections on commercial jobs, passed inspections including fire and life safety, cleared stop-work orders and failed inspections, and obtained certificates of occupancy.</p>
+<table class="map">
+<thead><tr><th scope="col">On a DC commercial job</th><th scope="col">The secure-room counterpart</th></tr></thead>
+<tbody>
+<tr><td>DOB stamps the drawings in every discipline before the permit issues</td><td>The accrediting official approves the concept, the construction security plan and the final design before construction starts</td></tr>
+<tr><td>Statement of special inspections and the pre-construction meeting, accepted before the permit issues</td><td>The construction security plan, written by the site security manager and approved before the contract is awarded</td></tr>
+<tr><td>Special inspections before the work is covered, with interim reports</td><td>Site security manager inspections, deviations reported within 3 business days, and for a SAPF, photographs of every phase</td></tr>
+<tr><td>Final report of special inspections approved before the final inspection</td><td>The Fixed Facility Checklist, reviewed at the accrediting official's inspection</td></tr>
+<tr><td>Fire alarm and sprinkler acceptance tests</td><td>Intrusion detection to UL 2050 and TEMPEST countermeasures verified before accreditation</td></tr>
+<tr><td>Certificate of occupancy</td><td>The accreditation letter, required before the room is used</td></tr>
+</tbody></table>
+<p class="src" style="margin-top:10px">Secure-room column from the F set, which cites ICD 705, the IC Technical Specifications and DoD Manual 5205.07.</p>
+<a class="go" href="../scif/index.html">Open the SCIF and SAPF sheet set (F-1)</a>
+</div></section>
+
+<footer class="band foot"><div class="in">
+<h2>Sources</h2>
+<ol>
+<li id="s1"><a href="https://dob.dc.gov/page/overview-permitting-process-0">DC Department of Buildings (DOB), Overview of the permitting process</a></li>
+<li id="s2"><a href="https://dob.dc.gov/sites/default/files/dc/sites/dob/publication/attachments/DOB-Plan-Submission-Checklist_V_10-1-22.pdf">DOB, Plan submission checklist, 2022</a></li>
+<li id="s3"><a href="https://dob.dc.gov/sites/default/files/dc/sites/dob/Special-Inspection-Policy-Manual%2012.14.2023.pdf">DOB, Special Inspection Policy Manual, 2023 (applies IBC Chapter 17 as amended by 12A DCMR)</a></li>
+<li id="s4"><a href="https://dob.dc.gov/sites/default/files/dc/sites/dob/Third-Party_Program_Procedure_Manual%205.15.2023%20.pdf">DOB, Third-Party Program Procedure Manual, 2023</a> and <a href="https://dob.dc.gov/service/get-inspection">DOB, Get an inspection</a></li>
+<li id="s5"><a href="https://dob.dc.gov/node/1616481">DOB, Shop drawings application, fire alarm and fire suppression</a></li>
+<li id="s6"><a href="https://dob.dc.gov/node/1616601">DOB, Illegal construction and stop work orders</a></li>
+<li id="s7"><a href="https://dob.dc.gov/node/1745561">DOB, release on stop-work orders and illegal construction, 2024</a></li>
+<li id="s8"><a href="https://dob.dc.gov/sites/default/files/dc/sites/dob/Certificate%20of%20Occupancy%20Inspection%20With%20Building%20Permits%20Checklist.pdf">DOB, Certificate of occupancy inspection checklist, with building permits</a></li>
+<li id="s9"><a href="https://dob.dc.gov/sites/default/files/dc/sites/dob/Guide%20to%20the%20BZA%20Application%20Process_11.30.2022.pdf">DOB, Guide to the BZA application process, 2022</a> and <a href="https://dob.dc.gov/service/preliminary-design-review-meeting">DOB, Preliminary design review meeting</a></li>
+<li id="s10"><a href="https://fems.dc.gov/node/467102">DC Fire and EMS (FEMS), Office of the Fire Marshal</a> and <a href="https://fems.dc.gov/sites/default/files/dc/sites/fems/publication/attachments/Fire%20Evacuation%20Plan%20Guidelines.pdf">FEMS, Fire safety and evacuation plan guidelines</a></li>
+<li id="s11"><a href="https://fems.dc.gov/sites/default/files/dc/sites/fems/publication/attachments/Fire%20Prevention%20Information%20Bulletin%20No.%203%20Fire%20Watch%20Emplementation%20Procedures.pdf">FEMS, Fire Prevention Information Bulletin No. 3, fire watch procedures</a></li>
+<li id="s12"><a href="https://exwc.navfac.navy.mil/Portals/88/Documents/EXWC/DoD_Locks/PDFs/ICD-ICS-705_Tech_Spec.pdf">Technical Specifications for Construction and Management of SCIFs, version 1.5.1, 2021, sections 3.E.4 and 3.E.5 (Navy-hosted copy)</a></li>
+<li id="s13"><a href="https://www.columbus.gov/files/sharedassets/city/v/4/bzs/cic/construction-industry-communication-21-level-1-emergency-power-supply-system-testing.pdf">City of Columbus building department, Level 1 emergency power supply system testing, citing NFPA 110 section 7.13.4</a></li>
+<li id="s14"><a href="https://dob.dc.gov/node/1613981">DOB, DC Construction Codes (the 2017 codes, based on the 2015 ICC model codes, in effect since 2020)</a></li>
+</ol>
+<p class="note">The building, its lot and its schedule are invented and labeled SAMPLE; durations come from the C-6 sample schedule, not from any real job. Sources were opened and checked in 2026. DOB proposed updated construction codes in 2026, so check the current DC code and each agency's page before you file. The generator test duration comes from another city's reading of NFPA 110, because the standard's text isn't public. NFPA 13, 24 and 72 are named as the DC certificate of occupancy checklist names them. This is a field guide, not legal advice.</p>
+<p class="note"><a href="../../index.html#permitting">Back to the portfolio, P-1</a></p>
+</div></footer>
+
+<script>
+(function(){
+var PRE=-100, END=445, PREW=14; /* the hatched band before NTP takes 14% of the track */
+function x(d){return d<0?PREW*(d-PRE)/(0-PRE):PREW+(100-PREW)*d/END;}
+var LANES=['Zoning and BZA','DOB plan review','Fire protection drawings','Special inspections','DOB inspections','Tests and acceptance','Fire and EMS','Occupancy'];
+/* [lane, start, end (null = milestone), short label, title, when, body, sources, style] style: c critical, w window, s soft */
+var I=[
+[0,-100,-62,'Zoning check','Zoning check and referral memo','Before NTP','The architect checks the design against the zone. If the design needs relief, the Office of Zoning Administration writes a referral memo, usually within 30 business days, or a DC-licensed architect or attorney self-certifies.','9',''],
+[0,-62,-14,'BZA, if relief','BZA hearing and order, only if relief is needed','Before NTP, varies','The application goes in through the Office of Zoning, owners within 200 feet are notified, and the Advisory Neighborhood Commission is automatically a party at the hearing. An approved order takes effect 10 days after it is published in the DC Register.','9','w'],
+[0,430,null,'BZA conditions','BZA order conditions checked at the CO inspection','Day 430','The certificate of occupancy inspection checks the conditions of any BZA or Zoning Commission order, along with items such as bicycle parking, loading and rooftop screening.','8','s'],
+[1,-40,-30,'PDRM','Preliminary design review meeting','Before NTP','For a large project such as a new office building, DOB offers a preliminary review of the plans before they are filed.','9',''],
+[1,0,30,'Excavation permit','Site, sheeting and excavation permit review','Days 0 to 30','The first permit lets the site work start while the full building permit is still in review. On the sample schedule this review has zero float.','1','c'],
+[1,10,60,'Foundation permit','Foundation to grade permit review','Days 10 to 60','A second early permit covers the foundations up to grade.','1',''],
+[1,10,150,'Full permit review, all disciplines incl. fire','Full building permit review, every discipline','Days 10 to 150, 8 days of float','The drawings route through zoning, building, fire, structural, mechanical and plumbing, electrical, green and energy review, plus outside agencies. The set includes the code analysis, egress plans with occupant loads, fire separation details, and fire alarm, sprinkler and smoke control details. The permit issues only when every discipline and outside agency has stamped the plans.','1,2','c'],
+[1,150,null,'Permit issued','Full building permit issued','Day 150','Steel erection can\u2019t start until this permit issues, so the permit review\u2019s 8 days of float protect the steel start.','1','c'],
+[2,30,70,'Submittals, design team review','Fire alarm and sprinkler submittals','Days 30 to 70','The fire protection contractor prepares the sprinkler and fire alarm drawings and the design team reviews them, long before the pipe goes up.','',''],
+[2,150,287,'DOB shop drawing review window','DOB shop drawing application, fire alarm and sprinklers','After day 150, before sprinkler rough-in at day 287','DOB takes shop drawing applications only with an issued building permit. The drawings go in ProjectDox, with the plumbing sprinkler permit and, for the alarm, the electrical permit for the devices. Expedited review is available for a fee.','5','w'],
+[3,-14,null,'SSI','Statement of special inspections filed','With the permit drawings','The registered design professional in responsible charge completes the statement of special inspections. It goes in with the construction documents, and DOB must accept it. The owner, not the contractor, retains an independent special inspections engineer.','3','s'],
+[3,140,null,'Pre-con minutes','Pre-construction meeting minutes accepted','Before the permit issues','A pre-construction meeting is required on every project with special inspections, and DOB won\u2019t issue the permit until the complete minutes are submitted and accepted.','3',''],
+[3,93,278,'Soils, steel, deck, fireproofing','Structural and fireproofing special inspections','Days 93 to 278','Tieback tests and subgrade bearing, footing rebar, steel bolting and welding, deck welds and studs before each pour, and sprayed fireproofing thickness and density. Each one is passed before the work is covered, with interim reports uploaded to Tertius. DC\u2019s program applies IBC Chapter 17, including fire-resistant penetrations and joints, and smoke control, which the special inspections engineer tests on buildings that have it.','3','c'],
+[3,278,null,'Final SI report','Final report of special inspections filed','Day 278','No final building inspection is performed until the final report is approved, and the report is a prerequisite for the certificate of occupancy.','3',''],
+[4,155,null,'Underslab','Underslab plumbing inspection','Day 155','The first DOB trade inspection, before the slab on grade is poured.','1',''],
+[4,302,339,'Above-ceiling, by floor','Above-ceiling MEP and sprinkler inspections','Days 302 to 339','One inspection per floor before the ceilings close. DOB or an approved third-party agency can perform it, and third-party agencies result each inspection in Tertius within 3 business days.','4',''],
+[4,310,null,'Service, elevator','Electrical service and elevator acceptance','Day 310','The electrical service inspection releases permanent power. The elevator acceptance inspection, third party on the sample, ends with an in-service approval that the CO inspection looks for.','4,8',''],
+[4,405,null,'Finals','Final building, MEP and fire inspections','Day 405, zero float','The last DOB inspections before the temporary CO. A failure here moves the TCO and the CO day for day.','1,8','c'],
+[5,310,null,'Generator test','Generator acceptance load test','Day 310','NFPA 110 calls for an acceptance test that includes a two-hour full-load test (section 7.13.4.3, as one building department explains it). The CO inspection also checks that emergency power for egress lighting works.','13,8',''],
+[5,345,370,'Test and balance','Test and balance','Days 345 to 370, zero float','Air and water systems balanced to design before commissioning starts.','','c'],
+[5,370,400,'Commissioning','Commissioning: functional performance tests','Days 370 to 400, zero float','Each system is run through its sequences under real conditions, the step before the integrated life-safety test.','','c'],
+[5,394,null,'Fire alarm','Fire alarm acceptance','Day 394, 6 days of float','The fire alarm is tested and the NFPA 72 completion form filled out. The sprinkler contractor\u2019s NFPA 13 and 24 material and test certificate goes in the same CO file.','8',''],
+[5,400,405,'Integrated test','Integrated fire and life safety systems test','Days 400 to 405, zero float','On the sample schedule, the fire alarm, sprinkler, generator and elevator systems are tested together after commissioning, so the final inspections see them working as one.','','c'],
+[6,370,405,'Evacuation plan','Fire safety and evacuation plan, where the occupancy needs one','Before occupancy','FEMS\u2019s Technical Inspections, Plans and Permits Branch reviews fire evacuation plans, and the CO inspection asks for an approved plan where one applies. Plans are reviewed or updated every year.','10,8','w'],
+[7,405,null,'TCO','Temporary certificate of occupancy','Day 405','Needs the final inspections, the final fire inspection, elevator acceptance, the special inspection final report and the site work behind them.','8','c'],
+[7,405,430,'Punch list and closeout','Punch list, O&M manuals and owner training','Days 405 to 430','Corrections and the closeout documents finish while the owner moves in under the temporary CO.','',''],
+[7,430,null,'CO','Certificate of occupancy','Day 430','The CO certifies that the building\u2019s use complies with zoning and the building code, and it is posted for public view.','1,8','c']
+];
+var L=document.getElementById('lanes');
+var ticks=[0,50,100,150,200,250,300,350,400,430];
+function render(){
+var lw0=L.querySelector('.lh')?L.querySelector('.lh').offsetWidth:170;var tw=Math.max(730,L.clientWidth-lw0),pp=100/tw; /* percent per pixel of track */
+var h='<div class="axis"><div class="lh">Working days</div><div class="ticks"><span class="pre">Before NTP</span>';
+ticks.forEach(function(t){h+='<span style="left:'+x(t)+'%">'+t+'</span>';});
+h+='</div></div>';
+LANES.forEach(function(name,li){
+  var its=I.filter(function(r){return r[0]===li;});
+  var rows=[],k=[],pos=[];
+  its.forEach(function(r){
+    var s=x(r[1]),ms=r[2]==null,e=ms?s:x(r[2]),lw=(r[3].length*7.2+12)*pp,inside=!ms&&(e-s)>=lw;
+    var a=s-(ms?1.2:0),b=inside?e:(ms?s+1.2:e)+lw,left=false;
+    if(!inside&&b>100){left=true;b=ms?s+1.2:e;a=s-lw-(ms?1.2:0);}
+    var row=0;while(rows[row]!=null&&rows[row]>a-0.4)row++;rows[row]=b;k.push(row);pos.push([inside,left]);});
+  var hgt=Math.max(58,16+rows.length*30);
+  h+='<div class="lane"><div class="lh">'+name+'</div><div class="track" style="--prew:'+PREW+'%;min-height:'+hgt+'px">';
+  ticks.forEach(function(t){h+='<i class="grid'+(t===0?' ntp':'')+'" style="left:'+x(t)+'%"></i>';});
+  its.forEach(function(r,j){
+    var id=I.indexOf(r),top=12+k[j]*30,ms=r[2]==null,inside=pos[j][0],left=pos[j][1];
+    var cls=r[8]==='c'?' crit':r[8]==='w'?' win':r[8]==='s'?' soft':'';
+    var s=x(r[1]),e=ms?s:x(r[2]);
+    if(ms)h+='<button type="button" class="ms'+cls+'" style="left:'+s+'%;top:'+(top+3)+'px" data-i="'+id+'" aria-pressed="false" aria-label="'+r[4]+', '+r[5]+'"></button>';
+    else h+='<button type="button" class="bar'+cls+'" style="left:'+s+'%;width:'+(e-s)+'%;top:'+top+'px" data-i="'+id+'" aria-pressed="false" aria-label="'+r[4]+', '+r[5]+'">'+(inside?r[3]:'')+'</button>';
+    if(!inside){
+      var st=left?'right:calc('+(100-s)+'% + '+(ms?14:6)+'px)':'left:calc('+e+'% + '+(ms?14:6)+'px)';
+      h+='<span class="ol" style="'+st+';top:'+(top+2)+'px" aria-hidden="true">'+r[3]+'</span>';
+    }
+  });
+  h+='</div></div>';
+});
+L.innerHTML=h;
+}
+var S={1:'DOB permit overview',2:'DOB plan checklist',3:'DOB special inspection manual',4:'DOB third-party manual',5:'DOB shop drawings page',8:'DOB CO checklist',9:'DOB BZA guide and PDRM page',10:'FEMS Fire Marshal and evacuation plan guidelines',13:'Columbus NFPA 110 memo'};
+var cur=22;
+function show(i){
+  cur=i;var r=I[i];
+  document.getElementById('dlane').textContent=LANES[r[0]];
+  document.getElementById('dtitle').textContent=r[4];
+  document.getElementById('dwhen').textContent=r[5];
+  document.getElementById('dbody').textContent=r[6];
+  var src=r[7]?r[7].split(',').map(function(n){return '<a href="#s'+n+'">'+S[n]+'</a>';}).join(' · '):'Sequence and durations from the C-6 sample schedule';
+  document.getElementById('dsrc').innerHTML='Source: '+src;
+  [].forEach.call(L.querySelectorAll('[data-i]'),function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-i')===i?'true':'false');});
+}
+L.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)show(+b.getAttribute('data-i'));});
+render();render();show(cur);
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){render();show(cur);},150);});
+show(22);
+})();
+</script>
+</body>
+</html>
