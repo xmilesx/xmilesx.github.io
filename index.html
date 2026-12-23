@@ -610,13 +610,9 @@ html.mo .tm-on.tm-settled [data-mo-map] .dt circle{transition:none}
 
 <div class="gap"></div>
 <style>.cs-fill{max-width:72ch}.cs-fill .more{border-left:3px solid var(--sig);padding:0 0 0 16px;margin-top:14px}.cs-fill .more p{margin:0 0 12px}.cs-fill .more .bt{margin-top:22px}.cs-fill .more ul{margin:0 0 12px;padding-left:20px}.cs-fill .more li{margin:0 0 8px}.cs-fill table{width:100%;margin:0 0 14px}.cs-facts{max-width:72ch;margin-top:14px}</style>
+<style>.cs-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;margin-top:14px}.cs-grid .cs-fill{max-width:none}.cs-grid .cs-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin:0;max-width:none}.cs-grid .cs-facts div:nth-child(2){border-right:0}.cs-grid .cs-facts div:nth-child(n+3){border-top:1px solid var(--line)}@media(max-width:900px){.cs-grid{grid-template-columns:minmax(0,1fr)}.cs-grid .cs-facts{order:-1}}</style>
 <p class="bt">Case study: checked ages and costs on 46,000 program cards</p>
-<div class="facts cs-facts">
-<div><b>34%</b><span>of cards show an age or grade, up from 17%</span></div>
-<div><b>30%</b><span>show a cost, up from 21%</span></div>
-<div><b>68 / 80</b><span>sampled values confirmed on the live page</span></div>
-<div><b>51</b><span>pages, one for each state and DC</span></div>
-</div>
+<div class="cs-grid">
 <div class="cs-fill">
 <p>My Superlative* program finders list about 46,000 programs a parent can sign a child up for, on one page for each state and DC. The cards didn't say what ages a program takes or what it costs. I had a team of AI agents, run by my Chief of Staff agent, read each program's own page and put a value on a card only where that page, or the card's own description, states it in plain numbers. Each value keeps the exact phrase it came from. The work ran in two passes in 2026. After the first, 17% of cards showed an age or grade and 21% showed a cost. After the second, 34% and 30% did (15,535 and 13,769 of 46,181 cards). A separate agent then checked a random sample against the live pages. Of the 80 values it could read, 68 were confirmed, 5 were wrong and were corrected or cleared, and 7 weren't stated on the page.</p>
 <p class="more-wrap"><button type="button" class="more-btn" id="cs-fill-btn" aria-expanded="false" aria-controls="cs-fill-more">Learn more</button></p>
@@ -659,11 +655,17 @@ html.mo .tm-on.tm-settled [data-mo-map] .dt circle{transition:none}
 <p>I already require a small, checked trial before any batch job runs at full size, and I'd keep the 90-card trial as a standing test: a new filling method has to beat that error rate on a sample before it runs across 51 pages.</p>
 </div>
 </div>
+<div class="facts cs-facts">
+<div><b>34%</b><span>of cards show an age or grade, up from 17%</span></div>
+<div><b>30%</b><span>show a cost, up from 21%</span></div>
+<div><b>68 / 80</b><span>sampled values confirmed on the live page</span></div>
+<div><b>51</b><span>pages, one for each state and DC</span></div>
+</div>
+</div>
 <script>{const b=document.getElementById("cs-fill-btn"),m=document.getElementById("cs-fill-more");if(b&&m){b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!o));m.hidden=o;b.textContent=o?"Learn more":"Show less"})}}</script>
 
 <div class="gap"></div>
 <p class="bt">Plans, samples and records</p>
-<p class="lead2">Plans and samples I wrote. Samples are marked.</p>
 <table class="stack"><thead><tr><th>Document</th><th>What it is</th></tr></thead><tbody>
 <tr><td><a href="work/territory-engine/index.html">Territory Teardown engine demo</a></td><td>The engine behind the sample territory plan in <a href="#territory" class="nw">TP-1</a>. Give it a company, a product and a city, and it returns every storefront that could buy, scored and mapped. The DC run found 825 storefronts, 114 of them priority A.</td></tr>
 <tr><td><a href="work/pdf/dc-retail-pipeline-forecast.pdf">DC retail pipeline and 90-day forecast (PDF)</a></td><td>Sample. A sales pipeline sheet, account plans and a 90-day forecast for the <a href="#territory" class="nw">TP-1</a> territory plan, built on public data. It uses the first pass of the list, built by hand before the engine run: 829 stores, 112 of them priority A.</td></tr>
@@ -747,7 +749,8 @@ html.mo .tm-on.tm-settled [data-mo-map] .dt circle{transition:none}
 .bblead figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 .bblead .facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0}
 .bblead .facts div:nth-child(2){border-right:0}
-@media(max-width:760px){.bblead{grid-template-columns:minmax(0,1fr)}}
+.bblead{align-items:stretch}.bblead>figure{display:flex;flex-direction:column}.bblead>figure img{flex:1 1 0;min-height:320px;height:0;object-fit:cover;object-position:center 30%}.bbr>figure.emb{margin-bottom:0}
+@media(max-width:760px){.bblead{grid-template-columns:minmax(0,1fr)}.bblead>figure img{flex:none;height:auto;min-height:0}}
 .ctw{max-width:820px}
 .sgal{display:grid;gap:clamp(12px,1.6vw,20px);margin:0 0 clamp(14px,2vw,22px)}
 .sgal figure{margin:0;display:flex;flex-direction:column}
