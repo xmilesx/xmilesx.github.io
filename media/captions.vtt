@@ -2,15 +2,15 @@ WEBVTT
 
 1
 00:00:00.000 --> 00:00:04.200
-One task, start to finish. A sample run of my agent team, played back on the real board with made-up jobs and costs.
+One task, start to finish. A sample run of my agent team, played back on the real board with made-up tasks and costs.
 
 2
 00:00:04.200 --> 00:00:09.100
-A request lands on the board as one job. My Chief of Staff agent owns it.
+A request lands on the board as one task. My Chief of Staff agent owns it.
 
 3
 00:00:09.100 --> 00:00:15.000
-The Chief of Staff splits it into three jobs, each with its own agent.
+The Chief of Staff splits it into three tasks, each with its own agent.
 
 4
 00:00:15.000 --> 00:00:19.400
@@ -30,15 +30,15 @@ The reviewer fixes the total and logs the change. The Opus pass clears.
 
 8
 00:00:35.600 --> 00:00:40.000
-Then a Fable reviewer makes its own pass. All three jobs clear.
+Then a Fable reviewer makes its own pass. All three tasks clear.
 
 9
 00:00:40.000 --> 00:00:44.900
-Every pass is clear, so the work ships and the Chief of Staff closes the job.
+Every pass is clear, so the work ships and the Chief of Staff closes the task.
 
 10
 00:00:44.900 --> 00:00:49.300
-The timeline shows each job from request to ship.
+The timeline shows each task from request to ship.
 
 11
 00:00:49.300 --> 00:00:54.700
@@ -50,7 +50,7 @@ At 80 percent the system drops to low power. At 99 percent new work stops.
 
 13
 00:01:00.600 --> 00:01:07.500
-Spend is split into overhead and production, by job and by model.
+Spend is split into overhead and production, by task and by model.
 
 14
 00:01:07.500 --> 00:01:14.900
