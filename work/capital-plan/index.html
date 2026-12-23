@@ -207,6 +207,7 @@ table.co{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.band{padding:24px 16px}.tscroll,.qscroll{overflow:visible}.filters{position:static}}
+.nw{white-space:nowrap}
 </style>
 <style id="pfb-style">/* Back-to-portfolio bar. Spec Sheet tokens, set here so every page template gets the same bar. */body>nav.pfb{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:0;padding:0 max(5vw,16px);box-sizing:border-box;width:auto;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:0;border-bottom:1px solid #b4bbbd;border-bottom-color:light-dark(#b4bbbd,#3a4245);font:500 14px/1.3 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:left}body>nav.pfb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none}body>nav.pfb svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>nav.pfb a:hover,body>nav.pfb a:focus-visible{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>nav.pfb a:focus-visible{outline:2px solid #b5136b;outline-offset:2px}@media print{body>nav.pfb{display:none}}body>a.pfb-fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(var(--pfb-b,16px) + env(safe-area-inset-bottom));z-index:18;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:44px;min-height:44px;margin:0;padding:0 18px 0 15px;border-radius:22px;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:1px solid #14181a;border-color:light-dark(#14181a,#e9eceb);box-shadow:0 2px 8px rgba(20,24,26,.18);font:500 14px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}body>a.pfb-fab.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}body>a.pfb-fab svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>a.pfb-fab:hover{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>a.pfb-fab:focus-visible{outline:2px solid #b5136b;outline-offset:2px}body>a.pfb-fab[data-side=right]{left:auto;right:max(16px,env(safe-area-inset-right))}@media (prefers-reduced-motion:reduce){body>a.pfb-fab,body>a.pfb-fab.on{transition:none;transform:none}}@media print{body>a.pfb-fab{display:none}}</style>
 </head>
@@ -217,7 +218,7 @@ table.co{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
 <!-- PL-3 Opening -->
 <header class="band" id="top"><div class="in hero">
 <div>
-<span class="code">PL-3 · Sheet set index</span> <span class="tag">SAMPLE</span>
+<span class="code"><span class="nw">PL-3</span> · Sheet set index</span> <span class="tag">SAMPLE</span>
 <h1>A regional capital plan for occupied buildings</h1>
 <p class="lede">One region, seven sites and 24 capital projects running at once, most of them inside buildings that stay open while the work goes on. This sheet set shows the method: one plan with budgets, commitments and forecasts by quarter, one change-order log with reason codes, landlord consent and fire protection impairments tracked project by project, a contracting strategy built for volume, and one standard every project manager follows. Every site, project and number here is invented.</p>
 </div>
@@ -242,8 +243,8 @@ table.co{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
 
 <!-- PL-3.1 Portfolio -->
 <section class="band sheet" id="portfolio"><div class="in">
-<div class="sh"><span class="code">PL-3.1 · Portfolio · SAMPLE</span><h2>The portfolio, project by project</h2>
-<p>Filter by site, stage, risk or whether the space is occupied. Every figure on this page recalculates from the projects you leave in: the totals below, the quarterly plan in PL-3.2 and the change-order log in PL-3.3. Select a project for its budget, landlord consent status and impairment plan.</p></div>
+<div class="sh"><span class="code"><span class="nw">PL-3.1</span> · Portfolio · SAMPLE</span><h2>The portfolio, project by project</h2>
+<p>Filter by site, stage, risk or whether the space is occupied. Every figure on this page recalculates from the projects you leave in: the totals below, the quarterly plan in <span class="nw">PL-3.2</span> and the change-order log in <span class="nw">PL-3.3</span>. Select a project for its budget, landlord consent status and impairment plan.</p></div>
 <div class="filters" role="group" aria-label="Filters">
 <div><label for="fSite">Site</label><select id="fSite"></select></div>
 <div><label for="fStage">Stage</label><select id="fStage"></select></div>
@@ -263,7 +264,7 @@ table.co{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
 
 <!-- PL-3.2 Rollup -->
 <section class="band sheet" id="rollup"><div class="in">
-<div class="sh"><span class="code">PL-3.2 · Capital plan · SAMPLE</span><h2>Budget, committed and forecast by quarter</h2>
+<div class="sh"><span class="code"><span class="nw">PL-3.2</span> · Capital plan · SAMPLE</span><h2>Budget, committed and forecast by quarter</h2>
 <p>The first chart shows each quarter: the approved budget plan as an outline, the current forecast in magenta, and contracts signed in the quarter in solid ink, up to the data date. The second shows the same three as running totals. Contracts count as committed when they are signed, ahead of the spend they cover. Contingency starts at the amount carried in each budget and draws down as change orders are approved; pending change orders show as the forecast drawdown past the data date.</p></div>
 <div class="charts">
 <div><h3 class="ct">Each quarter</h3>
@@ -286,7 +287,7 @@ table.co{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
 
 <!-- PL-3.3 Change orders -->
 <section class="band sheet" id="cos"><div class="in">
-<div class="sh"><span class="code">PL-3.3 · Change-order log · SAMPLE</span><h2>Every change, coded by why it happened</h2>
+<div class="sh"><span class="code"><span class="nw">PL-3.3</span> · Change-order log · SAMPLE</span><h2>Every change, coded by why it happened</h2>
 <p>One log for the region, so a reason that shows up on five projects reads as one pattern. A change order is the signed record that changes the work, the contract sum or the contract time; AIA G701 is the common form, signed by owner, contractor and architect. When work can't wait for price and time to be agreed, the owner issues a construction change directive on AIA G714 and the price is settled after.<sup class="fn"><a href="#s4">4</a></sup> On unit-price work the change is a revised work order priced from the same price book.</p></div>
 <div class="two">
 <div><div class="tscroll" tabindex="0" aria-label="Change-order log, scrolls sideways"><table class="co"><caption class="sr">SAMPLE change-order log</caption>
@@ -299,8 +300,8 @@ table.co{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
 
 <!-- PL-3.4 Occupied -->
 <section class="band sheet" id="occupied"><div class="in">
-<div class="sh"><span class="code">PL-3.4 · Occupied and leased space · SAMPLE</span><h2>Keeping tenants running while the work happens</h2>
-<p>Two things decide whether a project in a working building starts on time: the landlord's written consent on leased sites, and a fire protection impairment plan wherever a sprinkler or alarm system has to come out of service. Both are tracked on every project in PL-3.1. The rules below come from the sources cited; the review periods and hold points are the sample's own.</p></div>
+<div class="sh"><span class="code"><span class="nw">PL-3.4</span> · Occupied and leased space · SAMPLE</span><h2>Keeping tenants running while the work happens</h2>
+<p>Two things decide whether a project in a working building starts on time: the landlord's written consent on leased sites, and a fire protection impairment plan wherever a sprinkler or alarm system has to come out of service. Both are tracked on every project in <span class="nw">PL-3.1</span>. The rules below come from the sources cited; the review periods and hold points are the sample's own.</p></div>
 <div class="rules">
 <div class="rule"><h3>Landlord consent and the work letter</h3>
 <p>Many commercial leases bar alterations without the landlord's consent, and landlords reserve the right to review and approve plans before work begins. A tenant can bargain for the landlord to act reasonably on anything past minor work, while landlords often ask for sole discretion.<sup class="fn"><a href="#s6">6</a></sup> For the initial build-out, the work letter sets the plan approval process, the allowance and the dates that trigger rent.<sup class="fn"><a href="#s7">7</a></sup> When the landlord builds, the letter typically gives a fixed period to approve plans, puts cost over the allowance on the tenant, gives the landlord approval rights over tenant changes, and keeps tenant delays from pushing rent commencement.<sup class="fn"><a href="#s8">8</a></sup></p>
@@ -316,14 +317,14 @@ table.co{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
 <p>The fire code says the same in its out-of-service section: notify the fire department and the fire code official at once, and where the official requires it, evacuate or post an approved fire watch whose only job is constant patrol, with at least one approved way to call the fire department.<sup class="fn"><a href="#s2">2</a></sup> Local rules can be tighter. In DC, Fire and EMS calls for a fire watch when an alarm or sprinkler system is out for maintenance 4 hours or longer, staffed by a contracted monitoring or security company, every part of the building checked at least hourly, and ended only with the department's written authorization.<sup class="fn"><a href="#s3">3</a></sup></p>
 <ul>
 <li><b>Phase to keep tenants operating.</b> Impair one zone at a time, put systems back in service each night, and schedule tie-ins for nights, weekends or planned shutdowns.</li>
-<li><b>Plan in writing.</b> Every project with an impairment carries one in PL-3.1, sent with the landlord package.</li>
+<li><b>Plan in writing.</b> Every project with an impairment carries one in <span class="nw">PL-3.1</span>, sent with the landlord package.</li>
 </ul></div>
 </div>
 </div></section>
 
 <!-- PL-3.5 Contracts -->
 <section class="band sheet" id="contracts"><div class="in">
-<div class="sh"><span class="code">PL-3.5 · Contractor strategy · SAMPLE</span><h2>Matching the contract to the work</h2>
+<div class="sh"><span class="code"><span class="nw">PL-3.5</span> · Contractor strategy · SAMPLE</span><h2>Matching the contract to the work</h2>
 <p>Twenty-four projects can't each run a full design and bid cycle. The plan sorts work into four lanes so that repeatable work moves fast on pre-agreed prices and complex work in live buildings gets a contractor at the table before design is final. The counts recalculate with the filters.</p></div>
 <table class="meth">
 <thead><tr><th scope="col">Lane</th><th scope="col">Used for</th><th scope="col">How it is priced and controlled</th><th scope="col">In this plan</th></tr></thead>
@@ -337,13 +338,13 @@ table.co{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
 
 <!-- PL-3.6 Standard -->
 <section class="band sheet" id="standard"><div class="in">
-<div class="sh"><span class="code">PL-3.6 · PM standard · SAMPLE</span><h2>One page every project manager runs on</h2>
+<div class="sh"><span class="code"><span class="nw">PL-3.6</span> · PM standard · SAMPLE</span><h2>One page every project manager runs on</h2>
 <p>Six gates from intake to closeout. A project doesn't pass a gate until its exit test is true, and the stage on the board only moves when it does.</p></div>
 <table class="gt">
 <thead><tr><th></th><th scope="col">Gate</th><th scope="col">What happens</th><th scope="col">Exit test</th></tr></thead>
 <tbody>
 <tr><td class="n">G1</td><th scope="row">Intake</th><td>Request logged with the business need, site, occupied or vacant, and a first cost range. Lease clauses pulled for leased sites.</td><td class="out">Sponsor named, cost range within the plan, landlord rules on file.</td></tr>
-<tr><td class="n">G2</td><th scope="row">Scope and funding</th><td>Scope narrative, budget with contingency set by risk (10% low, 10 to 12% medium, 15% high in this sample), contract lane chosen from PL-3.5.</td><td class="out">Budget approved and loaded in the plan.</td></tr>
+<tr><td class="n">G2</td><th scope="row">Scope and funding</th><td>Scope narrative, budget with contingency set by risk (10% low, 10 to 12% medium, 15% high in this sample), contract lane chosen from <span class="nw">PL-3.5</span>.</td><td class="out">Budget approved and loaded in the plan.</td></tr>
 <tr><td class="n">G3</td><th scope="row">Design and consent</th><td>Drawings, permit set, phasing plan, impairment plan, landlord submission.</td><td class="out">Landlord consent in writing on leased sites; permit filed.</td></tr>
 <tr><td class="n">G4</td><th scope="row">Bid and award</th><td>Bids leveled against the estimate, or the GMP or work order priced. Award recommendation names the variance to budget.</td><td class="out">Contract signed, committed cost entered, schedule baselined.</td></tr>
 <tr><td class="n">G5</td><th scope="row">Construction</th><td>Weekly dashboard, change orders coded and logged, impairments authorized and restored, tenant notices sent ahead of each phase.</td><td class="out">Substantial completion, inspections passed, systems restored and tested.</td></tr>
@@ -366,7 +367,7 @@ table.co{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
 
 <!-- What I bring -->
 <section class="band sheet mine" id="mine"><div class="in">
-<div class="sh"><span class="code">PL-3 · Behind the sample</span><h2>What I bring to a plan like this</h2></div>
+<div class="sh"><span class="code"><span class="nw">PL-3</span> · Behind the sample</span><h2>What I bring to a plan like this</h2></div>
 <ul>
 <li>As the owner of Smith Commons and Smith Public Trust, I negotiated the commercial leases, set the budgets, negotiated the architect and contractor contracts, and hired and managed both to build each space.</li>
 <li>As founder and licensed general contractor of BBCDC, I ran five to six projects at once, on jobs from $400K to $2M+, across residential, light commercial and commercial work in DC and Maryland.</li>

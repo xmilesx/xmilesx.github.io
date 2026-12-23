@@ -31,6 +31,7 @@ td b{font-weight:600}
 @media print{nav.toc{display:none}.sheet{break-before:page}.one{break-inside:avoid}footer{break-before:avoid}tr.wk{break-after:avoid}.case,.card,tr,.pq{break-inside:avoid}.sh{break-after:avoid}.band{padding:24px 16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:88px!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:80px;margin-inline-start:-88px;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+.nw{white-space:nowrap}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style id="pfb-style">/* Back-to-portfolio bar. Spec Sheet tokens, set here so every page template gets the same bar. */body>nav.pfb{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:0;padding:0 max(5vw,16px);box-sizing:border-box;width:auto;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:0;border-bottom:1px solid #b4bbbd;border-bottom-color:light-dark(#b4bbbd,#3a4245);font:500 14px/1.3 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:left}body>nav.pfb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none}body>nav.pfb svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>nav.pfb a:hover,body>nav.pfb a:focus-visible{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>nav.pfb a:focus-visible{outline:2px solid #b5136b;outline-offset:2px}@media print{body>nav.pfb{display:none}}body>a.pfb-fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(var(--pfb-b,16px) + env(safe-area-inset-bottom));z-index:18;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:44px;min-height:44px;margin:0;padding:0 18px 0 15px;border-radius:22px;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:1px solid #14181a;border-color:light-dark(#14181a,#e9eceb);box-shadow:0 2px 8px rgba(20,24,26,.18);font:500 14px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}body>a.pfb-fab.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}body>a.pfb-fab svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>a.pfb-fab:hover{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>a.pfb-fab:focus-visible{outline:2px solid #b5136b;outline-offset:2px}body>a.pfb-fab[data-side=right]{left:auto;right:max(16px,env(safe-area-inset-right))}@media (prefers-reduced-motion:reduce){body>a.pfb-fab,body>a.pfb-fab.on{transition:none;transform:none}}@media print{body>a.pfb-fab{display:none}}</style>
@@ -72,10 +73,10 @@ nav.toc a span{font:500 12px var(--mono);color:var(--sig)}
 </style>
 <header class="band"><div class="in hero">
 <div>
-<span class="spec">Sheets WS-1 to WS-3 are samples</span>
+<span class="spec">Sheets <span class="nw">WS-1</span> to <span class="nw">WS-3</span> are samples</span>
 <h1>Writing and brand samples</h1>
 <p class="role">How I'd relaunch Smith Commons today, and what I said for it in the press when it was open.</p>
-<p class="lede">I founded Smith Commons, a restaurant and bar on H Street NE, and ran it as managing partner. Sheets WS-1 to WS-3 imagine opening it again: the messaging framework, a one-page brief for the launch, and two weeks of social posts written out in full. Nobody commissioned this and no reopening has been announced; it's a writing sample. Every fact in it comes from the press coverage linked on sheet WS-4, where my real quotes sit beside their sources.</p>
+<p class="lede">I founded Smith Commons, a restaurant and bar on H Street NE, and ran it as managing partner. Sheets <span class="nw">WS-1</span> to <span class="nw">WS-3</span> imagine opening it again: the messaging framework, a one-page brief for the launch, and two weeks of social posts written out in full. Nobody commissioned this and no reopening has been announced; it's a writing sample. Every fact in it comes from the press coverage linked on sheet <span class="nw">WS-4</span>, where my real quotes sit beside their sources.</p>
 <table class="idx"><thead><tr><th>Sheet</th><th>Contents</th></tr></thead><tbody>
 <tr><td><a href="#framework">WS-1</a></td><td>Messaging framework: audience, promise, proof points, voice rules, banned phrases</td></tr>
 <tr><td><a href="#brief">WS-2</a></td><td>One-page creative brief for the launch campaign, Open Door</td></tr>
@@ -87,9 +88,9 @@ nav.toc a span{font:500 12px var(--mono);color:var(--sig)}
 <div class="plate">
 <span class="code">Campaign line, taken from the record</span>
 <p class="big">“…our door was <em>always open.</em>”</p>
-<p>My statement in Smith Commons press materials after President Obama dined there in 2012, as quoted by Washingtonian. The sample campaign on WS-2 builds on it: the door opens again.</p>
+<p>My statement in Smith Commons press materials after President Obama dined there in 2012, as quoted by Washingtonian. The sample campaign on <span class="nw">WS-2</span> builds on it: the door opens again.</p>
 </div>
-<figcaption class="code" style="margin-top:8px">Fig. 1 · The one line the relaunch is built on. Source on sheet WS-4.</figcaption>
+<figcaption class="code" style="margin-top:8px">Fig. 1 · The one line the relaunch is built on. Source on sheet <span class="nw">WS-4</span>.</figcaption>
 </figure>
 </div></header>
 
@@ -196,11 +197,11 @@ h3{font-size:clamp(21px,2.2vw,26px);margin-bottom:10px}
 <div class="full"><span class="code">Single-minded proposition</span><p class="smp">The door is open again.</p><p>It comes from my 2012 statement that we wanted the White House to know “our door was always open.” The line points back to a real moment and forward to the reopening without a slogan doing the work.</p></div>
 <div><span class="code">Objective</span><p>Fill the room in the first two weeks, then turn first visits into regulars.</p></div>
 <div><span class="code">Measures</span><ul><li>Email sign-ups before opening</li><li>Reservations booked in week two</li><li>Guests back a second time in the first month</li><li>Posts that tag us</li></ul></div>
-<div><span class="code">Who it's for</span><p>First, H Street NE neighbors. Second, craft beer fans across DC. Third, people from other neighborhoods looking for a reason to come over. Detail on sheet WS-1.</p></div>
+<div><span class="code">Who it's for</span><p>First, H Street NE neighbors. Second, craft beer fans across DC. Third, people from other neighborhoods looking for a reason to come over. Detail on sheet <span class="nw">WS-1</span>.</p></div>
 <div><span class="code">What they should think</span><p>Good food, serious beer, and I don't have to dress up for it.</p></div>
-<div><span class="code">Why they should believe it</span><p>Four checkable facts: opened 2011; local menu and growing beer program; the 2012 dinner; DC Beer Week 2013. Sources on WS-1.</p></div>
+<div><span class="code">Why they should believe it</span><p>Four checkable facts: opened 2011; local menu and growing beer program; the 2012 dinner; DC Beer Week 2013. Sources on <span class="nw">WS-1</span>.</p></div>
 <div><span class="code">Tone</span><p>The voice of the person pouring your beer. Proud of the record, never loud about it.</p></div>
-<div><span class="code">Deliverables</span><ul><li>Two-week social calendar (WS-3)</li><li>Three emails to the past-guest list</li><li>Front window sign and opening-night menu card</li></ul></div>
+<div><span class="code">Deliverables</span><ul><li>Two-week social calendar (<span class="nw">WS-3</span>)</li><li>Three emails to the past-guest list</li><li>Front window sign and opening-night menu card</li></ul></div>
 <div><span class="code">Mandatories</span><ul><li>Day of opening on every opening post</li><li>Brewery named on every beer post</li><li>Alt text on every image</li><li>No guest faces without a signed release</li></ul></div>
 <div><span class="code">Timing</span><p>Week one teases and tells the history. Week two opens the door on Thursday and thanks the first guests.</p></div>
 <div><span class="code">Out of scope</span><p>Paid influencer posts, discounts, and any joke about the President.</p></div>
@@ -219,7 +220,7 @@ h3{font-size:clamp(21px,2.2vw,26px);margin-bottom:10px}
 </style>
 <section class="band sheet" id="calendar"><div class="in">
 <div class="sh"><span class="code">WS-3</span><h2>Two-week social calendar<span class="tag">Sample</span></h2>
-<p>Fourteen days, one post or email a day, written out in full. Week one tells people the door is opening and what the place did the first time around. Week two opens it on Thursday. Every claim in the copy is one of the four proof points on WS-1.</p></div>
+<p>Fourteen days, one post or email a day, written out in full. Week one tells people the door is opening and what the place did the first time around. Week two opens it on Thursday. Every claim in the copy is one of the four proof points on <span class="nw">WS-1</span>.</p></div>
 <div class="scroll"><table class="cal stack"><thead><tr><th>Day</th><th>Channel</th><th>Post copy</th><th>Visual direction</th></tr></thead><tbody id="cal"></tbody></table></div>
 </div></section>
 
@@ -237,7 +238,7 @@ h3{font-size:clamp(21px,2.2vw,26px);margin-bottom:10px}
 <div id="pq"></div>
 </div></section>
 
-<footer class="band" style="padding-block:22px;border-top:1px solid var(--line)"><div class="in"><p class="code" style="margin:0">Miles Gray · Washington, DC · 2026. Sheets WS-1 to WS-3 are samples written for this file, not a commissioned campaign or an announced reopening. Sheet WS-4 quotes published articles.</p></div></footer>
+<footer class="band" style="padding-block:22px;border-top:1px solid var(--line)"><div class="in"><p class="code" style="margin:0">Miles Gray · Washington, DC · 2026. Sheets <span class="nw">WS-1</span> to <span class="nw">WS-3</span> are samples written for this file, not a commissioned campaign or an announced reopening. Sheet <span class="nw">WS-4</span> quotes published articles.</p></div></footer>
 
 <script>
 {

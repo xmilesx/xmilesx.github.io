@@ -149,6 +149,7 @@ input[type=number]{width:84px}
 .note p{font-size:16px}
 .cols{columns:2 360px;column-gap:40px}
 .cols p{break-inside:avoid}
+.nw{white-space:nowrap}
 </style>
 <style id="pfb-style">/* Back-to-portfolio bar. Spec Sheet tokens, set here so every page template gets the same bar. */body>nav.pfb{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:0;padding:0 max(5vw,16px);box-sizing:border-box;width:auto;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:0;border-bottom:1px solid #b4bbbd;border-bottom-color:light-dark(#b4bbbd,#3a4245);font:500 14px/1.3 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:left}body>nav.pfb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none}body>nav.pfb svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>nav.pfb a:hover,body>nav.pfb a:focus-visible{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>nav.pfb a:focus-visible{outline:2px solid #b5136b;outline-offset:2px}@media print{body>nav.pfb{display:none}}body>a.pfb-fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(var(--pfb-b,16px) + env(safe-area-inset-bottom));z-index:18;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:44px;min-height:44px;margin:0;padding:0 18px 0 15px;border-radius:22px;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:1px solid #14181a;border-color:light-dark(#14181a,#e9eceb);box-shadow:0 2px 8px rgba(20,24,26,.18);font:500 14px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}body>a.pfb-fab.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}body>a.pfb-fab svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>a.pfb-fab:hover{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>a.pfb-fab:focus-visible{outline:2px solid #b5136b;outline-offset:2px}body>a.pfb-fab[data-side=right]{left:auto;right:max(16px,env(safe-area-inset-right))}@media (prefers-reduced-motion:reduce){body>a.pfb-fab,body>a.pfb-fab.on{transition:none;transform:none}}@media print{body>a.pfb-fab{display:none}}</style>
 </head>
@@ -173,7 +174,7 @@ input[type=number]{width:84px}
 <main>
 <section class="band sheet" aria-labelledby="g-h"><div class="in">
 <div class="sh"><span class="code">BC-6.1</span><h2 id="g-h">The schedule</h2>
-<p class="note">Days are working days counted from notice to proceed, day 0. Marks M3, M6 and so on are approximate months (see BC-6.2). Click a phase row to fold it.</p></div>
+<p class="note">Days are working days counted from notice to proceed, day 0. Marks M3, M6 and so on are approximate months (see <span class="nw">BC-6.2</span>). Click a phase row to fold it.</p></div>
 
 <div class="slip ctl" id="slipbox" aria-labelledby="s-h">
 <div style="width:100%"><h3 id="s-h" style="margin:0 0 4px">Slip an activity</h3><p class="mute" style="margin:0;font-size:15px">Choose an activity, add working days to its duration, and recompute. Slips add up until you reset.</p></div>
@@ -221,14 +222,14 @@ input[type=number]{width:84px}
 <p>The path starts with the site permit and the dig: shoring, bulk excavation, the subgrade check, footings and foundation walls. Steel erection waits on the anchor bolt inspection, so the foundations drive the steel. Steel fabrication finishes 33 days before the foundations are ready for it.</p>
 <p>The curtain wall cannot start until the frame is plumbed and bolted, and each floor's units wait on that floor's slab. Five floors of curtain wall, each starting 10 days after the one below, carry the path to dry-in on day 285.</p>
 <p>The switchgear arrives on day 270 but cannot be set until the electrical room is dry, so dry-in drives permanent power, and the switchgear has 15 days of float. Feeders, the electrical service inspection and the utility's transformer lead to permanent power on day 310.</p>
-<p>From there the path runs through equipment startup, building automation checkout, test and balance, functional performance tests and the integrated fire and life safety test, to the final inspections and the TCO on day 405. Punch list work then sets the CO on day 430.</p>
+<p>From there the path runs through equipment startup, building automation checkout, test and balance, functional performance tests and the integrated fire and life safety test, to the final inspections and the temporary certificate of occupancy (TCO) on day 405. Punch list work then sets the CO on day 430.</p>
 <p>Some activities sit close to the path. The full building permit review has 8 days of float before it holds up steel. Spray fireproofing and the level 5 interiors have 6. Metal panel and storefront have 5. Slip any of them past its float and the CO moves.</p>
 <p><b>The calendar.</b> Every number on this page is a working day counted from notice to proceed. The sample assumes a five-day week with no holidays or weather days and claims no real dates. The month marks divide by 21.7 working days a month, so 430 working days is about 20 months. A live schedule carries a project calendar with holidays, weather days and any work-hour limits, and its dates follow from that calendar.</p>
 </div>
 </div></section>
 
 <section class="band sheet" aria-labelledby="n-h"><div class="in">
-<div class="sh"><span class="code">BC-6.3</span><h2 id="n-h">How a PM uses a CPM schedule</h2></div>
+<div class="sh"><span class="code">BC-6.3</span><h2 id="n-h">How a project manager uses a critical path method (CPM) schedule</h2></div>
 <div class="cols note">
 <p><b>The baseline.</b> The approved schedule at the start is the baseline. It is the yardstick for every later update and for any delay claim.</p>
 <p><b>Updates.</b> The PM records actual starts, finishes and remaining durations at each update, often monthly, and recalculates. The dashed outline this page draws after a slip is the same comparison: where an activity sat in the baseline, and where it sits now.</p>
@@ -265,7 +266,7 @@ input[type=number]{width:84px}
 </div>
 </div></section>
 </main>
-<div class="foot">Miles Gray · Work sample BC-6 · SAMPLE schedule, invented project · 2026</div>
+<div class="foot">Miles Gray · Work sample <span class="nw">BC-6</span> · SAMPLE schedule, invented project · 2026</div>
 <script>
 // Critical path engine: forward and backward pass over finish-to-start (FS), start-to-start (SS)
 // and finish-to-finish (FF) links, each with an optional lag in working days.
