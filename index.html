@@ -467,6 +467,57 @@ html.mo .tm-on.tm-settled [data-mo-map] .dt circle{transition:none}
 <p class="bt">How the system gets smarter</p>
 <p>Every mistake the system makes becomes a rule it never breaks again. When a reviewer, a test or I catch a problem, the system logs what went wrong and how it was fixed. The fix goes into a shared rulebook that every agent reads before it starts work. Wherever possible, the rule also becomes an automatic check that blocks the same mistake before anything ships, so no agent has to remember it.</p>
 <p>Every new piece of work is then reviewed against the updated rules by two AI reviewers that didn't build it. Once a week, a senior review looks across all the corrections for patterns and retires rules that no longer help. The result is a system that improves with every job instead of repeating its errors.</p>
+<style>
+.ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin:clamp(14px,2vw,22px) 0 clamp(22px,3vw,34px)}
+@media(max-width:860px){.ops{grid-template-columns:minmax(0,1fr)}}
+.op{border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column}
+.op-hd{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.op-hd b{color:var(--ink);font-weight:500}
+.op-vis{padding:12px;background:var(--plate);flex:1}
+.op p{margin:0;padding:12px;font-size:15px;line-height:1.5}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.kb div{font:500 10.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.kb i{display:block;font:400 12px/1.3 var(--sans);font-style:normal;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--line);padding:5px 6px;margin-top:6px}
+.kb i.s{border-left-color:var(--sig)}
+.tk{display:grid;gap:9px;font-size:12.5px}
+.tk .r{display:grid;grid-template-columns:7.2em minmax(0,1fr) 2.6em;gap:8px;align-items:center}
+.tk .b{height:10px;background:var(--bg);border:1px solid var(--line)}
+.tk .b span{display:block;height:100%;background:var(--ink)}
+.tk .b span.s{background:var(--sig)}
+.tk .n{font:500 11.5px var(--mono);text-align:right}
+.tk .rt{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font:500 11px/1.3 var(--mono);color:var(--mute);margin-top:2px}
+.tk .rt em{font-style:normal;color:var(--ink);border:1px solid var(--line);background:var(--bg);padding:2px 5px}
+.mb{background:var(--bg);border:1px solid var(--line);padding:10px 11px;font-size:12.5px;line-height:1.4}
+.mb .t{font:600 14px/1.2 var(--cond);margin-bottom:6px}
+.mb .l{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:6px;padding:5px 0;border-top:1px solid var(--line)}
+.mb .l b{font:500 11px/1.4 var(--mono);color:var(--sig)}
+.mb .l span small{display:block;color:var(--mute);font-size:11.5px}
+</style>
+<div class="ops" aria-label="Three parts of the system, shown with sample data">
+<div class="op"><div class="op-hd"><b>Team board</b><span>Sample</span></div>
+<div class="op-vis"><div class="kb">
+<div>Queued<i>State guide refresh</i><i>Price check</i></div>
+<div>Building<i class="s">Program finder update</i><i>Cover redesign</i></div>
+<div>In review<i class="s">Pass 1: Opus</i></div>
+<div>Done<i>Map data fix</i><i>Rule added</i></div>
+</div></div>
+<p>Every job the agents take on sits on one board, from queued to done, so I can see at a glance what is moving, what is in review and what is stuck.</p></div>
+<div class="op"><div class="op-hd"><b>Usage and cost</b><span>Sample</span></div>
+<div class="op-vis"><div class="tk">
+<div class="r"><span>Weekly budget</span><div class="b"><span style="width:62%"></span></div><span class="n">62%</span></div>
+<div class="r"><span>Product work</span><div class="b"><span style="width:81%"></span></div><span class="n">81%</span></div>
+<div class="r"><span>Running costs</span><div class="b"><span class="s" style="width:19%"></span></div><span class="n">19%</span></div>
+<div class="rt">Each job goes to <em>script</em>&rarr;<em>smallest model</em>&rarr;<em>larger model</em></div>
+</div></div>
+<p>The system tracks what every job costs against a weekly budget, sends each task to the cheapest tool that can do it well, and scales back on its own as the budget runs low.</p></div>
+<div class="op"><div class="op-hd"><b>Morning brief</b><span>Sample</span></div>
+<div class="op-vis"><div class="mb"><div class="t">Tuesday brief, ready at 5:00 AM</div>
+<div class="l"><b>9:30</b><span>Site walk, Navy Yard<small>18 min drive, 24 min by Metro, light rain</small></span></div>
+<div class="l"><b>1:00</b><span>Budget review call<small>Agenda and last week&rsquo;s numbers attached</small></span></div>
+<div class="l"><b>Done</b><span>3 jobs shipped overnight<small>2 decisions waiting for me</small></span></div>
+</div></div>
+<p>Each morning before 5 AM, the system writes one page: the day&rsquo;s appointments with travel time and weather, what the agents finished overnight, and only the decisions that need me.</p></div>
+</div>
 <figure class="xg" id="xg-demo" aria-labelledby="xg-demo-cap">
 <div class="xg-hd"><span><b>Video <span class="nw">SD-1.1</span></b> &nbsp;One task, start to finish</span><span>Sample data · 80 seconds · no sound</span></div>
 <video controls muted playsinline preload="none" width="1440" height="900" poster="media/agent_demo_poster.jpg" aria-describedby="xg-demo-cap" style="display:block;width:100%;height:auto;aspect-ratio:1440/900;background:var(--plate,#f1f3f1);border:1px solid var(--line)"><source src="media/agent_demo.mp4" type="video/mp4"><track kind="captions" src="media/captions.vtt" srclang="en" label="English">Your browser does not play this video. It shows one sample task moving across the agent team board.</video>
