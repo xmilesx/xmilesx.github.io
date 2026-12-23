@@ -225,7 +225,7 @@ nav.toc a span{font:500 12px var(--mono);color:var(--sig)}
 <table class="idx"><thead><tr><th>Sheet</th><th>Contents</th></tr></thead><tbody>
 <tr><td><a href="#systems">S-1</a></td><td>Superlative Data Synthesis AI: my multi-agent system, the products and tools it built, and the specs behind them</td></tr>
 <tr><td><a href="#territory">T-1</a></td><td>Sample territory sales plan, built from public records: 825 stores, ranked and mapped</td></tr>
-<tr><td><a href="#construction">C-1</a></td><td>BBCDC Construction &amp; General Contractors: real job documents and the AI tools I built to run them</td></tr>
+<tr><td><a href="#construction">C-1</a></td><td>BBCDC Construction &amp; General Contractors: the AI tools I built to run it, and large-scale samples</td></tr>
 <tr><td><a href="work/cpm-sample/index.html">C-8</a></td><td>Sample critical-path schedule for a 150,000 sq ft office and lab building, with a live slip test</td></tr>
 <tr><td><a href="work/pmis-rollout/index.html">C-9</a></td><td>Sample PMIS rollout plan for a large general contractor</td></tr>
 <tr><td><a href="work/bim/index.html">C-10</a></td><td>BIM and MEP coordination: how clashes get found and settled, and where I took part</td></tr>
@@ -737,8 +737,8 @@ html.mo .tm-on.tm-settled [data-mo-map] .dt circle{transition:none}
 @media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.gwr{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band sheet" id="construction" data-mo-step="BBCDC Construction"><div class="in">
-<div class="sh"><span class="code">C-1</span><h2 data-mo-words="scroll">BBCDC Construction &amp; General Contractors: real job documents and the AI tools I built to run them</h2>
-<p>I founded BBCDC Construction &amp; General Contractors in 2016: a tech and AI-led design-build construction management firm, licensed in DC, doing residential, light commercial, commercial and retail work in DC and Maryland. Projects ran from $400K to $2M+. I sold the contracts myself, among them single deals of $1M or more. I also sold to general contractors, worked with developers, and helped architects and owners choose a product or building method before a job went to bid. I ran five to six projects at once, built the schedules and kept the logs, and rolled out Procore and Buildertrend, training the team, subs and clients and tracking adoption. The documents below come from real jobs with names removed; the plans are marked as plans. <a href="#permitting">P-1</a> shows how I take these jobs through DC and Maryland permitting and inspections.</p></div>
+<div class="sh"><span class="code">C-1</span><h2 data-mo-words="scroll">BBCDC Construction &amp; General Contractors: the AI tools I built to run it, and large-scale samples</h2>
+<p>I founded BBCDC Construction &amp; General Contractors in 2016: a tech and AI-led design-build construction management firm, licensed in DC, doing residential, light commercial, commercial and retail work in DC and Maryland. Projects ran from $400K to $2M+. I sold the contracts myself, among them single deals of $1M or more. I also sold to general contractors, worked with developers, and helped architects and owners choose a product or building method before a job went to bid. I ran five to six projects at once, built the schedules and kept the logs, and rolled out Procore and Buildertrend, training the team, subs and clients and tracking adoption. Plans and samples below are labeled as such. <a href="#permitting">P-1</a> shows how I take these jobs through DC and Maryland permitting and inspections.</p></div>
 <div class="bblead"><figure><img src="img/bbcdc-storefront-fitout.webp" width="720" height="900" loading="lazy" alt="BBCDC crew on a retail storefront fit-out"><figcaption>Storefront fit-out for a large national department store.</figcaption></figure>
 <div class="bbr">
 <div class="facts">
@@ -746,16 +746,6 @@ html.mo .tm-on.tm-settled [data-mo-map] .dt circle{transition:none}
 <div><b>5 to 6</b><span>projects run at once</span></div>
 <div><b>2016</b><span>founded; licensed general contractor</span></div>
 <div><b>DC and MD</b><span>permits pulled in both</span></div>
-</div>
-<div class="gap" style="height:24px"></div>
-<div>
-<p class="bt">One real job, five documents a project manager keeps</p>
-<p>A three-story rowhouse in Northwest DC: a rear addition, a raised attic level and a two-unit conversion, plus a new detached two-story garage with a guest suite above. The hard-cost contract was about $700K. I keep the full set, with names and addresses removed, and share it on request.</p>
-<table class="stack"><thead><tr><th>Document</th><th>What it shows</th></tr></thead><tbody>
-<tr><td><b>Estimate by CSI division</b></td><td>A takeoff estimate I commissioned in 2024: about $980K base bid across the main building, the garage and MEP, with markups line by line. Real, anonymized.</td></tr>
-<tr><td><b>Change order with backup</b></td><td>The foundation subcontractor's change order of 2026, after the helical piers failed: about $130K against an original proposal of about $140K. I reconciled it line by line to show the owner the drop was not a saving: unused piers came off, pier fees and deeper underpinning went on, and much of the redesigned foundation was still excluded. Real, anonymized.</td></tr>
-<tr><td><b>RFI log, submittal log, weekly owner report</b></td><td>Rebuilt formats filled with the job's real issues and figures. The owner report lists five decisions the owner had to make, among them a sprinkler determination that could add $40K to $50K or more.</td></tr>
-</tbody></table>
 </div>
 </div></div>
 <div class="gap"></div>
@@ -771,14 +761,12 @@ html.mo .tm-on.tm-settled [data-mo-map] .dt circle{transition:none}
 <p class="lead2"><b>AI change order intake.</b> A change order request arrives as a PDF, an email or a phone photo, and someone has to read every line against the contract before approving it. This document specifies a tool that pulls out scope, cost, schedule impact and backup, checks them against the contract and lists what is wrong or missing, with an evaluation plan built on my public paperwork test. A person approves every change order; the tool never approves, signs or sends.</p>
 <p class="lead2"><a href="work/pdf/change-order-prd.pdf">Open the change order Product Requirements Document (PDF)</a></p>
 <div class="gap"></div>
-<p class="bt">Work samples from BBCDC jobs</p>
+<p class="bt">Playbook, rollout plan, lesson and code</p>
 <div class="cards">
-<div class="card"><span class="code">C-2 · Interactive</span><h3>DC Permit Playbook</h3><p>Tick what a rowhouse job involves and see every review it will go through, in order: historic preservation, zoning, the environment department, public space and the neighbors. Includes the RF-1 zone's five numbers and field notes from BBCDC jobs.</p><a class="go" href="work/dc-permit-playbook.html">Open the playbook</a></div>
-<div class="card"><span class="code">C-3 · Teardown</span><h3>Change Order Teardown</h3><p>One real $4,300 HVAC sub invoice from 2026, set beside the two change order requests it should have been, with the field rules I'd hold every sub and super to and a shared change order log.</p><a class="go" href="work/change-order-teardown.html">Open the teardown</a></div>
-<div class="card"><span class="code">C-4 · Tool</span><h3>Sub Paperwork Reader</h3><p>Five real quotes, invoices and change orders from BBCDC jobs in 2025 and 2026, turned into one structured record: scope, money, exclusions, terms, and what a PM should push back on before signing.</p><a class="go" href="work/sub-paperwork-reader.html">Open the reader</a></div>
-<div class="card"><span class="code">C-5 · Plan</span><h3>30-Day Field Rollout</h3><p>How I'd move a 40-person specialty contractor (a sample customer) from paper and text threads to a field app: one pilot job, field champions first, the office second, and four adoption numbers every Friday.</p><a class="go" href="work/field-rollout.html">Open the plan</a></div>
-<div class="card"><span class="code">C-6 · Lesson</span><h3>AI on the Jobsite</h3><p>A 45-minute toolbox talk for pre-apprentices: how to use an AI chat for real field paperwork, why it sounds sure when it's wrong, and the lesson's one rule: AI can write it, you sign it.</p><a class="go" href="work/ai-jobsite-lesson.html">Open the lesson</a></div>
-<div class="card"><span class="code">C-7 · Code</span><h3>Construction document reader</h3><p>An AI reader that turns sub quotes, invoices and change orders into one clean record with the flags a GC should push back on. In a red-team test it caught 15 of 15 planted errors across 20 test documents, including a missing lien waiver and a steel quote without erection.</p><a class="go" href="https://github.com/xmilesx/construction-doc-reader">Open on GitHub</a></div>
+<div class="card"><span class="code">C-2 · Interactive</span><h3>DC Permit Playbook</h3><p>Tick what a DC renovation involves and see every review it will go through, in order: historic preservation, zoning, the environment department, public space and the neighbors. Includes the RF-1 zone's five numbers, field notes and every source.</p><a class="go" href="work/dc-permit-playbook.html">Open the playbook</a></div>
+<div class="card"><span class="code">C-3 · Plan</span><h3>30-Day Field Rollout</h3><p>How I'd move a 40-person specialty contractor (a sample customer) from paper and text threads to a field app: one pilot job, field champions first, the office second, and four adoption numbers every Friday.</p><a class="go" href="work/field-rollout.html">Open the plan</a></div>
+<div class="card"><span class="code">C-4 · Lesson</span><h3>AI on the Jobsite</h3><p>A 45-minute toolbox talk for pre-apprentices: how to use an AI chat for real field paperwork, why it sounds sure when it's wrong, and the lesson's one rule: AI can write it, you sign it.</p><a class="go" href="work/ai-jobsite-lesson.html">Open the lesson</a></div>
+<div class="card"><span class="code">C-5 · Code</span><h3>Construction document reader</h3><p>An AI reader that turns sub quotes, invoices and change orders into one clean record with the flags a GC should push back on. In a red-team test it caught 15 of 15 planted errors across 20 test documents, including a missing lien waiver and a steel quote without erection.</p><a class="go" href="https://github.com/xmilesx/construction-doc-reader">Open on GitHub</a></div>
 </div>
 <div class="gap"></div>
 <p class="bt">Large-scale construction samples and standards</p>
@@ -861,18 +849,15 @@ html.mo .tm-on.tm-settled [data-mo-map] .dt circle{transition:none}
 </tbody></table>
 <p class="src">Steps and thresholds from DOB, DOEE, DDOT and Office of Planning guidance as of 2026, with each source linked in the C-2 playbook. Check the current rules before you file.</p>
 <div class="gap"></div>
-<p class="bt">Field notes from BBCDC jobs</p>
+<p class="bt">Field notes</p>
 <div class="cards pc-notes">
 <div class="card"><h3>Permit time is a schedule line</h3><p>On renovations from $400K to $700K, permit and inspection time was often the biggest risk to the schedule. Each review goes into the schedule as its own line and each inspection as its own milestone, the way the <a href="work/cpm-sample/index.html">sample critical-path schedule</a> carries them.</p></div>
-<div class="card"><h3>Check the bid that says no permit</h3><p>On one basement job, the slab and waterproofing bid said no permit was required. A new slab on soil plus an interior drain trench puts well over 50 sq ft of soil in play, which triggers DOEE's erosion control rule.</p></div>
-<div class="card"><h3>Fire protection goes on the owner report</h3><p>On one rowhouse job, the weekly owner report listed five decisions the owner had to make. One was a sprinkler determination that could add $40K to $50K or more.</p></div>
-<div class="card"><h3>When the foundation design changed</h3><p>On the rowhouse job the helical piers failed in 2026 and the foundation was redesigned, with deeper underpinning. I reconciled the foundation subcontractor's change order line by line to show the owner that the lower total was not a saving (<a href="#construction">C-1</a>).</p></div>
 <div class="card"><h3>Commercial fit-outs add the landlord</h3><p>On tenant fit-outs, including storefront work for a large national department store, I got the landlord approvals the work needed.</p></div>
 <div class="card"><h3>Neighbor notification is notice, not a veto</h3><p>DOB says the notification informs adjoining owners and isn't a tool to reject, hold or delay legal work. Under 12A DCMR 3307.2.2, underpinning can be done from your own premises even if the footing extends onto the neighbor's.</p></div>
 </div>
 <div class="gap"></div>
 <div class="cards">
-<div class="card"><span class="code">C-2 · Interactive</span><h3>DC Permit Playbook</h3><p>Tick what a rowhouse job involves and see every review it will go through, in order, with the RF-1 zone's five numbers, more field notes and every source.</p><a class="go" href="work/dc-permit-playbook.html">Open the playbook</a></div>
+<div class="card"><span class="code">C-2 · Interactive</span><h3>DC Permit Playbook</h3><p>Tick what a DC renovation involves and see every review it will go through, in order, with the RF-1 zone's five numbers, more field notes and every source.</p><a class="go" href="work/dc-permit-playbook.html">Open the playbook</a></div>
 <div class="card"><span class="code">Tool</span><h3>DC permit path finder</h3><p>One of the six contractor tools I built from my written playbooks: tick what a job involves and get every permit and review it likely needs, in order, each linked to its agency page.</p><a class="go" href="work/contractor-tools/permits.html">Open the path finder</a></div>
 </div>
 </div></section>
