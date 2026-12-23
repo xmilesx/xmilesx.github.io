@@ -116,13 +116,13 @@ a:hover{color:var(--sig)}
 </head>
 <body>
 <nav class="pfb" aria-label="Back links"><a href="../../index.html#permitting"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back to portfolio</a></nav><a class="pfb-fab" data-side="right" href="../../index.html#permitting" aria-label="Back to portfolio"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back</a><script>(function(){var n=document.querySelector("nav.pfb"),b=document.querySelector("a.pfb-fab");if(!n||!b||!("IntersectionObserver"in window))return;function lift(){b.style.removeProperty("--pfb-b");var y=innerHeight-6,o=16;[24,innerWidth>600?140:100].forEach(function(x){document.elementsFromPoint(x,y).forEach(function(e){for(var p=e;p&&p!==document.body;p=p.parentElement){if(p===b)return;var s=getComputedStyle(p);if(s.position==="fixed"&&s.visibility!=="hidden"&&s.display!=="none"){o=Math.max(o,innerHeight-p.getBoundingClientRect().top+12);return}}})});if(o>16)b.style.setProperty("--pfb-b",o+"px")}new IntersectionObserver(function(e){var off=!e[0].isIntersecting;if(off)lift();b.classList.toggle("on",off)}).observe(n);addEventListener("resize",function(){if(b.classList.contains("on"))lift()})})()</script>
-<div class="strip"><span>Miles Gray · Work file <b>MG-01</b> · Sheet <span class="nw">BC-10</span> · DC commercial certificate of occupancy readiness</span></div>
+<div class="strip"><span>Miles Gray · Work file <b>MG-01</b> · Sheet <span class="nw">PL-4</span> · DC commercial certificate of occupancy readiness</span></div>
 
 <header class="band" id="top"><div class="in hero hero-grid">
 <div>
-<span class="code"><span class="nw">BC-10</span> · Interactive</span>
+<span class="code"><span class="nw">PL-4</span> · Interactive</span>
 <h1>What still stands between a DC commercial job and its certificate of occupancy</h1>
-<p class="lede">Pick the building type, whether it is a new building or a tenant fit-out in an occupied building, and the systems in scope. The checker lists every inspection, acceptance test and sign-off left before the conditional and the permanent certificate of occupancy (CO), the city sign-offs that let people use the building, in the order they usually close: who signs each one, what goes in, and which items usually hold up the CO. Tick items as they close and the board shows what is still open.</p>
+<p class="lede">Pick the building type, whether it is a new building or a tenant fit-out in an occupied building, and the systems in scope. The checker lists every inspection, acceptance test and sign-off left before the conditional and the permanent certificate of occupancy (CO, which DC writes as C of O), the city sign-offs that let people use the building, in the order they usually close: who signs each one, what goes in, and which items usually hold up the CO. Tick items as they close and the board shows what is still open.</p>
 </div>
 <div class="note"><span class="code">How DC names the stages</span><h3>Core and shell, conditional, permanent</h3>
 <p>For a new building, DOB issues a core and shell C of O when the structure, exterior walls and utility systems are finished, which lets tenants start their build-outs but not occupy. A conditional C of O (CCO) then lets finished areas be used while minor or phased work is completed; it is DC's version of what other cities call a temporary CO. The CCO becomes a permanent C of O once every condition is met. DOB's temporary C of O is a separate permit for pop-ups and events.<sup><a href="#s2">2</a>,<a href="#s3">3</a>,<a href="#s5">5</a></sup></p>
@@ -130,7 +130,7 @@ a:hover{color:var(--sig)}
 </div></header>
 
 <section class="band sheet" id="checker" aria-labelledby="ck-h"><div class="in">
-<div class="sh"><span class="code"><span class="nw">BC-10.1</span> · Set up the job</span><h2 id="ck-h">Set up the job</h2>
+<div class="sh"><span class="code"><span class="nw">PL-4.1</span> · Set up the job</span><h2 id="ck-h">Set up the job</h2>
 <p>As the licensed general contractor on commercial jobs in DC, I passed fire and life-safety inspections, had third-party and special inspections, cleared failed inspections and stop-work orders, and obtained certificates of occupancy. This checker lays out that close-out path for a large commercial job, with each step tied to the DOB or Fire and EMS source that sets it.</p></div>
 
 <form class="setup" id="setup" onsubmit="return false">
@@ -368,8 +368,8 @@ document.getElementById('o-scope').innerHTML=SCOPES.map(function(t){return opt('
 function drawSys(){document.getElementById('o-sys').innerHTML=SYS.map(function(t){return opt('sys','checkbox',t[0],t[1],job.sys.indexOf(t[0])>=0);}).join('');}
 drawSys();
 
-var STAGES={c:['BC-10.2','Before the conditional CO','The CCO lets the finished areas be used while minor or phased work is completed.'],
-            p:['BC-10.3','Before the permanent CO','The CCO becomes a permanent C of O once every condition is met.']};
+var STAGES={c:['PL-4.2','Before the conditional CO','The CCO lets the finished areas be used while minor or phased work is completed.'],
+            p:['PL-4.3','Before the permanent CO','The CCO becomes a permanent C of O once every condition is met.']};
 function render(){
  var list=I.filter(applies),h='';
  var fitNote='On a fit-out the tenant often goes straight to the C of O for the new use or occupant; the conditional stage applies when the tenant needs to move in before minor or phased work is finished.';
