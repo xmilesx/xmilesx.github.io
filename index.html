@@ -525,15 +525,17 @@ html.mo .tm-on.tm-settled [data-mo-map] .dt circle{transition:none}
 </figure>
 <div class="two" style="margin-bottom:clamp(24px,3vw,40px)">
 <ul class="rules">
-<li><b>Multi-agent orchestration on Claude</b><span>A chief-of-staff orchestrator agent breaks each goal into scoped jobs and directs builder agents that work in parallel, each in a fresh session with its own written instructions.</span></li>
-<li><b>Model routing</b><span>A script goes first wherever a script can do the job. After that, the cheapest model that passes the check, and a bigger one only when the work fails.</span></li>
-<li><b>LLM-as-judge evals</b><span>Each review pass is one agent that didn't build the work. It checks the output against its sources, fixes what it finds and logs the change. Everything that leaves the system gets two passes, first on Claude Opus, then on Claude Fable, which has the final word. A separate grading job also checks each day's outputs.</span></li>
+<li><b>Research first, every workflow</b><span>Every workflow opens with research agents that work in parallel, each on one question. They read the primary sources, official records, prior work, buyer reviews and forums, then a separate agent writes one sourced report before anything gets built.</span></li>
+<li><b>Multi-agent orchestration on Claude</b><span>A chief-of-staff orchestrator agent breaks each goal into scoped tasks and directs builder agents that work in parallel, each in a fresh session with its own written instructions.</span></li>
+<li><b>Model routing</b><span>A script goes first wherever a script can do the task. After that, the cheapest model that passes the check, and a bigger one only when the work fails.</span></li>
+<li><b>LLM-as-judge evals</b><span>Each review pass is one agent that didn't build the work. It checks the output against its sources, fixes what it finds and logs the change. Everything that leaves the system gets two passes, first on Claude Opus, then on Claude Fable, which has the final word. A separate grading run also checks each day's outputs.</span></li>
 <li><b>Human in the loop</b><span>Anything irreversible, such as sending, posting, paying or deleting, waits for my explicit yes.</span></li>
 </ul>
 <ul class="rules">
 <li><b>Tool use through MCP</b><span>Agents work through Model Context Protocol (MCP) connectors to Gmail, Google Drive, Google Calendar and a browser.</span></li>
-<li><b>Scheduled autonomous runs</b><span>Jobs run on fixed schedules without me starting them, and a stalled job gets caught and fixed.</span></li>
+<li><b>Scheduled autonomous runs</b><span>Workflows run on fixed schedules without me starting them, and a stalled run gets caught and fixed.</span></li>
 <li><b>Grounded in primary sources</b><span>Outputs cite the primary sources they came from. If the source doesn't say, the answer is I don't know.</span></li>
+<li><b>Research that compounds</b><span>Each research report is saved and reviewed, and what holds up goes into the shared rulebook and methods, so the next workflow starts from what the last one learned.</span></li>
 <li><b>Regression tests and one-command rebuilds</b><span>Every fix is tested after it goes in, and each site or document rebuilds from its source files with one command.</span></li>
 </ul>
 </div>
