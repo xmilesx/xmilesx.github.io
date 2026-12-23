@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DC commercial certificate of occupancy readiness checker · Miles Gray</title>
+<meta name="description" content="Pick a DC commercial building type, new building or tenant fit-out, and the systems in scope. Get every inspection, acceptance test and sign-off left before the conditional and permanent certificate of occupancy, who signs each, what gets submitted, and which items usually hold up the CO. Tick items done and watch what still stands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--sigsoft:light-dark(#f7e3ee,#3a1426);--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.sheet{border-top:2px solid var(--ink)}
+.sh{margin-bottom:clamp(20px,3vw,32px)}
+.sh h2{font-size:clamp(28px,3.6vw,42px);max-width:28ch;margin-top:6px}
+.sh p{max-width:70ch;margin:12px 0 0;font-size:17px}
+.src{font-size:13.5px;color:var(--mute);margin:0}
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:center}
+.strip span{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+.hero h1{font-size:clamp(36px,5.4vw,68px);font-weight:700;letter-spacing:-.01em;max-width:20ch;margin-top:12px}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);max-width:64ch;margin-top:22px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.note{border:1px solid var(--ink);background:var(--plate);padding:16px 18px;font-size:15px}
+.note h3{font-size:21px;margin:6px 0 8px}
+.note p:last-child{margin:0}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Inputs */
+.setup{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1.2fr);gap:0;border:1.5px solid var(--ink)}
+.setup fieldset{border:0;margin:0;padding:16px 18px 18px;border-right:1px solid var(--line)}
+.setup fieldset:last-child{border-right:0}
+.setup legend{float:left;width:100%;font:500 12.5px/1.3 var(--mono);color:var(--mute);letter-spacing:.04em;margin-bottom:10px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;clear:both}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border:1.5px solid var(--line);font:500 15px/1.2 var(--cond);cursor:pointer;background:var(--bg);user-select:none}
+.opt input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.opt input[type=checkbox]+span::before{content:"";width:13px;height:13px;border:1.5px solid currentColor;flex:none}
+.opt input[type=checkbox]:checked+span::before{background:var(--sig);border-color:var(--sig);box-shadow:inset 0 0 0 2px var(--ink)}
+.opt input:focus-visible+span{outline:2px solid var(--sig);outline-offset:2px}
+.opt span:hover{border-color:var(--sig)}
+.mini{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font:500 13px var(--mono)}
+.mini button,.tools button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--sig);text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.mini button:focus-visible,.tools button:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+@media(max-width:980px){.setup{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.setup fieldset:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:620px){.setup{grid-template-columns:minmax(0,1fr)}.setup fieldset{border-right:0;border-bottom:1px solid var(--line)}.setup fieldset:last-child{border-bottom:0}}
+
+/* Results */
+.work{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(20px,3vw,40px);align-items:start;margin-top:clamp(24px,3vw,36px)}
+.board{position:sticky;top:12px;border:1.5px solid var(--ink);background:var(--plate);padding:16px 18px}
+.board h3{font-size:22px;margin:4px 0 12px}
+.meter{margin:0 0 14px}
+.meter .lab{display:flex;justify-content:space-between;gap:10px;font:500 13px/1.3 var(--mono);margin-bottom:6px}
+.meter .lab b{font-weight:500;color:var(--sig)}
+.bar{height:12px;border:1.5px solid var(--ink);background:var(--bg);position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--sig);width:0;transition:width .25s}
+.stand{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+.stand p{font-size:14.5px;margin:0 0 8px}
+.stand ol{margin:0;padding-left:20px;font-size:14px;max-height:280px;overflow:auto}
+.stand li{margin:0 0 4px}
+.stand li a{text-decoration-thickness:1px}
+.stand .hl{color:var(--sig);font:500 11px var(--mono);margin-left:4px;white-space:nowrap}
+.ready{font:600 18px/1.25 var(--cond);color:var(--sig);margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font:500 13px var(--mono)}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.board{position:static;order:-1}.stand ol{max-height:none}.stand li:nth-child(n+7){display:none}}
+.stand .more{display:none;font:500 12.5px var(--mono);color:var(--mute);margin:6px 0 0}
+@media(max-width:900px){.stand .more{display:block}}
+.mbar{display:none}
+@media(max-width:900px){.mbar{display:flex;position:sticky;top:0;z-index:5;margin:0 calc(-1 * max(5vw,16px));padding:8px max(5vw,16px);background:var(--ink);color:var(--bg);font:500 12.5px/18px var(--mono);gap:0 16px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap;height:34px;margin-bottom:-34px;visibility:hidden}.mbar.on{visibility:visible}.mbar b{color:light-dark(#ff8cc6,#ff8cc6);font-weight:500}}
+
+.stage{margin:0 0 clamp(26px,3vw,36px)}
+.stage-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:0}
+.stage-h h3{font-size:clamp(24px,2.6vw,30px)}
+.stage-h .code{white-space:nowrap}
+.stage-note{font-size:15px;color:var(--mute);margin:10px 0 4px;max-width:72ch}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item .tick{display:flex;justify-content:center;padding-top:2px}
+.item .tick input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;border:1.5px solid var(--ink);background:var(--bg);cursor:pointer;display:grid;place-content:center}
+.item .tick input::after{content:"";width:12px;height:7px;border-left:2.5px solid var(--bg);border-bottom:2.5px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.item .tick input:checked{background:var(--sig);border-color:var(--sig)}
+.item .tick input:checked::after{opacity:1}
+.item .tick label{display:block;padding:9px;margin:-9px;cursor:pointer}
+.item h4{font:600 19px/1.2 var(--cond);margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.item h4 .n{font:500 12.5px var(--mono);color:var(--mute)}
+.flag{display:inline-block;font:500 11.5px/1 var(--mono);letter-spacing:.04em;padding:5px 7px;background:var(--sig);color:#fff}
+.item dl{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 12px;font-size:15px}
+.item dt{font:500 12px/1.6 var(--mono);color:var(--mute)}
+.item dd{margin:0}
+.item dd.why{color:var(--sig)}
+.item.done h4 span.t{text-decoration:line-through;text-decoration-color:var(--sig);text-decoration-thickness:2px}
+.item.done dl{opacity:.55}
+.item .srcs{font-size:13px;color:var(--mute)}
+@media(max-width:520px){.item{grid-template-columns:36px minmax(0,1fr);gap:0 10px}.item dl{grid-template-columns:minmax(0,1fr);gap:0}.item dt{margin-top:6px}}
+
+.foot{background:var(--plate);border-top:1px solid var(--line);font-size:14px}
+.foot h2{font-size:22px;margin-bottom:10px}
+.foot ol{margin:0;padding-left:22px;columns:2 340px;column-gap:40px}
+.foot li{margin:0 0 6px;break-inside:avoid}
+.foot .note2{color:var(--mute);max-width:84ch;margin-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.band{padding:24px 16px}.board{position:static}.setup .mini,.tools{display:none}}
+</style>
+<style id="pfb-style">/* Back-to-portfolio bar. Spec Sheet tokens, set here so every page template gets the same bar. */body>nav.pfb{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:0;padding:0 max(5vw,16px);box-sizing:border-box;width:auto;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:0;border-bottom:1px solid #b4bbbd;border-bottom-color:light-dark(#b4bbbd,#3a4245);font:500 14px/1.3 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:left}body>nav.pfb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none}body>nav.pfb svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>nav.pfb a:hover,body>nav.pfb a:focus-visible{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>nav.pfb a:focus-visible{outline:2px solid #b5136b;outline-offset:2px}@media print{body>nav.pfb{display:none}}body>a.pfb-fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(var(--pfb-b,16px) + env(safe-area-inset-bottom));z-index:18;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:44px;min-height:44px;margin:0;padding:0 18px 0 15px;border-radius:22px;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:1px solid #14181a;border-color:light-dark(#14181a,#e9eceb);box-shadow:0 2px 8px rgba(20,24,26,.18);font:500 14px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}body>a.pfb-fab.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}body>a.pfb-fab svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>a.pfb-fab:hover{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>a.pfb-fab:focus-visible{outline:2px solid #b5136b;outline-offset:2px}body>a.pfb-fab[data-side=right]{left:auto;right:max(16px,env(safe-area-inset-right))}@media (prefers-reduced-motion:reduce){body>a.pfb-fab,body>a.pfb-fab.on{transition:none;transform:none}}@media print{body>a.pfb-fab{display:none}}</style>
+</head>
+<body>
+<nav class="pfb" aria-label="Back links"><a href="../../index.html#permitting"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back to portfolio</a></nav><a class="pfb-fab" data-side="right" href="../../index.html#permitting" aria-label="Back to portfolio"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back</a><script>(function(){var n=document.querySelector("nav.pfb"),b=document.querySelector("a.pfb-fab");if(!n||!b||!("IntersectionObserver"in window))return;function lift(){b.style.removeProperty("--pfb-b");var y=innerHeight-6,o=16;[24,innerWidth>600?140:100].forEach(function(x){document.elementsFromPoint(x,y).forEach(function(e){for(var p=e;p&&p!==document.body;p=p.parentElement){if(p===b)return;var s=getComputedStyle(p);if(s.position==="fixed"&&s.visibility!=="hidden"&&s.display!=="none"){o=Math.max(o,innerHeight-p.getBoundingClientRect().top+12);return}}})});if(o>16)b.style.setProperty("--pfb-b",o+"px")}new IntersectionObserver(function(e){var off=!e[0].isIntersecting;if(off)lift();b.classList.toggle("on",off)}).observe(n);addEventListener("resize",function(){if(b.classList.contains("on"))lift()})})()</script>
+<div class="strip"><span>Miles Gray · Work file <b>MG-01</b> · Sheet C-10 · DC commercial certificate of occupancy readiness</span></div>
+
+<header class="band" id="top"><div class="in hero hero-grid">
+<div>
+<span class="code">C-10 · Interactive</span>
+<h1>What still stands between a DC commercial job and its certificate of occupancy</h1>
+<p class="lede">Pick the building type, whether it is a new building or a tenant fit-out in an occupied building, and the systems in scope. The checker lists every inspection, acceptance test and sign-off left before the conditional CO and before the permanent CO, in the order they usually close: who signs each one, what goes in, and which items usually hold up the CO. Tick items as they close and the board shows what is still open.</p>
+</div>
+<div class="note"><span class="code">How DC names the stages</span><h3>Core and shell, conditional, permanent</h3>
+<p>For a new building, DOB issues a core and shell C of O when the structure, exterior walls and utility systems are finished, which lets tenants start their build-outs but not occupy. A conditional C of O (CCO) then lets finished areas be used while minor or phased work is completed; it is DC's version of what other cities call a temporary CO. The CCO becomes a permanent C of O once every condition is met. DOB's temporary C of O is a separate permit for pop-ups and events.<sup><a href="#s2">2</a>,<a href="#s3">3</a>,<a href="#s5">5</a></sup></p>
+</div>
+</div></header>
+
+<section class="band sheet" id="checker" aria-labelledby="ck-h"><div class="in">
+<div class="sh"><span class="code">C-10.1 · Set up the job</span><h2 id="ck-h">Set up the job</h2>
+<p>I took commercial jobs in DC through these gates as the licensed general contractor: fire and life-safety inspections passed, third-party and special inspections closed out, failed inspections and stop-work orders cleared, and certificates of occupancy obtained. This checker lays out that close-out path for a large commercial job, with each step tied to the DOB or Fire and EMS source that sets it.</p></div>
+
+<form class="setup" id="setup" onsubmit="return false">
+<fieldset><legend>BUILDING TYPE</legend><div class="opts" id="o-type"></div></fieldset>
+<fieldset><legend>JOB</legend><div class="opts" id="o-scope"></div></fieldset>
+<fieldset><legend>SYSTEMS IN SCOPE</legend><div class="opts" id="o-sys"></div>
+<div class="mini"><button type="button" id="sys-all">All systems</button><button type="button" id="sys-none">None</button></div></fieldset>
+</form>
+
+<div class="mbar" id="mbar" aria-hidden="true"></div>
+<div class="work">
+<div id="list" aria-live="polite"></div>
+<aside class="board" id="board" aria-labelledby="bd-h">
+<span class="code">Live progress</span>
+<h3 id="bd-h">What still stands</h3>
+<div class="meter"><div class="lab"><span>Conditional CO</span><b id="m1t">0 of 0</b></div><div class="bar" role="progressbar" id="m1" aria-label="Conditional CO items done" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>
+<div class="meter"><div class="lab"><span>Permanent CO</span><b id="m2t">0 of 0</b></div><div class="bar" role="progressbar" id="m2" aria-label="Permanent CO items done" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>
+<div class="stand" id="stand"></div>
+<div class="tools"><button type="button" id="reset">Clear ticks</button><button type="button" id="print">Print the list</button></div>
+</aside>
+</div>
+</div></section>
+
+<footer class="band foot" id="sources"><div class="in">
+<h2>Sources</h2>
+<p class="src" style="margin-bottom:12px">Every item cites the page that sets it. All are DC Department of Buildings (DOB) or DC Fire and EMS (FEMS) pages, opened in 2026, except source 15, a building department outside DC explaining the NFPA 110 generator test.</p>
+<ol>
+<li id="s1"><a href="https://dob.dc.gov/sites/default/files/dc/sites/dob/Certificate%20of%20Occupancy%20Inspection%20With%20Building%20Permits%20Checklist.pdf">DOB, Certificate of occupancy inspection checklist, with building permits</a></li>
+<li id="s2"><a href="https://dob.dc.gov/node/1613286">DOB, Certificate of occupancy: types, documents and inspections</a></li>
+<li id="s3"><a href="https://dob.dc.gov/node/1615751">DOB, Issuing conditional certificates of occupancy</a></li>
+<li id="s4"><a href="https://dob.dc.gov/sites/default/files/dc/sites/dob/Certificate%20of%20Occupancy--New%20Building%20%28Conditional%29.pdf">DOB, Certificate of occupancy, new building (conditional)</a></li>
+<li id="s5"><a href="https://dob.dc.gov/sites/default/files/dc/sites/dob/Certificate%20of%20Occupancy--A%20Quick%20Guide.pdf">DOB, Certificate of occupancy: a quick guide</a></li>
+<li id="s6"><a href="https://dob.dc.gov/sites/default/files/dc/sites/dob/C%20of%20O%20External%20Stakeholder%20Training_10.24.23.pdf">DOB, C of O stakeholder training on the Certifi platform, 2023</a></li>
+<li id="s7"><a href="https://dob.dc.gov/sites/default/files/dc/sites/dob/Special-Inspection-Policy-Manual%2012.14.2023.pdf">DOB, Special Inspection Policy Manual, 2023</a></li>
+<li id="s8"><a href="https://dob.dc.gov/sites/default/files/dc/sites/dob/Third-Party_Program_Procedure_Manual%205.15.2023%20.pdf">DOB, Third-Party Program Procedure Manual, 2023</a></li>
+<li id="s9"><a href="https://dob.dc.gov/node/1616586">DOB, Inspection request system and inspection codes</a></li>
+<li id="s10"><a href="https://dob.dc.gov/service/get-inspection">DOB, Get an inspection</a></li>
+<li id="s11"><a href="https://dob.dc.gov/node/1616481">DOB, Shop drawings application, fire alarm and fire suppression</a></li>
+<li id="s12"><a href="https://dob.dc.gov/node/1616591">DOB, Elevator and conveyance inspections and certificates</a></li>
+<li id="s13"><a href="https://fems.dc.gov/sites/default/files/dc/sites/fems/publication/attachments/Fire%20Evacuation%20Plan%20Guidelines.pdf">FEMS, Fire safety and evacuation plan guidelines</a></li>
+<li id="s14"><a href="https://fems.dc.gov/sites/default/files/dc/sites/fems/publication/attachments/Fire%20Prevention%20Information%20Bulletin%20No.%203%20Fire%20Watch%20Emplementation%20Procedures.pdf">FEMS, Fire Prevention Information Bulletin No. 3, fire watch procedures</a></li>
+<li id="s15"><a href="https://www.columbus.gov/files/sharedassets/city/v/4/bzs/cic/construction-industry-communication-21-level-1-emergency-power-supply-system-testing.pdf">City of Columbus building department, Level 1 emergency power supply system testing, citing NFPA 110 section 7.13.4</a></li>
+<li id="s16"><a href="https://dob.dc.gov/node/1616601">DOB, Illegal construction and stop work orders</a></li>
+</ol>
+<p class="note2">The order follows how these items usually close on a large job; the agencies set the gates, not the sequence. Items marked as usual hold-ups are the ones the sources make a hard prerequisite for a later step. Rules change: check the current DOB and FEMS pages before you file. Ticks are saved only in this browser.</p>
+</div></footer>
+<script>
+(function(){
+var SRC={
+s1:['DOB CO inspection checklist','https://dob.dc.gov/sites/default/files/dc/sites/dob/Certificate%20of%20Occupancy%20Inspection%20With%20Building%20Permits%20Checklist.pdf'],
+s2:['DOB certificate of occupancy page','https://dob.dc.gov/node/1613286'],
+s3:['DOB conditional CO guidance','https://dob.dc.gov/node/1615751'],
+s4:['DOB new building (conditional) guide','https://dob.dc.gov/sites/default/files/dc/sites/dob/Certificate%20of%20Occupancy--New%20Building%20%28Conditional%29.pdf'],
+s5:['DOB CO quick guide','https://dob.dc.gov/sites/default/files/dc/sites/dob/Certificate%20of%20Occupancy--A%20Quick%20Guide.pdf'],
+s6:['DOB Certifi training (2023)','https://dob.dc.gov/sites/default/files/dc/sites/dob/C%20of%20O%20External%20Stakeholder%20Training_10.24.23.pdf'],
+s7:['DOB Special Inspection Policy Manual (2023)','https://dob.dc.gov/sites/default/files/dc/sites/dob/Special-Inspection-Policy-Manual%2012.14.2023.pdf'],
+s8:['DOB Third-Party Program manual (2023)','https://dob.dc.gov/sites/default/files/dc/sites/dob/Third-Party_Program_Procedure_Manual%205.15.2023%20.pdf'],
+s9:['DOB inspection codes','https://dob.dc.gov/node/1616586'],
+s10:['DOB Get an inspection','https://dob.dc.gov/service/get-inspection'],
+s11:['DOB fire alarm and sprinkler shop drawings page','https://dob.dc.gov/node/1616481'],
+s12:['DOB elevator and conveyance page','https://dob.dc.gov/node/1616591'],
+s13:['FEMS evacuation plan guidelines','https://fems.dc.gov/sites/default/files/dc/sites/fems/publication/attachments/Fire%20Evacuation%20Plan%20Guidelines.pdf'],
+s14:['FEMS fire watch bulletin No. 3','https://fems.dc.gov/sites/default/files/dc/sites/fems/publication/attachments/Fire%20Prevention%20Information%20Bulletin%20No.%203%20Fire%20Watch%20Emplementation%20Procedures.pdf'],
+s15:['Columbus NFPA 110 memo (outside DC)','https://www.columbus.gov/files/sharedassets/city/v/4/bzs/cic/construction-industry-communication-21-level-1-emergency-power-supply-system-testing.pdf'],
+s16:['DOB stop work order page','https://dob.dc.gov/node/1616601']
+};
+var TYPES=[['office','Office'],['lab','Lab'],['datahall','Data hall'],['warehouse','Warehouse'],['industrial','Light industrial'],['assembly','Assembly']];
+var SCOPES=[['new','New building'],['fit','Tenant fit-out, occupied building']];
+var SYS=[['spr','Sprinkler'],['fa','Fire alarm'],['smk','Smoke control'],['gen','Emergency generator'],['elv','Elevator'],['hood','Kitchen hood'],['si','Special inspections']];
+
+/* Each item: id, stage (c = conditional CO, p = permanent CO), title, who signs, what is submitted, hold-up reason (blank if none), sources,
+   and when it applies: sys (any of), types (any of), scope. Text can be a function of the job. */
+var I=[
+{id:'swo',st:'c',t:'Violations abated and any stop-work order lifted',
+ who:'DOB. The Zoning Administrator and Chief Building Official check it before they issue a CCO.',
+ sub:'Proof that each notice of violation is abated. For a stop-work order, the corrections and DOB\u2019s release.',
+ hold:'DOB lists every issued violation as abated among the conditions for a CCO.',src:['s3','s16']},
+{id:'base',st:'c',scope:'fit',t:'Base building C of O on file',
+ who:'DOB, from the landlord\u2019s records.',
+ sub:'A copy of the building\u2019s core and shell C of O or its current C of O. The core and shell C of O is what lets a tenant build-out start.',
+ hold:'',src:['s2']},
+{id:'shop',st:'c',sys:['spr','fa'],t:'Fire protection shop drawings approved',
+ who:'DOB plan review.',
+ sub:'Sprinkler and fire alarm shop drawings in the ProjectDox Drawings folder, with the issued building permit and the plumbing sprinkler trade permit in Supporting Documents; for the alarm, the electrical trade permit for the devices. DOB takes the application only with an issued building permit, and expedited review is available for a fee.',
+ hold:'',src:['s11']},
+{id:'watch',st:'c',scope:'fit',sys:['spr','fa'],t:'Impairments closed and any fire watch cancelled',
+ who:'DC Fire and EMS, Office of the Fire Marshal. Cancellation needs FEMS\u2019s written authorization.',
+ sub:'A written fire watch plan for any outage of 4 hours or more or any significant impairment of the occupied building\u2019s alarm or sprinklers, the watch log, and the cancellation request once the systems are back in service.',
+ hold:'A fire watch ends only with written FEMS authorization, and after a notice of violation a re-inspection comes first.',src:['s14']},
+{id:'ac',st:'c',t:'Above-ceiling inspections, floor by floor',
+ who:'A DOB inspector or a DOB-approved third-party agency.',
+ sub:function(j){return 'An inspection request through Tertius or DOB before each ceiling closes'+(j.scope==='fit'?' in the tenant space':' on each floor')+'. Third-party agencies enter each result in Tertius within three business days, and a failed report cites the code section, the deficiency and its location.';},
+ hold:'',src:['s8','s10']},
+{id:'si',st:'c',sys:['si'],t:'Special inspections complete, every deficiency closed',
+ who:'The special inspections engineer of record (SIER), whom the owner hires. The registered design professionals approve each deficiency\u2019s fix.',
+ sub:'Interim reports in Tertius within seven working days of each inspection, and the deficiency list with every item corrected and re-inspected.',
+ note:'Recorded deficiencies have to be resolved and approved before the final report can be submitted.',src:['s7']},
+{id:'sfrm',st:'c',sys:['si'],scope:'new',t:'Sprayed fireproofing special inspection',
+ who:'The SIER.',
+ sub:'Thickness and density reports against the approved fire-resistance design, taken after the electrical, sprinkler, mechanical and plumbing rough-in and after the ceiling grid where there is one.',
+ hold:'',src:['s7']},
+{id:'fs',st:'c',sys:['si'],t:'Firestopping special inspection, where required',
+ who:'The SIER.',
+ sub:'Inspection reports on through-penetrations, membrane penetrations, fire-resistant joints and perimeter fire barriers. Required in high-rise buildings and in Risk Category III or IV buildings.',
+ hold:'',src:['s7']},
+{id:'smk1',st:'c',sys:['smk'],t:'Smoke control, first test phase',
+ who:'The SIER.',
+ sub:'Leakage testing and device locations, recorded during duct erection and before the ducts are concealed.',
+ hold:'',src:['s7']},
+{id:'hyd',st:'c',sys:['spr'],t:'Sprinkler hydrostatic test and sprinkler inspection',
+ who:'DOB fire protection inspection (inspection codes 340 and 337), or a DOB-approved third-party fire protection inspector.',
+ sub:'The installing contractor\u2019s NFPA 13 and 24 material and test certificate, which goes in the CO file.',
+ hold:'',src:['s9','s8','s1']},
+{id:'dry',st:'c',sys:['spr'],types:['warehouse'],t:'Dry pipe valve trip test',
+ who:'DOB fire protection inspection (inspection code 342).',
+ sub:'Trip test results with the sprinkler certificate, where the warehouse runs a dry pipe system.',
+ hold:'',src:['s9']},
+{id:'pre',st:'c',sys:['spr'],types:['datahall'],t:'Pre-action system test',
+ who:'DOB fire protection inspection (inspection code 308).',
+ sub:'Test results with the sprinkler certificate, where the data hall is protected by a pre-action system.',
+ hold:'',src:['s9']},
+{id:'pump',st:'c',sys:['spr'],scope:'new',t:'Fire pump test, if the building has a fire pump',
+ who:'DOB fire protection inspection (inspection code 346).',
+ sub:'Pump test results with the sprinkler certificate.',
+ hold:'',src:['s9']},
+{id:'hood',st:'c',sys:['hood'],t:'Kitchen hood and duct suppression test',
+ who:'DOB fire protection inspection (inspection code 300).',
+ sub:'The installer\u2019s NFPA 17A wet chemical system form, which the CO inspection asks for.',
+ hold:'',src:['s9','s1']},
+{id:'gen',st:'c',sys:['gen'],t:'Emergency generator acceptance load test',
+ who:'Run by the generator vendor. Standby power serving the occupied area has to be complete and approved before DOB issues a CCO.',
+ sub:'The acceptance test report. NFPA 110 calls for an acceptance test that includes a two-hour full-load test (section 7.13.4.3, as one building department outside DC explains it).',
+ note:'The CO inspection checks that emergency power for egress lighting works, so the generator has to be in service first.',src:['s15','s3','s1']},
+{id:'fa',st:'c',sys:['fa'],t:'Fire alarm acceptance test',
+ who:'DOB fire protection inspection (inspection code 333), or a DOB-approved third-party fire protection inspector.',
+ sub:'The alarm contractor\u2019s NFPA 72 fire alarm completion form, which goes in the CO file.',
+ hold:'DOB wants proof that the fire protection systems are fully functional before it will consider a CCO.',src:['s9','s1','s4']},
+{id:'mon',st:'c',sys:['spr','fa'],t:'Fire systems monitored by an approved supervisory service',
+ who:'Checked by the DOB CO inspector.',
+ sub:'The monitoring account live, with signals from the alarm and sprinkler systems reaching the supervisory service.',
+ hold:'DC Building Code 901.6 requires continuous monitoring, and the CO inspection checks it.',src:['s1']},
+{id:'smk2',st:'c',sys:['smk'],t:'Smoke control, final test phase',
+ who:'The SIER.',
+ sub:'Pressure difference, airflow, and detection and control verification, run before occupancy once the systems are complete. The NFPA 204 smoke and heat vent form goes in where the building has vents.',
+ note:'It can only run once the building and its systems are far enough along, so it falls late in the schedule.',src:['s7','s1']},
+{id:'elv',st:'c',sys:['elv'],t:'Elevator final acceptance inspection',
+ who:'A DOB-approved third-party elevator inspection agency, inspecting on DOB\u2019s behalf.',
+ sub:'The passed acceptance report. The green DOB final acceptance sticker is the in-service approval the CO inspection looks for.',
+ hold:'The CO inspection needs in-service approval for every elevator or conveying system installed or altered under the permits.',src:['s12','s1']},
+{id:'sifin',st:'c',sys:['si'],t:'Final report of special inspections approved',
+ who:'Prepared by the SIER, signed and sealed by the SIER and the registered design professional in responsible charge, then approved by DOB.',
+ sub:'The final report in Tertius with the completed schedule of inspections, the deficiency list (blank if none) and any reports not yet submitted.',
+ hold:'DOB performs no final building inspection until it has approved this report, and the building official issues the CO only after approving it.',src:['s7']},
+{id:'fin',st:'c',t:'Final inspections on every permit',
+ who:'DOB inspectors or DOB-approved third-party agencies.',
+ sub:'Final approval on the building permit and on each electrical, mechanical, plumbing and fire protection permit, with the job card complete.',
+ note:'Final approval of every associated permit is a prerequisite for the CO (12A DCMR 110.4.1).',src:['s1','s10']},
+{id:'zon',st:'c',t:'Zoning inspection and order conditions',
+ who:'DOB Office of the Zoning Administrator.',
+ sub:function(j){return (j.scope==='new'?'A zoning inspection is required for the core and shell C of O. ':'')+'Proof that each condition of any BZA or Zoning Commission order is met, plus parking, bicycle parking, loading docks and rooftop screening as the approval requires.';},
+ hold:'BZA or Zoning Commission order conditions must be met before DOB issues a CCO.',src:['s3','s1']},
+{id:'green',st:'c',scope:'new',t:'Green building inspections',
+ who:'DOB, or a third-party energy and green code inspector trained by DOB\u2019s Green Building Division.',
+ sub:'The inspections that Green Building Act and Green Construction Code projects carry.',
+ hold:'',src:['s3','s8']},
+{id:'bf',st:'c',t:'Backflow prevention report',
+ who:'DC Water.',
+ sub:'The DC Water backflow prevention report, where the job has a backflow preventer.',
+ hold:'',src:['s1']},
+{id:'evac',st:'c',t:'Fire safety and evacuation plan',
+ who:'DC Fire and EMS, as fire code official.',
+ sub:'Where the occupancy needs one: two bound sets of the fire evacuation plan and fire safety plan with the $150 review fee, and evacuation diagrams posted.',
+ hold:'A CCO request has to include the emergency fire evacuation plan where one is required, and the CO inspection checks for the approved plan and the posted diagrams.',
+ src:['s13','s4','s1']},
+{id:'hmmp',st:'c',types:['lab','industrial'],t:'Hazardous materials management plan',
+ who:'The fire code official.',
+ sub:'The approved hazardous materials management plan, ready for the CO inspection (DC Fire Code 407.6).',
+ hold:'',src:['s1']},
+{id:'core',st:'c',scope:'new',t:'Core and shell C of O',
+ who:'DOB.',
+ sub:'The core and shell application in Certifi once the structure, exterior walls and utility systems are finished. It lets tenants start build-outs but does not allow occupancy.',
+ note:'A new building needs its core and shell C of O before DOB will issue a CCO.',src:['s2','s4']},
+{id:'consent',st:'c',scope:'fit',t:'Tenant inspection consent forms',
+ who:'The tenants whose occupied leased spaces the CO inspector has to enter.',
+ sub:'DOB\u2019s tenant inspection consent form, shown to the inspector before entry.',
+ hold:'',src:['s1']},
+{id:'req',st:'c',t:'Conditional CO request package',
+ who:'The Zoning Administrator and the Chief Building Official.',
+ sub:function(j){return 'An owner letter on why the CCO is needed, what still blocks the full C of O and a timeline to clear it; '+(j.scope==='new'?'the core and shell C of O; ':'')+'two paper sets showing the occupied areas and egress paths; the emergency fire evacuation plan; proof the fire protection systems work; the inspection record cards; any third-party agency\u2019s recommendation letter with pending items; and proof of the right to use the space, such as a lease or deed. Filed in Certifi.';},
+ note:'They can deny the request or attach conditions such as a fire watch, a lower occupant load or a set duration.',src:['s3','s4','s8']},
+{id:'cins',st:'c',t:'Conditional CO inspection',
+ who:'The DOB CO inspector, in a single inspection event.',
+ sub:function(j){return 'Paper copies of the stamped approved drawings, at least 21 by 30 inches for commercial work; the job card with the third-party and special inspection records on site; extinguishers tagged; exit signs, egress lighting and accessible features working; egress paths continuous; the address number posted'+(j.type==='assembly'?'; occupant load placards posted in the assembly spaces':'')+'.';},
+ hold:'Electronic drawings are not accepted, DOB can end the inspection if inspectors cannot safely reach every area, and once scheduled the inspection cannot be cancelled.',src:['s1','s6']},
+{id:'cond',st:'p',t:'Every CCO condition met',
+ who:'The Zoning Administrator and the Chief Building Official.',
+ sub:'Proof that each condition on the CCO is closed. The property can be inspected at any time while the CCO is in force.',
+ note:'If the conditions are not met, DOB can revoke the CCO and penalize the owner.',src:['s3']},
+{id:'rest',st:'p',t:'Finals on the areas the CCO left out',
+ who:'DOB inspectors or DOB-approved third-party agencies.',
+ sub:'Above-ceiling and final inspections for the remaining floors or spaces, each permit finaled.',
+ hold:'',src:['s1','s3']},
+{id:'tp',st:'p',t:'Third-party CO certification',
+ who:'Signed by the third-party inspector and stamped by the agency\u2019s Professional-in-Charge.',
+ sub:'The CO certification uploaded under Supplemental Documents in Tertius, which DOB reviews after the CO application is filed. Applies where a third-party agency did the inspections.',
+ hold:'',src:['s8']},
+{id:'ecert',st:'p',sys:['elv'],t:'Elevator certificate of inspection posted',
+ who:'DOB, on the third-party agency\u2019s reports.',
+ sub:'The certificate displayed in the car or attached to the system. It runs two years, with periodic inspections in between.',
+ hold:'',src:['s12','s10']},
+{id:'pco',st:'p',t:'Permanent C of O application and inspection',
+ who:'DOB.',
+ sub:function(j){return 'The application in Certifi with the agent authorization form, the signed lease or deed and copies of prior C of Os, then the CO inspection'+(j.scope==='fit'?', filed for the new use, occupant load or occupant':'')+'. Approval typically takes about seven business days, and there is no separate inspection fee.';},
+ hold:'',src:['s2','s5','s6']}
+];
+
+var LS='co-ready-v1',st;
+try{st=JSON.parse(localStorage.getItem(LS))||{};}catch(e){st={};}
+var job=st.job||{type:'office',scope:'new',sys:['spr','fa','smk','gen','elv','si']};
+var done=st.done||{};
+function save(){try{localStorage.setItem(LS,JSON.stringify({job:job,done:done}));}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function val(x){return typeof x==='function'?x(job):x;}
+function applies(it){
+ if(it.scope&&it.scope!==job.scope)return false;
+ if(it.types&&it.types.indexOf(job.type)<0)return false;
+ if(it.sys&&!it.sys.some(function(s){return job.sys.indexOf(s)>=0;}))return false;
+ return true;
+}
+function opt(name,type,v,label,checked){
+ return '<label class="opt"><input type="'+type+'" name="'+name+'" value="'+v+'"'+(checked?' checked':'')+'><span>'+esc(label)+'</span></label>';
+}
+document.getElementById('o-type').innerHTML=TYPES.map(function(t){return opt('type','radio',t[0],t[1],job.type===t[0]);}).join('');
+document.getElementById('o-scope').innerHTML=SCOPES.map(function(t){return opt('scope','radio',t[0],t[1],job.scope===t[0]);}).join('');
+function drawSys(){document.getElementById('o-sys').innerHTML=SYS.map(function(t){return opt('sys','checkbox',t[0],t[1],job.sys.indexOf(t[0])>=0);}).join('');}
+drawSys();
+
+var STAGES={c:['C-10.2','Before the conditional CO','The CCO lets the finished areas be used while minor or phased work is completed.'],
+            p:['C-10.3','Before the permanent CO','The CCO becomes a permanent C of O once every condition is met.']};
+function render(){
+ var list=I.filter(applies),h='';
+ var fitNote='On a fit-out the tenant often goes straight to the C of O for the new use or occupant; the conditional stage applies when the tenant needs to move in before minor or phased work is finished.';
+ ['c','p'].forEach(function(s){
+  var its=list.filter(function(i){return i.st===s;});
+  h+='<section class="stage" aria-labelledby="h-'+s+'"><div class="stage-h"><h3 id="h-'+s+'">'+STAGES[s][1]+'</h3><span class="code">'+STAGES[s][0]+' · '+its.length+' items</span></div>';
+  h+='<p class="stage-note">'+STAGES[s][2]+(s==='c'&&job.scope==='fit'?' '+fitNote:'')+'</p>';
+  its.forEach(function(it,k){
+   var hold=val(it.hold),d=!!done[it.id];
+   h+='<div class="item'+(d?' done':'')+'" id="i-'+it.id+'"><div class="tick"><label><input type="checkbox" data-id="'+it.id+'"'+(d?' checked':'')+' aria-label="Done: '+esc(it.t)+'"></label></div><div>';
+   h+='<h4><span class="n">'+(s==='c'?'C':'P')+(k+1)+'</span><span class="t">'+esc(it.t)+'</span>'+(hold?'<span class="flag">USUAL HOLD-UP</span>':'')+'</h4><dl>';
+   h+='<dt>Signs</dt><dd>'+esc(val(it.who))+'</dd>';
+   h+='<dt>Submit</dt><dd>'+esc(val(it.sub))+'</dd>';
+   if(hold)h+='<dt>Why it holds</dt><dd class="why">'+esc(hold)+'</dd>';
+   if(it.note)h+='<dt>Note</dt><dd>'+esc(val(it.note))+'</dd>';
+   h+='<dt>Source</dt><dd class="srcs">'+it.src.map(function(k2){return '<a href="'+SRC[k2][1]+'">'+esc(SRC[k2][0])+'</a>';}).join(' · ')+'</dd>';
+   h+='</dl></div></div>';
+  });
+  h+='</section>';
+ });
+ document.getElementById('list').innerHTML=h;
+ board();
+}
+function board(){
+ var list=I.filter(applies);
+ function m(s,id){
+  var its=list.filter(function(i){return i.st===s;}),n=its.filter(function(i){return done[i.id];}).length,p=its.length?Math.round(100*n/its.length):0;
+  document.getElementById(id+'t').textContent=n+' of '+its.length;
+  var b=document.getElementById(id);b.setAttribute('aria-valuenow',p);b.firstChild.style.width=p+'%';
+  return its;
+ }
+ var c=m('c','m1'),p=m('p','m2');
+ var openC=c.filter(function(i){return !done[i.id];}),openP=p.filter(function(i){return !done[i.id];});
+ var holds=openC.concat(openP).filter(function(i){return val(i.hold);}).length;
+ var h='';
+ function li(i,s,k){return '<li><a href="#i-'+i.id+'">'+esc(i.t)+'</a>'+(val(i.hold)?'<span class="hl">HOLD-UP</span>':'')+'</li>';}
+ if(!openC.length&&!openP.length){h='<p class="ready">Every item is ticked: the job is ready for its permanent C of O.</p>';}
+ else if(openC.length){
+  h='<p><b>'+openC.length+'</b> open before the conditional CO, '+openP.length+' more before the permanent CO. <b>'+holds+'</b> of the open items are usual hold-ups.</p><ol>'+openC.map(li).join('')+'</ol>'+(openC.length>6?'<p class="more">and '+(openC.length-6)+' more in the list below</p>':'');
+ } else {
+  h='<p class="ready">Ready to request the conditional CO.</p><p style="margin-top:8px"><b>'+openP.length+'</b> open before the permanent CO.</p><ol>'+openP.map(li).join('')+'</ol>'+(openP.length>6?'<p class="more">and '+(openP.length-6)+' more in the list below</p>':'');
+ }
+ document.getElementById('mbar').innerHTML='<span>Conditional CO <b>'+(c.length-openC.length)+'/'+c.length+'</b></span><span>Permanent <b>'+(p.length-openP.length)+'/'+p.length+'</b></span><span>Hold-ups <b>'+holds+'</b></span>';
+ document.getElementById('stand').innerHTML=h;
+}
+document.getElementById('setup').addEventListener('change',function(e){
+ var t=e.target;
+ if(t.name==='type')job.type=t.value;
+ else if(t.name==='scope')job.scope=t.value;
+ else if(t.name==='sys')job.sys=[].slice.call(document.querySelectorAll('input[name=sys]:checked')).map(function(x){return x.value;});
+ save();render();
+});
+document.getElementById('sys-all').addEventListener('click',function(){job.sys=SYS.map(function(s){return s[0];});drawSys();save();render();});
+document.getElementById('sys-none').addEventListener('click',function(){job.sys=[];drawSys();save();render();});
+document.getElementById('list').addEventListener('change',function(e){
+ var id=e.target.getAttribute('data-id');if(!id)return;
+ if(e.target.checked)done[id]=1;else delete done[id];
+ var row=document.getElementById('i-'+id);if(row)row.classList.toggle('done',e.target.checked);
+ save();board();
+});
+document.getElementById('reset').addEventListener('click',function(){done={};save();render();});
+document.getElementById('print').addEventListener('click',function(){window.print();});
+render();
+if('IntersectionObserver' in window){var mb=document.getElementById('mbar'),bd=document.getElementById('board'),ls=document.getElementById('list'),vb=true,vl=false;
+ function upd(){mb.classList.toggle('on',!vb&&vl);}
+ new IntersectionObserver(function(e){vb=e[0].isIntersecting;upd();}).observe(bd);
+ new IntersectionObserver(function(e){vl=e[0].isIntersecting;upd();}).observe(ls);}
+})();
+</script>
+</body>
+</html>
