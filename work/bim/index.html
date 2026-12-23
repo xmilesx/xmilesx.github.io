@@ -43,9 +43,9 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 </head>
 <body>
 <nav class="pfb" aria-label="Back links"><a href="../../index.html#construction"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back to portfolio</a></nav><a class="pfb-fab" href="../../index.html#construction" aria-label="Back to portfolio"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back</a><script>(function(){var n=document.querySelector("nav.pfb"),b=document.querySelector("a.pfb-fab");if(!n||!b||!("IntersectionObserver"in window))return;function lift(){b.style.removeProperty("--pfb-b");var y=innerHeight-6,o=16;[24,innerWidth>600?140:100].forEach(function(x){document.elementsFromPoint(x,y).forEach(function(e){for(var p=e;p&&p!==document.body;p=p.parentElement){if(p===b)return;var s=getComputedStyle(p);if(s.position==="fixed"&&s.visibility!=="hidden"&&s.display!=="none"){o=Math.max(o,innerHeight-p.getBoundingClientRect().top+12);return}}})});if(o>16)b.style.setProperty("--pfb-b",o+"px")}new IntersectionObserver(function(e){var off=!e[0].isIntersecting;if(off)lift();b.classList.toggle("on",off)}).observe(n);addEventListener("resize",function(){if(b.classList.contains("on"))lift()})})()</script>
-<div class="strip"><span>Miles Gray · Work file <b>MG-01</b></span><span>Sheet set B · BIM and MEP coordination · 2026</span></div>
+<div class="strip"><span>Miles Gray · Work file <b>MG-01</b></span><span>Sheet set BM · BIM and MEP coordination · 2026</span></div>
 
-<!-- B-1 Opening -->
+<!-- BM-1 Opening -->
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
 .hero h1{font-size:clamp(40px,6vw,78px);font-weight:700;letter-spacing:-.01em;max-width:14ch}
@@ -59,13 +59,13 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 .did li.no::before{background:transparent;border:1.5px solid var(--mute)}
 .idx{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
 .idx td{padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
-.idx td:first-child{font:500 13px var(--mono);color:var(--mute);width:48px;padding-top:10px}
+.idx td:first-child{font:500 13px var(--mono);color:var(--mute);width:64px;white-space:nowrap;padding-top:10px}
 .idx a{text-decoration-color:var(--line)}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band" id="top"><div class="in hero">
 <div>
-<span class="code">B-1 · Sheet set index</span>
+<span class="code">BM-1 · Sheet set index</span>
 <h1>BIM and MEP coordination <span class="h1s">how clashes get found and settled, and where I took part</span></h1>
 <p class="lede">On large jobs, the architect and engineers each build a 3D model of the building, and a coordinator stacks them into one. Software then finds the places where pipes, ducts and steel run into each other, and the trades settle each one in coordination meetings before anything gets hung. This set walks that sequence stage by stage, says who owns each stage, and marks what I did at each one on my own jobs.</p>
 </div>
@@ -78,15 +78,15 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 <li>Built and updated the critical-path schedules myself</li>
 </ul></div>
 <table class="idx" aria-label="Sheets in this set"><tbody>
-<tr><td>B-2</td><td><a href="#flow">The coordination workflow, stage by stage</a></td></tr>
-<tr><td>B-3</td><td><a href="#rules">Who moves first: trade priority</a></td></tr>
-<tr><td>B-4</td><td><a href="#log">Clash log (sample)</a></td></tr>
-<tr><td>B-5</td><td><a href="#terms">Glossary, in plain words</a></td></tr>
+<tr><td>BM-2</td><td><a href="#flow">The coordination workflow, stage by stage</a></td></tr>
+<tr><td>BM-3</td><td><a href="#rules">Who moves first: trade priority</a></td></tr>
+<tr><td>BM-4</td><td><a href="#log">Clash log (sample)</a></td></tr>
+<tr><td>BM-5</td><td><a href="#terms">Glossary, in plain words</a></td></tr>
 </tbody></table>
 </div>
 </div></header>
 
-<!-- B-2 Workflow -->
+<!-- BM-2 Workflow -->
 <style>
 .gh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr);gap:0 22px;font:500 12.5px var(--mono);color:var(--mute);border-bottom:2px solid var(--ink);padding-bottom:6px}
 .stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr);gap:6px 22px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
@@ -105,7 +105,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 @media(max-width:900px){.gh{display:none}.stage{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band sheet" id="flow"><div class="in">
-<div class="sh"><span class="code">B-2 · Workflow</span><h2>The coordination workflow, stage by stage</h2>
+<div class="sh"><span class="code">BM-2 · Workflow</span><h2>The coordination workflow, stage by stage</h2>
 <p>Penn State's BIM planning guide names this work Coordinate Design Models: the team combines the design models into one, runs automated collision checks, and reviews the result by eye.<sup class="fn"><a href="#s1">1</a></sup> Among the payoffs, the guide lists fewer conflicts found in the field and fewer questions sent from the field back to the designers (RFIs). The stages below follow that work from the plan to the inspection.</p></div>
 <p class="honest">The My part box at each stage says what I did there on my own jobs as a licensed general contractor in DC and Maryland. A dashed box marks a stage outside my part.</p>
 <div class="gh" aria-hidden="true"><span>Stage and what happens</span><span>Who owns it on a large job</span><span>My part</span></div>
@@ -145,7 +145,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 <div class="gkey"><span><i class="y"></i>My confirmed part</span><span><i class="d"></i>Outside my part</span></div>
 </div></section>
 
-<!-- B-3 Trade priority -->
+<!-- BM-3 Trade priority -->
 <style>
 .rules{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .ladder{list-style:none;margin:0;padding:0;counter-reset:r;border-top:2px solid var(--ink)}
@@ -159,7 +159,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 @media(max-width:820px){.rules{grid-template-columns:minmax(0,1fr)}.rule{grid-template-columns:32px minmax(0,1fr)}.rule span{grid-column:2;text-align:left}}
 </style>
 <section class="band sheet" id="rules"><div class="in">
-<div class="sh"><span class="code">B-3 · Trade priority</span><h2>Who moves first: the trade priority rules</h2>
+<div class="sh"><span class="code">BM-3 · Trade priority</span><h2>Who moves first: the trade priority rules</h2>
 <p>When two systems want the same space, the one that is harder to move keeps it. Published orders differ a little, but they agree on the logic: structure stays, sloped gravity pipe keeps its slope, big duct is hard to reroute, and small pipe and conduit bend around everything else.</p></div>
 <div class="rules">
 <ol class="ladder" aria-label="Typical priority order, highest first">
@@ -179,7 +179,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 </div>
 </div></section>
 
-<!-- B-4 Clash log -->
+<!-- BM-4 Clash log -->
 <style>
 .samp{display:inline-block;font:600 12.5px var(--mono);color:var(--on);background:var(--sig);padding:2px 8px;letter-spacing:.04em}
 .cl-ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 14px}
@@ -225,7 +225,7 @@ button:disabled{opacity:.4;cursor:default}
 @media(max-width:480px){.rows button{grid-template-columns:44px minmax(0,1fr)}.pips{grid-row:auto;grid-column:2;margin-top:4px;max-width:140px}.tally b{font-size:22px}.det dl{grid-template-columns:minmax(0,1fr)}.det dt{margin-top:4px}}
 </style>
 <section class="band sheet" id="log"><div class="in">
-<div class="sh"><span class="code">B-4 · Clash log</span><h2>Clash log <span class="samp">SAMPLE</span></h2>
+<div class="sh"><span class="code">BM-4 · Clash log</span><h2>Clash log <span class="samp">SAMPLE</span></h2>
 <p>Eight made-up clashes on a made-up office floor, of the kinds a clash run turns up. None comes from my jobs. Pick a clash to see the rule applied and the RFI raised, then move it from Found to Closed, or run the coordination meeting to move every open clash one step.</p></div>
 <div class="cl-ctl">
 <div class="grp" role="group" aria-label="Filter by clash type"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="Hard" aria-pressed="false">Hard</button><button type="button" data-f="Soft" aria-pressed="false">Soft</button><button type="button" data-f="Workflow" aria-pressed="false">Workflow</button></div>
@@ -239,7 +239,7 @@ button:disabled{opacity:.4;cursor:default}
 <p class="cl-note">Sample only. Sizes, levels, RFI numbers and fixes are illustrations, not engineering. The four states are one common way to track the cycle: the clash run finds it, the meeting assigns it by the priority rule, the trade or the design team resolves it, and a clean rerun closes it.</p>
 </div></section>
 
-<!-- B-5 Glossary -->
+<!-- BM-5 Glossary -->
 <style>
 .gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,48px);border-top:2px solid var(--ink)}
 .gl div{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -249,7 +249,7 @@ button:disabled{opacity:.4;cursor:default}
 @media(max-width:700px){.gl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band sheet" id="terms"><div class="in">
-<div class="sh"><span class="code">B-5 · Glossary</span><h2>Glossary, in plain words</h2>
+<div class="sh"><span class="code">BM-5 · Glossary</span><h2>Glossary, in plain words</h2>
 <p>The terms used for this work, said the way a builder would say them.</p></div>
 <dl class="gl">
 <div><dt>BIM <span>building information modeling</span></dt><dd>Building the job as a 3D computer model first, where every pipe, duct and beam carries its size, type and location.</dd></div>

@@ -43,9 +43,9 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 </head>
 <body>
 <nav class="pfb" aria-label="Back links"><a href="../../index.html#permitting"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back to portfolio</a></nav><a class="pfb-fab" href="../../index.html#permitting" aria-label="Back to portfolio"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back</a><script>(function(){var n=document.querySelector("nav.pfb"),b=document.querySelector("a.pfb-fab");if(!n||!b||!("IntersectionObserver"in window))return;function lift(){b.style.removeProperty("--pfb-b");var y=innerHeight-6,o=16;[24,innerWidth>600?140:100].forEach(function(x){document.elementsFromPoint(x,y).forEach(function(e){for(var p=e;p&&p!==document.body;p=p.parentElement){if(p===b)return;var s=getComputedStyle(p);if(s.position==="fixed"&&s.visibility!=="hidden"&&s.display!=="none"){o=Math.max(o,innerHeight-p.getBoundingClientRect().top+12);return}}})});if(o>16)b.style.setProperty("--pfb-b",o+"px")}new IntersectionObserver(function(e){var off=!e[0].isIntersecting;if(off)lift();b.classList.toggle("on",off)}).observe(n);addEventListener("resize",function(){if(b.classList.contains("on"))lift()})})()</script>
-<div class="strip"><span>Miles Gray · Work file <b>MG-01</b></span><span>Sheet set D · Data centers and compute · 2026</span></div>
+<div class="strip"><span>Miles Gray · Work file <b>MG-01</b></span><span>Sheet set DX · Data centers and compute · 2026</span></div>
 
-<!-- D-1 Opening -->
+<!-- DX-1 Opening -->
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
 .hero h1{font-size:clamp(42px,6.6vw,84px);font-weight:700;letter-spacing:-.01em;max-width:13ch}
@@ -56,30 +56,30 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 .unit p{font-size:14.5px;margin:0}
 .idx{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
 .idx td{padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
-.idx td:first-child{font:500 13px var(--mono);color:var(--mute);width:48px;padding-top:10px}
+.idx td:first-child{font:500 13px var(--mono);color:var(--mute);width:64px;white-space:nowrap;padding-top:10px}
 .idx a{text-decoration-color:var(--line)}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band" id="top"><div class="in hero">
 <div>
-<span class="code">D-1 · Sheet set index</span>
+<span class="code">DX-1 · Sheet set index</span>
 <h1>Data centers and compute: <span class="h1s">how they get built, what limits them, and the communities around them</span></h1>
 <p class="lede">I spent ten years getting buildings permitted, built and inspected in Washington, DC and Maryland. Since 2017 I have also been tracking where electricity goes and what it turns into. Read with both, a data center is a building where a company buys electricity to run computers; those computers read and write text in small units called tokens, and customers pay for every token. The hard parts of that building are ones a builder knows: land, power, permits, equipment that arrives last, and the neighbors.</p>
 </div>
 <div>
 <div class="unit"><span class="code">The one unit, as I read it</span><div class="eq">token = compute = electricity</div><p>A token is a small metered unit of AI work. Compute is what produces it, and electricity is what compute burns. The rest of this set follows that chain from the 2017 note down to the transformer.</p></div>
 <table class="idx" aria-label="Sheets in this set"><tbody>
-<tr><td>D-2</td><td><a href="#v1">The 2017 note, read back in 2026</a></td></tr>
-<tr><td>D-3</td><td><a href="#v2">v.2: the order the walls go up</a></td></tr>
-<tr><td>D-4</td><td><a href="#stack">The physical stack, grid to rack</a></td></tr>
-<tr><td>D-5</td><td><a href="#build">How a data center gets built</a></td></tr>
-<tr><td>D-6</td><td><a href="#stuck">Where it is stuck now</a></td></tr>
-<tr><td>D-7</td><td><a href="#tension">Buildouts and the communities around them</a></td></tr>
+<tr><td>DX-2</td><td><a href="#v1">The 2017 note, read back in 2026</a></td></tr>
+<tr><td>DX-3</td><td><a href="#v2">v.2: the order the walls go up</a></td></tr>
+<tr><td>DX-4</td><td><a href="#stack">The physical stack, grid to rack</a></td></tr>
+<tr><td>DX-5</td><td><a href="#build">How a data center gets built</a></td></tr>
+<tr><td>DX-6</td><td><a href="#stuck">Where it is stuck now</a></td></tr>
+<tr><td>DX-7</td><td><a href="#tension">Buildouts and the communities around them</a></td></tr>
 </tbody></table>
 </div>
 </div></header>
 
-<!-- D-2 v.1 timeline -->
+<!-- DX-2 v.1 timeline -->
 <style>
 .tl{list-style:none;margin:0;padding:0;position:relative}
 .tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--ink)}
@@ -98,7 +98,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 @media(max-width:820px){.node{grid-template-columns:minmax(0,1fr);padding-left:38px}.tl::before{left:9px}.node::before{left:2px}.tlend{padding-left:38px}}
 </style>
 <section class="band sheet" id="v1"><div class="in">
-<div class="sh"><span class="code">D-2 · v.1</span><h2>The 2017 note, read back in 2026</h2>
+<div class="sh"><span class="code">DX-2 · v.1</span><h2>The 2017 note, read back in 2026</h2>
 <p>In 2017 I typed a long note, fast and in lowercase, about where crypto, AI, energy and identity were heading. In 2026 I read it back line by line. Seven of the lines that bear on data centers are below, each with my 2026 reading. The full record of 24 lines, with every mark and source, is on the <a href="../forecast-record/index.html">forecast record</a>.</p></div>
 <ol class="tl">
 <li class="node">
@@ -147,7 +147,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 <p class="tlend">Quotes keep my 2017 wording. The 2026 readings are my interpretation; the facts inside them come from the linked sources.</p>
 </div></section>
 
-<!-- D-3 v.2 thesis -->
+<!-- DX-3 v.2 thesis -->
 <style>
 .walls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,28px);align-items:end;border-bottom:2px solid var(--ink);padding-top:44px}
 .wall{position:relative;display:flex;flex-direction:column;justify-content:flex-end}
@@ -190,7 +190,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 }
 </style>
 <section class="band sheet" id="v2"><div class="in">
-<div class="sh"><span class="code">D-3 · v.2</span><h2>v.2: the order the walls go up</h2>
+<div class="sh"><span class="code">DX-3 · v.2</span><h2>v.2: the order the walls go up</h2>
 <p>v.2 is the forward email I wrote in 2026, nine years after the first note. It reads a century of science fiction as a demand spec: strip the costume off any imagined machine and what is left is a compute, a memory and a power requirement. Sorted on those three, the demand points at one order of constraints, and I put it in one line: <q>power binds first, memory binds next, compute has no ceiling.</q></p></div>
 
 <div class="walls" role="img" aria-label="Three columns, left to right. Power is the shortest, capped by a solid magenta lid: it binds now. Memory bandwidth is taller, capped by a dashed lid: it binds next. Compute is tallest with no lid and an arrow running out the top: no ceiling.">
@@ -220,11 +220,11 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 <tr><th scope="row">Power</th><td class="pw" data-h="Near">The data center power and cooling wall: megawatts, transformers, grid</td><td class="pw" data-h="Mid">Compact dense power, then small reactors and the first fusion-class plants</td><td class="pw" data-h="Far">Planetary, then stellar-scale capture</td></tr>
 <tr><th scope="row">Fabrication</th><td data-h="Near">The foundry and advanced packaging chokepoint</td><td data-h="Mid">Glass substrates, new transistor structures, AI designing the chips</td><td data-h="Far">Compute leaves silicon: quantum, already under construction, then wetware and the trained human mind as the computer</td></tr>
 </tbody></table>
-<p class="src" style="margin-top:12px">Source: my v.2 email and theme map, 2026. Horizons are mine. The substrate map and the slide talk carry the full version: <a href="../substrate-map/index.html">substrate map</a> · <a href="../pdf/substrate-talk.pdf">substrate talk (PDF)</a>. My analysis; not investment advice.</p>
+<p class="src" style="margin-top:12px">Source: my v.2 email and theme map, 2026. Horizons are mine. The AI substrate map and the slide talk carry the full version: <a href="../substrate-map/index.html">AI substrate map</a> · <a href="../pdf/substrate-talk.pdf">substrate talk (PDF)</a>. My analysis; not investment advice.</p>
 </div>
 </div></section>
 
-<!-- D-4 Physical stack -->
+<!-- DX-4 Physical stack -->
 <style>
 .sect{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:0 16px}
 .layers{display:flex;flex-direction:column}
@@ -259,7 +259,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 @media(max-width:520px){.sect{grid-template-columns:minmax(0,1fr) 34px;gap:0 8px}.rule{margin-left:14px}.rule .rt,.rule .rb{writing-mode:vertical-rl;transform:rotate(180deg);left:6px;width:auto}.rule .rt{top:auto;bottom:50%}.rule .rb{display:none}.layer{grid-template-columns:minmax(0,1fr);padding-left:20px}.layer .what,.layer .bd{grid-column:1}.layer .lid2{padding-left:0}}
 </style>
 <section class="band sheet" id="stack"><div class="in">
-<div class="sh"><span class="code">D-4 · Physical stack</span><h2>The physical stack, drawn from the grid up to the rack</h2>
+<div class="sh"><span class="code">DX-4 · Physical stack</span><h2>The physical stack, drawn from the grid up to the rack</h2>
 <p>My framework splits the AI build into layers and reads them the way a builder reads a section drawing: from the foundation up. Seven of those layers carry the build from the transmission line and the foundry to a finished rack. Each one is shown with what it is and where it binds, in my reading.</p></div>
 <div class="skey"><span><i class="k1"></i>Power side</span><span><i class="k2"></i>Memory and bandwidth side</span><span><i class="k3"></i>Compute and build side</span></div>
 <div class="sect">
@@ -280,7 +280,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 <p class="src" style="margin-top:14px">Layer codes and binding notes: my framework's physical stack and v.2, 2026. My analysis; not investment advice.</p>
 </div></section>
 
-<!-- D-5 How it gets built -->
+<!-- DX-5 How it gets built -->
 <style>
 .honest{border-left:3px solid var(--sig);padding:4px 0 4px 14px;max-width:70ch;margin:0 0 20px;font-size:15.5px}
 .gh{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,300px);gap:0 22px;font:500 12.5px var(--mono);color:var(--mute);border-bottom:2px solid var(--ink);padding-bottom:6px}
@@ -300,7 +300,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 @media(max-width:900px){.gh{display:none}.stage{grid-template-columns:minmax(0,1fr)}.track{order:-1;margin:0 0 4px}}
 </style>
 <section class="band sheet" id="build"><div class="in">
-<div class="sh"><span class="code">D-5 · Build sequence</span><h2>How a data center gets built, stage by stage</h2>
+<div class="sh"><span class="code">DX-5 · Build sequence</span><h2>How a data center gets built, stage by stage</h2>
 <p>A data center is a building first, and it moves through the same gates as any permitted job at a much larger size, with the power and the long-lead equipment setting the critical path. One building takes about 12 to 18 months to construct, and a campus can take as long as seven years.<sup class="fn"><a href="#s1">1</a></sup></p></div>
 <p class="honest">The note under each stage is the matching step from my own permitted jobs as a licensed general contractor in DC and Maryland.</p>
 <div class="gh" aria-hidden="true"><span>Stage</span><span class="ax"><span>start</span><span>illustrative sequence, not to scale</span><span>handover</span></span><span>From my own jobs</span></div>
@@ -314,7 +314,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 <div class="gkey"><span><i style="background:var(--sig)"></i>Power: the critical path</span><span><i style="background:repeating-linear-gradient(135deg,var(--sig) 0 3px,var(--sigsoft) 3px 6px);border:1px solid var(--sig)"></i>Long-lead equipment, ordered early</span><span><i style="background:var(--ink)"></i>Other stages</span></div>
 </div></section>
 
-<!-- D-6 Where it's stuck -->
+<!-- DX-6 Where it's stuck -->
 <style>
 .stuck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
 .stuck>div{padding:16px 18px 18px 0;border-bottom:1px solid var(--line)}
@@ -327,7 +327,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 @media(max-width:820px){.stuck{grid-template-columns:minmax(0,1fr)}.stuck>div+div{border-left:0;padding-left:0}}
 </style>
 <section class="band sheet" id="stuck"><div class="in">
-<div class="sh"><span class="code">D-6 · Constraints now</span><h2>Where it is stuck now</h2>
+<div class="sh"><span class="code">DX-6 · Constraints now</span><h2>Where it is stuck now</h2>
 <p>Three things hold the buildout back today, and they match the bottom of the stack and the critical path above: the power, the equipment that carries it, and opposition from the communities asked to host it.</p></div>
 <div class="stuck">
 <div><h3>Power</h3><div class="fig sig">2&times;</div><p>Unconstrained power demand in Virginia could double within ten years, with data centers the main driver.</p><p class="src"><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf">JLARC, 2024</a></p>
@@ -337,7 +337,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 </div>
 </div></section>
 
-<!-- D-7 Buildouts and communities -->
+<!-- DX-7 Buildouts and communities -->
 <style>
 .bal{position:relative;margin-top:8px}
 .beam{position:relative;height:40px;margin:0 0 4px}
@@ -387,7 +387,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 @media(max-width:820px){.work{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band sheet" id="tension"><div class="in">
-<div class="sh"><span class="code">D-7 · Buildouts and communities</span><h2>Buildouts and the communities around them</h2>
+<div class="sh"><span class="code">DX-7 · Buildouts and communities</span><h2>Buildouts and the communities around them</h2>
 <p>Residents and builders both have real numbers behind them. In Virginia, data centers supply as much as 31% of one locality's total revenue, and almost a third of operating data centers sit within 200 feet of residential zoning.<sup class="fn"><a href="#s1">1</a></sup> This sheet lays the two columns side by side and then shows where the decisions get made.</p></div>
 
 <div class="bal">
@@ -474,7 +474,7 @@ sup.fn a{text-decoration:none;color:var(--sig)}
 <li id="s7"><a href="https://epoch.ai/data-insights/llm-inference-price-trends">Epoch AI, inference price trends, 2025</a></li>
 <li id="s8"><a href="https://www.sanders.senate.gov/press-releases/news-sanders-introduces-legislation-to-create-7-trillion-ai-sovereign-wealth-fund/">US Senate bill on an AI sovereign wealth fund, 2026</a></li>
 <li id="s9"><a href="https://www.span.io/blog/span-announces-xfra-a-distributed-data-center-solution-to-close-the-speed-to-power-gap-for-ai-compute-demand">Distributed home compute announcement, 2026</a></li>
-<li id="s10">My 2017 note, my v.2 email and my framework's physical stack, 2026, read back on the <a href="../forecast-record/index.html">forecast record</a>, <a href="../substrate-map/index.html">substrate map</a> and <a href="../pdf/substrate-talk.pdf">substrate talk</a></li>
+<li id="s10">My 2017 note, my v.2 email and my framework's physical stack, 2026, read back on the <a href="../forecast-record/index.html">forecast record</a>, <a href="../substrate-map/index.html">AI substrate map</a> and <a href="../pdf/substrate-talk.pdf">substrate talk</a></li>
 </ol>
 <p class="note">Sources were opened and checked in 2026 against their own text. Readings marked as mine are my analysis, not established fact. Nothing here is investment advice. The construction notes describe my own permitted jobs.</p>
 </div></footer>
