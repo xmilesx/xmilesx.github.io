@@ -3,20 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DC Permit Playbook</title><meta name="description" content="A work sample page from Miles Gray's portfolio, linked from the portfolio's main page.">
+<title>DC commercial permit playbook · Miles Gray</title><meta name="description" content="BC-2: an interactive routing tool for large DC commercial projects. Pick an office or lab fit-out, a new building, a data hall, a retail storefront or a mixed-use project and see every review in order, where an AI agent does the work and who signs.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a GC's field manual, exact and calm
-   IDEA: a permit routing slip: tick what the job involves, and the slip shows every desk it has to cross
-   PICTURE: the live router: project checklist on the left, the stamped route of reviews on the right
-   COLOUR and TYPE: white, ink, one signal red; "IBM Plex Sans" Tight display, "IBM Plex Sans" text
-   LAYOUT: Swiss grid; router first, then order of operations, RF-1 numbers, field notes, sources */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--panel:light-dark(#f1f3f1,#1a1f21);--red:light-dark(#b5136b,#e0479a)}
+   IDEA: a permit routing slip: pick the project, and the slip shows every desk it has to cross, with the agent's work and the signature at each
+   LAYOUT: Swiss grid; router first, then the workflow table, the agent system, field notes, sources */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--panel:light-dark(#f1f3f1,#1a1f21);--red:light-dark(#b5136b,#e0479a);--soft:light-dark(#f7e3ee,#3a1426)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.04;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.04;font-weight:700;letter-spacing:-.02em}
 h2{font-size:clamp(26px,3vw,34px);line-height:1.08;font-weight:700;letter-spacing:-.01em}
 h3{font-size:17px;font-weight:700;line-height:1.3}
 p{margin:0}
@@ -25,49 +23,67 @@ a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto}
 .rule{border-top:2px solid var(--ink)}
 .kick{font-size:14px;color:var(--mute);margin-bottom:14px}
+.code{font:500 13px/1.3 "IBM Plex Mono",monospace;color:var(--mute)}
 .sq{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:10px;vertical-align:1px}
-.lede{color:var(--mute);font-size:17px;max-width:64ch}
-.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end;padding-bottom:28px;border-bottom:2px solid var(--ink)}
+.lede{color:var(--mute);font-size:17px;max-width:66ch}
+.top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px 48px;align-items:end;padding-bottom:28px;border-bottom:2px solid var(--ink)}
 .nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:15px}
+.nav a{min-height:32px;display:inline-flex;align-items:center}
 .router{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--line);margin-top:28px}
 .ask{background:var(--panel);padding:22px;border-right:1px solid var(--line)}
 .ask h3{margin-bottom:10px}
+.ask h3+.code{display:block;margin:-6px 0 10px}
 .q{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
 .q:last-of-type{border-bottom:0}
 .q input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red)}
 .q small{display:block;color:var(--mute);font-size:13px}
-.preset{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-.chip{font:500 14px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.preset{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 22px}
+.chip{font:500 14px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
 .chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 -3px 0 var(--red)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .route{padding:22px 26px}
 .rhd{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px}
-.big{font:800 clamp(34px,4.4vw,48px)/1 "IBM Plex Sans Condensed",sans-serif;color:var(--red)}
-.stop{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.stop .k{font:800 20px/1.2 "IBM Plex Sans Condensed",sans-serif}
+.big{font:700 clamp(34px,4.4vw,48px)/1 "IBM Plex Sans Condensed",sans-serif;color:var(--red)}
+.stop{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.stop .k{font:700 20px/1.2 "IBM Plex Sans Condensed",sans-serif}
 .stop .who{font-size:13px;color:var(--mute)}
-.stop p{font-size:15px;margin-top:4px}
-.stop .t{font-size:14px;color:var(--red);margin-top:4px;font-weight:600}
+.stop>div>p{font-size:15px;margin-top:4px}
+.stop .t{font-size:14px;color:var(--red);margin-top:6px;font-weight:600}
+.ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:10px;font-size:14px;line-height:1.5}
+.ai div{background:var(--bg);padding:9px 11px}
+.ai div:first-child{background:var(--panel)}
+.ai b{display:block;font:500 11.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.ai div:first-child b{color:var(--red)}
 .empty{color:var(--mute);padding:18px 0}
-.steps{counter-reset:s;margin-top:28px;border-top:2px solid var(--ink)}
-.step{display:grid;grid-template-columns:3.2em minmax(0,4fr) minmax(0,7fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
-.step::before{counter-increment:s;content:counter(s);font:800 26px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--red)}
-.step p{color:var(--mute)}
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:500;border-bottom:2px solid var(--ink)}
-td.n{font:700 18px "IBM Plex Sans Condensed",sans-serif;white-space:nowrap}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px 40px;margin-top:28px}
+.flow{margin-top:28px;border-top:2px solid var(--ink)}
+.fh,.fr{display:grid;grid-template-columns:3em minmax(0,4fr) minmax(0,4fr) minmax(0,3fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fh{font:500 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding:10px 0}
+.fh span:nth-child(3){color:var(--red)}
+.fr .n{font:700 26px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--red)}
+.fr h3{margin-bottom:4px}
+.fr p{color:var(--mute);font-size:15px}
+.fr .ag{background:var(--panel);border-left:3px solid var(--red);padding:8px 12px;color:var(--ink)}
+.fr .ag p,.fr .sg p{color:var(--ink)}
+.fr .lb{display:none;font:500 11.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);margin-top:28px}
+.sys>div{padding:20px 22px;border-right:1px solid var(--line)}
+.sys>div:last-child{border-right:0;background:var(--panel)}
+.sys .code{display:block;margin-bottom:8px}
+.sys p{color:var(--mute);margin-top:8px;font-size:15px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);font:600 16px "IBM Plex Sans Condensed",sans-serif;text-decoration:none;margin-top:22px}
+.go:hover{border-color:var(--red);color:var(--red)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px 40px;margin-top:28px}
 .notes p{color:var(--mute);margin-top:8px}
-.src{columns:2 320px;column-gap:40px;font-size:14px;color:var(--mute);margin-top:20px;padding-left:18px}
+.src{columns:2 320px;column-gap:40px;font-size:14px;color:var(--mute);margin-top:20px;padding-left:22px}
 .src li{margin:0 0 8px;break-inside:avoid}
+.srcnote{font-size:14px;color:var(--mute);margin-top:16px;max-width:84ch}
 .foot{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:14px;color:var(--mute)}
-@media(max-width:900px){.top,.router,.split{grid-template-columns:minmax(0,1fr)}.ask{border-right:0;border-bottom:1px solid var(--line)}.step{grid-template-columns:2.6em minmax(0,1fr)}.step>div:last-child{grid-column:2}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font:400 13px "IBM Plex Sans",sans-serif}}
+@media(max-width:900px){.top,.router{grid-template-columns:minmax(0,1fr)}.ask{border-right:0;border-bottom:1px solid var(--line)}.sys{grid-template-columns:minmax(0,1fr)}.sys>div{border-right:0;border-bottom:1px solid var(--line)}.sys>div:last-child{border-bottom:0}
+ .fh{display:none}.fr{grid-template-columns:2.4em minmax(0,1fr);gap:10px 14px}.fr>div:not(.n){grid-column:2}.fr .lb{display:block}}
+@media(max-width:560px){footer.band{padding-bottom:88px}.ai{grid-template-columns:minmax(0,1fr)}.route{padding:18px 16px}.ask{padding:18px 16px}}
 @media(prefers-reduced-motion:no-preference){.stop{animation:f .3s ease both}@keyframes f{from{opacity:0;transform:translateX(6px)}to{opacity:1}}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style id="pfb-style">/* Back-to-portfolio bar. Spec Sheet tokens, set here so every page template gets the same bar. */body>nav.pfb{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:0;padding:0 max(5vw,16px);box-sizing:border-box;width:auto;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:0;border-bottom:1px solid #b4bbbd;border-bottom-color:light-dark(#b4bbbd,#3a4245);font:500 14px/1.3 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:left}body>nav.pfb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none}body>nav.pfb svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>nav.pfb a:hover,body>nav.pfb a:focus-visible{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>nav.pfb a:focus-visible{outline:2px solid #b5136b;outline-offset:2px}@media print{body>nav.pfb{display:none}}body>a.pfb-fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(var(--pfb-b,16px) + env(safe-area-inset-bottom));z-index:18;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:44px;min-height:44px;margin:0;padding:0 18px 0 15px;border-radius:22px;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:1px solid #14181a;border-color:light-dark(#14181a,#e9eceb);box-shadow:0 2px 8px rgba(20,24,26,.18);font:500 14px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}body>a.pfb-fab.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}body>a.pfb-fab svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>a.pfb-fab:hover{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>a.pfb-fab:focus-visible{outline:2px solid #b5136b;outline-offset:2px}body>a.pfb-fab[data-side=right]{left:auto;right:max(16px,env(safe-area-inset-right))}@media (prefers-reduced-motion:reduce){body>a.pfb-fab,body>a.pfb-fab.on{transition:none;transform:none}}@media print{body>a.pfb-fab{display:none}}</style>
 </head>
 <body>
@@ -75,42 +91,44 @@ td.n{font:700 18px "IBM Plex Sans Condensed",sans-serif;white-space:nowrap}
 <header class="band"><div class="wrap">
   <div class="top">
     <div>
-      <p class="kick"><span class="sq"></span>Field manual · Miles Gray, licensed GC, Washington DC</p>
-      <h1>DC residential permitting, routed before the first drawing</h1>
+      <p class="kick"><span class="sq"></span><span class="code">BC-2 · Interactive</span> · Field manual · Miles Gray, licensed GC, Washington DC</p>
+      <h1>DC commercial permit playbook</h1>
     </div>
-    <p class="lede">A DC building permit isn't one review. Depending on the job it can also go through historic preservation, zoning, the environment department, public space and your neighbors. Each one you miss shows up later as a hold. Tick what your job involves to see every review it will go through, in order.</p>
+    <p class="lede">A large commercial project in DC has to clear zoning, historic review, every discipline of building plan review, fire protection, the environment department, public space, special inspections and the certificate of occupancy before anyone can use the building. Pick a project type or tick what it involves to see every review in order, what an agent in my system does at each one, and who signs.</p>
   </div>
-  <nav class="nav" aria-label="Sections"><a href="#router">Route a project</a><a href="#order">Order of operations</a><a href="#rf1">RF-1 numbers</a><a href="#field">Field notes</a><a href="#sources">Sources</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#router">Route a project</a><a href="#flow">The workflow, step by step</a><a href="#agents">How the agent system runs it</a><a href="#field">Field notes</a><a href="#sources">Sources</a></nav>
 
   <div class="router" id="router">
     <div class="ask">
-      <h3>What does the job involve?</h3>
+      <h3>Project type</h3>
+      <span class="code">Sets the boxes below; change any of them</span>
       <div class="preset" id="preset"></div>
+      <h3>What the project involves</h3>
       <div id="qs"></div>
     </div>
     <div class="route" aria-live="polite">
-      <div class="rhd"><div><p class="kick" style="margin:0">Reviews this job goes through</p><h3 style="font-size:20px" id="rsum"></h3></div><div class="big" id="rcount"></div></div>
+      <div class="rhd"><div><p class="kick" style="margin:0">Reviews this project goes through</p><h3 style="font-size:20px" id="rsum"></h3></div><div class="big" id="rcount"></div></div>
       <div id="stops"></div>
     </div>
   </div>
-  <p class="kick" style="margin-top:12px">Based on DOB, DOEE and Office of Planning guidance as of 2026. Check the current rules on each agency's site before you file.</p>
+  <p class="kick" style="margin-top:12px">Agency rules as of 2026. Check each agency's current rules before you file.</p>
 </div></header>
 
-<section class="band rule" id="order"><div class="wrap">
-  <h2>Order of operations</h2>
-  <p class="lede" style="margin-top:10px">Most delays come from doing these out of order: paying for full drawings before zoning is clear, or filing before the neighbors have been notified.</p>
-  <div class="steps" id="steps"></div>
+<section class="band rule" id="flow"><div class="wrap">
+  <h2>The workflow, step by step</h2>
+  <p class="lede" style="margin-top:10px">Zoning and historic review are settled before the owner pays for full drawings, and fire protection runs alongside building plan review so life safety doesn't hold the permit. At every step an agent does the research, checking, drafting and tracking, and a licensed professional reviews and signs whatever is filed.</p>
+  <div class="flow" id="steps"></div>
 </div></section>
 
-<section class="band rule" id="rf1"><div class="wrap split">
-  <div>
-    <h2>RF-1, the rowhouse zone, in five numbers</h2>
-    <p class="lede" style="margin-top:10px">Many of DC's rowhouse blocks are zoned RF-1. A job that stays inside these numbers is matter of right, so no Board of Zoning Adjustment hearing. A job that goes past them needs a BZA special exception or a variance. That adds months, so find out before design. Look up the zone and any historic district on PropertyQuest.</p>
+<section class="band rule" id="agents"><div class="wrap">
+  <h2>How the agent system runs it</h2>
+  <p class="lede" style="margin-top:10px">Each project becomes one workflow in my agent system, a chain of tasks with one task for each review, filing and inspection on the route above.</p>
+  <div class="sys">
+    <div><span class="code">01 · Workflow</span><h3>One task per review</h3><p>The Chief of Staff agent turns the route into tasks, writes the brief for each, and sends it to a research, build or fix agent. Inspections go on the schedule as tasks tied to the work they have to clear.</p></div>
+    <div><span class="code">02 · Runs</span><h3>Every run on the record</h3><p>Each run is logged: what the agent read, what it produced and what changed. Two independent AI reviewers that didn't do the work check it before it reaches me, and the review tracker updates from the record.</p></div>
+    <div><span class="code">03 · Sign-off</span><h3>A person signs everything filed</h3><p>The architect, engineers and I review every drawing, application and comment response before it goes to an agency. A licensed professional signs each one. Decisions about the project stay with people.</p></div>
   </div>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>Standard</th><th>RF-1 limit</th><th>If you need more</th></tr></thead>
-    <tbody id="rft"></tbody>
-  </table></div>
+  <a class="go" href="../index.html#systems">See how the agent system runs (SD-1)</a>
 </div></section>
 
 <section class="band rule" id="field"><div class="wrap">
@@ -120,11 +138,12 @@ td.n{font:700 18px "IBM Plex Sans Condensed",sans-serif;white-space:nowrap}
 
 <section class="band rule" id="sources"><div class="wrap">
   <h2>Sources</h2>
-  <ul class="src" id="srcs"></ul>
+  <ol class="src" id="srcs"></ol>
+  <p class="srcnote">Every source is a page of the DC Department of Buildings (DOB), the Department of Energy and Environment (DOEE), the District Department of Transportation (DDOT), the Office of Planning or DC Fire and EMS (FEMS), opened and checked in 2026. DOB proposed updated construction codes in 2026, so check each agency's current page before you file.</p>
 </div></section>
 
 <footer class="band rule"><div class="wrap foot">
-  <span>Miles Gray · BBCDC Construction, Washington DC · github.com/xmilesx</span>
+  <span>Miles Gray · Licensed general contractor, Washington DC · github.com/xmilesx</span>
   <span>This is a field guide, not legal advice.</span>
 </div></footer>
 
@@ -133,53 +152,97 @@ td.n{font:700 18px "IBM Plex Sans Condensed",sans-serif;white-space:nowrap}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const Q=[
-{id:"small",t:"Small, defined scope only",s:"For example: up to 15 windows in kind, up to 1,000 sq ft of non-structural interior demo, one fixture"},
+{id:"newb",t:"New building or addition",s:"Ground-up construction, or new floors on an existing building"},
+{id:"zone",t:"Needs zoning relief",s:"Goes past a limit of the zone, so the Board of Zoning Adjustment (BZA) has to approve it"},
 {id:"hist",t:"In a historic district or a landmark",s:"Check the address on PropertyQuest"},
-{id:"ext",t:"Changes the outside of the building",s:"Facade, windows, doors, additions, rooftop"},
-{id:"bulk",t:"Adds bulk past the zoning limits",s:"Over 60% lot occupancy, a rear yard under 20 ft, or taller than 35 ft or 3 stories"},
-{id:"units",t:"Takes a rowhouse to 3 or more units",s:"A conversion to an apartment house"},
-{id:"nn",t:"Underpinning, excavation, or structural work near a lot line",s:"Party walls, digging out a basement, work within 3 ft of the neighbor"},
-{id:"dirt",t:"Disturbs 50 sq ft of soil or more",s:"Basement dig-outs, footings, a new slab on soil, landscaping"},
-{id:"swm",t:"Disturbs 5,000 sq ft of soil or more",s:"Rare on one rowhouse lot"},
-{id:"ps",t:"Uses the sidewalk, street or alley",s:"Dumpster, scaffold, a new water or sewer tap, a curb cut"}];
-const PRE=[["Kitchen and bath refresh",["small"]],["Basement dig-out with underpinning",["nn","dirt","ps"]],["Rear addition in a historic district",["hist","ext","bulk","nn","dirt","ps"]],["Third unit conversion",["units","bulk","ext","dirt","ps"]]];
+{id:"fire",t:"Fire protection and life safety",s:"New or changed sprinklers, fire alarm, smoke control or egress"},
+{id:"gen",t:"Emergency generator",s:"Standby power for a data hall, a lab or life safety"},
+{id:"si",t:"Special and third-party inspections",s:"Structure, fireproofing, smoke control, or any inspection a third-party agency performs"},
+{id:"dirt",t:"Disturbs soil",s:"50 sq ft or more needs erosion control; 5,000 sq ft or more adds stormwater"},
+{id:"ps",t:"Uses the sidewalk, street or alley",s:"Staging, a crane or hoist, a curb cut, anything built or installed in public space"},
+{id:"util",t:"Utility work",s:"New or upgraded water, sewer or electric service run through public space"},
+{id:"occ",t:"Work in an occupied building",s:"Tenants in place and fire systems that have to stay live"}];
+const PRE=[
+["Office or lab fit-out",["fire","si","occ"]],
+["New commercial building",["newb","fire","gen","si","dirt","ps","util"]],
+["Data hall",["fire","gen","si","util","occ"]],
+["Retail storefront",["hist","fire","ps","occ"]],
+["Mixed use",["newb","zone","hist","fire","gen","si","dirt","ps","util"]]];
 const STOPS=[
-{k:"zone",when:s=>!s.small,who:"You, before design",t:"Zone and overlay lookup",p:"Look up the lot's zone, historic district and lot size on PropertyQuest. Every review after this depends on it.",time:""},
-{k:"bza",when:s=>s.bulk||s.units,who:"Board of Zoning Adjustment",t:"Special exception or variance",p:"Going over lot occupancy, rear yard or height, or converting to 3 or more units in RF-1, takes BZA relief. Lot occupancy, yards and pervious surface can go by special exception under Subtitle E 5201. Extra height or stories can't. Get the BZA order before you finish the permit drawings.",time:"Plan for months, not weeks"},
-{k:"hpo",when:s=>s.hist&&(s.ext||!s.small),who:"Historic Preservation Office",t:"HPO staff review",p:"In a historic district, the review is an extra step inside the normal permit, not a separate application. HPO handles more than 95% of these. For front alterations, windows and doors, the response usually comes within five business days.",time:"About 5 business days"},
-{k:"hprb",when:s=>s.hist&&(s.bulk||s.units),who:"Historic Preservation Review Board",t:"HPRB concept review",p:"Sizable additions and major alterations go to the board. Do concept review first. The board usually hands final permit review back to HPO staff.",time:"Typically 30 to 60 days after filing"},
-{k:"nn",when:s=>s.nn,who:"Adjoining owners, via DOB",t:"Neighbor notification",p:"Mail the DOB neighbor notification letter to each adjoining owner before you apply. If the work needs access to their property, get the signed access form or a court order. Put the forms and proof of delivery together as one PDF named Neighbor Notification and upload it to plan review.",time:"Before the application"},
-{k:"instant",when:s=>s.small&&!s.ext&&!s.nn&&!s.dirt&&!s.bulk&&!s.units,who:"DOB",t:"Instant Permit",p:"Online and issued right away for defined scopes on one- and two-family homes. The owner applies for building work. Electrical, mechanical and plumbing Instant Permits go to licensed contractors. A historic property may still need a separate historic permit.",time:"Same day"},
-{k:"std",when:s=>!(s.small&&!s.ext&&!s.nn&&!s.dirt&&!s.bulk&&!s.units),who:"DOB",t:"Standard building permit through ProjectDox",p:"Apply in the Permit Wizard, then upload drawings and the required checklist to ProjectDox. The filing fee is 50% of the permit fee, which is based on total construction cost. The permit is only approved once every discipline and outside agency has stamped the plans.",time:"Can run 5 months or more"},
-{k:"esc",when:s=>s.dirt||s.swm,who:"Department of Energy and Environment",t:"Erosion and sediment control plan",p:"Required with the building permit for 50 sq ft or more of land disturbance. A residential job from 50 to 500 sq ft pays the smallest fee tier.",time:"Runs inside plan review"},
-{k:"swm",when:s=>s.swm,who:"Department of Energy and Environment",t:"Stormwater management plan",p:"Required at 5,000 sq ft of land disturbance or more, on top of the erosion and sediment control plan.",time:"Runs inside plan review"},
-{k:"ps",when:s=>s.ps,who:"District Department of Transportation",t:"Public space permit",p:"Any work or equipment in public space needs its own DDOT permit. A DOB permit doesn't cover it.",time:"Separate application"},
-{k:"pre",when:s=>s.dirt||s.swm,who:"Department of Energy and Environment",t:"Pre-construction inspection",p:"Before any land disturbance, the owner, permittee or agent has to complete an on-site or virtual DOEE pre-construction inspection. Perimeter controls get inspected before any other digging.",time:"Before the first shovel"}];
-const STEPS=[["Look up the lot","Get the zone, historic district and lot area from PropertyQuest, plus the permit history on DOB's records search."],["Settle zoning","Check lot occupancy, rear yard, height and unit count against the zone. If any are over, go to BZA before paying for full drawings."],["Talk to HPO early","If the lot is historic, send HPO photos and a sketch. Staff tell you whether this is a staff review or a board review."],["Notify the neighbors","For underpinning, excavation or structural work near the lot line, the letters and access forms go out before the application."],["File the permit","Use the Permit Wizard, then ProjectDox with the checklist. Pay the 50% filing fee."],["Clear the outside agencies","DOEE erosion control, plus stormwater if it applies, and DDOT public space if you need the sidewalk. The permit issues when every discipline and outside agency has signed off."],["Inspect before you dig","Book DOEE's pre-construction inspection and get the perimeter controls approved before any other earth disturbance."]];
-const RF=[["Lot occupancy","60%","BZA special exception"],["Rear yard","20 ft","BZA special exception"],["Height","35 ft and 3 stories","Not available by special exception"],["Principal dwelling units","2","3 or more by BZA special exception, with 900 sq ft of land per unit"],["Pervious surface","0% to 20%, by lot size","BZA special exception"]];
-const NOTES=[["Neighbor notification is notice, not a veto","DOB says the notification informs adjoining owners. It isn't a tool to reject, hold or delay legal work. Under 12A DCMR 3307.2.2, underpinning can be done from your own premises even if the footing extends onto the neighbor's."],["Price permit time like a trade","On renovations from $400K to $700K, permit and inspection time was often the biggest risk to the schedule. I schedule each review as its own line with a duration, so the client sees the critical path before signing."],["Instant Permits replaced postcards","DOB launched Instant Permits in 2026, replacing postcard permits. Window and door replacements in kind are covered, up to set counts. In a historic district, check HPO first."]];
-const SRC=[["DOB, Instant Permits","https://dob.dc.gov/instantpermits"],["DOB, Protection of adjoining property and neighbor notification","https://dob.dc.gov/node/1613291"],["DOB, Neighbor notification guide for permit applicants (2022)","https://dob.dc.gov/sites/default/files/dc/sites/dob/Neighbor-Notification-Permit-Applicant_V_10-3-2022.pdf"],["DOB, ProjectDox","https://dob.dc.gov/projectdox"],["DOB, Permit process overview","https://dob.dc.gov/page/overview-permitting-process-0"],["DOB, Permit fees","https://dob.dc.gov/node/1613851"],["DOEE, Erosion and sediment control","https://doee.dc.gov/esc"],["DOEE, Stormwater and ESC thresholds","https://doee.dc.gov/node/9132"],["DOEE, Pre-construction inspection","https://doee.dc.gov/node/20632"],["Office of Planning, Permits and design review","https://planning.dc.gov/page/permits-design-review"],["Office of Planning, Work requiring staff or HPRB review","https://planning.dc.gov/sites/default/files/dc/sites/op/publication/attachments/Work%2520Requiring%2520Full%2520Staff%2520or%2520HPRB%2520Review.pdf"],["Zoning Regulations of 2016, Subtitle E (RF zones)","https://dcoz.dc.gov/sites/default/files/dc/sites/dcoz/publication/attachments/SubtitleE.pdf"],["Coalition for Smarter Growth, RF zone standards table","https://www.smartergrowth.net/wp-content/uploads/2020/12/Table-3_-Residential-Flat-RF-Zones-Requirements-and-Development-Standards_FNL.pdf"]];
+{when:s=>true,who:"Me, before design",t:"Lot and record lookup",p:"Pull the zone, any historic district or landmark, and the property's permit records. Every review after this depends on them.",time:"Before design",ai:"Pulls the zone and historic status from PropertyQuest and the permit history from DOB's records, with a link to each record, into the project file.",sg:"I check each record against its source before design starts."},
+{when:s=>s.zone,who:"Board of Zoning Adjustment",t:"Zoning relief",p:"If the design needs relief, the Office of Zoning Administration writes a referral memo, usually within 30 business days, or a DC-licensed architect or attorney self-certifies. Owners within 200 feet are notified, and the Advisory Neighborhood Commission is automatically a party. An approved order takes effect 10 days after it is published, and plan review checks the drawings against its conditions.",time:"Before full drawings",ai:"Builds the case file: each zoning limit the design goes past, the notice list and the hearing calendar.",sg:"The architect or attorney certifies; I take the case through the BZA."},
+{when:s=>s.hist,who:"Historic Preservation Office (HPO)",t:"Historic preservation review",p:"Preservation review is an extra step inside the building permit, not a separate application. HPO staff handle more than 95 percent of these through expedited review, and HPO encourages a consultation before filing.",time:"Before the design is fixed",ai:"Assembles the photos and drawing excerpts for the HPO consultation and logs each staff comment as a task.",sg:"The architect presents the design; staff clear it in the permit."},
+{when:s=>s.hist&&(s.newb||s.zone),who:"Historic Preservation Review Board (HPRB)",t:"HPRB concept review",p:"A project that needs the board starts with concept review. The board, the Advisory Neighborhood Commission and the public comment early, and the owner can get concept approval before full working drawings.",time:"Before full drawings",ai:"Outlines the concept submission and logs every board and ANC comment against the sheet it affects.",sg:"The architect presents; I take the case through the board."},
+{when:s=>s.newb||s.zone,who:"DOB and DDOT",t:"Preliminary design review meetings",p:"For a large project such as a new office building, DOB offers a preliminary review of the plans before they are filed. DDOT holds its own for complex or large-scale projects, covering what goes in public space above and below the sidewalk: vaults, areaways, utilities, sheeting and shoring, and streetscape.",time:"Before filing; DDOT's usually after zoning approval",ai:"Drafts the agenda and the question list from the lookup, then turns each answer into a task.",sg:"The architect and engineers present the design."},
+{when:s=>true,who:"DOB plan review, in ProjectDox",t:"Building permit, every discipline",p:"Plans route through zoning, building, fire, structural, mechanical and plumbing, electrical, green and energy review, plus outside agencies such as Historic Preservation, DDOT, DOEE and DC Water. The set carries the code analysis, egress plans with occupant loads, fire separation details, and fire alarm, sprinkler and smoke control details. The permit is approved only when every discipline and outside agency has stamped the plans.",time:"With the permit set",ai:"Checks the drawing set against DOB's plan submission checklist and lists every gap before upload. When comments post, reads each reviewer's comments and drafts a response to each.",sg:"The architect and engineers of record stamp the drawings and sign the responses."},
+{when:s=>s.si||s.newb,who:"DOB, with the owner's special inspections engineer",t:"Special inspection program",p:"The design professional's statement of special inspections goes in with the drawings, and DOB has to accept it. The owner, not the contractor, hires an independent special inspections engineer. DOB won't issue the permit until the minutes of the required pre-construction meeting are accepted.",time:"Before the permit issues",ai:"Turns the statement of special inspections into inspection tasks, each tied to the schedule activity it has to clear.",sg:"The registered design professional signs the statement."},
+{when:s=>s.fire,who:"DOB fire protection review",t:"Sprinkler and fire alarm shop drawings",p:"DOB takes shop drawing applications only with an issued building permit. They go in ProjectDox with the plumbing permit for the sprinklers and the electrical permit for the alarm devices, and are approved before the pipe goes up.",time:"After the permit, before rough-in",ai:"Tracks each shop drawing from submittal to approval and flags any that would land after rough-in on the schedule.",sg:"The fire protection contractor's designer signs the drawings."},
+{when:s=>s.gen,who:"DOEE air quality",t:"Air permit for the generator",p:"Sites using generators generally need a DOEE pre-construction review permit before construction starts, then an operating permit once the engine is in. DOEE also offers standard source category permits for emergency engines.",time:"Before construction",ai:"Drafts the application package from the engine's submittal data and tracks it to approval.",sg:"The owner's engineer reviews the package before it is filed."},
+{when:s=>s.dirt,who:"DOEE",t:"Erosion, sediment and stormwater plans",p:"An erosion and sediment control plan is required at 50 sq ft of land disturbance, and a stormwater management plan at 5,000 sq ft. The plans go to DOEE and into ProjectDox for DOB, which needs a DOB permit application number first.",time:"Inside plan review",ai:"Measures the disturbed area from the site plan and lists which plans the project needs.",sg:"The civil engineer of record stamps the plans."},
+{when:s=>s.ps,who:"DDOT",t:"Public space permit",p:"Any plan to occupy, build or install in public space, which takes in the roadway, tree space, sidewalk and parking lane, needs a DDOT public space permit, applied for in DDOT's online system, TOPS.",time:"Its own application",ai:"Drafts each TOPS application and puts every occupancy window on the schedule as a task.",sg:"I review and file each application."},
+{when:s=>s.util,who:"DDOT and DC Water",t:"Utility work in the street",p:"Water and sewer excavation and electric wiring in public space each take their own DDOT permit in TOPS. DC Water also reviews the building's plans as one of DOB's outside agencies.",time:"Its own application",ai:"Lists each utility connection on the drawings and opens a permit task for each one.",sg:"The engineer of record signs the utility drawings."},
+{when:s=>s.dirt,who:"DOEE",t:"Pre-construction inspection",p:"With an approved DOEE plan and DOB permit in hand, the owner, permittee or agent completes an on-site or virtual DOEE pre-construction inspection before any land disturbance. Stormwater construction takes its own pre-construction inspection.",time:"Before the first shovel",ai:"Books the inspection as a schedule task the day both approvals post.",sg:"The permittee or agent completes it with DOEE."},
+{when:s=>s.occ,who:"FEMS and the building's owner",t:"Work in an occupied building",p:"Once a building is in use, a fire alarm or sprinkler system out of service for 4 hours or more calls for a FEMS fire watch: the whole building patrolled at least hourly until the department ends it in writing. The CO inspector also has to enter occupied tenant spaces, with DOB's tenant inspection consent form.",time:"For as long as the work runs",ai:"Drafts each shutdown notice and fire watch log and tracks the tenant consent forms.",sg:"The landlord approves the fit-out and each shutdown."},
+{when:s=>true,who:"DOB, or an approved third-party agency",t:"Inspections before the work is covered",p:"Each inspection, special inspections included, is passed before the slab is poured or the ceiling closes, and deficiencies are corrected and inspected again. Third-party agencies post each result in Tertius, DOB's inspection marketplace, within 3 business days.",time:"Before each pour and ceiling",ai:"Books inspections as schedule tasks and checks each result against the job card.",sg:"Inspectors sign each result; I clear any deficiency before the work is covered."},
+{when:s=>s.fire,who:"DOB inspectors, with FEMS",t:"Fire and life-safety acceptance",p:"The sprinkler contractor's material and test certificate, the fire alarm completion form and working emergency power for egress lighting, then the final building, MEP and fire inspections, and a FEMS-approved fire safety and evacuation plan where the occupancy needs one.",time:"Before occupancy",ai:"Assembles the test certificates into the CO file and lists anything missing.",sg:"Each contractor signs its test certificate; DOB passes the finals."},
+{when:s=>true,who:"DOB",t:"Certificate of occupancy",p:"A new building gets a core and shell certificate when the core and shell are complete, and tenants then pursue their own for interior fit-outs. A conditional certificate lets finished areas be used while set conditions are met, and the permanent one comes when the building is finished to code. A change of use needs the prior certificate and a building permit.",time:"The last sign-off",ai:"Checks the job card against DOB's certificate of occupancy inspection checklist and lists what is still open.",sg:"DOB issues it after the CO inspection."}];
+const STEPS=[
+["Look up the lot","The zone, any historic district or landmark, the lot and its permit history set every review that follows.","Pulls the zone, historic status and permit history from public records into the project file, with a link to each.","I check every record against its source."],
+["Settle zoning and historic review","Anything past a zoning limit goes to the BZA, and historic work goes to HPO or the board, before the owner pays for full drawings.","Builds the case files: each zoning limit the design goes past, the notice list, the HPO photos.","The architect certifies; I take the cases through the BZA and HPRB."],
+["Meet DOB and DDOT early","Preliminary design review meetings settle the open questions before filing, above and below the sidewalk.","Drafts each agenda and question list and turns every answer into a task.","The design team presents."],
+["Check and file the set","The drawing set goes up in ProjectDox with the plan submission checklist and the statement of special inspections.","Checks the set against DOB's plan submission checklist and lists every gap before upload.","The architect and engineers of record stamp the drawings; a licensed professional files."],
+["Answer the reviewers","Each discipline and outside agency comments in its own review cycle until it stamps the plans.","Reads each reviewer's comments as they post and drafts a response for each, routed to the discipline that owns it.","The architect or engineer who owns each comment edits and signs the response."],
+["Clear the outside agencies","DOEE erosion and stormwater, DDOT public space and utility permits, DOEE air permits for generators, and fire protection shop drawings.","Drafts and keeps the review tracker: one line per review, with status, owner and next action, updated on every run.","Each agency's reviewer approves its part."],
+["Inspect before you cover","Special, third-party and DOB inspections pass before each pour and each ceiling closes.","Books inspections as schedule tasks tied to the work they have to clear, and files each result in the job card.","Inspectors and the special inspections engineer sign each result."],
+["Close out to the certificate of occupancy","Fire and life-safety acceptance, the final inspections, then the conditional and permanent certificates.","Checks the job card against DOB's CO inspection checklist and lists what is still open.","DOB issues the certificate."]];
+const NOTES=[
+["Hundreds of permits, filed myself","As the licensed general contractor, I prepared, filed and expedited hundreds of permits myself, in DC and in Prince George's and Montgomery counties in Maryland."],
+["BZA and HPRB cases","I took zoning and historic cases through the Board of Zoning Adjustment and the Historic Preservation Review Board myself."],
+["Special and third-party inspections","My commercial jobs had third-party and special inspections, and each one went on the schedule as its own task."],
+["Fire and life safety, then the certificate","My jobs passed fire and life-safety inspections, and I obtained the certificates of occupancy."],
+["Stop-work orders and failed inspections","When a job drew a stop-work order or failed an inspection, I cleared it."],
+["Landlord approvals on fit-outs","On tenant fit-outs, I got the landlord's approvals."]];
+const SRC=[
+["DOB, Overview of the permitting process","https://dob.dc.gov/page/overview-permitting-process-0"],
+["DOB, Plan submission checklist (2022)","https://dob.dc.gov/sites/default/files/dc/sites/dob/publication/attachments/DOB-Plan-Submission-Checklist_V_10-1-22.pdf"],
+["DOB, Guide to the BZA application process (2022)","https://dob.dc.gov/sites/default/files/dc/sites/dob/Guide%20to%20the%20BZA%20Application%20Process_11.30.2022.pdf"],
+["DOB, Preliminary design review meeting","https://dob.dc.gov/service/preliminary-design-review-meeting"],
+["Office of Planning, Permits and design review (links PropertyQuest)","https://planning.dc.gov/page/permits-design-review"],
+["DOB, Special Inspection Policy Manual (2023)","https://dob.dc.gov/sites/default/files/dc/sites/dob/Special-Inspection-Policy-Manual%2012.14.2023.pdf"],
+["DOB, Third-Party Program Procedure Manual (2023)","https://dob.dc.gov/sites/default/files/dc/sites/dob/Third-Party_Program_Procedure_Manual%205.15.2023%20.pdf"],
+["DOB, Get an inspection","https://dob.dc.gov/service/get-inspection"],
+["DOB, Shop drawings application, fire alarm and fire suppression","https://dob.dc.gov/node/1616481"],
+["DOB, Certificate of occupancy","https://dob.dc.gov/node/1613286"],
+["DOB, Certificate of occupancy inspection checklist, with building permits","https://dob.dc.gov/sites/default/files/dc/sites/dob/Certificate%20of%20Occupancy%20Inspection%20With%20Building%20Permits%20Checklist.pdf"],
+["DOEE, Stormwater and erosion control thresholds","https://doee.dc.gov/node/9132"],
+["DOEE, Erosion and sediment control","https://doee.dc.gov/esc"],
+["DOEE, Pre-construction inspection","https://doee.dc.gov/node/20632"],
+["DOEE, Apply for an air pollutant permit","https://doee.dc.gov/service/apply-air-pollutant-permit"],
+["DDOT, Permit applications and requirements for public space usage","https://ddot.dc.gov/node/482122"],
+["DDOT, Public space regulation and TOPS","https://ddot.dc.gov/service/public-space-regulation"],
+["DDOT, Preliminary design review meetings","https://ddot.dc.gov/node/482672"],
+["FEMS, Fire Prevention Information Bulletin No. 3, fire watch procedures","https://fems.dc.gov/sites/default/files/dc/sites/fems/publication/attachments/Fire%20Prevention%20Information%20Bulletin%20No.%203%20Fire%20Watch%20Emplementation%20Procedures.pdf"],
+["FEMS, Fire safety and evacuation plan guidelines","https://fems.dc.gov/sites/default/files/dc/sites/fems/publication/attachments/Fire%20Evacuation%20Plan%20Guidelines.pdf"]];
 const st={};
 $("qs").innerHTML=Q.map(q=>`<label class="q"><input type="checkbox" id="q_${q.id}"><span>${esc(q.t)}<small>${esc(q.s)}</small></span></label>`).join("");
-$("preset").innerHTML=PRE.map((p,i)=>`<button class="chip" data-i="${i}">${esc(p[0])}</button>`).join("");
+$("preset").innerHTML=PRE.map((p,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${esc(p[0])}</button>`).join("");
+function mark(){const on=Q.filter(q=>st[q.id]).map(q=>q.id).sort().join();document.querySelectorAll("#preset .chip").forEach(b=>b.setAttribute("aria-pressed",PRE[+b.dataset.i][1].slice().sort().join()===on?"true":"false"))}
 function render(){
   Q.forEach(q=>st[q.id]=$("q_"+q.id).checked);
-  if(st.swm&&!st.dirt){st.dirt=true;$("q_dirt").checked=true}
-  const any=Object.values(st).some(Boolean);
-  const list=any?STOPS.filter(x=>x.when(st)):[];
-  $("rcount").textContent=list.length||"";
-  $("rsum").textContent=any?(list.length===1?"One review":list.length+" reviews, in this order"):"Tick what applies, or start from an example";
-  $("stops").innerHTML=list.length?list.map((x,i)=>`<div class="stop" style="animation-delay:${i*40}ms"><div class="k">${i+1}</div><div><div class="who">${esc(x.who)}</div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p>${x.time?`<div class="t">${esc(x.time)}</div>`:""}</div></div>`).join(""):`<p class="empty">No project selected yet.</p>`;
-  try{localStorage.setItem("dcpp",JSON.stringify(st))}catch(e){}
+  const list=STOPS.filter(x=>x.when(st));
+  $("rcount").textContent=list.length;
+  $("rsum").textContent=list.length+" reviews, in this order";
+  $("stops").innerHTML=list.map((x,i)=>`<div class="stop" style="animation-delay:${i*30}ms"><div class="k">${i+1}</div><div><div class="who">${esc(x.who)}</div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p><div class="t">${esc(x.time)}</div><div class="ai"><div><b>Agent</b>${esc(x.ai)}</div><div><b>Signs</b>${esc(x.sg)}</div></div></div></div>`).join("");
+  mark();
+  try{localStorage.setItem("dcpp_bc2",JSON.stringify(st))}catch(e){}
 }
 Q.forEach(q=>$("q_"+q.id).addEventListener("change",render));
 $("preset").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const on=PRE[+b.dataset.i][1];Q.forEach(q=>$("q_"+q.id).checked=on.includes(q.id));render()});
-let saved=null;try{saved=JSON.parse(localStorage.getItem("dcpp"))}catch(e){}
-const init=saved&&Object.values(saved).some(Boolean)?saved:Object.fromEntries(PRE[2][1].map(k=>[k,true]));
+let saved=null;try{saved=JSON.parse(localStorage.getItem("dcpp_bc2"))}catch(e){}
+const init=saved&&Object.values(saved).some(Boolean)?saved:Object.fromEntries(PRE[4][1].map(k=>[k,true]));
 Q.forEach(q=>$("q_"+q.id).checked=!!init[q.id]);
 render();
-$("steps").innerHTML=STEPS.map(s=>`<div class="step"><h3>${esc(s[0])}</h3><div><p>${esc(s[1])}</p></div></div>`).join("");
-$("rft").innerHTML=RF.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+$("steps").innerHTML=`<div class="fh" aria-hidden="true"><span></span><span>Step</span><span>Where an agent does the work</span><span>Who signs</span></div>`+STEPS.map((s,i)=>`<div class="fr"><div class="n">${i+1}</div><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div><div class="ag"><span class="lb">Agent</span><p>${esc(s[2])}</p></div><div class="sg"><span class="lb">Signs</span><p>${esc(s[3])}</p></div></div>`).join("");
 $("notes").innerHTML=NOTES.map(n=>`<div><h3>${esc(n[0])}</h3><p>${esc(n[1])}</p></div>`).join("");
 $("srcs").innerHTML=SRC.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join("");
 }
