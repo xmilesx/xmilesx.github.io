@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAMPLE regional capital plan for occupied buildings · Miles Gray</title>
+<meta name="description" content="A SAMPLE capital plan for one Mid-Atlantic region: 24 invented projects across seven leased and owned sites in DC, Northern Virginia, suburban Maryland and Baltimore, with a live portfolio board, a quarterly budget, committed and forecast rollup, contingency drawdown, a change-order log, landlord consent, fire protection impairment plans and a one-page PM standard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same tokens and type as the main portfolio page: white ground, plate, ink, muted, hairline, one magenta signal. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--sigsoft:light-dark(#f7e3ee,#3a1426);--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.sheet{border-top:2px solid var(--ink)}
+.sh{margin-bottom:clamp(20px,3vw,32px)}
+.sh h2{font-size:clamp(30px,4vw,46px);max-width:28ch;margin-top:6px}
+.sh p{max-width:70ch;margin:12px 0 0;font-size:17px}
+.src{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+sup.fn{font:500 11px var(--mono);margin-left:1px}
+sup.fn a{text-decoration:none;color:var(--sig)}
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:center}
+.strip span{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+.tag{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.06em;padding:6px 9px;background:var(--sig);color:#fff;vertical-align:middle}
+.tag.sm{font-size:10.5px;padding:3px 6px;vertical-align:2px}
+.note{border-left:3px solid var(--sig);padding:4px 0 4px 14px;max-width:74ch;margin:0 0 20px;font-size:15.5px}
+
+/* Opening */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(38px,5.6vw,72px);font-weight:700;letter-spacing:-.01em;max-width:18ch;margin-top:12px}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);max-width:60ch;margin-top:22px}
+.unit{border:1px solid var(--ink);background:var(--plate);padding:16px 18px}
+.unit h3{font-size:22px;margin:6px 0 10px}
+.unit dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14.5px}
+.unit dt{font:500 12.5px/1.5 var(--mono);color:var(--mute)}
+.unit dd{margin:0}
+.idx{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.idx td{padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+.idx td:first-child{font:500 13px var(--mono);color:var(--mute);width:58px;padding-top:10px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* Filters and KPIs */
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px 14px;align-items:end;border:1.5px solid var(--ink);background:var(--plate);padding:12px 14px;position:sticky;top:0;z-index:5}
+.filters label{display:block;font:500 12px/1.4 var(--mono);color:var(--mute)}
+.filters select{width:100%;min-height:40px;margin-top:3px;font:500 15px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:0;padding:0 8px}
+.filters button{min-height:40px;font:600 15px var(--cond);background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);padding:0 14px;cursor:pointer}
+.filters button:hover{border-color:var(--sig);color:var(--sig)}
+.fcount{grid-column:1/-1;font:500 13px var(--mono);color:var(--mute);margin:0}
+@media(max-width:860px){.filters{grid-template-columns:repeat(2,minmax(0,1fr));position:static}.filters button{grid-column:1/-1}}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:18px}
+.kpis div{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+.kpis div+div{padding-left:12px;border-left:1px solid var(--line)}
+.kpis b{display:block;font:700 clamp(24px,2.6vw,34px)/1 var(--cond)}
+.kpis b.neg{color:var(--sig)}
+.kpis span{display:block;font-size:13.5px;color:var(--mute);margin-top:6px;line-height:1.3}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div+div{border-left:0;padding-left:0}.kpis div:nth-child(even){border-left:1px solid var(--line);padding-left:12px}}
+
+.viewbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 10px}
+.viewbar button{min-height:40px;font:600 15px var(--cond);background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);padding:0 14px;cursor:pointer}
+.viewbar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.viewbar .hint{font:500 13px var(--mono);color:var(--mute);margin-left:6px}
+
+/* Table */
+.tscroll{overflow-x:auto;border:1.5px solid var(--ink);-webkit-overflow-scrolling:touch}
+table.pj{width:100%;border-collapse:collapse;font-size:14px;min-width:1100px}
+.pj abbr{text-decoration:none}
+.pj th,.pj td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.pj thead th{font:600 14.5px var(--cond);background:var(--plate);border-bottom:2px solid var(--ink);white-space:nowrap}
+.pj td.num,.pj th.num{text-align:right;font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.pj tbody tr{cursor:pointer}
+.pj tbody tr:hover,.pj tbody tr[aria-selected=true]{background:var(--sigsoft)}
+.pj td.id{font:500 13px var(--mono);white-space:nowrap}
+.pj td.id button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--sig);text-underline-offset:3px}
+.pj td.id button:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.pill{display:inline-block;font:500 12px/1 var(--mono);padding:4px 6px;border:1px solid var(--line);white-space:nowrap}
+.pill.High{border-color:var(--sig);color:var(--sig)}
+.pill.Medium{border-color:var(--ink)}
+.pill.ok{border-color:var(--ink)}
+.pill.wait{border-style:dashed}
+.pill.hold{border-color:var(--sig);color:var(--sig);border-style:dashed}
+.neg{color:var(--sig)}
+.pj tfoot td{font-weight:600;border-top:2px solid var(--ink);border-bottom:0;background:var(--plate)}
+
+/* Board */
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.col{border:1.5px solid var(--ink);background:var(--plate);display:flex;flex-direction:column}
+.col h3{font-size:17px;padding:8px 10px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;gap:8px}
+.col h3 span{font:500 12.5px var(--mono);color:var(--mute)}
+.col .cards{padding:8px;display:flex;flex-direction:column;gap:8px}
+.bc{all:unset;box-sizing:border-box;display:block;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--line);padding:8px 9px;cursor:pointer;font-size:13.5px;line-height:1.35}
+.bc.High{border-left-color:var(--sig)}
+.bc.Medium{border-left-color:var(--ink)}
+.bc:hover,.bc[aria-pressed=true]{outline:2px solid var(--sig)}
+.bc:focus-visible{outline:3px solid var(--sig)}
+.bc b{display:block;font:600 15px/1.2 var(--cond);margin:2px 0 4px}
+.bc .m{font:500 11.5px var(--mono);color:var(--mute)}
+.bc .r{display:flex;justify-content:space-between;gap:6px;margin-top:5px;font:500 12px var(--mono)}
+.empty{font:500 12.5px var(--mono);color:var(--mute);padding:4px 2px}
+@media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}}
+
+/* Detail */
+.detail{border:1.5px solid var(--ink);border-top:6px solid var(--sig);padding:16px 18px;margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px 28px}
+.detail h3{font-size:25px;margin:4px 0 8px}
+.detail h4{font:600 13px var(--mono);color:var(--mute);margin:0 0 6px;letter-spacing:.02em}
+.detail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:14.5px}
+.detail dt{font:500 12.5px/1.6 var(--mono);color:var(--mute)}
+.detail dd{margin:0}
+.detail p{font-size:15px}
+.detail ul{margin:0;padding-left:18px;font-size:14.5px}
+@media(max-width:900px){.detail{grid-template-columns:minmax(0,1fr)}}
+
+/* Rollup */
+.chartwrap{border:1.5px solid var(--ink);background:var(--plate);padding:12px}
+.chartwrap svg{display:block;width:100%;height:auto}
+.ax{font:500 12.5px var(--mono);fill:var(--mute)}
+.gl{stroke:var(--line);stroke-width:1}
+.bB{fill:none;stroke:var(--ink);stroke-width:1.5}
+.bF{fill:var(--sig)}
+.bC{fill:var(--ink)}
+.lineF{fill:none;stroke:var(--sig);stroke-width:2.5}
+.lineB{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4}
+.lineC{fill:none;stroke:var(--mute);stroke-width:2.5}
+.dd{fill:var(--sig)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 12.5px var(--mono);color:var(--mute);margin:10px 0 0}
+.key i{display:inline-block;width:18px;height:11px;margin-right:6px;vertical-align:-1px}
+.key i.b{border:1.5px solid var(--ink)}
+.key i.c{background:var(--ink)}
+.key i.f{background:var(--sig)}
+.key i.l{height:0;border-top:2.5px solid var(--sig);vertical-align:3px}
+.key i.lb{height:0;border-top:2px dashed var(--ink);vertical-align:3px}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);align-items:start}
+.ct{font-size:20px;margin-bottom:8px}
+@media(max-width:1000px){.charts{grid-template-columns:minmax(0,1fr)}}
+.key i.lc{height:0;border-top:2.5px solid var(--mute);vertical-align:3px}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+table.q{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+.q th,.q td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);font-size:13px;white-space:nowrap}
+.q th:first-child,.q td:first-child{text-align:left}
+.q thead th{font:600 14px var(--cond);border-bottom:2px solid var(--ink);background:var(--plate)}
+.q tr.now td{background:var(--sigsoft)}
+.qscroll{overflow-x:auto;margin-top:16px;border:1px solid var(--line)}
+
+/* CO log */
+table.co{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
+.co th,.co td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.co thead th{font:600 14.5px var(--cond);background:var(--plate);border-bottom:2px solid var(--ink);white-space:nowrap}
+.co td.num{text-align:right;font-family:var(--mono);font-size:13px;white-space:nowrap}
+.co td.m{font:500 12.5px var(--mono);white-space:nowrap}
+.bars .r{display:grid;grid-template-columns:minmax(120px,44%) minmax(0,1fr) 70px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.bars .t{height:12px;background:var(--plate);border:1px solid var(--line);position:relative}
+.bars .t i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.bars .t i.c{background:var(--sig)}
+.bars .v{font:500 12.5px var(--mono);text-align:right}
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 24px;margin:14px 0 0;font-size:14.5px}
+.codes div{padding:6px 0;border-bottom:1px solid var(--line)}
+.codes b{font:500 13px var(--mono);color:var(--sig);margin-right:6px}
+
+/* Rules and standard */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rule{border-top:2px solid var(--ink);padding-top:12px}
+.rule h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px}
+.rule ol,.rule ul{margin:0 0 10px;padding-left:20px;font-size:15.5px}
+.rule li{margin-bottom:6px}
+.gt{width:100%;border-collapse:collapse;font-size:15px}
+.gt th,.gt td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+.gt thead th{font:600 16px var(--cond);border-bottom:2px solid var(--ink)}
+.gt tbody th{font:600 17px/1.25 var(--cond);width:18%}
+.gt td.n{font:700 20px/1 var(--cond);color:var(--sig);width:44px;white-space:nowrap}
+@media(max-width:760px){
+ .gt thead{display:none}
+ .gt tr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+ .gt th,.gt td{border:0;padding:0;width:auto!important}
+ .gt td.n{grid-row:1/span 3}
+ .gt td.out::before{content:"Exit test: ";color:var(--mute)}
+}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 28px;border-top:2px solid var(--ink);margin-top:10px}
+.dash div{border-bottom:1px solid var(--line);padding:10px 0}
+.dash b{display:block;font:600 17px var(--cond)}
+.dash span{font-size:14.5px;color:var(--mute)}
+.meth{width:100%;border-collapse:collapse;font-size:15px}
+.meth th,.meth td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+.meth thead th{font:600 16px var(--cond);border-bottom:2px solid var(--ink)}
+.meth tbody th{font:600 17px/1.25 var(--cond);width:20%}
+.meth td.k{font:500 13px var(--mono);white-space:nowrap}
+@media(max-width:760px){.meth thead{display:none}.meth tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.meth th,.meth td{border:0;padding:2px 0;width:auto!important}.meth td.k::before{content:"In this plan: ";color:var(--mute);font-family:var(--sans)}}
+.mine{background:var(--plate);border:1px solid var(--line)}
+.mine ul{margin:0;padding-left:20px;max-width:80ch}
+.mine li{margin-bottom:8px}
+.foot{background:var(--plate);border-top:1px solid var(--line);font-size:14px}
+.foot h2{font-size:22px;margin-bottom:10px}
+.foot ol{margin:0;padding-left:22px;columns:2 340px;column-gap:40px}
+.foot li{margin:0 0 6px;break-inside:avoid}
+.foot .fnote{color:var(--mute);max-width:84ch;margin-top:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.band{padding:24px 16px}.tscroll,.qscroll{overflow:visible}.filters{position:static}}
+</style>
+<style id="pfb-style">/* Back-to-portfolio bar. Spec Sheet tokens, set here so every page template gets the same bar. */body>nav.pfb{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:0;padding:0 max(5vw,16px);box-sizing:border-box;width:auto;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:0;border-bottom:1px solid #b4bbbd;border-bottom-color:light-dark(#b4bbbd,#3a4245);font:500 14px/1.3 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:left}body>nav.pfb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none}body>nav.pfb svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>nav.pfb a:hover,body>nav.pfb a:focus-visible{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>nav.pfb a:focus-visible{outline:2px solid #b5136b;outline-offset:2px}@media print{body>nav.pfb{display:none}}body>a.pfb-fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(var(--pfb-b,16px) + env(safe-area-inset-bottom));z-index:18;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:44px;min-height:44px;margin:0;padding:0 18px 0 15px;border-radius:22px;background:#f1f3f1;background:light-dark(#f1f3f1,#1a1f21);border:1px solid #14181a;border-color:light-dark(#14181a,#e9eceb);box-shadow:0 2px 8px rgba(20,24,26,.18);font:500 14px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:normal;text-transform:none;white-space:nowrap;color:#14181a;color:light-dark(#14181a,#e9eceb);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}body>a.pfb-fab.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}body>a.pfb-fab svg{flex:none;width:14px;height:10px;color:#b5136b;color:light-dark(#b5136b,#e0479a)}body>a.pfb-fab:hover{text-decoration:underline;text-decoration-color:#b5136b;text-underline-offset:4px;text-decoration-thickness:2px}body>a.pfb-fab:focus-visible{outline:2px solid #b5136b;outline-offset:2px}body>a.pfb-fab[data-side=right]{left:auto;right:max(16px,env(safe-area-inset-right))}@media (prefers-reduced-motion:reduce){body>a.pfb-fab,body>a.pfb-fab.on{transition:none;transform:none}}@media print{body>a.pfb-fab{display:none}}</style>
+</head>
+<body>
+<nav class="pfb" aria-label="Back links"><a href="../../index.html#permitting"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back to portfolio</a></nav><a class="pfb-fab" data-side="right" href="../../index.html#permitting" aria-label="Back to portfolio"><svg viewBox="0 0 14 10" aria-hidden="true" focusable="false"><path d="M5.5 1 1.5 5l4 4M1.5 5H13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Back</a><script>(function(){var n=document.querySelector("nav.pfb"),b=document.querySelector("a.pfb-fab");if(!n||!b||!("IntersectionObserver"in window))return;function lift(){b.style.removeProperty("--pfb-b");var y=innerHeight-6,o=16;[24,innerWidth>600?140:100].forEach(function(x){document.elementsFromPoint(x,y).forEach(function(e){for(var p=e;p&&p!==document.body;p=p.parentElement){if(p===b)return;var s=getComputedStyle(p);if(s.position==="fixed"&&s.visibility!=="hidden"&&s.display!=="none"){o=Math.max(o,innerHeight-p.getBoundingClientRect().top+12);return}}})});if(o>16)b.style.setProperty("--pfb-b",o+"px")}new IntersectionObserver(function(e){var off=!e[0].isIntersecting;if(off)lift();b.classList.toggle("on",off)}).observe(n);addEventListener("resize",function(){if(b.classList.contains("on"))lift()})})()</script>
+<div class="strip"><span>Miles Gray · Work file <b>MG-01</b> · Sheet set P · Regional capital plan · SAMPLE</span></div>
+
+<!-- P-3 Opening -->
+<header class="band" id="top"><div class="in hero">
+<div>
+<span class="code">P-3 · Sheet set index</span> <span class="tag">SAMPLE</span>
+<h1>A regional capital plan for occupied buildings</h1>
+<p class="lede">One region, seven sites and 24 capital projects running at once, most of them inside buildings that stay open while the work goes on. This sheet set shows the method: one plan with budgets, commitments and forecasts by quarter, one change-order log with reason codes, landlord consent and fire protection impairments tracked project by project, a contracting strategy built for volume, and one standard every project manager follows. Every site, project and number here is invented.</p>
+</div>
+<div>
+<div class="unit"><span class="code">The sample region (invented)</span><h3>Mid-Atlantic portfolio</h3>
+<dl>
+<dt>Metros</dt><dd>Washington DC, Northern Virginia, suburban Maryland and Baltimore</dd>
+<dt>Sites</dt><dd>7: offices, a lab and R&amp;D building, a data hall, a distribution center and a light industrial plant. Three leased, four owned</dd>
+<dt>Plan</dt><dd><span id="heroTotal">$0M</span> across <span id="heroCount">24</span> projects, 2027 to 2028</dd>
+<dt>Data date</dt><dd>Q3 2027 (sample)</dd>
+</dl></div>
+<table class="idx" aria-label="Sheets in this set"><tbody>
+<tr><td>P-3.1</td><td><a href="#portfolio">The portfolio: table and board, with live filters</a></td></tr>
+<tr><td>P-3.2</td><td><a href="#rollup">The capital plan by quarter, with contingency drawdown</a></td></tr>
+<tr><td>P-3.3</td><td><a href="#cos">The change-order log, with reason codes</a></td></tr>
+<tr><td>P-3.4</td><td><a href="#occupied">Working in occupied and leased space</a></td></tr>
+<tr><td>P-3.5</td><td><a href="#contracts">Contractor strategy for high-volume work</a></td></tr>
+<tr><td>P-3.6</td><td><a href="#standard">The PM standard: gates and the weekly dashboard</a></td></tr>
+</tbody></table>
+</div>
+</div></header>
+
+<!-- P-3.1 Portfolio -->
+<section class="band sheet" id="portfolio"><div class="in">
+<div class="sh"><span class="code">P-3.1 · Portfolio · SAMPLE</span><h2>The portfolio, project by project</h2>
+<p>Filter by site, stage, risk or whether the space is occupied. Every figure on this page recalculates from the projects you leave in: the totals below, the quarterly plan in P-3.2 and the change-order log in P-3.3. Select a project for its budget, landlord consent status and impairment plan.</p></div>
+<div class="filters" role="group" aria-label="Filters">
+<div><label for="fSite">Site</label><select id="fSite"></select></div>
+<div><label for="fStage">Stage</label><select id="fStage"></select></div>
+<div><label for="fRisk">Risk</label><select id="fRisk"></select></div>
+<div><label for="fOcc">Space</label><select id="fOcc"></select></div>
+<button type="button" id="fReset">Clear filters</button>
+<p class="fcount" id="fcount" aria-live="polite"></p>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="viewbar" role="group" aria-label="View"><button type="button" id="vTable" aria-pressed="true">Table</button><button type="button" id="vBoard" aria-pressed="false">Board by stage</button><span class="hint" id="swipeHint">Amounts in $K. Swipe the table sideways on a phone.</span></div>
+<div id="tableView"><div class="tscroll" tabindex="0" aria-label="Project table, scrolls sideways"><table class="pj"><caption class="sr">SAMPLE project list</caption>
+<thead><tr><th scope="col">ID</th><th scope="col">Project</th><th scope="col">Site</th><th scope="col">Space</th><th scope="col">Stage</th><th scope="col">Risk</th><th scope="col">Contract</th><th scope="col" class="num">Budget</th><th scope="col" class="num">Committed</th><th scope="col" class="num">Forecast</th><th scope="col" class="num">Variance</th><th scope="col">Landlord</th><th scope="col">Impairment</th></tr></thead>
+<tbody id="pjBody"></tbody><tfoot id="pjFoot"></tfoot></table></div></div>
+<div id="boardView" hidden><div class="board" id="board"></div></div>
+<div class="detail" id="detail" aria-live="polite"></div>
+</div></section>
+
+<!-- P-3.2 Rollup -->
+<section class="band sheet" id="rollup"><div class="in">
+<div class="sh"><span class="code">P-3.2 · Capital plan · SAMPLE</span><h2>Budget, committed and forecast by quarter</h2>
+<p>The first chart shows each quarter: the approved budget plan as an outline, the current forecast in magenta, and contracts signed in the quarter in solid ink, up to the data date. The second shows the same three as running totals. Contracts count as committed when they are signed, ahead of the spend they cover. Contingency starts at the amount carried in each budget and draws down as change orders are approved; pending change orders show as the forecast drawdown past the data date.</p></div>
+<div class="charts">
+<div><h3 class="ct">Each quarter</h3>
+<div class="chartwrap"><svg id="chart" viewBox="0 0 440 300" role="img" aria-labelledby="chartT"><title id="chartT">SAMPLE quarterly spend: budget, committed and forecast</title></svg></div>
+<div class="key"><span><i class="b"></i>Budget plan</span><span><i class="c"></i>Committed</span><span><i class="f"></i>Forecast</span></div>
+</div>
+<div><h3 class="ct">Running total</h3>
+<div class="chartwrap"><svg id="cumchart" viewBox="0 0 440 300" role="img" aria-labelledby="cumT"><title id="cumT">SAMPLE cumulative budget, committed and forecast</title></svg></div>
+<div class="key"><span><i class="lb"></i>Budget plan</span><span><i class="lc"></i>Committed</span><span><i class="l"></i>Forecast</span></div>
+</div>
+<div><h3 class="ct">Contingency left</h3>
+<div class="chartwrap"><svg id="cchart" viewBox="0 0 440 300" role="img" aria-labelledby="cchartT"><title id="cchartT">SAMPLE contingency remaining by quarter</title></svg></div>
+<p class="src" id="cnote"></p>
+</div>
+</div>
+<div class="qscroll" tabindex="0" aria-label="Quarterly table, scrolls sideways"><table class="q"><caption class="sr">SAMPLE quarterly rollup, $K</caption>
+<thead><tr><th scope="col">Quarter ($K)</th><th scope="col">Budget plan</th><th scope="col">Committed</th><th scope="col">Forecast</th><th scope="col">Forecast less budget</th><th scope="col">Contingency used</th><th scope="col">Contingency left</th></tr></thead>
+<tbody id="qBody"></tbody></table></div>
+</div></section>
+
+<!-- P-3.3 Change orders -->
+<section class="band sheet" id="cos"><div class="in">
+<div class="sh"><span class="code">P-3.3 · Change-order log · SAMPLE</span><h2>Every change, coded by why it happened</h2>
+<p>One log for the region, so the same reason showing up on five projects is visible as a pattern and not five surprises. A change order is the signed record that changes the work, the contract sum or the contract time; AIA G701 is the common form, signed by owner, contractor and architect. When work can't wait for price and time to be agreed, the owner issues a construction change directive on AIA G714 and the price is settled after.<sup class="fn"><a href="#s4">4</a></sup> On unit-price work the change is a revised work order priced from the same price book.</p></div>
+<div class="two">
+<div><div class="tscroll" tabindex="0" aria-label="Change-order log, scrolls sideways"><table class="co"><caption class="sr">SAMPLE change-order log</caption>
+<thead><tr><th scope="col">CO</th><th scope="col">Quarter</th><th scope="col">Reason</th><th scope="col">Description</th><th scope="col">Form</th><th scope="col">Status</th><th scope="col" class="num">$K</th><th scope="col" class="num">Days</th></tr></thead>
+<tbody id="coBody"></tbody></table></div></div>
+<div><h3 style="font-size:22px;margin-bottom:8px">Net dollars by reason</h3><div class="bars" id="coBars"></div>
+<div class="codes" id="codeKey"></div></div>
+</div>
+</div></section>
+
+<!-- P-3.4 Occupied -->
+<section class="band sheet" id="occupied"><div class="in">
+<div class="sh"><span class="code">P-3.4 · Occupied and leased space · SAMPLE</span><h2>Keeping tenants running while the work happens</h2>
+<p>Two things decide whether a project in a working building starts on time: the landlord's written consent on leased sites, and a fire protection impairment plan wherever a sprinkler or alarm system has to come out of service. Both are tracked on every project in P-3.1. The rules below come from the sources cited; the review periods and hold points are the sample's own.</p></div>
+<div class="rules">
+<div class="rule"><h3>Landlord consent and the work letter</h3>
+<p>Many commercial leases bar alterations without the landlord's consent, and landlords reserve the right to review and approve plans before work begins. A tenant can bargain for the landlord to act reasonably on anything past minor work, while landlords often ask for sole discretion.<sup class="fn"><a href="#s6">6</a></sup> For the initial build-out, the work letter sets the plan approval process, the allowance and the dates that trigger rent.<sup class="fn"><a href="#s7">7</a></sup> When the landlord builds, the letter typically gives a fixed period to approve plans, puts cost over the allowance on the tenant, gives the landlord approval rights over tenant changes, and keeps tenant delays from pushing rent commencement.<sup class="fn"><a href="#s8">8</a></sup></p>
+<ol>
+<li><b>Read the lease first.</b> Pull the alterations clause and work letter for each leased site into the project file at intake: what needs consent, the review period, approved contractor lists, insurance, after-hours rules and what must be removed at lease end.</li>
+<li><b>Submit once, complete.</b> Drawings, scope narrative, schedule, contractor and insurance certificates and the impairment plan go in one package.</li>
+<li><b>Track the clock.</b> The sample uses a 10 business day review target; each lease sets its own.</li>
+<li><b>Carry conditions into the contract.</b> Landlord conditions become contract requirements and, if they add cost, a coded change (reason LL).</li>
+<li><b>No notice to proceed</b> on a leased site without written consent in the file.</li>
+</ol></div>
+<div class="rule"><h3>Fire protection impairments and fire watch</h3>
+<p>The building owner assigns an impairment coordinator. Every preplanned impairment is authorized by that coordinator after confirming its extent and duration, inspecting the area for added risk, recommending mitigation, notifying the fire department, insurer, alarm company and owner, tagging the system and staging tools and materials at the site. When a system will be out more than 10 hours in a 24-hour period, the coordinator arranges evacuation of the area, an approved fire watch, a temporary water supply or an approved program to control ignition sources. Before protection is declared restored, the system is inspected and tested, the same parties are told, and the tag comes off.<sup class="fn"><a href="#s1">1</a></sup></p>
+<p>The fire code says the same in its out-of-service section: notify the fire department and the fire code official at once, and where the official requires it, evacuate or post an approved fire watch whose only job is constant patrol, with at least one approved way to call the fire department.<sup class="fn"><a href="#s2">2</a></sup> Local rules can be tighter. In DC, Fire and EMS calls for a fire watch when an alarm or sprinkler system is out for maintenance 4 hours or longer, staffed by a contracted monitoring or security company, every part of the building checked at least hourly, and ended only with the department's written authorization.<sup class="fn"><a href="#s3">3</a></sup></p>
+<ul>
+<li><b>Phase to keep tenants operating.</b> Impair one zone at a time, put systems back in service each night, and schedule tie-ins for nights, weekends or planned shutdowns.</li>
+<li><b>Plan in writing.</b> Every project with an impairment carries one in P-3.1, sent with the landlord package.</li>
+</ul></div>
+</div>
+</div></section>
+
+<!-- P-3.5 Contracts -->
+<section class="band sheet" id="contracts"><div class="in">
+<div class="sh"><span class="code">P-3.5 · Contractor strategy · SAMPLE</span><h2>Matching the contract to the work</h2>
+<p>Twenty-four projects can't each run a full design and bid cycle. The plan sorts work into four lanes so that repeatable work moves fast on pre-agreed prices and complex work in live buildings gets a contractor at the table before design is final. The counts recalculate with the filters.</p></div>
+<table class="meth">
+<thead><tr><th scope="col">Lane</th><th scope="col">Used for</th><th scope="col">How it is priced and controlled</th><th scope="col">In this plan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unit price (job order)</th><td>Repeatable repair and renovation that needs little design: restrooms, dock doors, casework, finishes.</td><td>A competitively bid coefficient applied to a published unit price book. The contractor and owner agree the scope on a site walk, then the work order is priced line by line; the unit prices aren't negotiated, the scope and quantities are. Washington State's guidelines require at least 80% of each work order's value to come from the book and cap each work order at $500,000.<sup class="fn"><a href="#s5">5</a></sup></td><td class="k" data-m="Unit price"></td></tr>
+<tr><th scope="row">Master service agreement</th><td>Recurring trade work across sites: controls, lighting, security devices.</td><td>Pre-negotiated rates, insurance and terms with a short list of vendors; each project issues a work order against it.</td><td class="k" data-m="MSA"></td></tr>
+<tr><th scope="row">Lump sum, competitively bid</th><td>Fully designed fit-outs and replacements: floors, lobbies, roofs, fire alarm systems.</td><td>Three or more qualified bidders, leveled bids, award on scope and price.</td><td class="k" data-m="Lump sum"></td></tr>
+<tr><th scope="row">GMP with a construction manager</th><td>Complex work in live buildings: lab suites, the data hall, chiller plants, production lines.</td><td>Contractor hired during design for phasing, pricing and shutdown planning; a guaranteed maximum price at the end of design with open-book subcontract buyout.</td><td class="k" data-m="GMP"></td></tr>
+</tbody></table>
+</div></section>
+
+<!-- P-3.6 Standard -->
+<section class="band sheet" id="standard"><div class="in">
+<div class="sh"><span class="code">P-3.6 · PM standard · SAMPLE</span><h2>One page every project manager runs on</h2>
+<p>Six gates from intake to closeout. A project doesn't pass a gate until its exit test is true, and the stage on the board only moves when it does.</p></div>
+<table class="gt">
+<thead><tr><th></th><th scope="col">Gate</th><th scope="col">What happens</th><th scope="col">Exit test</th></tr></thead>
+<tbody>
+<tr><td class="n">G1</td><th scope="row">Intake</th><td>Request logged with the business need, site, occupied or vacant, and a first cost range. Lease clauses pulled for leased sites.</td><td class="out">Sponsor named, cost range within the plan, landlord rules on file.</td></tr>
+<tr><td class="n">G2</td><th scope="row">Scope and funding</th><td>Scope narrative, budget with contingency set by risk (10% low, 10 to 12% medium, 15% high in this sample), contract lane chosen from P-3.5.</td><td class="out">Budget approved and loaded in the plan.</td></tr>
+<tr><td class="n">G3</td><th scope="row">Design and consent</th><td>Drawings, permit set, phasing plan, impairment plan, landlord submission.</td><td class="out">Landlord consent in writing on leased sites; permit filed.</td></tr>
+<tr><td class="n">G4</td><th scope="row">Bid and award</th><td>Bids leveled against the estimate, or the GMP or work order priced. Award recommendation names the variance to budget.</td><td class="out">Contract signed, committed cost entered, schedule baselined.</td></tr>
+<tr><td class="n">G5</td><th scope="row">Construction</th><td>Weekly dashboard, change orders coded and logged, impairments authorized and restored, tenant notices sent ahead of each phase.</td><td class="out">Substantial completion, inspections passed, systems restored and tested.</td></tr>
+<tr><td class="n">G6</td><th scope="row">Closeout</th><td>Punch list, as-builts, warranties, operations and maintenance manuals, final lien waivers, landlord close-out requirements, lessons logged.</td><td class="out">Final cost posted, unused contingency released to the region.</td></tr>
+</tbody></table>
+<h3 style="font-size:24px;margin:28px 0 4px">The weekly dashboard, one row per project</h3>
+<p style="max-width:70ch">Updated by each PM every week, and the same fields drive the table, board and plan above.</p>
+<div class="dash">
+<div><b>Stage and next gate</b><span>Current gate and the date the next one is due.</span></div>
+<div><b>Budget, committed, forecast</b><span>Forecast at completion with pending changes and priced exposure in it.</span></div>
+<div><b>Contingency left</b><span>Dollars and percent, with the drawdown since last week.</span></div>
+<div><b>Change orders</b><span>New this week, by reason code, approved or pending.</span></div>
+<div><b>Schedule</b><span>Forecast completion quarter against the baseline.</span></div>
+<div><b>Landlord consent</b><span>Not needed, not submitted, in review, approved, or approved with conditions.</span></div>
+<div><b>Impairments</b><span>Planned this week, active, restored; any fire watch on.</span></div>
+<div><b>Tenant impact</b><span>Shutdowns, after-hours work and notices sent.</span></div>
+<div><b>Risk and the ask</b><span>Top risk in one line, and what the PM needs from the region.</span></div>
+</div>
+</div></section>
+
+<!-- What I bring -->
+<section class="band sheet mine" id="mine"><div class="in">
+<div class="sh"><span class="code">P-3 · Behind the sample</span><h2>What I bring to it</h2></div>
+<ul>
+<li>As the owner of Smith Commons and Smith Public Trust, I negotiated the commercial leases, set the budgets, negotiated the architect and contractor contracts, and hired and managed both to build each space.</li>
+<li>As founder and licensed general contractor of BBCDC, I ran five to six projects at once, $400K to $2M+ each, across residential, light commercial and commercial work in DC and Maryland.</li>
+<li>I spent 7+ years in commercial estimating, including GMP and negotiated bids, and managed estimators for 2+ years.</li>
+<li>I handled commercial change orders and kept the change-order logs, along with the schedules and the drawing, RFI and submittal logs.</li>
+<li>I got landlord approvals on tenant fit-outs, and passed inspections in DC and Maryland as the licensed general contractor, fire and life safety included.</li>
+<li>I rolled out Procore and Buildertrend to my teams, subs and clients, and tracked adoption, the same way a regional standard gets used by every PM.</li>
+</ul>
+</div></section>
+
+<footer class="band foot"><div class="in">
+<h2>Sources</h2>
+<ol>
+<li id="s1"><a href="https://www.clevelandohio.gov/sites/clevelandohio/files/Fire-Protection-Maintenance%20(11-11-2022).pdf">NFPA 25 (2020), Chapter 15, Impairments: sections 15.2, 15.5, 15.6 and 15.7, as excerpted by the City of Cleveland</a></li>
+<li id="s2"><a href="https://up.codes/viewer/utah/ifc-2024/chapter/9/fire-protection-and-life-safety-systems">International Fire Code (2024), Section 901.7, Systems out of service, as adopted in Utah (UpCodes)</a>; fire watch personnel duties in <a href="https://up.codes/viewer/utah/ifc-2024/chapter/4/emergency-planning-and-preparedness">Section 403.11.1</a>; the preplanned impairment steps also at <a href="https://www.syr.gov/Departments/Fire/Fire-Prevention-Bureau/FireProtectionSystemOOS/Codes-Requirements">City of Syracuse, F901.7</a></li>
+<li id="s3"><a href="https://fems.dc.gov/sites/default/files/dc/sites/fems/publication/attachments/Fire%20Prevention%20Information%20Bulletin%20No.%203%20Fire%20Watch%20Emplementation%20Procedures.pdf">DC Fire and EMS, Fire Prevention Information Bulletin No. 3, fire watch procedures</a></li>
+<li id="s4"><a href="https://learn.aiacontracts.com/articles/construction-change-directive-vs-change-order/">AIA Contract Documents, Construction change directives vs. change orders (G701 and G714)</a></li>
+<li id="s5"><a href="https://des.wa.gov/sites/default/files/2022-06/JOC-BestPracticesGuidelines_10-21-21.pdf">Washington State Capital Projects Review Board, Job Order Contracting Best Practices Guidelines, 2021</a></li>
+<li id="s6"><a href="https://www.nolo.com/legal-encyclopedia/clb-alterations-improvements-commercial-tenancy.html">Nolo, Alterations and improvements in your commercial lease</a></li>
+<li id="s7"><a href="https://www.haynesboone.com/news/publications/making-lease-letters-work">Haynes Boone, Making lease letters work, 2017</a></li>
+<li id="s8"><a href="https://www.americanbar.org/groups/real_property_trust_estate/resources/probate-property/2023-may-june/lease-work-letters-part-one-when-landlord-performs-work">American Bar Association, Probate and Property, Lease work letters, part one: when the landlord performs the work, 2023</a></li>
+</ol>
+<p class="fnote">SAMPLE. Every site, project, amount, change order, consent status and impairment on this page is invented to show the method. The local fire code official and each lease govern a real project; the review periods, contingency rates and hold points here are the sample's own.</p>
+</div></footer>
+
+<script>
+(function(){
+var Q=['Q1 2027','Q2 2027','Q3 2027','Q4 2027','Q1 2028','Q2 2028','Q3 2028','Q4 2028'];
+var NOW=2; /* data date: Q3 2027 */
+var SITES={
+DC1:{n:'DC office, floors 2 to 6',m:'Washington DC',t:'Office',l:'Leased'},
+NV1:{n:'Reston office campus',m:'Northern Virginia',t:'Office',l:'Owned'},
+NV2:{n:'Loudoun data hall',m:'Northern Virginia',t:'Data hall',l:'Leased'},
+MD1:{n:'Rockville lab and R&D',m:'Suburban Maryland',t:'Lab and R&D',l:'Leased'},
+MD2:{n:'Columbia light industrial',m:'Suburban Maryland',t:'Light industrial',l:'Owned'},
+BA1:{n:'Baltimore distribution center',m:'Baltimore',t:'Warehouse and distribution',l:'Owned'},
+BA2:{n:'Baltimore office and training',m:'Baltimore',t:'Office',l:'Leased'}};
+var STAGES=['Intake','Design','Bid','Construction','Closeout'];
+var COMMIT={Intake:0,Design:.07,Bid:.09,Construction:.92,Closeout:1};
+/* id, site, name, occupied?, stage, risk, base estimate $K, contingency $K, contract lane, start q, finish q, slip q, exposure $K, landlord status, impairment plan or '' */
+var P=[
+['DC1-01','DC1','Floors 4 to 6 workplace refresh',1,'Construction','Medium',3400,340,'GMP',0,3,0,0,'Approved with conditions','Sprinkler heads and alarm devices relocated one floor at a time. Each floor\u2019s zone is out of service during work hours only and restored each night, under 4 hours per shift, so no fire watch is triggered. Tenant notices one week ahead.'],
+['DC1-02','DC1','Lobby and elevator lobby upgrade',1,'Design','Medium',1900,190,'Lump sum',2,5,0,60,'In review','Alarm devices in the lobby on a preplanned impairment, nights only. Elevator recall tested before restoration.'],
+['DC1-03','DC1','Conference center and AV',1,'Bid','Low',1200,120,'Lump sum',2,4,0,0,'Approved','Ceiling alarm devices moved during a single night shift; zone restored and tested before the floor opens.'],
+['DC1-04','DC1','Restroom and accessibility upgrades, 5 floors',1,'Intake','Low',1250,125,'Unit price',3,5,0,0,'Not submitted',''],
+['NV1-01','NV1','Building B roof replacement',1,'Construction','Medium',2600,260,'Lump sum',1,3,0,0,'Not needed (owned)','No system impairment. Hot work under permit with a post-work fire check.'],
+['NV1-02','NV1','Chiller and cooling tower replacement',1,'Bid','High',4800,720,'GMP',2,6,0,180,'Not needed (owned)',''],
+['NV1-03','NV1','Building A floor 3 open office conversion',0,'Design','Medium',3900,430,'Lump sum',3,6,0,0,'Not needed (owned)','Floor 3 sprinkler zone out for branch line changes while floors 1, 2 and 4 stay occupied. Daily restoration, impairment tags at the riser and alarm panel.'],
+['NV1-04','NV1','Parking garage structural repairs',1,'Construction','High',2200,330,'Unit price',1,4,0,90,'Not needed (owned)','Dry standpipe out of service one garage level at a time. Fire department notified before each level; level closed to parking while out.'],
+['NV1-05','NV1','Campus fire alarm panel and device replacement',1,'Design','High',1800,270,'Lump sum',3,6,0,0,'Not needed (owned)','One building at a time. Old and new systems run side by side until acceptance; any outage over 4 hours gets a contracted fire watch patrolling hourly.'],
+['NV2-01','NV2','Data hall 2 fit-out, 2 MW',0,'Construction','High',9800,1180,'GMP',0,4,1,250,'Approved with conditions','Preaction system for the new hall ties into the live main serving hall 1. Tie-in in a planned window under the coordinator\u2019s authorization, hall 1 kept on detection throughout.'],
+['NV2-02','NV2','Hall 1 UPS battery replacement',1,'Bid','High',1400,210,'Lump sum',2,3,0,0,'Approved','Battery room detection zone bypassed one string at a time, restored and tested before the next.'],
+['MD1-01','MD1','Lab suite 200 renovation',0,'Construction','High',5200,780,'GMP',0,4,1,160,'Approved with conditions','Suite 200 sprinkler zone impaired for the gut. Adjacent occupied labs stay protected; fire separation and smoke barriers checked weekly.'],
+['MD1-02','MD1','Fume hood and lab exhaust upgrade',1,'Design','High',2300,345,'GMP',3,6,0,120,'In review',''],
+['MD1-03','MD1','Lab bench and casework reconfiguration, 3 suites',1,'Intake','Low',1150,115,'Unit price',4,6,0,0,'Not submitted',''],
+['MD1-04','MD1','Emergency generator and transfer switch replacement',1,'Bid','High',1700,255,'Lump sum',2,4,0,0,'Information requested','Fire alarm and egress lighting run on battery during transfer tests. Any outage of 4 hours or more gets a fire watch.'],
+['MD2-01','MD2','Production line 2 floor and utility drops',1,'Construction','Medium',2900,290,'GMP',1,4,0,0,'Not needed (owned)','Sprinkler zone over line 2 out during the planned production shutdown only; restored before restart.'],
+['MD2-02','MD2','Dust collection and hot work bay',1,'Design','Medium',1500,150,'Lump sum',3,5,0,0,'Not needed (owned)',''],
+['MD2-03','MD2','Office mezzanine conversion',0,'Closeout','Low',1100,110,'Lump sum',0,2,0,0,'Not needed (owned)','Completed. Sprinkler and alarm restored and tested; tags removed.'],
+['BA1-01','BA1','Dock door and leveler replacement, 24 doors',1,'Construction','Low',1300,130,'Unit price',1,3,0,0,'Not needed (owned)',''],
+['BA1-02','BA1','High-bay sprinkler upgrade',1,'Bid','High',3600,540,'GMP',2,5,0,140,'Not needed (owned)','One racking bay at a time, each impaired more than 10 hours: approved fire watch, no hot work in the bay, insurer and fire department notified before each bay.'],
+['BA1-03','BA1','LED lighting and controls retrofit',1,'Closeout','Low',1250,125,'MSA',0,2,0,0,'Not needed (owned)',''],
+['BA1-04','BA1','Roof replacement, solar-ready structure',1,'Intake','Medium',3100,310,'Lump sum',4,7,0,0,'Not needed (owned)',''],
+['BA2-01','BA2','Training floor build-out',0,'Design','Medium',2100,210,'Lump sum',3,5,0,0,'In review','Floor sprinkler and alarm zones out during work hours; other tenants\u2019 floors unaffected. Landlord\u2019s fire alarm vendor programs the new devices.'],
+['BA2-02','BA2','HVAC controls upgrade',1,'Intake','Low',1050,105,'MSA',4,6,0,0,'Not submitted','']
+];
+var RC={OP:'Occupancy and phasing',UC:'Unforeseen condition',DE:'Design error or omission',AH:'Code or inspector requirement',LL:'Landlord requirement',OC:'Owner change',VE:'Value engineering credit'};
+/* project, no, quarter, reason, description, form, status, $K, days */
+var C=[
+['DC1-01',1,0,'OP','Night shift for floor 5 work next to a live trading area','G701','Approved',68,0],
+['DC1-01',2,0,'UC','Asbestos mastic under carpet, abatement on floor 4','G701','Approved',112,10],
+['DC1-01',3,1,'LL','Base building riser firestopping the landlord required','G701','Approved',41,0],
+['DC1-01',4,2,'DE','Sprinkler relocations missing from the ceiling plans','G701','Pending',36,0],
+['NV1-01',1,1,'UC','Wet roof insulation beyond the allowance','G701','Approved',145,8],
+['NV1-01',2,1,'VE','Alternate membrane, same warranty','G701','Approved',-60,0],
+['NV1-04',1,1,'UC','Spalled concrete beyond the unit quantities','Work order','Approved',188,12],
+['NV1-04',2,1,'OP','Extra parking moves to keep two levels open','Work order','Approved',42,0],
+['NV2-01',1,0,'OC','400 kW of added rack capacity','G701','Approved',620,15],
+['NV2-01',2,0,'AH','Added alarm devices from plan review comments','G701','Approved',48,0],
+['NV2-01',3,1,'LL','Landlord\u2019s commissioning agent witnessing tests','G701','Approved',55,0],
+['NV2-01',4,1,'VE','Alternate cooling units, same capacity','G701','Approved',-140,0],
+['NV2-01',5,2,'DE','Busway clearance conflict with cable tray','G714','CCD issued',92,5],
+['MD1-01',1,0,'UC','Abandoned lab drain lines in the slab','G701','Approved',96,6],
+['MD1-01',2,1,'AH','Eyewash and safety shower relocations','G701','Approved',38,0],
+['MD1-01',3,1,'LL','Exhaust stack height the landlord required','G714','CCD issued',74,4],
+['MD1-01',4,1,'OP','Night work next to occupied suite 210','G701','Approved',52,0],
+['MD1-01',5,2,'OC','Added cold room','G701','Pending',210,10],
+['MD2-01',1,1,'UC','Slab thinner than the drawings, added saw cutting and dowels','G701','Approved',130,9],
+['MD2-01',2,1,'OP','Weekend tie-ins during the production shutdown','G701','Approved',60,0],
+['MD2-01',3,2,'OC','Added compressed air drops','G701','Pending',44,0],
+['MD2-03',1,0,'OC','Finish upgrade at the mezzanine stair','G701','Approved',35,0],
+['MD2-03',2,0,'AH','Added exit signs and egress lighting from inspection','G701','Approved',18,0],
+['BA1-01',1,1,'UC','Damaged pit edges at 6 doors','Work order','Approved',58,0],
+['BA1-03',1,0,'VE','Fixture substitution','Work order','Approved',-45,0],
+['BA1-03',2,1,'OC','Added yard lighting','Work order','Approved',62,0]
+];
+var $=function(id){return document.getElementById(id)};
+function k(v){var s=Math.round(Math.abs(v)).toLocaleString('en-US');return (v<0?'-':'')+s;}
+function mm(v){return '$'+(v/1000).toFixed(1)+'M';}
+var byId={};
+var proj=P.map(function(r){
+  var o={id:r[0],site:r[1],name:r[2],occ:r[3]?'Occupied':'Vacant',stage:r[4],risk:r[5],E:r[6],C:r[7],lane:r[8],s:r[9],e:r[10],slip:r[11],exp:r[12],ll:SITES[r[1]].l==='Owned'?'Not needed (owned)':r[13],imp:r[14]};
+  o.B=o.E+o.C; o.cos=C.filter(function(c){return c[0]===o.id;});
+  var appr=0,pend=0; o.cos.forEach(function(c){if(c[6]==='Pending')pend+=c[7];else appr+=c[7];});
+  o.appr=appr;o.pend=pend;
+  o.committed=Math.round(o.E*COMMIT[o.stage])+(o.stage==='Construction'||o.stage==='Closeout'?appr:0);
+  o.F=o.E+appr+pend+o.exp; o.V=o.B-o.F; o.Cleft=o.C-appr-pend;
+  byId[o.id]=o; return o;});
+
+/* filters */
+function opts(sel,list,all){sel.innerHTML='<option value="">'+all+'</option>'+list.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('');}
+opts($('fSite'),Object.keys(SITES).map(function(s){return [s,SITES[s].n+' ('+SITES[s].l.toLowerCase()+')'];}),'All 7 sites');
+opts($('fStage'),STAGES.map(function(s){return [s,s];}),'All stages');
+opts($('fRisk'),['High','Medium','Low'].map(function(s){return [s,s];}),'All risk levels');
+opts($('fOcc'),[['Occupied','Occupied'],['Vacant','Vacant']],'All spaces');
+var sel=null,view='table';
+function filtered(){var f={site:$('fSite').value,stage:$('fStage').value,risk:$('fRisk').value,occ:$('fOcc').value};
+  return proj.filter(function(p){return (!f.site||p.site===f.site)&&(!f.stage||p.stage===f.stage)&&(!f.risk||p.risk===f.risk)&&(!f.occ||p.occ===f.occ);});}
+function llPill(s){var c=/^Approved/.test(s)||/owned/.test(s)?'ok':/review|requested/i.test(s)?'wait':'hold';if(/owned/.test(s))c='';return '<span class="pill '+c+'">'+s+'</span>';}
+
+function kpis(L){var t={B:0,Cm:0,F:0,C:0,Cl:0};L.forEach(function(p){t.B+=p.B;t.Cm+=p.committed;t.F+=p.F;t.C+=p.C;t.Cl+=p.Cleft;});
+  var v=t.B-t.F,pc=t.C?Math.round(100*t.Cl/t.C):0;
+  var occ=L.filter(function(p){return p.occ==='Occupied';}).length,imp=L.filter(function(p){return p.imp&&p.stage!=='Closeout';}).length;
+  $('kpis').innerHTML='<div><b>'+L.length+'</b><span>projects ('+occ+' in occupied space)</span></div><div><b>'+mm(t.B)+'</b><span>approved budget, contingency included</span></div><div><b>'+mm(t.Cm)+'</b><span>committed under contract</span></div><div><b>'+mm(t.F)+'</b><span>forecast at completion</span></div><div><b class="'+(v<0?'neg':'')+'">'+(v<0?'-':'+')+mm(Math.abs(v)).slice(1).replace(/^/,'$')+'</b><span>budget less forecast</span></div><div><b class="'+(pc<50?'neg':'')+'">'+pc+'%</b><span>contingency left ('+mm(t.Cl)+'), '+imp+' open impairment plans</span></div>';
+  return t;}
+
+function table(L,t){var h='';L.forEach(function(p){h+='<tr data-id="'+p.id+'" aria-selected="'+(sel===p.id)+'"><td class="id"><button type="button" data-id="'+p.id+'">'+p.id+'</button></td><td>'+p.name+'</td><td><abbr title="'+SITES[p.site].n+'">'+SITES[p.site].m.replace('Northern Virginia','N. Virginia').replace('Suburban Maryland','Sub. Maryland').replace('Washington DC','DC')+'</abbr><br><span class="code">'+SITES[p.site].t+'</span></td><td>'+p.occ+'</td><td>'+p.stage+'</td><td><span class="pill '+p.risk+'">'+p.risk+'</span></td><td>'+p.lane+'</td><td class="num">'+k(p.B)+'</td><td class="num">'+k(p.committed)+'</td><td class="num">'+k(p.F)+'</td><td class="num'+(p.V<0?' neg':'')+'">'+k(p.V)+'</td><td>'+llPill(p.ll)+'</td><td>'+(p.imp?(p.stage==='Closeout'?'Restored':'Plan on file'):'None')+'</td></tr>';});
+  $('pjBody').innerHTML=h||'<tr><td colspan="13">No projects match these filters.</td></tr>';
+  $('pjFoot').innerHTML='<tr><td colspan="7">Total, '+L.length+' projects ($K)</td><td class="num">'+k(t.B)+'</td><td class="num">'+k(t.Cm)+'</td><td class="num">'+k(t.F)+'</td><td class="num'+(t.B-t.F<0?' neg':'')+'">'+k(t.B-t.F)+'</td><td colspan="2"></td></tr>';}
+
+function board(L){$('board').innerHTML=STAGES.map(function(s){var its=L.filter(function(p){return p.stage===s;});var sum=its.reduce(function(a,p){return a+p.F;},0);
+  return '<div class="col"><h3>'+s+'<span>'+its.length+' · '+mm(sum)+'</span></h3><div class="cards">'+(its.map(function(p){return '<button type="button" class="bc '+p.risk+'" data-id="'+p.id+'" aria-pressed="'+(sel===p.id)+'"><span class="m">'+p.id+' · '+p.occ+'</span><b>'+p.name+'</b><span class="m">'+SITES[p.site].n+'</span><span class="r"><span>'+p.risk+'</span><span>'+mm(p.F)+'</span></span></button>';}).join('')||'<p class="empty">None</p>')+'</div></div>';}).join('');}
+
+function detail(L){if(!sel||!L.some(function(p){return p.id===sel;}))sel=L.length?L[0].id:null;
+  var d=$('detail');if(!sel){d.innerHTML='<p>No project selected.</p>';return;}var p=byId[sel],st=SITES[p.site];
+  var cos=p.cos.map(function(c){return '<li>CO '+c[1]+', '+RC[c[3]]+': '+c[4]+' ($'+k(c[7])+'K, '+c[6].toLowerCase()+')</li>';}).join('')||'<li>None logged.</li>';
+  d.innerHTML='<div><span class="code">'+p.id+' · SAMPLE</span><h3>'+p.name+'</h3><dl><dt>Site</dt><dd>'+st.n+', '+st.m+'</dd><dt>Type</dt><dd>'+st.t+', '+st.l.toLowerCase()+'</dd><dt>Space</dt><dd>'+p.occ+'</dd><dt>Stage</dt><dd>'+p.stage+'</dd><dt>Risk</dt><dd>'+p.risk+'</dd><dt>Contract</dt><dd>'+p.lane+'</dd><dt>Schedule</dt><dd>'+Q[p.s]+' to '+Q[Math.min(7,p.e+p.slip)]+(p.slip?' (baseline '+Q[p.e]+')':'')+'</dd></dl></div>'+
+  '<div><h4>COST ($K)</h4><dl><dt>Estimate</dt><dd>'+k(p.E)+'</dd><dt>Contingency</dt><dd>'+k(p.C)+' ('+Math.round(100*p.C/p.E)+'%)</dd><dt>Budget</dt><dd>'+k(p.B)+'</dd><dt>Committed</dt><dd>'+k(p.committed)+'</dd><dt>Changes</dt><dd>'+k(p.appr)+' approved, '+k(p.pend)+' pending</dd><dt>Exposure</dt><dd>'+k(p.exp)+' priced, not yet committed</dd><dt>Forecast</dt><dd>'+k(p.F)+'</dd><dt>Contingency left</dt><dd'+(p.Cleft<0?' class="neg"':'')+'>'+k(p.Cleft)+'</dd></dl><h4 style="margin-top:12px">CHANGE ORDERS</h4><ul>'+cos+'</ul></div>'+
+  '<div><h4>LANDLORD CONSENT</h4><p>'+llPill(p.ll)+'</p><p>'+(st.l==='Owned'?'Owned site: internal approval only.':llText(p.ll))+'</p><h4>LIFE-SAFETY IMPAIRMENT PLAN</h4><p>'+(p.imp||'No sprinkler, standpipe or alarm impairment in this scope.')+'</p></div>';}
+function llText(s){return {'Approved':'Written consent on file. Notice to proceed can issue.','Approved with conditions':'Written consent on file; the landlord\u2019s conditions are carried into the contract, and any added cost is coded LL.','In review':'Complete package submitted; tracking against the 10 business day sample target.','Information requested':'Landlord engineering asked for more information; resubmission is the PM\u2019s action this week.','Not submitted':'Package due before the design and consent gate (G3).'}[s]||'';}
+
+/* rollup */
+function spread(total,a,b,arr){var n=b-a+1;for(var q=a;q<=b;q++)if(q<arr.length)arr[q]+=total/n;}
+function rollup(L){var B=[0,0,0,0,0,0,0,0],F=B.slice(),Cm=B.slice(),used=B.slice(),pend=0,C0=0;
+  L.forEach(function(p){spread(p.B,p.s,p.e,B);spread(p.F,p.s,Math.min(7,p.e+p.slip),F);C0+=p.C;
+    var base=Math.round(p.E*COMMIT[p.stage]);if(base){if(p.stage==='Design'||p.stage==='Bid')Cm[Math.min(p.s,NOW)]+=base;else Cm[Math.min(p.s,NOW)]+=base;}
+    p.cos.forEach(function(c){if(c[6]==='Pending')pend+=c[7];else{used[c[2]]+=c[7];if(p.stage==='Construction'||p.stage==='Closeout')Cm[c[2]]+=c[7];}});});
+  /* charts */
+  var n=8,W=440,H=300,l=52,r=10,t=14,b=44,iw=W-l-r,ih=H-t-b,cw=iw/n;
+  function axis(mx,dec){var o='';for(var g=0;g<=4;g++){var y=t+ih-ih*g/4;o+='<line class="gl" x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'"/><text class="ax" x="'+(l-6)+'" y="'+(y+4)+'" text-anchor="end">$'+(function(v){return v%1?v.toFixed(1):v.toFixed(0);})(mx*g/4/1000)+'M</text>';}
+    for(var i=0;i<n;i+=2)o+='<text class="ax" x="'+(l+i*cw+cw/2)+'" y="'+(H-b+18)+'" text-anchor="middle">'+Q[i].replace(' 20',' \u2019')+'</text>';
+    var xn=l+(NOW+1)*cw;o+='<line x1="'+xn+'" x2="'+xn+'" y1="'+t+'" y2="'+(t+ih)+'" stroke="var(--sig)" stroke-dasharray="3 3"/><text class="ax" x="'+(xn+4)+'" y="'+(t+12)+'">data date</text>';return o;}
+  function nice(v){var st=v/4,m=Math.pow(10,Math.floor(Math.log(st)/Math.LN10)),f=st/m,c=[1,1.5,2,2.5,3,4,5,6,8,10].filter(function(x){return x>=f-1e-9;})[0];return c*m*4;}
+  var cumB=[],cumF=[],cumC=[],a=0,c=0,d=0;for(var i=0;i<n;i++){a+=B[i];c+=F[i];cumB.push(a);cumF.push(c);d+=Cm[i];cumC.push(d);}
+  var mx1=nice(Math.max.apply(null,B.concat(F,Cm,[1]))),s='<title id="chartT">SAMPLE quarterly spend: budget, committed and forecast</title>'+axis(mx1,mx1<8000?1:0);
+  for(i=0;i<n;i++){var x0=l+i*cw+cw*.12,bw=cw*.25,h1=function(v){return Math.max(0,v)/mx1*ih;};
+    s+='<rect class="bB" x="'+x0+'" y="'+(t+ih-h1(B[i]))+'" width="'+bw+'" height="'+h1(B[i])+'"/>';
+    if(i<=NOW)s+='<rect class="bC" x="'+(x0+bw)+'" y="'+(t+ih-h1(Cm[i]))+'" width="'+bw+'" height="'+h1(Cm[i])+'"/>';
+    s+='<rect class="bF" x="'+(x0+bw*2)+'" y="'+(t+ih-h1(F[i]))+'" width="'+bw+'" height="'+h1(F[i])+'"/>';}
+  $('chart').innerHTML=s;
+  var mx2=nice(Math.max(a,c,d,1)),s3='<title id="cumT">SAMPLE cumulative budget, committed and forecast</title>'+axis(mx2,0);
+  function pts(arr,m){return arr.slice(0,m).map(function(v,i){return (l+i*cw+cw/2)+','+(t+ih-v/mx2*ih);}).join(' ');}
+  s3+='<polyline class="lineB" points="'+pts(cumB,n)+'"/><polyline class="lineF" points="'+pts(cumF,n)+'"/><polyline class="lineC" points="'+pts(cumC,NOW+1)+'"/>';
+  $('cumchart').innerHTML=s3;
+  /* contingency */
+  var left=[],u=0;for(i=0;i<n;i++){u+=used[i];left.push(C0-u);}var leftP=left.map(function(v,i){return i<NOW?v:v-pend;});
+  var mx=nice(Math.max(C0,1)),s2='<title id="cchartT">SAMPLE contingency remaining by quarter</title>'+axis(mx,1);
+  for(i=0;i<n;i++){x0=l+i*cw;var v=Math.max(0,i<=NOW?left[i]:leftP[i]),y1=t+ih-v/mx*ih;
+    s2+='<rect x="'+(x0+cw*.18)+'" y="'+y1+'" width="'+(cw*.64)+'" height="'+(t+ih-y1)+'" fill="'+(i<=NOW?'var(--ink)':'none')+'" stroke="var(--ink)" stroke-width="1.5"'+(i>NOW?' stroke-dasharray="4 3"':'')+'/>';}
+  s2+='<text class="ax" x="'+l+'" y="'+(H-6)+'">Solid: to date. Dashed: with pending changes.</text>';
+  $('cchart').innerHTML=s2;
+  var pctUsed=C0?Math.round(100*(C0-left[NOW])/C0):0;
+  $('cnote').textContent='Contingency carried: $'+k(C0)+'K. Used by approved changes and directives to the data date: '+pctUsed+'%. Pending changes would take another $'+k(pend)+'K.';
+  /* table */
+  var h='',cb=0,cf=0;for(i=0;i<n;i++){h+='<tr'+(i===NOW?' class="now"':'')+'><td>'+Q[i]+(i===NOW?' (data date)':'')+'</td><td>'+k(B[i])+'</td><td>'+(i<=NOW?k(Cm[i]):'')+'</td><td>'+k(F[i])+'</td><td'+(F[i]-B[i]>0?' class="neg"':'')+'>'+k(F[i]-B[i])+'</td><td>'+(i<=NOW?k(used[i]):'')+'</td><td>'+k(i<=NOW?left[i]:leftP[i])+'</td></tr>';}
+  h+='<tr><td><b>Total</b></td><td><b>'+k(a)+'</b></td><td><b>'+k(d)+'</b></td><td><b>'+k(c)+'</b></td><td><b>'+k(c-a)+'</b></td><td><b>'+k(u)+'</b></td><td></td></tr>';
+  $('qBody').innerHTML=h;}
+
+function colog(L){var ids={};L.forEach(function(p){ids[p.id]=1;});var rows=C.filter(function(c){return ids[c[0]];});
+  $('coBody').innerHTML=rows.map(function(c){return '<tr><td class="m">'+c[0]+' #'+c[1]+'</td><td class="m">'+Q[c[2]]+'</td><td class="m">'+c[3]+'</td><td>'+c[4]+'</td><td class="m">'+c[5]+'</td><td>'+c[6]+'</td><td class="num'+(c[7]<0?' neg':'')+'">'+k(c[7])+'</td><td class="num">'+c[8]+'</td></tr>';}).join('')||'<tr><td colspan="8">No change orders on the projects shown.</td></tr>';
+  var by={};Object.keys(RC).forEach(function(r){by[r]=0;});rows.forEach(function(c){by[c[3]]+=c[7];});
+  var mx=Math.max.apply(null,Object.keys(by).map(function(r){return Math.abs(by[r]);}).concat([1]));
+  $('coBars').innerHTML=Object.keys(RC).map(function(r){return '<div class="r"><span>'+r+' · '+RC[r]+'</span><span class="t"><i class="'+(by[r]<0?'c':'')+'" style="width:'+(100*Math.abs(by[r])/mx)+'%"></i></span><span class="v'+(by[r]<0?' neg':'')+'">'+k(by[r])+'</span></div>';}).join('')+'<p class="src">'+rows.length+' change orders, net $'+k(rows.reduce(function(a,c){return a+c[7];},0))+'K. Credits show in magenta.</p>';}
+$('codeKey').innerHTML='<div><b>OP</b>Extra phases, night or weekend work to keep tenants operating</div><div><b>UC</b>Conditions no one could see before opening up</div><div><b>DE</b>Missing or wrong in the drawings</div><div><b>AH</b>Plan review or inspector requirement</div><div><b>LL</b>Landlord consent condition</div><div><b>OC</b>Scope the owner added</div><div><b>VE</b>Credit for an approved alternate</div>';
+
+function lanes(L){[].forEach.call(document.querySelectorAll('.meth td.k'),function(td){var m=td.getAttribute('data-m'),its=L.filter(function(p){return p.lane===m;});td.textContent=its.length+' projects, '+mm(its.reduce(function(a,p){return a+p.F;},0));});}
+
+function draw(){var L=filtered(),t=kpis(L);
+  $('fcount').textContent='Showing '+L.length+' of '+proj.length+' SAMPLE projects';
+  table(L,t);board(L);detail(L);rollup(L);colog(L);lanes(L);
+  [].forEach.call(document.querySelectorAll('[data-id]'),function(b){var on=b.getAttribute('data-id')===sel;if(b.tagName==='TR')b.setAttribute('aria-selected',on);else if(b.classList.contains('bc'))b.setAttribute('aria-pressed',on);});}
+['fSite','fStage','fRisk','fOcc'].forEach(function(id){$(id).addEventListener('change',draw);});
+$('fReset').addEventListener('click',function(){['fSite','fStage','fRisk','fOcc'].forEach(function(id){$(id).value='';});draw();});
+function pick(e){var b=e.target.closest('[data-id]');if(!b)return;sel=b.getAttribute('data-id');draw();$('detail').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+$('pjBody').addEventListener('click',pick);$('board').addEventListener('click',pick);
+function setView(v){view=v;$('vTable').setAttribute('aria-pressed',v==='table');$('vBoard').setAttribute('aria-pressed',v==='board');$('tableView').hidden=v!=='table';$('boardView').hidden=v!=='board';}
+$('vTable').addEventListener('click',function(){setView('table');});$('vBoard').addEventListener('click',function(){setView('board');});
+var tot=proj.reduce(function(a,p){return a+p.B;},0);$('heroTotal').textContent=mm(tot);$('heroCount').textContent=proj.length;
+sel='DC1-01';draw();
+})();
+</script>
+</body>
+</html>
