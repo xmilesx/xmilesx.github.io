@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCIF and SAPF construction, read by a builder · Miles Gray</title>
+<meta name="description" content="How a SCIF or SAPF gets approved, built and accredited under ICD 705, the IC Technical Specifications and DoD Manual 5205.07, read from the public standards by a licensed general contractor who has not built one, with the closest step from his own jobs beside each stage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same tokens and type as the main portfolio page (../../index.html): white ground, plate, ink, muted, hairline, one magenta signal.
+   IBM Plex Sans Condensed for titles and figures, IBM Plex Sans for reading, IBM Plex Mono only for sheet codes and source tags.
+   A drawing set: each section is a sheet with a code, left aligned, hairline rules, no shadows, no rounded corners. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--sigsoft:light-dark(#f7e3ee,#3a1426);--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.mute{color:var(--mute)}
+.sheet{border-top:2px solid var(--ink)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:clamp(20px,3vw,36px)}
+.sh h2{font-size:clamp(30px,4vw,46px);max-width:24ch}
+.sh p{max-width:66ch;margin:10px 0 0;font-size:17px}
+.src{font-size:13.5px;color:var(--mute);margin:0}
+.src a{color:var(--mute)}
+sup.fn{font:500 11px var(--mono);margin-left:1px}
+sup.fn a{text-decoration:none;color:var(--sig)}
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
+.strip span,.strip a{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+.honest{border-left:3px solid var(--sig);padding:4px 0 4px 14px;max-width:70ch;margin:0 0 20px;font-size:15.5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.band{padding:24px 16px}.stg,.ck tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="strip"><a href="../../index.html">Miles Gray · Work file <b>MG-01</b></a><span>Sheet set F · SCIF and SAPF construction · 2026</span></div>
+
+<!-- F-1 Opening -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(42px,6.6vw,84px);font-weight:700;letter-spacing:-.01em;max-width:16ch}
+.hero h1 .h1s{display:block;font:600 clamp(20px,2.2vw,28px)/1.25 var(--cond);letter-spacing:0;max-width:30ch;margin-top:14px}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);max-width:56ch;margin-top:22px}
+.unit{border:1px solid var(--ink);background:var(--plate);padding:16px 18px}
+.unit .eq{font:600 clamp(22px,2.6vw,30px)/1.15 var(--cond);margin:6px 0 10px}
+.unit p{font-size:14.5px;margin:0}
+.idx{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.idx td{padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+.idx td:first-child{font:500 13px var(--mono);color:var(--mute);width:48px;padding-top:10px}
+.idx a{text-decoration-color:var(--line)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band" id="top"><div class="in hero">
+<div>
+<span class="code">F-1 · Sheet set index</span>
+<h1>SCIF and SAPF construction, <span class="h1s">read by a builder who has not built one</span></h1>
+<p class="lede">This set reads the public standards for SCIF and SAPF construction the way I read any job: who approves what, in what order, what the walls and doors have to be, and who signs off at the end. I have not built, accredited or worked in either kind of room. I spent ten years getting buildings permitted, built and inspected in Washington, DC and Maryland as a licensed general contractor, and beside each stage is the closest step from that work, at a smaller and unclassified scale.</p>
+</div>
+<div>
+<div class="unit"><span class="code">The two rooms</span><div class="eq">SCIF: intelligence work. SAPF: special access programs.</div><p>A SCIF holds sensitive compartmented information under the intelligence community's ICD 705 standards. A SAPF holds special access program information under DoD Manual 5205.07, which adopts the same ICD 705 physical standards.<sup class="fn"><a href="#s1">1</a>,<a href="#s5">5</a></sup></p></div>
+<table class="idx" aria-label="Sheets in this set"><tbody>
+<tr><td>F-2</td><td><a href="#risk">Accreditation risk is construction risk</a></td></tr>
+<tr><td>F-3</td><td><a href="#flow">From sponsor to accreditation, stage by stage</a></td></tr>
+<tr><td>F-4</td><td><a href="#envelope">The secure envelope, in section</a></td></tr>
+<tr><td>F-5</td><td><a href="#checklist">The builder's checklist</a></td></tr>
+<tr><td>F-6</td><td><a href="#tempest">TEMPEST and who signs off</a></td></tr>
+</tbody></table>
+</div>
+</div></header>
+
+<!-- F-2 Risk and capabilities -->
+<style>
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.proof>div{padding:16px 18px 16px 0}
+.proof>div+div{border-left:1px solid var(--line);padding-left:18px}
+.proof .fig{font:700 clamp(30px,3.6vw,46px)/1 var(--cond);color:var(--sig)}
+.proof p{font-size:14.5px;margin:8px 0 0}
+.proofnote{font-size:14.5px;color:var(--mute);margin:10px 0 0;max-width:80ch}
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:clamp(28px,4vw,48px);border-top:2px solid var(--ink)}
+.cap{padding:16px 16px 18px 0;border-bottom:1px solid var(--line)}
+.cap+.cap{border-left:1px solid var(--line);padding-left:16px}
+.cap .no{font:700 30px/1 var(--cond);color:var(--sig)}
+.cap h3{font-size:20px;margin:8px 0 10px;line-height:1.15}
+.cap .k{display:block;font:500 12px var(--mono);color:var(--mute);margin:10px 0 2px}
+.cap p{font-size:14.5px;margin:0}
+.cap .mine{background:var(--plate);border:1px solid var(--line);padding:8px 10px;margin-top:10px}
+.cap .mine .k{margin-top:0}
+.cap .src{margin-top:8px;font-size:12.5px}
+@media(max-width:820px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof>div:nth-child(3){border-left:0;padding-left:0}.proof>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:1180px){.cap+.cap{border-left:0;padding-left:0}.cap{padding-right:0}}
+@media(min-width:1181px){.caps{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media print{.cap{break-inside:avoid}}
+</style>
+<section class="band sheet" id="risk"><div class="in">
+<div class="sh"><span class="code">F-2 · Risk and capabilities</span><h2>Accreditation risk is construction risk</h2>
+<p>An owner paying for a secure room is paying for an accreditation, and accreditations stall on construction: a seam that leaks sound, a penetration that was never approved, a wall closed before anyone checked what was behind it. The standards are built around those points. The accrediting official approves the design before work starts, the site security manager reports any deviation from the construction security plan within 3 business days, and the official inspects before accrediting.<sup class="fn"><a href="#s3">3</a>,<a href="#s2">2</a></sup> Permitted commercial work turns on the same two things at a smaller scale: inspections passed in order, and a paper trail that proves what was built.</p></div>
+<p class="proofnote">My record behind that: ten years as a licensed general contractor in DC and Maryland, hundreds of permits filed myself, cases taken through the BZA and HPRB, and third-party and special inspections on commercial jobs. None of it was on a secure room.</p>
+
+<div class="caps">
+<div class="cap"><span class="no">01</span><h3>Acoustic isolation</h3>
+<span class="k">Requirement</span><p>Perimeter at Sound Group 3, STC 45 or better; rooms with amplified sound at STC 50. Walls finished from true floor to true ceiling, tracks bedded in acoustical sealant, ducts held to the same acoustic rules.<sup class="fn"><a href="#s3">3</a></sup></p>
+<span class="k">In practice</span><p>The rating is won or lost at the edges: the track at the slab, the gap around a duct, the joint where wall meets ceiling. Each one is sealed and checked before the next layer hides it.</p>
+<div class="mine"><span class="k">My closest step</span><p>My commercial jobs had third-party and special inspections.</p></div></div>
+
+<div class="cap"><span class="no">02</span><h3>RF and TEMPEST coordination</h3>
+<span class="k">Requirement</span><p>A CTTA reviews the plans; RF protection goes in only at the CTTA's direction; every SAPF gets a TEMPEST countermeasure review.<sup class="fn"><a href="#s3">3</a>,<a href="#s5">5</a></sup></p>
+<span class="k">In practice</span><p>A recommendation can add a foil layer to the wall, a dielectric break to a pipe or a change to the equipment layout, so it has to be in the drawings the AO approves, not added after the gypsum is hung.<sup class="fn"><a href="#s3">3</a></sup></p>
+<div class="mine"><span class="k">My closest step</span><p>I built server rooms around live UPS, switchgear and cooling.</p></div></div>
+
+<div class="cap"><span class="no">03</span><h3>Penetration control</h3>
+<span class="k">Requirement</span><p>Penetrations kept to a minimum; electrical enters at a single point; ducts over 96 square inches get bars and an inspection port; outside utilities need AO approval to pass through.<sup class="fn"><a href="#s3">3</a></sup></p>
+<span class="k">In practice</span><p>Every pipe, duct and conduit through the perimeter is its own line item: shown on the drawings, approved, built to the detail and left where an inspector can see it.</p>
+<div class="mine"><span class="k">My closest step</span><p>I kept the drawing, RFI and submittal logs myself.</p></div></div>
+
+<div class="cap"><span class="no">04</span><h3>Access control and IDS</h3>
+<span class="k">Requirement</span><p>Intrusion detection to UL 2050, Extent 3; a high security switch and motion sensor at perimeter doors; access control using two of card, PIN and biometric; an FF-L-2740A lock.<sup class="fn"><a href="#s3">3</a></sup></p>
+<span class="k">In practice</span><p>The door, frame, hardware, sensors and readers come from different trades and all have to meet at one opening, so their order of work goes on the schedule.</p>
+<div class="mine"><span class="k">My closest step</span><p>I built the critical-path schedules myself.</p></div></div>
+
+<div class="cap"><span class="no">05</span><h3>Accreditation-ready records</h3>
+<span class="k">Requirement</span><p>A CSP that documents the project from start to finish; SAPF photographs from all phases; the Fixed Facility Checklist, sections A to I, reviewed at the AO inspection.<sup class="fn"><a href="#s4">4</a>,<a href="#s5">5</a>,<a href="#s2">2</a></sup></p>
+<span class="k">In practice</span><p>Concealed work has to be recorded before it is covered. Once the wall is closed, the CSP record and, for a SAPF, the construction photographs are the proof of what is inside it.</p>
+<div class="mine"><span class="k">My closest step</span><p>I kept the change order logs and put together closeout packages.</p></div></div>
+</div>
+</div></section>
+
+<!-- F-3 Flow -->
+<style>
+.flowwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.flow{list-style:none;margin:0;padding:0;position:relative}
+.flow::before{content:"";position:absolute;left:15px;top:18px;bottom:18px;width:2px;background:var(--ink)}
+.stg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;padding:0 0 10px 44px}
+.stg button{all:unset;cursor:pointer;display:block;border:1.5px solid var(--ink);background:var(--bg);padding:9px 12px;position:relative}
+.stg button::before{content:attr(data-n);position:absolute;left:-44px;top:6px;width:28px;height:28px;display:grid;place-items:center;background:var(--bg);border:2px solid var(--ink);font:700 15px var(--cond)}
+.stg button b{display:block;font:600 17px/1.2 var(--cond)}
+.stg button span{display:block;font:500 12.5px/1.35 var(--mono);color:var(--mute);margin-top:3px}
+.stg button:hover{border-color:var(--sig)}
+.stg button[aria-pressed=true]{background:var(--sigsoft);border-color:var(--sig)}
+.stg button[aria-pressed=true]::before{background:var(--sig);border-color:var(--sig);color:#fff}
+.stg button:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.stg .par{font-size:14px;background:var(--plate);border:1px solid var(--line);padding:8px 10px;margin:0;align-self:stretch}
+.stg .par b{display:block;font:500 12px var(--mono);color:var(--mute);font-weight:500;margin-bottom:2px}
+.stg .par.none{background:var(--bg);border-style:dashed}
+.stg .det{display:none}
+.panel{position:sticky;top:16px;border:1.5px solid var(--ink);border-top:6px solid var(--sig);padding:16px 18px;background:var(--bg)}
+.panel h3{font-size:24px;margin:4px 0 10px}
+.panel dl{margin:0}
+.panel dt{font:500 12.5px var(--mono);color:var(--mute);margin-top:12px}
+.panel dt:first-child{margin-top:0}
+.panel dd{margin:3px 0 0;font-size:15px}
+.panel dd ul{margin:0;padding-left:18px}
+.panel dd li{margin-bottom:4px}
+.panel .src{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.flowhint{font:500 13px var(--mono);color:var(--mute);margin:0 0 12px}
+.colh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;padding-left:44px;font:500 12.5px var(--mono);color:var(--mute);border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px}
+@media(max-width:980px){.flowwrap{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:620px){.stg{grid-template-columns:minmax(0,1fr)}.colh span+span{display:none}.colh{grid-template-columns:minmax(0,1fr)}}
+@media print{.stg .det{display:block;grid-column:1/-1;font-size:13px}.panel{display:none}}
+</style>
+<section class="band sheet" id="flow"><div class="in">
+<div class="sh"><span class="code">F-3 · Approval to accreditation</span><h2>From sponsor to accreditation, stage by stage</h2>
+<p>A secure room's design is approved before construction, the work is inspected as it goes up, and the room is accredited before anyone uses it. ICD 705 puts it in one line: <q>All SCIFs shall be accredited prior to being used</q> for any work with SCI.<sup class="fn"><a href="#s1">1</a></sup> The contractor builds, but the accrediting official, not the contractor, decides when the room is done.<sup class="fn"><a href="#s3">3</a></sup></p></div>
+<p class="honest">The grey note under each stage names the closest step from my own unclassified jobs, or says there is none.</p>
+<p class="flowhint">Tap a stage to see what is required, who signs off, and the source.</p>
+<div class="flowwrap">
+<div>
+<div class="colh" aria-hidden="true"><span>Stage</span><span>My closest step</span></div>
+<ol class="flow" id="flowlist">
+
+<li class="stg"><button type="button" data-n="1" aria-pressed="true" aria-controls="panel"><b>Sponsor and contract</b><span>government contracting activity</span></button>
+<p class="par"><b>My closest step</b>As an owner I negotiated architect and contractor contracts; as a contractor I priced GMP and negotiated bids.</p>
+<div class="det" data-title="Sponsor and contract">
+<dl><dt>What is required</dt><dd><ul><li>The government contracting activity puts the security requirements in the contract and issues a contract security classification specification, which for DoD is the DD Form 254. It names the classified information the contract involves.<sup class="fn"><a href="#s6">6</a></sup></li><li>Contractors working on SCI follow intelligence community directives and specifications on top of the NISPOM rule.<sup class="fn"><a href="#s6">6</a></sup></li><li>For a contractor SAPF, a facility security clearance validated by the program security official must exist before the room can be accredited.<sup class="fn"><a href="#s5">5</a></sup></li></ul></dd>
+<dt>Who signs off</dt><dd>The government contracting activity issues the specification. The contractor cannot sponsor or accredit its own room.</dd></dl>
+<p class="src">32 CFR 117.13 and 117.23 · DoDM 5205.07 (2025), 15.1</p></div></li>
+
+<li class="stg"><button type="button" data-n="2" aria-pressed="false" aria-controls="panel"><b>Concept approval</b><span>AO, with a CTTA plan review</span></button>
+<p class="par"><b>My closest step</b>I took cases through DC's zoning and historic preservation boards myself.</p>
+<div class="det" data-title="Concept approval">
+<dl><dt>What is required</dt><dd><ul><li>The Pre-Construction Checklist may be filled out and sent to the cognizant security authority or the accrediting official during concept approval.<sup class="fn"><a href="#s3">3</a></sup></li><li>The accrediting official reviews and approves the design concept, the construction security plan and the final design before construction starts.<sup class="fn"><a href="#s3">3</a></sup></li><li>A certified TEMPEST technical authority reviews the plans to decide whether TEMPEST countermeasures are needed and sends documented recommendations.<sup class="fn"><a href="#s3">3</a></sup></li><li>For a SAPF, a TEMPEST countermeasure review is required for every facility, and the approval or disapproval of preconstruction plans is in writing.<sup class="fn"><a href="#s5">5</a></sup></li><li>Security planning should start before plans are designed, materials ordered or contracts let.<sup class="fn"><a href="#s4">4</a></sup></li></ul></dd>
+<dt>Who signs off</dt><dd>The accrediting official (AO) for a SCIF; the SAPF accrediting official for a SAPF. The CTTA recommends; it does not approve.</dd></dl>
+<p class="src">IC Tech Spec v1.5.1 (2021), ch. 3 intro and 3.A · v1.5 (2020), ch. 2 · DoDM 5205.07 (2025), 15.5</p></div></li>
+
+<li class="stg"><button type="button" data-n="3" aria-pressed="false" aria-controls="panel"><b>Construction security plan</b><span>SSM writes, AO approves</span></button>
+<p class="par"><b>My closest step</b>I wrote site safety plans and job hazard analyses. I have not written a construction security plan.</p>
+<div class="det" data-title="Construction security plan (CSP)">
+<dl><dt>What is required</dt><dd><ul><li>Before a construction contract is awarded, the site security manager writes a CSP for the project and the AO approves it.<sup class="fn"><a href="#s3">3</a></sup></li><li>The CSP holds every site control: identity checks, random searches, signs, barriers and vehicle inspections, and it documents the project from start to finish.<sup class="fn"><a href="#s4">4</a></sup></li><li>Construction plans and related documents are protected as the CSP says.<sup class="fn"><a href="#s4">4</a></sup></li><li>Design and construction should be done by U.S. companies using U.S. citizens. If non-U.S. citizens work on the job, the AO makes sure mitigations are in place and written into the CSP.<sup class="fn"><a href="#s3">3</a>,<a href="#s5">5</a></sup></li><li>On renovations, barriers separate the construction workers from ongoing operations.<sup class="fn"><a href="#s4">4</a></sup></li></ul></dd>
+<dt>Who signs off</dt><dd>Written by the site security manager (SSM); approved by the AO, or for a SAPF developed with the SAPF accrediting official.</dd></dl>
+<p class="src">IC Tech Spec v1.5.1 (2021), 3.B · v1.5 (2020), 3.B · DoDM 5205.07 (2025), 15.6</p></div></li>
+
+<li class="stg"><button type="button" data-n="4" aria-pressed="false" aria-controls="panel"><b>Build, with hold points and photos</b><span>SSM inspections, CSTs if required</span></button>
+<p class="par"><b>My closest step</b>I kept the schedule and the submittal log and cleared failed inspections and stop-work orders.</p>
+<div class="det" data-title="Build, with hold points and photos">
+<dl><dt>What is required</dt><dd><ul><li>The SSM or a designee runs periodic security inspections for the whole project, documents any deviation from the CSP and tells the AO within 3 business days.<sup class="fn"><a href="#s3">3</a></sup></li><li>Construction surveillance technicians (CSTs) supplement site access controls and screening, and watch the work when the AO requires it.<sup class="fn"><a href="#s3">3</a></sup></li><li>For a SAPF: <q>Photographs will be taken during all phases of construction</q> to document compliance.<sup class="fn"><a href="#s5">5</a></sup></li><li>Outside the U.S., the specification adds secure storage areas for all construction material, inspection of materials bought abroad, and secure transport.<sup class="fn"><a href="#s4">4</a></sup></li></ul></dd>
+<dt>Who signs off</dt><dd>The SSM inspects and reports; the AO decides on deviations.</dd>
+<dt>Where my record stops</dt><dd>Cleared workers and CSTs have no parallel on my jobs.</dd></dl>
+<p class="src">IC Tech Spec v1.5.1 (2021), 3.A.2, 3.A.4 · v1.5 (2020), ch. 4 and 5 · DoDM 5205.07 (2025), 15.6</p></div></li>
+
+<li class="stg"><button type="button" data-n="5" aria-pressed="false" aria-controls="panel"><b>Fixed Facility Checklist, sections A to I</b><span>the room's record, on the standard form</span></button>
+<p class="par"><b>My closest step</b>I put together closeout packages.</p>
+<div class="det" data-title="Fixed Facility Checklist (FFC)">
+<dl><dt>What is required</dt><dd><ul><li>The FFC records the finished room in nine sections: general information, security in depth, SCIF security, doors, intrusion detection, telecommunications, acoustics, destruction methods, and information security and TEMPEST.<sup class="fn"><a href="#s4">4</a></sup></li><li>Section A asks whether construction is complete and whether it followed the CSP.<sup class="fn"><a href="#s4">4</a></sup></li><li>If the room will process classified information electronically, the form sends you to the TEMPEST Checklist as well.<sup class="fn"><a href="#s4">4</a></sup></li><li>For a SAPF, the FFC covers floor plans, electrical, communications and HVAC diagrams, and the layout of security equipment.<sup class="fn"><a href="#s7">7</a></sup></li></ul></dd>
+<dt>Who signs off</dt><dd>Prepared for the AO, who reviews it at inspection.</dd></dl>
+<p class="src">IC Tech Spec v1.5 (2020), ch. 13 forms · DoDM 5205.07 Vol. 3 (2015, Change 3 2020), Encl. 3</p></div></li>
+
+<li class="stg"><button type="button" data-n="6" aria-pressed="false" aria-controls="panel"><b>AO inspection</b><span>with CTTA verification</span></button>
+<p class="par"><b>My closest step</b>My commercial jobs had third-party and special inspections.</p>
+<div class="det" data-title="AO inspection">
+<dl><dt>What is required</dt><dd><ul><li>The AO or a designee inspects the room before final accreditation and reviews the fixed facility checklists, operating procedures, emergency plans, the CSP and any waiver packages.<sup class="fn"><a href="#s2">2</a></sup></li><li>ICS 705-2 calls a TEMPEST review and CTTA verification of countermeasures a necessary part of the accreditation process.<sup class="fn"><a href="#s2">2</a></sup></li><li>A technical surveillance countermeasures inspection may be required for a new room or a significant renovation.<sup class="fn"><a href="#s2">2</a></sup></li><li>For a SAPF, the SAPF accrediting official inspects any area before accrediting it and reviews the current FFC.<sup class="fn"><a href="#s5">5</a></sup></li></ul></dd>
+<dt>Who signs off</dt><dd>The AO, or the SAPF accrediting official.</dd></dl>
+<p class="src">ICS 705-2 (2016 revision), D.2 · DoDM 5205.07 (2025), 15.7</p></div></li>
+
+<li class="stg"><button type="button" data-n="7" aria-pressed="false" aria-controls="panel"><b>Accreditation</b><span>the letter that lets the room be used</span></button>
+<p class="par"><b>My closest step</b>I obtained certificates of occupancy, the permit-side version of a room cleared for use.</p>
+<div class="det" data-title="Accreditation">
+<dl><dt>What is required</dt><dd><ul><li>The accreditation letter names the room, its storage type (open or closed), its acoustic requirements and effective date, states that the physical, TEMPEST and technical standards are met, and lists any approved waivers.<sup class="fn"><a href="#s2">2</a></sup></li><li>A SCIF accredited by one intelligence community element with no waivers is accepted by all of them.<sup class="fn"><a href="#s2">2</a></sup></li><li>The AO reports the room to the intelligence community's SCIF repository.<sup class="fn"><a href="#s4">4</a></sup></li></ul></dd>
+<dt>Who signs off</dt><dd>The AO, under authority the head of the intelligence community element may delegate to one named official.<sup class="fn"><a href="#s1">1</a></sup></dd></dl>
+<p class="src">ICS 705-2 (2016 revision), D.1, E.1 · ICD 705 (2010)</p></div></li>
+
+<li class="stg"><button type="button" data-n="8" aria-pressed="false" aria-controls="panel"><b>Configuration control</b><span>re-evaluation, re-accreditation, co-use</span></button>
+<p class="par"><b>My closest step</b>I ran maintenance, warranty and service after handover.</p>
+<div class="det" data-title="Configuration control">
+<dl><dt>What is required</dt><dd><ul><li>A SCIF is re-evaluated at least every five years, and re-accredited after major modifications or a change in threat or program sensitivity.<sup class="fn"><a href="#s2">2</a></sup></li><li>A SAPF is re-inspected at least every 3 years, more often depending on threat, modifications and past performance.<sup class="fn"><a href="#s5">5</a></sup></li><li>Sharing a room takes a written co-use agreement, in place before occupancy for a SAPF.<sup class="fn"><a href="#s2">2</a>,<a href="#s5">5</a></sup></li><li>A SAPF keeps its current accreditation documents on site.<sup class="fn"><a href="#s5">5</a></sup></li></ul></dd>
+<dt>Who signs off</dt><dd>The cognizant security authority runs re-evaluations; host and tenant AOs sign co-use agreements.</dd></dl>
+<p class="src">ICS 705-2 (2016 revision), D.3, D.4, E.3 · DoDM 5205.07 (2025), 15.7, 15.8</p></div></li>
+</ol>
+</div>
+<aside class="panel" id="panel" aria-live="polite"><span class="code" id="pcode">Stage 1 of 8</span><h3 id="ptitle">Sponsor and contract</h3><div id="pbody"></div></aside>
+</div>
+</div></section>
+
+<!-- F-4 Envelope -->
+<style>
+.envwrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.cut{border:1.5px solid var(--ink);background:var(--bg)}
+.cut svg{display:block;width:100%;height:auto}
+.cut .cap{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;border-top:1px solid var(--line);padding:8px 12px;font:500 12.5px var(--mono);color:var(--mute)}
+svg text{font-family:var(--mono);fill:var(--mute)}
+svg .lbl{font:500 12px var(--mono);fill:var(--mute)}
+#wallsvg{display:block;width:100%;max-width:520px;margin:0 auto}
+svg .lbig{font:600 15px var(--cond);fill:var(--ink)}
+svg .rk{font:500 12px var(--mono);fill:var(--ink)}
+svg .ink{stroke:var(--ink);fill:none}
+svg .fill{fill:var(--plate);stroke:var(--ink)}
+svg .solid{fill:var(--ink)}
+svg .sig{stroke:var(--sig);fill:none}
+svg .sigf{fill:var(--sig)}
+svg .line{stroke:var(--line);fill:none}
+.co{cursor:pointer}
+.co circle{fill:var(--bg);stroke:var(--sig);stroke-width:2}
+.co text{font:700 13px var(--cond);fill:var(--sig);text-anchor:middle;dominant-baseline:central}
+.co:hover circle,.co:focus-visible circle,.co[aria-pressed=true] circle{fill:var(--sig)}
+.co:hover text,.co:focus-visible text,.co[aria-pressed=true] text{fill:#fff}
+.co:focus{outline:none}
+.co:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.wt{display:flex;flex-wrap:wrap;gap:0;margin:0 0 10px;border:1.5px solid var(--ink);width:max-content;max-width:100%}
+.wt button{all:unset;cursor:pointer;font:500 13px var(--mono);padding:7px 12px;border-right:1px solid var(--ink)}
+.wt button:last-child{border-right:0}
+.wt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wt button:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.wsec{border:1.5px solid var(--ink);margin-top:clamp(14px,2vw,22px)}
+.wsec .hd{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline;padding:10px 12px;border-bottom:1px solid var(--line)}
+.wsec .hd h3{font-size:20px}
+.wsec svg{display:block;width:100%;height:auto}
+.wsec .wnote{font-size:14.5px;padding:10px 12px;border-top:1px solid var(--line);margin:0}
+.cpanel{border:1.5px solid var(--ink);border-top:6px solid var(--sig);padding:16px 18px}
+.cpanel h3{font-size:22px;margin:4px 0 10px}
+.cpanel p{font-size:15px}
+.cpanel ul{margin:0 0 10px;padding-left:18px;font-size:15px}
+.cpanel li{margin-bottom:5px}
+.cpanel .unv{font-size:14px;border:1px dashed var(--line);padding:8px 10px;color:var(--mute)}
+.cpanel .unv b{font:500 12px var(--mono);display:block}
+.cplist{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.cplist li{border-bottom:1px solid var(--line)}
+.cplist button{all:unset;cursor:pointer;display:flex;gap:10px;padding:7px 0;font-size:14.5px;width:100%}
+.cplist button i{font:700 13px var(--cond);font-style:normal;color:var(--sig);min-width:1.3em}
+.cplist button[aria-pressed=true]{color:var(--sig)}
+.cplist button:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+@media(max-width:980px){.envwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#wallsvg .lbl{font-size:13px}.cut svg .lbl{font-size:19px}.cut svg .l2{display:none}.cut svg .lbig{font-size:24px}.cut svg .rk{font-size:16px}.co circle{r:24px}.co text{font-size:22px}}
+</style>
+<section class="band sheet" id="envelope"><div class="in">
+<div class="sh"><span class="code">F-4 · Secure envelope</span><h2>The secure envelope, in section</h2>
+<p>The perimeter of a SCIF is a closed box. The walls run from the true floor to the true ceiling, and the floor and ceiling have to meet the same force and acoustic standards as the walls.<sup class="fn"><a href="#s3">3</a></sup> Everything that crosses that box, a door, a duct, a conduit, is a place where the builder has a specific detail to meet. Tap a numbered callout to see the requirement and its source.</p></div>
+<div class="envwrap">
+<div>
+<div class="cut">
+<svg viewBox="0 0 760 500" role="group" aria-label="Section through a secure room. Slab above and below; perimeter walls left and right; a door in the left wall; a duct and a conduit crossing the right wall; sensors at the ceiling and door; two equipment racks inside kept apart. Numbered callouts open details.">
+<defs>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" style="stroke:var(--line);stroke-width:2"/></pattern>
+<pattern id="hatchs" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--sig);stroke-width:1.5"/></pattern>
+</defs>
+<!-- slabs -->
+<rect x="20" y="36" width="720" height="26" style="fill:url(#hatch);stroke:var(--ink)" stroke-width="1.5"/>
+<rect x="20" y="420" width="720" height="30" style="fill:url(#hatch);stroke:var(--ink)" stroke-width="1.5"/>
+<text x="26" y="30" class="lbl">TRUE CEILING · STRUCTURAL SLAB</text>
+<text x="26" y="468" class="lbl">TRUE FLOOR · STRUCTURAL SLAB</text>
+<!-- walls -->
+<rect x="120" y="62" width="26" height="188" class="fill" stroke-width="1.5"/>
+<rect x="600" y="62" width="26" height="358" class="fill" stroke-width="1.5"/>
+<!-- RF treatment line (CTTA directed) -->
+<line x1="598" y1="64" x2="598" y2="418" class="sig" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="148" y1="64" x2="596" y2="64" class="sig" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="300" y="82" class="lbl l2" style="fill:var(--sig)">RF TREATMENT, ONLY IF CTTA DIRECTS</text>
+<!-- door -->
+<rect x="120" y="250" width="26" height="170" fill="none" class="line" stroke-dasharray="3 3"/>
+<rect x="128" y="252" width="12" height="166" class="fill" stroke-width="1.5"/>
+<rect x="150" y="256" width="26" height="8" class="solid"/>
+<text x="180" y="264" class="lbl l2">CLOSER</text>
+<rect x="141" y="330" width="9" height="14" class="sigf"/>
+<text x="156" y="342" class="lbl l2">LOCK + ACS</text>
+<rect x="122" y="270" width="6" height="10" class="solid"/><rect x="122" y="390" width="6" height="10" class="solid"/>
+<rect x="126" y="242" width="16" height="8" class="sigf"/>
+<text x="20" y="300" class="lbl l2">UNCONTROLLED</text>
+<text x="20" y="316" class="lbl l2">SIDE</text>
+<text x="650" y="300" class="lbl l2">UNCONTROLLED</text>
+<text x="650" y="316" class="lbl l2">SIDE</text>
+<text x="300" y="200" class="lbig">CONTROLLED SPACE</text>
+<!-- motion sensor -->
+<path d="M150 64 L176 64 L163 82 Z" class="sigf"/>
+<text x="182" y="96" class="lbl l2">MOTION SENSOR</text>
+<!-- duct -->
+<rect x="520" y="96" width="220" height="40" class="fill" stroke-width="1.5"/>
+<g style="stroke:var(--ink);stroke-width:2.5"><line x1="606" y1="96" x2="606" y2="136"/><line x1="613" y1="96" x2="613" y2="136"/><line x1="620" y1="96" x2="620" y2="136"/></g>
+<rect x="545" y="136" width="26" height="6" class="sigf"/>
+<text x="470" y="160" class="lbl l2">ACCESS PORT</text>
+<rect x="660" y="94" width="8" height="44" fill="url(#hatchs)" class="sig"/>
+<text x="640" y="160" class="lbl l2">BREAK IF CTTA</text>
+<!-- conduit -->
+<rect x="500" y="344" width="240" height="10" class="fill" stroke-width="1.2"/>
+<rect x="596" y="340" width="34" height="18" fill="none" class="sig" stroke-width="2"/>
+<text x="636" y="374" class="lbl l2">ONE ENTRY,</text>
+<text x="636" y="389" class="lbl l2">SEALED</text>
+<!-- racks red/black -->
+<rect x="240" y="300" width="60" height="120" class="fill" stroke-width="1.5"/>
+<rect x="240" y="300" width="60" height="10" class="sigf"/>
+<text x="245" y="332" class="rk" style="fill:var(--sig)">RED</text>
+<rect x="410" y="300" width="60" height="120" class="fill" stroke-width="1.5"/>
+<rect x="410" y="300" width="60" height="10" class="solid"/>
+<text x="415" y="332" class="rk">BLACK</text>
+<line x1="300" y1="284" x2="410" y2="284" class="ink" stroke-width="1"/>
+<line x1="300" y1="278" x2="300" y2="290" class="ink"/><line x1="410" y1="278" x2="410" y2="290" class="ink"/>
+<text x="304" y="276" class="lbl l2">SEPARATION SET BY CTTA</text>
+<!-- callouts -->
+<g class="co" data-c="1" tabindex="0" role="button" aria-label="Callout 1, the envelope"><circle cx="60" cy="100" r="14"/><text x="60" y="100">1</text></g>
+<g class="co" data-c="2" tabindex="0" role="button" aria-label="Callout 2, the wall assembly"><circle cx="133" cy="160" r="14"/><text x="133" y="160">2</text></g>
+<g class="co" data-c="3" tabindex="0" role="button" aria-label="Callout 3, the perimeter door"><circle cx="95" cy="380" r="14"/><text x="95" y="380">3</text></g>
+<g class="co" data-c="4" tabindex="0" role="button" aria-label="Callout 4, the duct crossing"><circle cx="700" cy="190" r="14"/><text x="700" y="190">4</text></g>
+<g class="co" data-c="5" tabindex="0" role="button" aria-label="Callout 5, a conduit penetration"><circle cx="545" cy="395" r="14"/><text x="545" y="395">5</text></g>
+<g class="co" data-c="6" tabindex="0" role="button" aria-label="Callout 6, intrusion detection"><circle cx="220" cy="120" r="14"/><text x="220" y="120">6</text></g>
+<g class="co" data-c="7" tabindex="0" role="button" aria-label="Callout 7, red and black separation"><circle cx="355" cy="350" r="14"/><text x="355" y="350">7</text></g>
+<g class="co" data-c="8" tabindex="0" role="button" aria-label="Callout 8, RF treatment"><circle cx="560" cy="230" r="14"/><text x="560" y="230">8</text></g>
+</svg>
+<div class="cap"><span>Schematic section, not to scale</span><span>Magenta: security items · dashed: only when the CTTA directs</span></div>
+</div>
+
+<div class="wsec" id="wallsec">
+<div class="hd"><h3>Perimeter wall, cut in plan</h3><span class="code">uncontrolled side left · controlled side right</span></div>
+<div style="padding:10px 12px 0"><div class="wt" role="group" aria-label="Wall type">
+<button type="button" data-w="A" aria-pressed="true">Type A</button><button type="button" data-w="B" aria-pressed="false">Type B</button><button type="button" data-w="C" aria-pressed="false">Type C</button><button type="button" data-w="S" aria-pressed="false">STC 50</button>
+</div></div>
+<svg id="wallsvg" viewBox="0 0 400 200" role="img" aria-labelledby="wallnote"></svg>
+<p class="wnote" id="wallnote"></p>
+</div>
+</div>
+
+<aside class="cpanel" id="cpanel" aria-live="polite">
+<span class="code" id="ccode">Callout 1 of 8</span>
+<h3 id="ctitle"></h3>
+<div id="cbody"></div>
+<ul class="cplist" id="cplist" aria-label="All callouts"></ul>
+</aside>
+</div>
+</div></section>
+
+<!-- F-5 Checklist -->
+<style>
+.ck{width:100%;border-collapse:collapse;font-size:15px}
+.ck th,.ck td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.ck thead th{font:600 16px var(--cond);border-bottom:2px solid var(--ink)}
+.ck tbody th{font:600 16px/1.25 var(--cond);width:20%}
+.ck td.s{font:500 12.5px/1.5 var(--mono);color:var(--mute);width:22%}
+.ck .grp td{font:500 12.5px var(--mono);color:var(--sig);padding-top:18px;border-bottom:1px solid var(--ink)}
+@media(max-width:760px){
+ .ck thead{display:none}
+ .ck tr{display:grid;grid-template-columns:minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line)}
+ .ck th,.ck td{border:0;padding:2px 0;width:auto!important}
+ .ck .grp{border-bottom:1px solid var(--ink)}
+}
+</style>
+<section class="band sheet" id="checklist"><div class="in">
+<div class="sh"><span class="code">F-5 · Builder's checklist</span><h2>The builder's checklist</h2>
+<p>These are the items I would track on a SCIF job the way I tracked submittals and inspections on my own: each one tied to the line in the public standard that sets it. Section numbers are from the IC Technical Specifications, version 1.5.1, unless noted.<sup class="fn"><a href="#s3">3</a></sup></p></div>
+<table class="ck">
+<thead><tr><th scope="col">Item</th><th scope="col">What the builder has to deliver</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Before work starts</td></tr>
+<tr><th scope="row">Contract and sponsor</th><td>A classified contract with a contract security classification specification (DD Form 254 for DoD); for a contractor SAPF, a validated facility clearance.</td><td class="s">32 CFR 117.13 · DoDM 5205.07, 15.1</td></tr>
+<tr><th scope="row">Approvals in writing</th><td>AO approval of the design concept, the CSP and the final design before construction starts.</td><td class="s">3.A.1 · DoDM 5205.07, 15.6</td></tr>
+<tr><th scope="row">Construction security plan</th><td>Written by the SSM and approved by the AO before the contract is awarded; site controls documented in it.</td><td class="s">3.B.1, 3.B.6</td></tr>
+<tr><th scope="row">Workforce</th><td>U.S. companies using U.S. citizens; any non-citizen workers mitigated and written into the CSP; CSTs when the AO requires them.</td><td class="s">3.B.5, 3.A.4</td></tr>
+<tr><th scope="row">TEMPEST review</th><td>CTTA review of the plans; for a SAPF, required for every facility.</td><td class="s">3.A.3 · DoDM 5205.07, 15.5</td></tr>
+<tr class="grp"><td colspan="3">Perimeter</td></tr>
+<tr><th scope="row">Walls</th><td>Type A, B or C, finished and painted from true floor to true ceiling, sealed at the slab.</td><td class="s">3.C.2, 3.C.3</td></tr>
+<tr><th scope="row">Floors and ceilings</th><td>The same force and acoustic standards as the walls.</td><td class="s">3.D</td></tr>
+<tr><th scope="row">Sound</th><td>Perimeter at Sound Group 3 (STC 45 or better); rooms with amplified sound such as conference and video rooms at Sound Group 4 (STC 50 or better).</td><td class="s">Ch. 9</td></tr>
+<tr><th scope="row">Windows</th><td>Non-opening; alarmed if within 18 feet of the ground or an accessible platform.</td><td class="s">v1.5, 3.F</td></tr>
+<tr class="grp"><td colspan="3">Doors, locks and alarms</td></tr>
+<tr><th scope="row">Perimeter doors</th><td>One primary door; 1&#190; inch solid wood core or steel; automatic non-hold closer on the inside; hinge pins that cannot be pulled; egress-only doors alarmed at all times.</td><td class="s">3.E</td></tr>
+<tr><th scope="row">Lock</th><td>GSA-approved FF-L-2740A combination lock when the room is unoccupied.</td><td class="s">8.B.4</td></tr>
+<tr><th scope="row">Access control</th><td>Automated access control using two of three: card, PIN of four or more random digits, biometric.</td><td class="s">8.A.2</td></tr>
+<tr><th scope="row">Intrusion detection</th><td>Installed to UL 2050, Extent 3; UL 634 high security switch and UL 639 motion sensor at perimeter doors.</td><td class="s">7.A.2, 7.A.3</td></tr>
+<tr><th scope="row">Alarm response</th><td>5 minutes for open storage without security in depth; 15 minutes with it, or for closed storage.</td><td class="s">3.H</td></tr>
+<tr class="grp"><td colspan="3">Penetrations and utilities</td></tr>
+<tr><th scope="row">Penetrations</th><td>Kept to a minimum; walls around them finished with no gap; metallic ones may need dielectric breaks or grounding if the CTTA recommends.</td><td class="s">3.G.1, 3.G.2, 3.G.7</td></tr>
+<tr><th scope="row">Electrical</th><td>Enters the SCIF at a single point; utilities for other areas do not pass through without AO approval.</td><td class="s">3.G.3, 3.G.4</td></tr>
+<tr><th scope="row">Ducts and vents</th><td>Openings over 96 square inches get permanent steel bars or grills, plus an inspection access port inside the perimeter.</td><td class="s">3.G.7</td></tr>
+<tr class="grp"><td colspan="3">Closeout</td></tr>
+<tr><th scope="row">Record</th><td>Fixed Facility Checklist sections A to I; TEMPEST Checklist if classified information is processed electronically; photographs from every phase for a SAPF.</td><td class="s">v1.5, ch. 13 · DoDM 5205.07, 15.6</td></tr>
+<tr><th scope="row">Inspection</th><td>AO inspection with CTTA verification of countermeasures before accreditation.</td><td class="s">ICS 705-2, D.2</td></tr>
+</tbody></table>
+</div></section>
+
+<!-- F-6 TEMPEST and roles -->
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.two h3{font-size:24px;margin-bottom:8px}
+.roles{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.roles li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.roles li b{font:700 18px var(--cond);color:var(--sig)}
+.tp p{font-size:15.5px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sheet" id="tempest"><div class="in">
+<div class="sh"><span class="code">F-6 · TEMPEST and sign-off</span><h2>TEMPEST and who signs off</h2>
+<p>TEMPEST is the government's name for keeping electronic equipment from leaking information through the signals it gives off. On a construction job it shows up as a review, not a product: a certified authority decides what, if anything, the room needs.</p></div>
+<div class="two">
+<div class="tp">
+<h3>How TEMPEST reaches the job site</h3>
+<p>Two national issuances from the Committee on National Security Systems set the policy: CNSSP 300, National Policy on Control of Compromising Emanations, and CNSSI 7000, TEMPEST Countermeasures for Facilities. I know them by title and public summary only.<sup class="fn"><a href="#s8">8</a></sup> A public DoD security checklist says countermeasures depend on location and the classification level processed, and that TEMPEST applies to all locations outside the continental U.S. and select ones inside it.<sup class="fn"><a href="#s8">8</a></sup></p>
+<p>For a SCIF, the CTTA reviews the construction plans and recommends countermeasures, and the IC Technical Specifications say they should be designed into the building rather than added later. RF shielding goes in only when the CTTA directs it.<sup class="fn"><a href="#s3">3</a>,<a href="#s4">4</a></sup> For a SAPF, every facility gets a TEMPEST countermeasure review, a CTTA conducts or validates it, and countermeasures go in only when the CTTA recommends them and the government authorizes them.<sup class="fn"><a href="#s5">5</a></sup></p>
+<p>For the builder, that means the CTTA's recommendations are a design input that can change walls, penetrations and equipment layout, so they need to land before the final design is approved, not after the drywall is up.</p>
+</div>
+<div>
+<h3>The public roles</h3>
+<ul class="roles">
+<li><b>AO</b><div>Accrediting official. Approves the concept, the CSP and the final design, inspects, and accredits.<sup class="fn"><a href="#s1">1</a>,<a href="#s3">3</a></sup></div></li>
+<li><b>CSA</b><div>Cognizant security authority. Receives the pre-construction checklist and runs periodic re-evaluations. Under ICD 705, the official given delegated waiver authority, who can be the CSA, may never be the same person as the AO.<sup class="fn"><a href="#s1">1</a>,<a href="#s2">2</a></sup></div></li>
+<li><b>SSM</b><div>Site security manager. Writes the CSP, inspects through construction, reports deviations to the AO within 3 business days.<sup class="fn"><a href="#s3">3</a></sup></div></li>
+<li><b>CTTA</b><div>Certified TEMPEST technical authority. Reviews plans for TEMPEST countermeasures and verifies them before accreditation.<sup class="fn"><a href="#s2">2</a>,<a href="#s3">3</a></sup></div></li>
+<li><b>CST</b><div>Construction surveillance technician. Supplements site access control and screening, and watches the work when the AO requires it.<sup class="fn"><a href="#s3">3</a></sup></div></li>
+<li><b>SAPF-AO</b><div>For special access programs, the accrediting official appointed in writing by the program's central office; reviews preconstruction plans and accredits.<sup class="fn"><a href="#s5">5</a></sup></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<!-- Sources -->
+<style>
+.foot{background:var(--plate);border-top:1px solid var(--line);font-size:14px}
+.foot h2{font-size:22px;margin-bottom:10px}
+.foot ol{margin:0;padding-left:22px;columns:2 340px;column-gap:40px}
+.foot li{margin:0 0 6px;break-inside:avoid}
+.foot .note{color:var(--mute);max-width:80ch;margin-top:16px}
+</style>
+<footer class="band foot"><div class="in">
+<h2>Sources</h2>
+<ol>
+<li id="s1"><a href="https://archive.dni.gov/files/documents/ICD/ICD-705-SCIFs.pdf">Intelligence Community Directive 705, Sensitive Compartmented Information Facilities, 2010, with technical amendment</a></li>
+<li id="s2"><a href="https://exwc.navfac.navy.mil/Portals/88/Documents/EXWC/DoD_Locks/PDFs/ICS-705-2.pdf">ICS 705-2, Standards for the Accreditation and Reciprocal Use of SCIFs, 2016 revision (Navy-hosted copy)</a></li>
+<li id="s3"><a href="https://exwc.navfac.navy.mil/Portals/88/Documents/EXWC/DoD_Locks/PDFs/ICD-ICS-705_Tech_Spec.pdf">Technical Specifications for Construction and Management of SCIFs, version 1.5.1, 2021 (Navy-hosted copy)</a></li>
+<li id="s4"><a href="https://archive.dni.gov/files/Governance/IC-Tech-Specs-for-Const-and-Mgmt-of-SCIFs-v15.pdf">Technical Specifications for Construction and Management of SCIFs, version 1.5, 2020 (ODNI)</a></li>
+<li id="s5"><a href="https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/520507m1.PDF">DoD Manual 5205.07, Special Access Program Security Manual, 2025</a></li>
+<li id="s6"><a href="https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-D/part-117">32 CFR Part 117, National Industrial Security Program Operating Manual, sections 117.13 and 117.23</a></li>
+<li id="s7"><a href="https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/520507_vol03.PDF">DoD Manual 5205.07 Volume 3, SAP Security Manual: Physical Security, 2015, Change 3 2020 (cancelled by the 2025 manual; cited for the FFC contents)</a></li>
+<li id="s8"><a href="https://www.stigviewer.com/stigs/traditional_security_checklist/2026-06-17/finding/V-245754">DISA Traditional Security Checklist, TEMPEST countermeasures finding V-245754, 2026, as posted by a STIG viewer; cites CNSSP 300 and CNSSI 7000</a></li>
+<li id="s9"><a href="https://fas.org/blogs/secrecy/2010/10/scif_standards">Federation of American Scientists, note on the release of ICS 705-1 and ICS 705-2, 2010 (title and date of ICS 705-1 only)</a></li>
+</ol>
+<p class="note">Sources were opened and checked in 2026 against their own text, except ICS 705-1, Physical and Technical Security Standards for SCIFs (2010), which I could not open and cite by title only; the Technical Specifications carry its requirements into construction detail. CNSSP 300 and CNSSI 7000 are cited by title and public summary. Industry articles describe a 2025 revision of ICD 705; I could not find the revised directive in a public government source, so this page uses the published versions above. Only public, unclassified material is used. I have not built, accredited or worked in a SCIF or SAPF; the builder notes describe my own smaller-scale, unclassified work.</p>
+<p class="note"><a href="../../index.html">Back to the portfolio</a></p>
+</div></footer>
+
+<script>
+(function(){
+/* F-2: stage panel */
+var stages=[].slice.call(document.querySelectorAll('#flowlist .stg'));
+var pcode=document.getElementById('pcode'),ptitle=document.getElementById('ptitle'),pbody=document.getElementById('pbody');
+function showStage(i,focus){
+  stages.forEach(function(li,j){li.querySelector('button').setAttribute('aria-pressed',j===i?'true':'false');});
+  var det=stages[i].querySelector('.det'),par=stages[i].querySelector('.par');
+  pcode.textContent='Stage '+(i+1)+' of '+stages.length;
+  ptitle.textContent=det.getAttribute('data-title');
+  pbody.innerHTML=det.innerHTML+'<dl><dt>My closest step</dt><dd>'+par.innerHTML.replace(/<b>[^<]*<\/b>/,'')+'</dd></dl>';
+  if(focus&&window.matchMedia('(max-width:980px)').matches){document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+stages.forEach(function(li,i){li.querySelector('button').addEventListener('click',function(){showStage(i,true);});});
+showStage(0,false);
+
+/* F-3: callouts */
+var C=[
+{t:'The envelope',b:'<p>The SCIF perimeter is closed on every side. Walls are finished and painted from true floor to true ceiling and sealed where they meet the slab, and floors and ceilings must meet the same force and acoustic standards as walls.</p><p class="src">Tech Spec v1.5.1, 3.C.2, 3.D</p>'},
+{t:'The wall assembly',b:'<ul><li>Type A: three layers of 5/8 inch gypsum board, one on the uncontrolled side and two on the controlled side, over 3 5/8 inch, 16 gauge metal studs (or wood 2x4s), which the spec says are placed no less than 16 inches on center, with 3&#189; inch acoustic fill.</li><li>The studs sit in 16 gauge track anchored at 32 inches on center at most and bedded in acoustical sealant.</li><li>Type B adds 3/4 inch, #9 expanded metal fixed to the controlled-side face of the studs. Type C puts one layer of gypsum over at least 1/2 inch plywood on the controlled side.</li><li>Built to type A, B or C, the perimeter should reach Sound Group 3, STC 45 or better.</li></ul><p>Use the wall toggle below the drawing to see each build-up.</p><p class="src">Tech Spec v1.5.1, 3.C.2, 3.C.3, ch. 9 · v1.5, 3.C.2</p>'},
+{t:'Perimeter door and hardware',b:'<ul><li>One primary door per SCIF; secondary doors need AO approval; emergency egress-only doors are alarmed at all times with a local alarm.</li><li>Wood doors are 1&#190; inch solid wood core; steel doors have hinges reinforced to 7 gauge.</li><li>An automatic, non-hold closer is mounted inside the SCIF, and exposed hinge pins are modified so the door cannot be removed.</li><li>The door carries a GSA-approved FF-L-2740A combination lock for when the room is empty, and an access control system that checks two of three: card, PIN, biometric.</li><li>A UL 634 high security switch and a motion sensor protect it.</li></ul><p class="src">Tech Spec v1.5.1, 3.E, 7.A.3, 8.A.2, 8.B.4 · v1.5, 3.E.6</p>'},
+{t:'Duct crossing',b:'<ul><li>Vent and duct openings over 96 square inches get permanently fixed steel bars or grills at the perimeter. In the v1.5 text the bars are at least 1/2 inch steel, welded 6 inches on center both ways, and openings under 6 inches in one dimension are exempt.</li><li>An inspection access port is installed inside the secure perimeter so the bars can be checked.</li><li>Ducts must meet the acoustic requirements, and the wall around the duct is finished with no gap.</li><li>A metallic duct may need a dielectric break or grounding if the CTTA recommends it.</li></ul><p class="unv"><b>Not verified</b>A required non-metallic acoustic break in every duct. The text I read calls for a dielectric break only when the CTTA recommends one.</p><p class="src">Tech Spec v1.5.1, 3.G.2, 3.G.7 · v1.5, 3.G.7</p>'},
+{t:'Conduit penetration',b:'<ul><li>Perimeter penetrations are kept to a minimum.</li><li>Electrical utilities should enter the SCIF at a single point, and utilities serving other areas do not pass through the SCIF without AO approval.</li><li>Inside an acoustically or RF treated wall, utilities run surface-mounted, in a raceway, or on an added furred wall.</li><li>Metallic penetrations may need TEMPEST countermeasures when the CTTA recommends them.</li></ul><p class="src">Tech Spec v1.5.1, 3.G.4 · v1.5, 3.G.1, 3.G.3, 3.G.5</p>'},
+{t:'Intrusion detection',b:'<ul><li>Components and monitoring meet UL 2050, installed to Extent 3.</li><li>Areas with reasonable access get UL 639 motion sensors and UL 634 high security switches at Level II; new accreditations use Level II switches.</li><li>Perimeter doors get both a high security switch and a motion sensor.</li><li>Response: 5 minutes for open storage without security in depth, 15 minutes with it or for closed storage.</li></ul><p class="src">Tech Spec v1.5.1, 7.A.2, 7.A.3, 3.H</p>'},
+{t:'Red and black separation',b:'<p>Red is equipment handling classified information; black is unclassified. The Technical Specifications require unclassified telephone systems to be physically isolated from classified systems under DNI and CNSS TEMPEST guidance, and apply all TEMPEST separation standards to unclassified wireless systems. Separation distances are the CTTA\u2019s call.</p><p class="unv"><b>Not verified</b>A fixed red and black distance for fixed SCIFs. That detail sits in CNSS TEMPEST guidance I could not read in a public source; the spec text names red and black separation only for temporary rooms.</p><p class="src">Tech Spec v1.5.1, 11.B.5.i, 11.E.2, 11.E.3, ch. 6</p>'},
+{t:'RF treatment',b:'<p>The specification says <q>RF protection shall be installed at the direction of the CTTA</q>, so it is not a default layer. When the CTTA calls for it, the foil or shielding goes in as part of the wall, for example between the plywood and the gypsum in a Type C wall.</p><p class="src">Tech Spec v1.5.1, 3.C.4 · v1.5, 3.C.3</p>'}
+];
+var cos=[].slice.call(document.querySelectorAll('.co'));
+var ccode=document.getElementById('ccode'),ctitle=document.getElementById('ctitle'),cbody=document.getElementById('cbody'),cpl=document.getElementById('cplist');
+C.forEach(function(c,i){var li=document.createElement('li');li.innerHTML='<button type="button" aria-pressed="false"><i>'+(i+1)+'</i>'+c.t+'</button>';li.querySelector('button').addEventListener('click',function(){showC(i);});cpl.appendChild(li);});
+var cpb=[].slice.call(cpl.querySelectorAll('button'));
+function showC(i){
+  ccode.textContent='Callout '+(i+1)+' of '+C.length;ctitle.textContent=C[i].t;cbody.innerHTML=C[i].b;
+  cos.forEach(function(g){g.setAttribute('aria-pressed',(+g.getAttribute('data-c')===i+1)?'true':'false');});
+  cpb.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false');});
+}
+cos.forEach(function(g){
+  var i=+g.getAttribute('data-c')-1;
+  g.addEventListener('click',function(){showC(i);});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showC(i);}});
+});
+showC(0);
+
+/* F-3: wall section */
+var svg=document.getElementById('wallsvg'),note=document.getElementById('wallnote');
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;svg.appendChild(e);return e;}
+var G=13,CAV=72,PLY=10;
+var W={
+ A:{L:['g'],R:['g','g'],note:'Type A: one layer of 5/8 inch gypsum on the uncontrolled side, two on the controlled side, studs with acoustic fill between. Built this way, the perimeter should reach Sound Group 3, STC 45 or better. Tech Spec v1.5.1, 3.C.2 and ch. 9.'},
+ B:{L:['g'],R:['m','g','g'],note:'Type B: Type A plus 3/4 inch, #9 expanded metal fixed to the controlled-side face of the studs, spot welded or screwed every 6 inches per the v1.5 text. Tech Spec v1.5.1, 3.C.3.'},
+ C:{L:['g','g'],R:['p','g'],note:'Type C: two layers of gypsum on the uncontrolled side; on the controlled side, one layer of gypsum over at least 1/2 inch plywood. Where the CTTA calls for foil, it goes between the plywood and the gypsum. Tech Spec v1.5.1, 3.C.3 and v1.5, 3.C.3.'},
+ S:{L:['g'],R:['g','g','x'],note:'STC 50 (Sound Group 4) is a performance rating, required for rooms with amplified sound such as conference and video rooms. The text I read sets the rating, not a layer count, so the dashed layer stands for whatever added mass or treatment the acoustic design calls for, proven by test. A fixed four-layer build-up is not verified. Tech Spec v1.5.1, ch. 9.'}
+};
+function draw(k){
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  var w=W[k],x=30,top=30,h=120;
+  el('text',{x:8,y:20,'class':'lbl'},'UNCONTROLLED');
+  el('text',{x:392,y:20,'class':'lbl','text-anchor':'end'},'CONTROLLED');
+  function layer(t){
+    if(t==='g'){el('rect',{x:x,y:top,width:G,height:h,'class':'fill','stroke-width':1.2});x+=G;}
+    else if(t==='p'){el('rect',{x:x,y:top,width:PLY,height:h,style:'fill:url(#hatch);stroke:var(--ink)','stroke-width':1.2});x+=PLY;}
+    else if(t==='m'){el('path',{d:'M'+(x+2)+' '+top+' l3 6 l-3 6 l3 6 l-3 6 l3 6 l-3 6 l3 6 l-3 6 l3 6 l-3 6 l3 6 l-3 6 l3 6 l-3 6 l3 6 l-3 6 l3 6 l-3 6 l3 2','class':'sig','stroke-width':1.8});x+=7;}
+    else if(t==='x'){el('rect',{x:x,y:top,width:G+4,height:h,'class':'sig','stroke-width':1.5,'stroke-dasharray':'4 3'});x+=G+4;}
+  }
+  w.L.forEach(layer);
+  var cx=x;el('rect',{x:cx,y:top,width:CAV,height:h,'class':'line'});
+  var zz='M'+cx+' '+(top+8);for(var i=0;i<12;i++){zz+=' l'+(i%2?-CAV:CAV)+' 8';}
+  el('path',{d:zz,'class':'line','stroke-width':1});
+  [top+16,top+h-24].forEach(function(sy){el('path',{d:'M'+(cx+1)+' '+(sy+9)+' V'+sy+' H'+(cx+CAV-1)+' V'+(sy+9),'class':'ink','stroke-width':2.2});});
+  el('path',{d:'M'+(cx+CAV+6)+' '+(top+16)+' v'+(h-34),'class':'line'});
+  el('text',{x:cx+CAV/2,y:top+h/2+4,'class':'lbl','text-anchor':'middle'},'STUDS');
+  x+=CAV;
+  w.R.forEach(layer);
+  /* dimension and labels */
+  el('text',{x:cx+CAV/2,y:top+h+18,'class':'lbl','text-anchor':'middle'},'3 5/8" STUDS, FILL');
+  el('text',{x:cx+CAV/2,y:top+h+34,'class':'lbl','text-anchor':'middle'},'MIN 16" O.C.');
+  var lx=x+16;
+  var key=[['fill','5/8" GYPSUM'],['ply','1/2" PLYWOOD'],['mesh','3/4" EXPANDED METAL'],['x','ADDED, BY DESIGN']];
+  var used={g:0,p:0,m:0,x:0};w.L.concat(w.R).forEach(function(t){used[t]=1;});
+  var ky=top+8;
+  [['g',0],['p',1],['m',2],['x',3]].forEach(function(p){
+    if(!used[p[0]])return;
+    var s=p[0];
+    if(s==='g')el('rect',{x:lx,y:ky,width:12,height:12,'class':'fill'});
+    if(s==='p')el('rect',{x:lx,y:ky,width:12,height:12,style:'fill:url(#hatch);stroke:var(--ink)'});
+    if(s==='m')el('path',{d:'M'+(lx+3)+' '+ky+' l4 4 l-4 4 l4 4','class':'sig','stroke-width':1.8});
+    if(s==='x')el('rect',{x:lx,y:ky,width:12,height:12,'class':'sig','stroke-dasharray':'3 2'});
+    el('text',{x:lx+18,y:ky+10,'class':'lbl'},key[p[1]][1]);ky+=22;
+  });
+  note.textContent=w.note;
+}
+var wb=[].slice.call(document.querySelectorAll('.wt button'));
+wb.forEach(function(b){b.addEventListener('click',function(){wb.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});draw(b.getAttribute('data-w'));});});
+draw('A');
+})();
+</script>
+</body>
+</html>

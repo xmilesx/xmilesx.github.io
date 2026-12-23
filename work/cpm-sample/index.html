@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMPLE critical-path schedule, five-story office and lab building · Miles Gray</title>
+<meta name="description" content="A SAMPLE critical-path schedule for an invented five-story, 150,000 square foot steel-frame office and lab building: 145 activities, 430 working days, live forward and backward pass, and a slip-a-task control.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--on:#ffffff;--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.mute{color:var(--mute)}
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center}
+.strip span{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+.strip a{font:500 13px/1.4 var(--mono)}
+.thm{font:500 12px var(--mono);background:none;border:1px solid var(--line);color:var(--ink);padding:4px 10px;cursor:pointer;min-height:32px}
+.sheet{border-top:2px solid var(--ink)}
+.sh{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 20px;align-items:baseline;margin-bottom:clamp(20px,3vw,36px)}
+.sh .code{font-size:15px;color:var(--sig)}
+.sh h1{font-size:clamp(36px,5.4vw,64px);font-weight:700}
+.sh h2{font-size:clamp(30px,4vw,46px)}
+.sh p{grid-column:2;max-width:68ch;margin:14px 0 0;font-size:17px}
+.sh .note{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.sh{grid-template-columns:minmax(0,1fr)}.sh p{grid-column:1}}
+h3{font-size:clamp(21px,2.3vw,27px);margin-bottom:12px}
+.tag{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.04em;padding:5px 8px;border:1px solid var(--ink);margin:0 6px 6px 0;vertical-align:middle}
+.tag.s{border-color:var(--sig);color:var(--sig)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.figs div+div{padding-left:14px;border-left:1px solid var(--line)}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1 var(--cond)}
+.figs span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li>span{font:700 22px/1.1 var(--cond);color:var(--sig)}
+.steps b{display:block;font:600 18px/1.3 var(--cond);margin-bottom:2px}
+.steps p{margin:0;font-size:15.5px}
+.bt{font:600 17px/1.3 var(--cond);margin:0 0 8px}
+.src{font-size:14px;color:var(--mute);margin-top:10px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font:500 13px var(--mono);color:var(--mute);padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+td b{font-weight:600}
+.rec{background:var(--plate);border:1px solid var(--line)}
+.rec dl{display:grid;grid-template-columns:minmax(110px,32%) minmax(0,1fr);margin:0}
+.rec dt,.rec dd{margin:0;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.rec dt{font:500 13px/1.5 var(--mono);color:var(--mute)}
+.rech{padding:10px 12px;border-bottom:1px solid var(--ink);font:600 17px var(--cond)}
+.box{border:1px solid var(--line);padding:14px 16px;background:var(--plate)}
+.box.sig{border-left:3px solid var(--sig)}
+.foot{border-top:1px solid var(--ink);padding:16px max(5vw,16px);font:500 13px/1.5 var(--mono);color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.thm,.ctl{display:none}.band{padding:24px 16px}}
+
+/* Gantt */
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:12px}
+.ctl fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl legend,.ctl label.l{font:500 12px var(--mono);color:var(--mute);padding:0;margin-bottom:6px;display:block;width:100%}
+.seg button,.btn{font:500 14px var(--sans);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:6px 12px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.go{background:var(--sig);border-color:var(--sig);color:var(--on);font-weight:600}
+select,input[type=number]{font:15px var(--sans);background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:6px 8px;min-height:38px;border-radius:0}
+select{max-width:100%;width:min(420px,100%)}
+input[type=number]{width:84px}
+.slip{background:var(--plate);border:1px solid var(--line);padding:14px 16px;margin:18px 0}
+.slip .row1{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.slip .row1>div{display:flex;flex-direction:column;gap:4px}
+.slip .row1 label{font:500 12px var(--mono);color:var(--mute)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.quick .btn{font-size:13.5px}
+.out{margin-top:14px;border-top:1px solid var(--ink);padding-top:12px}
+.out p{margin:0 0 6px;max-width:78ch}
+.out .big{font:600 20px/1.3 var(--cond)}
+.out .big b{color:var(--sig)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:500 12.5px var(--mono);border:1px solid var(--sig);color:var(--sig);background:var(--bg);padding:4px 8px;cursor:pointer}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:8px 0 10px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block}
+.k-c{width:18px;height:9px;background:var(--sig)}.k-n{width:18px;height:9px;background:var(--ink)}
+.k-f{width:22px;height:0;border-top:2px dotted var(--mute)}
+.k-s{width:18px;height:5px;background:var(--mute)}
+.k-i{width:9px;height:9px;transform:rotate(45deg);background:var(--sig)}
+.k-m{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--ink)}
+.k-g{width:20px;height:0;border-top:2px dashed var(--mute)}
+.gw{--lw:560px;border:1px solid var(--ink);overflow:auto;max-height:72vh;position:relative;background:var(--bg)}
+.gh,.gr{display:grid;grid-template-columns:var(--lw) var(--tw);min-width:calc(var(--lw) + var(--tw))}
+.gh{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--ink)}
+.gl{position:sticky;left:0;z-index:2;background:var(--bg);border-right:1px solid var(--line);display:grid;grid-template-columns:76px minmax(0,1fr) 40px 76px 44px;gap:0 8px;align-items:center;padding:0 8px;font-size:13.5px;line-height:1.2}
+.gh .gl{z-index:5;font:500 11.5px var(--mono);color:var(--mute);height:44px}
+.gl .w{font:500 11.5px var(--mono);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl .d,.gl .ds,.gl .f{font:500 12px var(--mono);text-align:right;white-space:nowrap}
+.gl .f.z{color:var(--sig)}
+.gr{height:26px;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+.gr.sum .gl{font-weight:600;font-family:var(--cond);font-size:14.5px}
+.gr.sum.l0{background:var(--plate)}.gr.sum.l0 .gl{background:var(--plate)}
+.gr.sum .gl{cursor:pointer}
+.gr.sum .n::before{content:"\25BE  ";color:var(--mute)}
+.gr.sum.shut .n::before{content:"\25B8  "}
+.gr.crit .n{color:var(--sig)}
+.gr[data-id=p] .n::before{content:none}
+.sn{font:500 10px var(--mono);color:var(--mute);border:1px solid var(--line);padding:0 3px;margin-left:4px}
+.gr.slipped .gl{box-shadow:inset 3px 0 0 var(--sig)}
+.gt{position:relative;height:100%}
+.ax{position:relative;height:44px}
+.ax span{position:absolute;bottom:4px;font:500 11px var(--mono);color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.ax span.y{top:4px;bottom:auto;transform:none;color:var(--ink);padding-left:4px;border-left:1px solid var(--ink)}
+.vl{position:absolute;top:0;bottom:0;width:0;border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent);pointer-events:none}
+.vl.yr{border-left:1px solid var(--mute)}
+.vl.fin{border-left:2px solid var(--sig)}
+.b{position:absolute;top:7px;height:12px;background:var(--ink)}
+.b.c{background:var(--sig)}
+.b.s{top:10px;height:5px;background:var(--mute)}
+.b.s.c{background:var(--sig);opacity:.55}
+.fl{position:absolute;top:12px;height:0;border-top:2px dotted var(--mute)}
+.fl::after{content:"";position:absolute;right:0;top:-6px;height:9px;border-right:1.5px solid var(--mute)}
+.gh2{position:absolute;top:21px;height:0;border-top:2px dashed var(--mute)}
+.m{position:absolute;top:8px;width:10px;height:10px;transform:translateX(-5px) rotate(45deg);border:1.5px solid var(--ink);background:var(--bg)}
+.m.i{background:var(--ink);border-color:var(--ink)}
+.m.i.c{background:var(--sig);border-color:var(--sig)}
+.m.c{border-color:var(--sig)}
+.lbl{position:absolute;top:5px;font:500 11px var(--mono);color:var(--mute);white-space:nowrap;padding-left:6px}
+.lbl.s{color:var(--sig)}
+.hide{display:none}
+.gt,.ax{margin-left:8px}
+@media(max-width:760px){.gw{--lw:178px;max-height:70vh}.gl{grid-template-columns:minmax(0,1fr) 34px;padding:0 6px}.gl .w,.gl .d,.gl .ds{display:none}.gh .gl .hw,.gh .gl .hd,.gh .gl .hs{display:none}}
+.note{max-width:72ch}
+.samp{display:inline-block;font:700 12px/1 var(--mono);letter-spacing:.08em;color:var(--on);background:var(--sig);padding:5px 8px;vertical-align:middle}
+.ax span.y{color:var(--mute);border-left-color:var(--mute)}
+.note p{font-size:16px}
+.cols{columns:2 360px;column-gap:40px}
+.cols p{break-inside:avoid}
+</style>
+</head>
+<body>
+<div class="strip"><span>Miles Gray · Work sample <b>C-8</b> · SAMPLE · Interactive</span><span><a href="../../index.html#construction">Portfolio home</a></span><button class="thm" type="button" id="thm">Light / dark</button></div>
+
+<header class="band"><div class="in">
+<div class="sh"><span class="code">C-8</span><h1>Critical-path schedule for a 150,000 sq ft office and lab building</h1>
+<p>A five-story office and lab building on a steel frame, with composite metal deck floors, a unitized curtain wall and rooftop air handlers, scheduled in 145 activities from notice to proceed to the certificate of occupancy (CO). Pick any activity and add working days to it: the page reruns the forward and backward pass and shows whether the CO moves. An activity with float absorbs a slip until the float runs out, and an activity on the critical path pushes the CO day for day.</p>
+<p><span class="samp">SAMPLE</span> The project is invented to show the method. It has no client, no site and no calendar dates, and none of its durations comes from a real job.</p>
+<p><span class="tag">SAMPLE PROJECT</span><span class="tag">WORKING DAYS, NO DATES</span><span class="tag s">TOTAL FLOAT COMPUTED HERE</span></p>
+</div>
+<div class="figs" id="figs">
+<div><b id="f-days">430</b><span>working days, notice to proceed to CO, about 20 months</span></div>
+<div><b>145</b><span>activities, with 247 logic links: 177 finish-to-start, 66 start-to-start, 4 finish-to-finish</span></div>
+<div><b id="f-crit">35</b><span>critical activities and milestones, with zero total float</span></div>
+<div><b>26</b><span>inspections and special inspections, each its own milestone</span></div>
+</div>
+</div></header>
+
+<main>
+<section class="band sheet" aria-labelledby="g-h"><div class="in">
+<div class="sh"><span class="code">C-8.1</span><h2 id="g-h">The schedule</h2>
+<p class="note">Days are working days counted from notice to proceed, day 0. Marks M3, M6 and so on are approximate months (see C-8.2). Click a phase row to fold it.</p></div>
+
+<div class="slip ctl" id="slipbox" aria-labelledby="s-h">
+<div style="width:100%"><h3 id="s-h" style="margin:0 0 4px">Slip an activity</h3><p class="mute" style="margin:0;font-size:15px">Choose an activity, add working days to its duration, and recompute. Slips add up until you reset.</p></div>
+<div class="row1">
+<div><label for="s-task">Activity</label><select id="s-task"></select></div>
+<div><label for="s-days">Days to add</label><input id="s-days" type="number" min="1" max="300" value="10"></div>
+<div><button class="btn go" id="s-go" type="button">Slip and recompute</button></div>
+<div><button class="btn" id="s-reset" type="button">Reset to baseline</button></div>
+</div>
+<div class="quick" aria-label="Examples"><span class="mute" style="font-size:14px;align-self:center">Try:</span>
+<button class="btn" type="button" data-q="3.1.1" data-d="10">Steel sequence 1, critical, +10</button>
+<button class="btn" type="button" data-q="1.3.3" data-d="10">Switchgear delivery, 15 days of float, +10</button>
+<button class="btn" type="button" data-q="1.3.3" data-d="25">Switchgear delivery +25</button>
+<button class="btn" type="button" data-q="1.1.4" data-d="15">Building permit review, 8 days of float, +15</button>
+</div>
+<div class="out" aria-live="polite" id="out"><p class="big">Baseline: CO on working day <b>430</b>.</p><p class="mute">No slips applied.</p></div>
+<div class="chips" id="chips"></div>
+</div>
+
+<div class="ctl">
+<fieldset class="seg"><legend>Show</legend>
+<button type="button" data-v="all" aria-pressed="true">All activities</button>
+<button type="button" data-v="crit" aria-pressed="false">Critical path</button>
+<button type="button" data-v="insp" aria-pressed="false">Inspections</button>
+</fieldset>
+<fieldset class="seg"><legend>Zoom</legend>
+<button type="button" data-z="fit" aria-pressed="true">Fit</button>
+<button type="button" data-z="4" aria-pressed="false">1x</button>
+<button type="button" data-z="8" aria-pressed="false">2x</button>
+<button type="button" data-z="16" aria-pressed="false">4x</button>
+</fieldset>
+<fieldset class="seg"><legend>Phases</legend>
+<button type="button" id="p-open">Open all</button>
+<button type="button" id="p-shut">Fold all</button>
+</fieldset>
+</div>
+<div class="key" aria-label="Key"><span><i class="k-c"></i>Critical activity</span><span><i class="k-n"></i>Activity with float</span><span><i class="k-f"></i>Total float</span><span><i class="k-s"></i>Phase</span><span><i class="k-i"></i>Inspection or special inspection</span><span><i class="k-m"></i>Other milestone</span><span><i class="k-g"></i>Baseline position, after a slip</span></div>
+<div class="gw" id="gw" role="region" aria-label="Gantt chart of the sample schedule" tabindex="0"></div>
+<p class="src">Columns: WBS code, activity, duration (d), start to finish in working days, total float (TF). A float of 0 in magenta marks the critical path.</p>
+</div></section>
+
+<section class="band sheet" aria-labelledby="w-h"><div class="in">
+<div class="sh"><span class="code">C-8.2</span><h2 id="w-h">Where the critical path runs, and the calendar</h2></div>
+<div class="cols note">
+<p>The path starts with the site permit and the dig: shoring, bulk excavation, the subgrade check, footings and foundation walls. Steel erection waits on the anchor bolt inspection, so the foundations drive the steel. Steel fabrication finishes 33 days before the foundations are ready for it.</p>
+<p>The curtain wall cannot start until the frame is plumbed and bolted, and each floor's units wait on that floor's slab. Five floors of curtain wall, each starting 10 days after the one below, carry the path to dry-in on day 285.</p>
+<p>The switchgear arrives on day 270 but cannot be set until the electrical room is dry, so dry-in drives permanent power, and the switchgear has 15 days of float. Feeders, the electrical service inspection and the utility's transformer lead to permanent power on day 310.</p>
+<p>From there the path runs through equipment startup, building automation checkout, test and balance, functional performance tests and the integrated fire and life safety test, to the final inspections and the TCO on day 405. Punch list work then sets the CO on day 430.</p>
+<p>Some activities sit close to the path. The full building permit review has 8 days of float before it holds up steel. Spray fireproofing and the level 5 interiors have 6. Metal panel and storefront have 5. Slip any of them past its float and the CO moves.</p>
+<p><b>The calendar.</b> Every number on this page is a working day counted from notice to proceed. The sample assumes a five-day week with no holidays or weather days and claims no real dates. The month marks divide by 21.7 working days a month, so 430 working days is about 20 months. A live schedule carries a project calendar with holidays, weather days and any work-hour limits, and its dates follow from that calendar.</p>
+</div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="n-h"><div class="in">
+<div class="sh"><span class="code">C-8.3</span><h2 id="n-h">How a PM uses a CPM schedule</h2></div>
+<div class="cols note">
+<p><b>The baseline.</b> The approved schedule at the start is the baseline. It is the yardstick for every later update and for any delay claim.</p>
+<p><b>Updates.</b> The PM records actual starts, finishes and remaining durations at each update, often monthly, and recalculates. The dashed outline this page draws after a slip is the same comparison: where an activity sat in the baseline, and where it sits now.</p>
+<p><b>The critical path drives the dates.</b> The critical path is the longest chain of linked work, and its activities have no float, so a day lost on it is a day lost at the finish. The slip control above shows it: steel sequence 1 plus 10 days moves the CO 10 days.</p>
+<p><b>Float ownership.</b> Float is how long an activity can slip before the finish moves. Who may use it is a contract question. Many contracts treat it as shared by the project, but contracts and courts differ, so the PM reads the clause before spending float.</p>
+<p><b>Fragnets for delays.</b> When a change or delay comes up, the PM models it as a fragnet, a small network of new activities with durations and logic, and inserts it into the current update. If the fragnet eats only float, the finish holds. If it pushes the finish, the gap between the old and new finish days is the time extension to request. The slip control on this page runs the simplest version of that test: one activity, added days, a new finish.</p>
+</div>
+<p class="src">Sources: <a href="https://www.americanbar.org/groups/tort_trial_insurance_practice/resources/journal/2022-fall/understanding-construction-scheduling">American Bar Association, Understanding construction scheduling, 2022</a> (critical path, baseline, updates, fragnets) · <a href="https://trustedinstitute.com/concept/cmaa-ccm/time-management/time-impact-analysis-and-fragnets/">Trusted Institute, Time impact analysis and fragnets</a> · <a href="https://enr.com/articles/2306-why-sharing-the-float-is-no-utopia-but-should-be">ENR, Why sharing the float is no utopia, but should be</a> (float ownership).</p>
+</div></section>
+
+<section class="band sheet" aria-labelledby="m-h"><div class="in">
+<div class="sh"><span class="code">C-8.4</span><h2 id="m-h">How the sample is built</h2></div>
+<div class="two">
+<div>
+<p class="bt">The logic</p>
+<ul class="note" style="padding-left:18px;margin:0">
+<li>Seven phases: preconstruction, permits and long-lead procurement; sitework and foundations; steel, deck and slab pours; envelope and dry-in; interiors and MEP rough-in by floor; permanent power and building systems; and commissioning through TCO and CO.</li>
+<li>Long-lead items run as submittal, then fabrication and delivery: steel, curtain wall, switchgear, elevators, air handlers and the generator.</li>
+<li>Start-to-start links with lags carry trades up the building, such as ductwork starting on a floor 4 days after framing starts there, and on the next floor 10 days after it starts on this one.</li>
+<li>Finish-to-finish links keep each curtain wall floor finishing at least 5 days after the floor below.</li>
+<li>Every inspection and third-party special inspection is a zero-duration milestone, linked after the work it checks and, where it applies, ahead of the work that covers it, such as each floor's rough-in inspection ahead of its drywall.</li>
+</ul>
+</div>
+<div>
+<p class="bt">What it is and is not</p>
+<ul class="note" style="padding-left:18px;margin:0">
+<li><b>SAMPLE.</b> The project, its durations and its logic are invented to show the method. None comes from a real job, bid or schedule.</li>
+<li>The page computes a forward and backward pass over finish-to-start, start-to-start and finish-to-finish links with lags. Total float is late finish minus early finish.</li>
+<li>No resource loading, cost loading, constraints or calendar dates. A live schedule would add them.</li>
+<li>Lead times are sample assumptions, counted from submittal approval: about 13 weeks for steel fabrication, 22 weeks for curtain wall units, 34 weeks for the generator and 44 weeks for switchgear. The switchgear figure is the average lead time in a supplier survey <a href="https://www.woodmac.com/news/opinion/mind-the-gap-tackling-supply-chain-challenges-in-the-electric-td-sector/" rel="noopener">Wood Mackenzie published in 2025</a>. Quotes differ by voltage and manufacturer, so a live schedule takes every lead time from supplier quotes at buyout.</li>
+<li>Every activity has a predecessor and a successor except notice to proceed and the CO, so the network has one start and one finish and no loose ends.</li>
+</ul>
+</div>
+</div>
+</div></section>
+</main>
+<div class="foot">Miles Gray · Work sample C-8 · SAMPLE schedule, invented project · 2026</div>
+<script>
+// Critical path engine: forward and backward pass over finish-to-start (FS), start-to-start (SS)
+// and finish-to-finish (FF) links, each with an optional lag in working days.
+// Day numbers are working days (Monday to Friday) counted from the baseline start.
+// rows: [id, wbs, name, duration, baselineStart, predString, isSummary]
+(function (root) {
+  function build(rows) {
+    const T = rows.map(r => ({ id: r[0], wbs: r[1], name: r[2], dur: r[3], bs: r[4], predStr: r[5], summary: !!r[6] }));
+    const byId = new Map(T.map(t => [t.id, t]));
+    const byWbs = new Map(T.map(t => [t.wbs, t]));
+    for (const t of T) {
+      t.parent = t.wbs.includes('.') ? byWbs.get(t.wbs.slice(0, t.wbs.lastIndexOf('.'))) : null;
+      t.level = t.wbs.split('.').length - 1;
+      t.own = parsePreds(t.predStr);
+      t.inspection = !t.summary && t.dur === 0 && /inspection/i.test(t.name);
+      t.milestone = !t.summary && t.dur === 0;
+    }
+    const leaves = T.filter(t => !t.summary);
+    const under = s => leaves.filter(l => l.wbs.startsWith(s.wbs + '.'));
+    // Links: a task's own links plus any link on a summary above it (as Microsoft Project applies them).
+    // A link to a summary means a link to every task under that summary.
+    for (const l of leaves) {
+      const raw = [...l.own];
+      for (let p = l.parent; p; p = p.parent) raw.push(...p.own);
+      const ep = [];
+      for (const [pid, lag, ty] of raw) {
+        const pr = byId.get(pid);
+        if (pr.summary) for (const x of under(pr)) ep.push([x.id, lag, ty]); else ep.push([pid, lag, ty]);
+      }
+      l.preds = ep;
+      l.succs = [];
+    }
+    for (const l of leaves) for (const [pid, lag, ty] of l.preds) byId.get(pid).succs.push([l.id, lag, ty]);
+    // Topological order
+    const indeg = new Map(leaves.map(l => [l.id, l.preds.length]));
+    const q = leaves.filter(l => !l.preds.length), order = [];
+    while (q.length) { const n = q.shift(); order.push(n); for (const [s] of n.succs) { indeg.set(s, indeg.get(s) - 1); if (!indeg.get(s)) q.push(byId.get(s)); } }
+    // Dates the links do not explain are held as start-no-earlier-than dates (as entered in the file).
+    const base = pass(T, leaves, order, byId, {}, null);
+    for (const l of leaves) { l.logicES = base.es.get(l.id); l.snet = l.bs > l.logicES ? l.bs : null; }
+    return { T, leaves, order, byId };
+  }
+  function parsePreds(s) {
+    if (!s) return [];
+    return s.split(',').map(x => { const m = x.trim().match(/^(\d+)(?:(FS|SS|FF)([+-]\d+)?)?$/); if (!m) throw new Error('bad link ' + x); return [+m[1], m[3] ? +m[3] : 0, m[2] || 'FS']; });
+  }
+  function pass(T, leaves, order, byId, slips, useSnet) {
+    const es = new Map(), ef = new Map(), dur = new Map();
+    for (const l of leaves) dur.set(l.id, l.dur + (slips[l.id] || 0));
+    for (const l of order) {
+      let s = 0;
+      const d = dur.get(l.id);
+      for (const [p, lag, ty] of l.preds) s = Math.max(s, ty === 'SS' ? es.get(p) + lag : ty === 'FF' ? ef.get(p) + lag - d : ef.get(p) + lag);
+      if (useSnet && l.snet != null) s = Math.max(s, l.snet);
+      es.set(l.id, s); ef.set(l.id, s + dur.get(l.id));
+    }
+    let finish = 0, start = Infinity;
+    for (const l of leaves) { finish = Math.max(finish, ef.get(l.id)); start = Math.min(start, es.get(l.id)); }
+    const lf = new Map(), ls = new Map();
+    for (let i = order.length - 1; i >= 0; i--) {
+      const l = order[i];
+      let f = finish;
+      const d = dur.get(l.id);
+      for (const [s, lag, ty] of l.succs) f = Math.min(f, ty === 'SS' ? ls.get(s) - lag + d : ty === 'FF' ? lf.get(s) - lag : ls.get(s) - lag);
+      lf.set(l.id, f); ls.set(l.id, f - dur.get(l.id));
+    }
+    const tf = new Map();
+    for (const l of leaves) tf.set(l.id, lf.get(l.id) - ef.get(l.id));
+    return { es, ef, lf, ls, tf, dur, finish, start };
+  }
+  function run(S, slips) {
+    const r = pass(S.T, S.leaves, S.order, S.byId, slips || {}, true);
+    // Roll summaries up from the tasks under them
+    r.sumES = new Map(); r.sumEF = new Map();
+    for (const t of S.T) if (t.summary) {
+      let a = Infinity, b = -Infinity;
+      for (const l of S.leaves) if (l.wbs.startsWith(t.wbs + '.')) { a = Math.min(a, r.es.get(l.id)); b = Math.max(b, r.ef.get(l.id)); }
+      r.sumES.set(t.id, a); r.sumEF.set(t.id, b);
+    }
+    r.critical = S.leaves.filter(l => r.tf.get(l.id) <= 0).map(l => l.id);
+    r.days = r.finish - r.start;
+    return r;
+  }
+  const api = { build, run };
+  if (typeof module !== 'undefined') module.exports = api; else root.CPM = api;
+})(this);
+
+const ROWS=[[1,"1","Preconstruction, permits and long-lead procurement",0,0,"",1],[2,"1.1","Permits",0,0,"",1],[3,"1.1.1","Notice to proceed",0,0,"",0],[4,"1.1.2","Site, sheeting and excavation permit review",30,0,"3",0],[5,"1.1.3","Foundation to grade permit review",50,0,"4SS+10",0],[6,"1.1.4","Full building permit review (superstructure, envelope, MEP)",140,0,"4SS+10",0],[7,"1.1.5","Full building permit issued",0,0,"6",0],[8,"1.1.6","Utility company service application and design",160,0,"3SS+10",0],[9,"1.2","Submittals and approvals",0,0,"",1],[10,"1.2.1","Structural steel shop drawings and approval",55,0,"3SS+5",0],[11,"1.2.2","Rebar shop drawings and concrete mix designs",25,0,"3SS+5",0],[12,"1.2.3","Curtain wall engineering, shop drawings and approval",75,0,"3SS+20",0],[13,"1.2.4","Curtain wall mock-up and lab water test",20,0,"12SS+50",0],[14,"1.2.5","Switchgear and distribution submittals",35,0,"3SS+15",0],[15,"1.2.6","Elevator submittals",30,0,"3SS+20",0],[16,"1.2.7","AHU and lab exhaust fan submittals",40,0,"3SS+20",0],[17,"1.2.8","Emergency generator submittals",30,0,"3SS+25",0],[18,"1.2.9","Fire alarm and sprinkler submittals",40,0,"3SS+30",0],[19,"1.3","Long-lead fabrication and delivery",0,0,"",1],[20,"1.3.1","Structural steel mill order and fabrication",65,0,"10",0],[21,"1.3.2","Curtain wall unit fabrication and first delivery",110,0,"12",0],[22,"1.3.3","Switchgear manufacture and delivery",220,0,"14",0],[23,"1.3.4","Elevator manufacture and delivery",140,0,"15",0],[24,"1.3.5","AHU and lab exhaust fan manufacture and delivery",130,0,"16",0],[25,"1.3.6","Generator manufacture and delivery",170,0,"17",0],[26,"2","Sitework and foundations",0,0,"",1],[27,"2.1","Site and excavation support",0,0,"",1],[28,"2.1.1","Mobilize, fence, erosion and sediment controls",10,0,"4",0],[29,"2.1.2","Utility locates and abandon existing services",10,0,"28SS+3",0],[30,"2.1.3","Soldier piles and lagging, perimeter",40,0,"28,29",0],[31,"2.1.4","Bulk excavation",45,0,"30SS+15",0],[32,"2.1.5","Tiebacks and tieback proof tests",25,0,"31SS+10",0],[33,"2.1.6","Special inspection: tieback proof test results accepted",0,0,"32",0],[34,"2.1.7","Special inspection: subgrade bearing verified",0,0,"31,33",0],[35,"2.2","Foundations and slab on grade",0,0,"",1],[36,"2.2.1","Spread footings and pile caps, rebar and forms",20,0,"34,5,11",0],[37,"2.2.2","Special inspection: footing rebar before pour",0,0,"36",0],[38,"2.2.3","Pour footings and pile caps",10,0,"37",0],[39,"2.2.4","Foundation walls, elevator pits and anchor bolts",25,0,"38",0],[40,"2.2.5","Anchor bolt survey and inspection",0,0,"39",0],[41,"2.2.6","Below-grade waterproofing and backfill",20,0,"39",0],[42,"2.2.7","Underslab plumbing and electrical",12,0,"39SS+10",0],[43,"2.2.8","Underslab plumbing inspection",0,0,"42",0],[44,"2.2.9","Slab on grade pour",10,0,"43,41",0],[45,"2.3","Site utilities and paving",0,0,"",1],[46,"2.3.1","Storm, sanitary and water service to building",30,0,"31",0],[47,"2.3.2","Utility transformer pad and duct bank",15,0,"46",0],[48,"2.3.3","Curbs, paving and landscaping",35,0,"79",0],[49,"3","Structural steel, deck and slab pours",0,0,"",1],[50,"3.1","Steel erection",0,0,"",1],[51,"3.1.1","Erect steel, sequence 1 (levels 1 to 3)",30,0,"20,40,7",0],[52,"3.1.2","Erect steel, sequence 2 (levels 4 to roof)",30,0,"51",0],[53,"3.1.3","Special inspection: bolting and welding, sequence 1",0,0,"51",0],[54,"3.1.4","Special inspection: bolting and welding, sequence 2",0,0,"52",0],[55,"3.1.5","Plumb, final bolt-up and detail",12,0,"52",0],[56,"3.2","Deck and slab pours by floor",0,0,"",1],[57,"3.2.1","Metal deck and shear studs, level 2",6,0,"53",0],[58,"3.2.2","Special inspection: studs, deck welds and slab rebar, level 2",0,0,"57",0],[59,"3.2.3","Pour slab on deck, level 2",4,0,"58",0],[60,"3.2.4","Metal deck and shear studs, level 3",6,0,"53,57",0],[61,"3.2.5","Special inspection: studs, deck welds and slab rebar, level 3",0,0,"60",0],[62,"3.2.6","Pour slab on deck, level 3",4,0,"61,59",0],[63,"3.2.7","Metal deck and shear studs, level 4",6,0,"54,60",0],[64,"3.2.8","Special inspection: studs, deck welds and slab rebar, level 4",0,0,"63",0],[65,"3.2.9","Pour slab on deck, level 4",4,0,"64,62",0],[66,"3.2.10","Metal deck and shear studs, level 5",6,0,"54,63",0],[67,"3.2.11","Special inspection: studs, deck welds and slab rebar, level 5",0,0,"66",0],[68,"3.2.12","Pour slab on deck, level 5",4,0,"67,65",0],[69,"3.2.13","Roof deck and roof framing",8,0,"54,66",0],[70,"3.2.14","Special inspection: roof deck welds",0,0,"69",0],[71,"3.2.15","Spray fireproofing, all levels",40,0,"68,70",0],[72,"3.2.16","Special inspection: fireproofing thickness and density",0,0,"71",0],[73,"4","Envelope and dry-in",0,0,"",1],[74,"4.1","Roof insulation and membrane, curbs and dunnage",25,0,"70",0],[75,"4.2","Curtain wall units, level 1",15,0,"21,55,44,13",0],[76,"4.3","Curtain wall units, level 2",15,0,"75SS+10,59,75FF+5",0],[77,"4.4","Curtain wall units, level 3",15,0,"76SS+10,62,76FF+5",0],[78,"4.5","Curtain wall units, level 4",15,0,"77SS+10,65,77FF+5",0],[79,"4.6","Curtain wall units, level 5",15,0,"78SS+10,68,78FF+5",0],[80,"4.7","Special inspection: field water test of installed curtain wall",0,0,"76",0],[81,"4.8","Metal panel, louvers and storefront entrances",35,0,"75SS+15",0],[82,"4.9","Building dried in",0,0,"79,74,81",0],[83,"5","Interiors and MEP rough-in by floor",0,0,"",1],[84,"5.1","Level 1",0,0,"",1],[85,"5.1.1","Layout and wall framing, level 1",12,0,"75,72",0],[86,"5.1.2","Ductwork rough-in, level 1",15,0,"85SS+4",0],[87,"5.1.3","Sprinkler mains and branch lines, level 1",12,0,"86SS+5,18",0],[88,"5.1.4","Plumbing and lab waste and vent rough-in, level 1",15,0,"85SS+5",0],[89,"5.1.5","Electrical and low-voltage rough-in, level 1",18,0,"85SS+6",0],[90,"5.1.6","MEP rough-in and above-ceiling inspection, level 1",0,0,"86,87,88,89",0],[91,"5.1.7","Insulation, drywall hang and finish, level 1",20,0,"90,82",0],[92,"5.1.8","Ceiling grid, lights and devices, level 1",12,0,"91SS+10",0],[93,"5.1.9","Paint, flooring and lab casework, level 1",20,0,"91,92SS+5",0],[94,"5.1.10","MEP trim-out and ceiling close, level 1",8,0,"93SS+10,92",0],[95,"5.2","Level 2",0,0,"",1],[96,"5.2.1","Layout and wall framing, level 2",12,0,"76,72,85SS+8",0],[97,"5.2.2","Ductwork rough-in, level 2",15,0,"96SS+4,86SS+10",0],[98,"5.2.3","Sprinkler mains and branch lines, level 2",12,0,"97SS+5,18",0],[99,"5.2.4","Plumbing and lab waste and vent rough-in, level 2",15,0,"96SS+5",0],[100,"5.2.5","Electrical and low-voltage rough-in, level 2",18,0,"96SS+6",0],[101,"5.2.6","MEP rough-in and above-ceiling inspection, level 2",0,0,"97,98,99,100",0],[102,"5.2.7","Insulation, drywall hang and finish, level 2",20,0,"101,82",0],[103,"5.2.8","Ceiling grid, lights and devices, level 2",12,0,"102SS+10",0],[104,"5.2.9","Paint, flooring and lab casework, level 2",20,0,"102,103SS+5",0],[105,"5.2.10","MEP trim-out and ceiling close, level 2",8,0,"104SS+10,103",0],[106,"5.3","Level 3",0,0,"",1],[107,"5.3.1","Layout and wall framing, level 3",12,0,"77,72,96SS+8",0],[108,"5.3.2","Ductwork rough-in, level 3",15,0,"107SS+4,97SS+10",0],[109,"5.3.3","Sprinkler mains and branch lines, level 3",12,0,"108SS+5,18",0],[110,"5.3.4","Plumbing and lab waste and vent rough-in, level 3",15,0,"107SS+5",0],[111,"5.3.5","Electrical and low-voltage rough-in, level 3",18,0,"107SS+6",0],[112,"5.3.6","MEP rough-in and above-ceiling inspection, level 3",0,0,"108,109,110,111",0],[113,"5.3.7","Insulation, drywall hang and finish, level 3",20,0,"112,82",0],[114,"5.3.8","Ceiling grid, lights and devices, level 3",12,0,"113SS+10",0],[115,"5.3.9","Paint, flooring and lab casework, level 3",20,0,"113,114SS+5",0],[116,"5.3.10","MEP trim-out and ceiling close, level 3",8,0,"115SS+10,114",0],[117,"5.4","Level 4",0,0,"",1],[118,"5.4.1","Layout and wall framing, level 4",12,0,"78,72,107SS+8",0],[119,"5.4.2","Ductwork rough-in, level 4",15,0,"118SS+4,108SS+10",0],[120,"5.4.3","Sprinkler mains and branch lines, level 4",12,0,"119SS+5,18",0],[121,"5.4.4","Plumbing and lab waste and vent rough-in, level 4",15,0,"118SS+5",0],[122,"5.4.5","Electrical and low-voltage rough-in, level 4",18,0,"118SS+6",0],[123,"5.4.6","MEP rough-in and above-ceiling inspection, level 4",0,0,"119,120,121,122",0],[124,"5.4.7","Insulation, drywall hang and finish, level 4",20,0,"123,82",0],[125,"5.4.8","Ceiling grid, lights and devices, level 4",12,0,"124SS+10",0],[126,"5.4.9","Paint, flooring and lab casework, level 4",20,0,"124,125SS+5",0],[127,"5.4.10","MEP trim-out and ceiling close, level 4",8,0,"126SS+10,125",0],[128,"5.5","Level 5",0,0,"",1],[129,"5.5.1","Layout and wall framing, level 5",12,0,"79,72,118SS+8",0],[130,"5.5.2","Ductwork rough-in, level 5",15,0,"129SS+4,119SS+10",0],[131,"5.5.3","Sprinkler mains and branch lines, level 5",12,0,"130SS+5,18",0],[132,"5.5.4","Plumbing and lab waste and vent rough-in, level 5",15,0,"129SS+5",0],[133,"5.5.5","Electrical and low-voltage rough-in, level 5",18,0,"129SS+6",0],[134,"5.5.6","MEP rough-in and above-ceiling inspection, level 5",0,0,"130,131,132,133",0],[135,"5.5.7","Insulation, drywall hang and finish, level 5",20,0,"134,82",0],[136,"5.5.8","Ceiling grid, lights and devices, level 5",12,0,"135SS+10",0],[137,"5.5.9","Paint, flooring and lab casework, level 5",20,0,"135,136SS+5",0],[138,"5.5.10","MEP trim-out and ceiling close, level 5",8,0,"137SS+10,136",0],[139,"6","Permanent power and building systems",0,0,"",1],[140,"6.1","Set switchgear in the main electrical room",5,0,"22,82",0],[141,"6.2","Pull and terminate service and riser feeders",20,0,"140",0],[142,"6.3","Electrical service inspection",0,0,"141",0],[143,"6.4","Utility sets transformer and meters",10,0,"8,47",0],[144,"6.5","Permanent power energized",0,0,"142,143",0],[145,"6.6","Crane-set rooftop AHUs and lab exhaust fans",5,0,"24,74",0],[146,"6.7","AHU duct, piping and controls connections",20,0,"145",0],[147,"6.8","Set and connect emergency generator",10,0,"25,47",0],[148,"6.9","Elevator rails, cabs and machines",45,0,"23,55",0],[149,"6.10","Fire alarm devices, panel and programming",25,0,"138SS,134",0],[150,"6.11","Equipment startup (AHUs, fans, pumps)",15,0,"144,146",0],[151,"6.12","Building automation point-to-point checkout",20,0,"150",0],[152,"6.13","Test and balance",25,0,"151",0],[153,"6.14","Special inspection: generator load bank test",0,0,"147,144",0],[154,"6.15","Elevator acceptance inspection, third party",0,0,"148,144",0],[155,"6.16","Fire alarm acceptance inspection",0,0,"149,144",0],[156,"7","Commissioning, inspections, TCO and CO",0,0,"",1],[157,"7.1","Commissioning: functional performance tests",30,0,"152",0],[158,"7.2","Integrated fire and life safety systems test",5,0,"157,155,153",0],[159,"7.3","Final building, mechanical, plumbing and electrical inspections",0,0,"158,94,105,116,127,138",0],[160,"7.4","Fire marshal final inspection",0,0,"158",0],[161,"7.5","Special inspection final report filed",0,0,"72,80,54,34",0],[162,"7.6","Temporary certificate of occupancy (TCO)",0,0,"159,160,154,161,48",0],[163,"7.7","Punch list and corrections",25,0,"162",0],[164,"7.8","O&M manuals, owner training and commissioning report",15,0,"157,162SS",0],[165,"7.9","Certificate of occupancy (CO)",0,0,"163,164",0]];
+(function(){
+const S=CPM.build(ROWS);
+const BASE=CPM.run(S,{});
+let slips={},cur=BASE,view='all',zoom='fit',shut=new Set();
+const $=id=>document.getElementById(id);
+const gw=$('gw');
+const all=S.T;
+const lab=t=>t.name;
+const WDM=21.7; // working days in an average month, for the month marks only
+const PROJ={id:0,wbs:'0',name:'SAMPLE project, whole job',summary:true,level:-1,project:true};
+// task picker
+const sel=$('s-task');
+let og=null;
+for(const t of all){
+  if(t.summary&&t.level===0){og=document.createElement('optgroup');og.label=t.wbs+' '+t.name;sel.appendChild(og);continue}
+  if(t.summary)continue;
+  const o=document.createElement('option');o.value=t.id;
+  const tf=BASE.tf.get(t.id);
+  o.textContent=t.wbs+' '+lab(t)+(tf<=0?' (critical)':' (float '+tf+'d)');
+  og.appendChild(o);
+}
+sel.value=S.T.find(t=>t.wbs==='3.1.1').id;
+function px(){
+  if(zoom!=='fit')return +zoom;
+  const lw=parseFloat(getComputedStyle(gw).getPropertyValue('--lw'))||470;
+  return Math.max(1.2,(gw.clientWidth-lw-24)/(Math.max(cur.finish,BASE.finish)+16));
+}
+function visible(t){
+  for(let p=t.parent;p;p=p.parent)if(shut.has(p.id))return false;
+  if(view==='all')return true;
+  if(t.summary)return true;
+  if(view==='crit')return cur.tf.get(t.id)<=0;
+  if(view==='insp')return t.inspection;
+  return true;
+}
+function render(){
+  const P=px(),span=Math.max(cur.finish,BASE.finish)+16;
+  gw.style.setProperty('--tw',Math.ceil(span*P+8)+'px');
+  const h=[];
+  // header + axis
+  let ax='';
+  const step=P>=12?5:P>=5?10:P>=2?20:40;
+  for(let d=0;d<=span;d+=step)if(d>0)ax+=`<span style="left:${d*P}px">${d}</span>`;
+  const mstep=P>=5?1:3;
+  for(let m=mstep;m*WDM<=span;m+=mstep)ax+=`<span class="y" style="left:${Math.round(m*WDM)*P}px">M${m}</span>`;
+  h.push(`<div class="gh"><div class="gl"><span class="w hw">WBS</span><span>Activity</span><span class="d hd">d</span><span class="ds hs">days</span><span class="f">TF</span></div><div class="ax">${ax}</div></div>`);
+  let grid='';
+  for(let d=step;d<=span;d+=step)grid+=`<i class="vl" style="left:${d*P}px"></i>`;
+  for(let m=3;m*WDM<=span;m+=3)grid+=`<i class="vl yr" style="left:${Math.round(m*WDM)*P}px"></i>`;
+  grid+=`<i class="vl fin" style="left:${cur.finish*P}px"></i>`;
+  // project line
+  h.push(row(PROJ,P,grid));
+  for(const t of all){ if(!visible(t))continue; h.push(row(t,P,grid)); }
+  gw.innerHTML=h.join('');
+}
+function row(t,P,grid){
+  let cls='gr',lab,bars=grid,f='',dur,days;
+  if(t.project){
+    cls+=' sum l0 crit';
+    bars+=`<i class="b s c" style="left:0;width:${cur.finish*P}px"></i>`;
+    dur=cur.days;days='1 to '+cur.finish;f='<span class="f z">0</span>';
+    return `<div class="${cls}" data-id="p"><div class="gl"><span class="w">0</span><span class="n" title="SAMPLE project">SAMPLE project, whole job</span><span class="d">${dur}</span><span class="ds">${days}</span>${f}</div><div class="gt">${bars}</div></div>`;
+  }
+  if(t.summary){
+    const a=cur.sumES.get(t.id),b=cur.sumEF.get(t.id);
+    const anyC=S.leaves.some(l=>l.wbs.startsWith(t.wbs+'.')&&cur.tf.get(l.id)<=0);
+    cls+=' sum l'+Math.min(t.level,2)+(shut.has(t.id)?' shut':'');
+    bars+=`<i class="b s${anyC?' c':''}" style="left:${a*P}px;width:${Math.max(2,(b-a)*P)}px"></i>`;
+    dur=b-a;days=(a+1)+' to '+b;f='<span class="f"></span>';
+  }else{
+    const es=cur.es.get(t.id),ef=cur.ef.get(t.id),tf=cur.tf.get(t.id),c=tf<=0;
+    const bes=BASE.es.get(t.id),bef=BASE.ef.get(t.id);
+    if(c)cls+=' crit';if(slips[t.id])cls+=' slipped';
+    if(es!==bes||ef!==bef)bars+=t.milestone&&bef===bes?`<i class="m" style="left:${bes*P}px;opacity:.45"></i>`:`<i class="gh2" style="left:${bes*P}px;width:${Math.max(2,(bef-bes)*P)}px"></i>`;
+    const d=cur.dur.get(t.id);
+    if(d===0){bars+=`<i class="m${t.inspection?' i':''}${c?' c':''}" style="left:${es*P}px" title="${t.inspection?'Inspection':'Milestone'}"></i>`}
+    else bars+=`<i class="b${c?' c':''}" style="left:${es*P}px;width:${Math.max(2,d*P)}px"></i>`;
+    if(tf>0)bars+=`<i class="fl" style="left:${ef*P+2}px;width:${Math.max(0,tf*P-2)}px"></i>`;
+    const lx=(tf>0?ef+tf:ef)*P+(d===0?6:2);
+    const lbl=slips[t.id]?`+${slips[t.id]}d slip`:'';
+    if(lbl)bars+=`<span class="lbl${slips[t.id]?' s':''}" style="left:${lx}px">${lbl}</span>`;
+    dur=d;days=d===0?'day '+ef:(es+1)+' to '+ef;f=`<span class="f${c?' z':''}">${tf}</span>`;
+  }
+  const nm=t.name;
+  return `<div class="${cls}" data-id="${t.id}"${t.summary?' tabindex="0" role="button" aria-expanded="'+(!shut.has(t.id))+'"':''}><div class="gl"><span class="w">${t.wbs}</span><span class="n" title="${nm.replace(/"/g,'&quot;')}">${t.name}</span><span class="d">${dur}</span><span class="ds">${days}</span>${f}</div><div class="gt">${bars}</div></div>`;
+}
+function recompute(){
+  cur=CPM.run(S,slips);
+  const moved=cur.finish-BASE.finish;
+  const nC=cur.critical.length;
+  $('f-days').textContent=cur.days;
+  $('f-crit').textContent=nC;
+  const ids=Object.keys(slips);
+  let html;
+  if(!ids.length){html=`<p class="big">Baseline: CO on working day <b>${BASE.finish}</b>.</p><p class="mute">No slips applied.</p>`}
+  else{
+    const lines=ids.map(id=>{const t=S.byId.get(+id),bt=BASE.tf.get(+id),n=slips[id];
+      return bt<=0?`${t.wbs} ${lab(t)} was on the critical path, so its ${n}-day slip goes straight to the finish unless another path takes over.`:
+        n<=bt?`${t.wbs} ${lab(t)} had ${bt} days of total float. The ${n}-day slip uses ${n} of them, so the finish holds; ${bt-n} days of float are left on it.`:
+        `${t.wbs} ${lab(t)} had ${bt} days of total float. The ${n}-day slip uses all of it and pushes the finish ${n-bt} days.`});
+    html=`<p class="big">${moved>0?`CO moves <b>${moved}</b> working day${moved===1?'':'s'}, to day ${cur.finish}.`:`CO holds at day <b>${cur.finish}</b>.`}</p>`+lines.map(x=>`<p>${x}</p>`).join('')+`<p class="mute">Critical activities now: ${nC} (baseline ${BASE.critical.length}).</p>`;
+  }
+  $('out').innerHTML=html;
+  $('chips').innerHTML=ids.map(id=>`<button class="chip" type="button" data-rm="${id}" aria-label="Remove slip on ${S.byId.get(+id).wbs}">${S.byId.get(+id).wbs} +${slips[id]}d ×</button>`).join('');
+  sel.querySelectorAll('option').forEach(o=>{const t=S.byId.get(+o.value),tf=cur.tf.get(t.id);o.textContent=t.wbs+' '+lab(t)+(tf<=0?' (critical)':' (float '+tf+'d)')});
+  render();
+}
+function reveal(id){const r=gw.querySelector(`[data-id="${id}"]`);if(!r)return;const lw=parseFloat(getComputedStyle(gw).getPropertyValue('--lw'))||470;gw.scrollTop=Math.max(0,r.offsetTop-120);gw.scrollLeft=Math.max(0,BASE.es.get(id)*px()-40)}
+function slip(id,n){n=Math.round(+n);if(!(n>0))return;slips[id]=(slips[id]||0)+n;recompute();reveal(id)}
+$('s-go').onclick=()=>slip(+sel.value,$('s-days').value);
+$('s-reset').onclick=()=>{slips={};recompute()};
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const t=S.T.find(x=>x.wbs===b.dataset.q);sel.value=t.id;$('s-days').value=b.dataset.d;slip(t.id,b.dataset.d)});
+$('chips').onclick=e=>{const id=e.target.dataset.rm;if(id){delete slips[id];recompute()}};
+function seg(attr,fn){document.querySelectorAll('['+attr+']').forEach(b=>b.onclick=()=>{document.querySelectorAll('['+attr+']').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.getAttribute(attr));render()})}
+seg('data-v',v=>view=v);seg('data-z',z=>zoom=z);
+$('p-open').onclick=()=>{shut.clear();render()};
+$('p-shut').onclick=()=>{shut=new Set(S.T.filter(t=>t.summary&&t.level===0).map(t=>t.id));render()};
+function tog(e){const r=e.target.closest('.gr.sum');if(!r||r.dataset.id==='p')return;const id=+r.dataset.id;shut.has(id)?shut.delete(id):shut.add(id);render();const n=gw.querySelector(`[data-id="${id}"]`);if(n)n.focus()}
+gw.addEventListener('click',e=>{if(e.target.closest('.gl'))tog(e)});
+gw.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.gr.sum')){e.preventDefault();tog(e)}});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,120)});
+$('thm').onclick=()=>{const r=document.documentElement,d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d==='dark'?'light':'dark'};
+window.__cpm={S,BASE,get cur(){return cur},slip,reset:()=>{slips={};recompute()}};
+render();
+})();
+
+</script>
+</body>
+</html>

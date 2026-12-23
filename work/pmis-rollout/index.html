@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMPLE PMIS rollout plan for a large general contractor · Miles Gray</title>
+<meta name="description" content="A sample plan for rolling out a project management information system (PMIS) across a large general contractor: the goal, training by group, phasing, adoption measures and data standards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--on:#ffffff;--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.mute{color:var(--mute)}
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center}
+.strip span{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+.strip a{font:500 13px/1.4 var(--mono)}
+.thm{font:500 12px var(--mono);background:none;border:1px solid var(--line);color:var(--ink);padding:4px 10px;cursor:pointer;min-height:32px}
+.sheet{border-top:2px solid var(--ink)}
+.sh{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 20px;align-items:baseline;margin-bottom:clamp(20px,3vw,36px)}
+.sh .code{font-size:15px;color:var(--sig)}
+.sh h1{font-size:clamp(36px,5.4vw,64px);font-weight:700}
+.sh h2{font-size:clamp(30px,4vw,46px)}
+.sh p{grid-column:2;max-width:68ch;margin:14px 0 0;font-size:17px}
+.sh .note{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.sh{grid-template-columns:minmax(0,1fr)}.sh p{grid-column:1}}
+h3{font-size:clamp(21px,2.3vw,27px);margin-bottom:12px}
+.tag{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.04em;padding:5px 8px;border:1px solid var(--ink);margin:0 6px 6px 0;vertical-align:middle}
+.tag.s{border-color:var(--sig);color:var(--sig)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.figs div+div{padding-left:14px;border-left:1px solid var(--line)}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1 var(--cond)}
+.figs span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li>span{font:700 22px/1.1 var(--cond);color:var(--sig)}
+.steps b{display:block;font:600 18px/1.3 var(--cond);margin-bottom:2px}
+.steps p{margin:0;font-size:15.5px}
+.bt{font:600 17px/1.3 var(--cond);margin:0 0 8px}
+.src{font-size:14px;color:var(--mute);margin-top:10px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font:500 13px var(--mono);color:var(--mute);padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+td b{font-weight:600}
+.rec{background:var(--plate);border:1px solid var(--line)}
+.rec dl{display:grid;grid-template-columns:minmax(110px,32%) minmax(0,1fr);margin:0}
+.rec dt,.rec dd{margin:0;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.rec dt{font:500 13px/1.5 var(--mono);color:var(--mute)}
+.rech{padding:10px 12px;border-bottom:1px solid var(--ink);font:600 17px var(--cond)}
+.box{border:1px solid var(--line);padding:14px 16px;background:var(--plate)}
+.box.sig{border-left:3px solid var(--sig)}
+.foot{border-top:1px solid var(--ink);padding:16px max(5vw,16px);font:500 13px/1.5 var(--mono);color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.thm,.ctl{display:none}.band{padding:24px 16px}}
+
+.samp{display:inline-block;font:700 12px/1 var(--mono);letter-spacing:.08em;color:var(--on,#fff);background:var(--sig);padding:5px 8px;vertical-align:middle;margin-right:6px}
+.tool{font-weight:600}
+.ph{font:500 12px var(--mono);color:var(--mute);white-space:nowrap}
+.stack-t td:first-child{width:24%}
+.mine{border-left:3px solid var(--sig);padding:4px 0 4px 14px;margin:0 0 18px;max-width:80ch}
+</style>
+</head>
+<body>
+<div class="strip"><span>Miles Gray · Work sample <b>C-9</b> · SAMPLE</span><span><a href="../../index.html#construction">Portfolio home</a></span><button class="thm" type="button" id="thm">Light / dark</button></div>
+<header class="band"><div class="in">
+<div class="sh"><span class="code">C-9</span><h1>PMIS rollout plan for a large general contractor</h1>
+<p>A project management information system, or PMIS, is the software a construction team runs its jobs in: drawings, RFIs, submittals, daily logs, change orders, budgets and the owner's view of all of it. This plan moves a general contractor from email, spreadsheets and shared drives onto one PMIS in twelve months, group by group, and says how to tell whether people actually use it.</p>
+<p><span class="samp">SAMPLE</span> The company, its size and every target on this page are invented to show the method. No real client or job is described.</p>
+</div>
+<div class="figs">
+<div><b>30</b><span>active projects, commercial and institutional</span></div>
+<div><b>400</b><span>staff users, office and field</span></div>
+<div><b>2,500</b><span>outside users at subcontractors, owners and design firms</span></div>
+<div><b>12</b><span>months from selection to steady state, in four phases</span></div>
+</div>
+</div></header>
+<main>
+<section class="band sheet" aria-labelledby="g-h"><div class="in">
+<div class="sh"><span class="code">C-9.1</span><h2 id="g-h">The goal</h2></div>
+<div class="two">
+<div>
+<p>The goal is one record per job. Today each project team keeps its own RFI log, its own submittal spreadsheet and its own folder of drawings, so the record of a job depends on who ran it. When a claim, an audit or a closeout needs that record, someone rebuilds it from email.</p>
+<p>After the rollout, every active project keeps its documents and logs in the PMIS, and the office, the field, the subcontractors and the owner all work from the same copy. At month 12 the test is whether the company would hand the system's record to a lawyer, an auditor or the owner at closeout, with no project keeping a parallel log on the side.</p>
+</div>
+<div class="rec"><div class="rech">What the system carries</div><dl>
+<dt>Documents</dt><dd>Drawings and specifications, with every revision</dd>
+<dt>Field</dt><dd>Daily logs, photos, observations, inspections and punch lists</dd>
+<dt>Questions</dt><dd>RFIs and submittals, each with a due date and the party holding it</dd>
+<dt>Money</dt><dd>Commitments, change events, change orders and pay applications, tied to the accounting system</dd>
+<dt>Time</dt><dd>The schedule stays in the scheduling tool; the PMIS links to its current update</dd>
+</dl></div>
+</div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="t-h"><div class="in">
+<div class="sh"><span class="code">C-9.2</span><h2 id="t-h">Stakeholders and training, by group</h2>
+<p>Each group learns only the workflows it owns, in a format that fits its working day: field staff in the job trailer on their own project, subcontractors through short guides for the few workflows they touch.</p></div>
+<table class="stack">
+<thead><tr><th>Group</th><th>What they do in the system</th><th>Training</th><th>Led by</th></tr></thead>
+<tbody>
+<tr><td class="tool">Executives</td><td>Read portfolio dashboards: open RFIs, overdue submittals, pending change orders by project</td><td>One-hour briefing at kickoff, then the monthly operations review runs from the dashboards</td><td>Executive sponsor</td></tr>
+<tr><td class="tool">Project managers and engineers</td><td>Run RFIs, submittals, change events, meeting minutes and budgets</td><td>Two half-day sessions by role, then a sandbox project to practice on before a live one</td><td>PMIS lead and pilot PMs</td></tr>
+<tr><td class="tool">Superintendents and field staff</td><td>File daily logs and photos, mark up drawings on tablets, run inspections and punch lists</td><td>Ninety minutes in the job trailer on their own project, with tablets set up the same day</td><td>Project champion</td></tr>
+<tr><td class="tool">Accounting</td><td>Set up commitments, approve pay applications, check that cost codes flow to the accounting system</td><td>Workshop built around the integration test, run before the pilot starts</td><td>Controller and PMIS lead</td></tr>
+<tr><td class="tool">Subcontractors</td><td>Answer bid invitations, send submittals, answer RFIs, file pay applications</td><td>Short recorded walkthroughs and a one-page guide per workflow; use of the system written into the subcontract</td><td>Project engineer on each job</td></tr>
+<tr><td class="tool">Owners and design team</td><td>Review and answer RFIs and submittals, read reports, approve change orders</td><td>A walkthrough at the project kickoff meeting, set to the permissions the owner's contract calls for</td><td>Project manager</td></tr>
+<tr><td class="tool">Project champions</td><td>One per project: first stop for questions, reports what breaks</td><td>Extra day of training during the pilot, plus a monthly call with the PMIS lead</td><td>PMIS lead</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band sheet" aria-labelledby="p-h"><div class="in">
+<div class="sh"><span class="code">C-9.3</span><h2 id="p-h">Phasing</h2>
+<p>Projects join the system at a natural break, never in the middle of a busy stretch. New projects start in the PMIS from day one; a project near the finish closes out in the tools it started with.</p></div>
+<ol class="steps">
+<li><span>1</span><div><b>Decide and configure</b> <span class="ph">MONTHS 1 TO 2</span><p>Gather requirements from each group, pick the platform, and build the company templates: project setup, permissions by role, cost codes, numbering and the accounting integration. Test the integration on a dummy project before any live project uses it.</p></div></li>
+<li><span>2</span><div><b>Pilot on three projects</b> <span class="ph">MONTHS 3 TO 5</span><p>Pick three projects of different types that are starting, not finishing. Champions on each job collect what breaks every week, and the PMIS lead fixes templates and permissions before the next wave sees them.</p></div></li>
+<li><span>3</span><div><b>Roll out in waves</b> <span class="ph">MONTHS 6 TO 9</span><p>Every new project starts in the PMIS. Active projects move over at their next milestone, such as dry-in or the start of interiors; projects more than about three quarters complete stay in their old tools and close out there.</p></div></li>
+<li><span>4</span><div><b>Steady state</b> <span class="ph">MONTHS 10 TO 12</span><p>Retire the old logs and shared folders for every project in the system. Run quarterly data audits, refresher training for new hires, and a short review of what each group still works around.</p></div></li>
+</ol>
+</div></section>
+
+<section class="band sheet" aria-labelledby="m-h"><div class="in">
+<div class="sh"><span class="code">C-9.4</span><h2 id="m-h">Adoption measures</h2>
+<p>Logins show who opened the system, not who works in it. These measures count work done in the system against work done outside it. Targets are sample figures for month 12.</p></div>
+<table class="stack">
+<thead><tr><th>Measure</th><th>How it is counted</th><th>Sample target</th></tr></thead>
+<tbody>
+<tr><td class="tool">Projects in the system</td><td>Share of active projects whose RFI, submittal and daily log records are current</td><td>Every new project; all active projects except those closing out</td></tr>
+<tr><td class="tool">RFIs and submittals on record</td><td>Monthly spot check of project email against the logs: anything sent outside the system counts against it</td><td>95% logged in the system</td></tr>
+<tr><td class="tool">Daily logs</td><td>Share of working days with a log filed the same day, by project</td><td>90%</td></tr>
+<tr><td class="tool">Subcontractor participation</td><td>Share of active subcontractors sending submittals and pay applications through the system</td><td>85%</td></tr>
+<tr><td class="tool">Response time</td><td>Median days to answer an RFI and to return a submittal, tracked against the pilot baseline</td><td>Trend down from the pilot baseline</td></tr>
+<tr><td class="tool">Data quality</td><td>Quarterly audit of a sample of records for required fields, correct cost codes and naming</td><td>90% of records pass</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band sheet" aria-labelledby="d-h"><div class="in">
+<div class="sh"><span class="code">C-9.5</span><h2 id="d-h">Data standards</h2>
+<p>The standards are set in phase 1 and loaded into the templates, so a project inherits them at setup instead of each team inventing its own.</p></div>
+<div class="rec"><dl>
+<dt>Project numbers</dt><dd>One company format, the same in the PMIS, the accounting system and the schedule</dd>
+<dt>Cost codes</dt><dd>One list, organized by CSI MasterFormat division and matched line for line to accounting</dd>
+<dt>RFIs and submittals</dt><dd>Numbered in sequence per project; submittals carry their specification section number</dd>
+<dt>Required fields</dt><dd>Every RFI and submittal has a due date, the party holding it, and flags for cost and schedule impact</dd>
+<dt>Drawings</dt><dd>Sheet number, title and revision taken from the title block; only the current set is shown by default</dd>
+<dt>Permissions</dt><dd>Set by role from a template; owners and subcontractors see only what their contracts call for</dd>
+<dt>Schedule</dt><dd>Kept in the scheduling tool as the one source; the PMIS links to the current update instead of keeping a copy</dd>
+<dt>Closeout</dt><dd>As-builts, O&amp;M manuals, warranties and final logs exported in the format the owner's contract names</dd>
+</dl></div>
+</div></section>
+
+<section class="band sheet" aria-labelledby="s-h"><div class="in">
+<div class="sh"><span class="code">C-9.6</span><h2 id="s-h">The PMIS stack I've run</h2></div>
+<p class="mine">I rolled out Procore and Buildertrend, trained my team, subcontractors and clients on them, and tracked adoption. These are the tools I have worked in, with the jobs each one typically handles.</p>
+<table class="stack stack-t">
+<thead><tr><th>Tool</th><th>What it typically handles</th></tr></thead>
+<tbody>
+<tr><td class="tool">Procore</td><td>Bid invitations and bid leveling, drawings, RFIs, submittals, daily logs, change orders and budgets for commercial jobs</td></tr>
+<tr><td class="tool">Buildertrend</td><td>Schedules, daily logs, change orders, budgets and a client portal, mostly for residential and remodeling builders</td></tr>
+<tr><td class="tool">Jobfolio</td><td>Job management for smaller trade and field contractors: leads, estimates, scheduling, billing and customer updates</td></tr>
+<tr><td class="tool">Microsoft Project</td><td>Critical-path schedules and Gantt charts. See the <a href="../cpm-sample/index.html">sample critical-path schedule</a>.</td></tr>
+<tr><td class="tool">Primavera</td><td>Critical-path scheduling for large projects, including contract schedules and their monthly updates</td></tr>
+<tr><td class="tool">Salesforce</td><td>Customer relationship management: leads, the sales pipeline and client accounts, before a job reaches the PMIS</td></tr>
+</tbody></table>
+
+</div></section>
+</main>
+<div class="foot">Miles Gray · Work sample C-9 · SAMPLE plan, invented company · 2026</div>
+<script>document.getElementById('thm').onclick=()=>{const r=document.documentElement,d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d==='dark'?'light':'dark'};new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>

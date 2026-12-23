@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIM and MEP coordination · Miles Gray</title>
+<meta name="description" content="How BIM and MEP coordination runs on large jobs, from the BIM execution plan to the last inspection, with the part a licensed general contractor took at each stage, a sample clash log and a plain glossary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same tokens and type as the main portfolio page (../../index.html): white ground, plate, ink, muted, hairline, one magenta signal.
+   IBM Plex Sans Condensed for titles, IBM Plex Sans for reading, IBM Plex Mono for sheet codes and tags.
+   A drawing set: each section is a sheet with a code, hairline rules, no shadows, no rounded corners. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101415);--plate:light-dark(#f1f3f1,#1a1f21);--ink:light-dark(#14181a,#e9eceb);--mute:light-dark(#566065,#9aa4a8);--line:light-dark(#b4bbbd,#3a4245);--sig:light-dark(#b5136b,#e0479a);--sigsoft:light-dark(#f7e3ee,#3a1426);--on:#ffffff;--sans:"IBM Plex Sans",Arial,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.code{font:500 13px/1.3 var(--mono);color:var(--mute)}
+.sheet{border-top:2px solid var(--ink)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:clamp(20px,3vw,36px)}
+.sh h2{font-size:clamp(30px,4vw,46px);max-width:24ch}
+.sh p{max-width:66ch;margin:10px 0 0;font-size:17px}
+.src{font-size:13.5px;color:var(--mute);margin:0}
+.src a{color:var(--mute)}
+sup.fn{font:500 11px var(--mono);margin-left:1px}
+sup.fn a{text-decoration:none;color:var(--sig)}
+.strip{border-bottom:1px solid var(--ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
+.strip span,.strip a{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.strip b{color:var(--sig);font-weight:500}
+.honest{border-left:3px solid var(--sig);padding:4px 0 4px 14px;max-width:70ch;margin:0 0 20px;font-size:15.5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.band{padding:24px 16px}.stage,.rule,.gl div{break-inside:avoid}.cl-ctl{display:none}}
+</style>
+</head>
+<body>
+<div class="strip"><a href="../../index.html">Miles Gray · Work file <b>MG-01</b></a><span>Sheet set B · BIM and MEP coordination · 2026</span></div>
+
+<!-- B-1 Opening -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(40px,6vw,78px);font-weight:700;letter-spacing:-.01em;max-width:14ch}
+.hero h1 .h1s{display:block;font:600 clamp(20px,2.2vw,28px)/1.25 var(--cond);letter-spacing:0;max-width:30ch;margin-top:14px}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);max-width:56ch;margin-top:22px}
+.did{border:1px solid var(--ink);background:var(--plate);padding:16px 18px}
+.did .line{font:600 clamp(20px,2.3vw,26px)/1.25 var(--cond);margin:6px 0 10px}
+.did ul{list-style:none;margin:0;padding:0;font-size:14.5px}
+.did li{padding:6px 0 6px 18px;border-top:1px solid var(--line);position:relative}
+.did li::before{content:"";position:absolute;left:0;top:.85em;width:9px;height:9px;background:var(--sig)}
+.did li.no::before{background:transparent;border:1.5px solid var(--mute)}
+.idx{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.idx td{padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+.idx td:first-child{font:500 13px var(--mono);color:var(--mute);width:48px;padding-top:10px}
+.idx a{text-decoration-color:var(--line)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band" id="top"><div class="in hero">
+<div>
+<span class="code">B-1 · Sheet set index</span>
+<h1>BIM and MEP coordination <span class="h1s">how clashes get found and settled, and where I took part</span></h1>
+<p class="lede">On large jobs, the architect and engineers each build a 3D model of the building, and a coordinator stacks them into one. Software then finds the places where pipes, ducts and steel run into each other, and the trades settle each one in coordination meetings before anything gets hung. This set walks that sequence stage by stage, says who owns each stage, and marks what I did at each one on my own jobs.</p>
+</div>
+<div>
+<div class="did"><span class="code">My part, in one line</span>
+<p class="line">I worked from BIM models the architect and engineers sent me and took part in clash detection and coordination meetings. I did not build the models.</p>
+<ul>
+<li>Coordinated MEP and structure as the licensed general contractor</li>
+<li>Kept the drawing, RFI and submittal logs myself</li>
+<li>Built and updated the critical-path schedules myself</li>
+</ul></div>
+<table class="idx" aria-label="Sheets in this set"><tbody>
+<tr><td>B-2</td><td><a href="#flow">The coordination workflow, stage by stage</a></td></tr>
+<tr><td>B-3</td><td><a href="#rules">Who moves first: trade priority</a></td></tr>
+<tr><td>B-4</td><td><a href="#log">Clash log (sample)</a></td></tr>
+<tr><td>B-5</td><td><a href="#terms">Glossary, in plain words</a></td></tr>
+</tbody></table>
+</div>
+</div></header>
+
+<!-- B-2 Workflow -->
+<style>
+.gh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr);gap:0 22px;font:500 12.5px var(--mono);color:var(--mute);border-bottom:2px solid var(--ink);padding-bottom:6px}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr);gap:6px 22px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.stage h3{font-size:19px;display:flex;gap:10px;align-items:baseline}
+.stage h3 .n{font:700 20px var(--cond);color:var(--sig);min-width:1.1em}
+.stage .what{font-size:14.5px;margin:6px 0 0}
+.stage .who{font-size:14.5px;margin:0}
+.stage .who b,.mine b{display:block;font:500 12.5px var(--mono);color:var(--mute);font-weight:500;margin-bottom:2px}
+.mine{font-size:14px;background:var(--plate);border:1px solid var(--line);padding:8px 10px;margin:0}
+.mine.yes{border-left:3px solid var(--sig)}
+.mine.not{border-style:dashed}
+.gkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:12px 0 0}
+.gkey i{display:inline-block;width:22px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--plate);border:1px solid var(--line)}
+.gkey i.y{border-left:3px solid var(--sig)}
+.gkey i.d{border-style:dashed}
+@media(max-width:900px){.gh{display:none}.stage{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sheet" id="flow"><div class="in">
+<div class="sh"><span class="code">B-2 · Workflow</span><h2>The coordination workflow, stage by stage</h2>
+<p>Penn State's BIM planning guide names this work Coordinate Design Models: the team combines the design models into one, runs automated collision checks, and reviews the result by eye.<sup class="fn"><a href="#s1">1</a></sup> Among the payoffs, the guide lists fewer conflicts found in the field and fewer questions sent from the field back to the designers (RFIs). The stages below follow that work from the plan to the inspection.</p></div>
+<p class="honest">The My part box at each stage says what I did there on my own jobs as a licensed general contractor in DC and Maryland. A dashed box marks a stage outside my part.</p>
+<div class="gh" aria-hidden="true"><span>Stage and what happens</span><span>Who owns it on a large job</span><span>My part</span></div>
+
+<div class="stage"><div><h3><span class="n">1</span>BIM execution plan</h3><p class="what">Before modeling starts, the team writes down what the models will be used for, who models what, how far each model is developed (its LOD, or level of development), how files are exchanged and when the team meets. The national standard calls it <q>a foundational planning document to define the implementation strategy for BIM on a project.</q><sup class="fn"><a href="#s2">2</a></sup> ISO 19650 sets the same idea out as international practice for managing project information.<sup class="fn"><a href="#s3">3</a></sup></p></div>
+<p class="who"><b>Owner</b>The owner sets the requirements; the design team and the general contractor's BIM or VDC lead write the plan.</p>
+<p class="mine not"><b>My part</b>Outside my part, which started when the models arrived.</p></div>
+
+<div class="stage"><div><h3><span class="n">2</span>Design models</h3><p class="what">The architect and each engineer build their own model. For coordination, elements need a real size and location (LOD 300); LOD 350 adds their <q>interfaces with other building systems.</q><sup class="fn"><a href="#s4">4</a></sup></p></div>
+<p class="who"><b>Owner</b>Architect, structural engineer and MEP engineers, each for their own discipline.</p>
+<p class="mine yes"><b>My part</b>I worked from the models the architect and engineers sent me. I did not build them.</p></div>
+
+<div class="stage"><div><h3><span class="n">3</span>Federated model and clash run</h3><p class="what">A coordinator stacks the models into one coordination model and runs clash detection. The software flags three kinds of clash: hard (two things in the same space), soft or clearance (no room to service or install), and workflow, also called 4D, where the build sequence <q>creates temporary conflicts</q> in time.<sup class="fn"><a href="#s5">5</a></sup></p></div>
+<p class="who"><b>Owner</b>The general contractor's BIM or VDC coordinator runs the software and issues the clash report.</p>
+<p class="mine yes"><b>My part</b>I took part in clash detection on the models the architect and engineers sent.</p></div>
+
+<div class="stage"><div><h3><span class="n">4</span>Coordination meeting</h3><p class="what">The trades meet, usually with the general contractor moderating, go through the clashes and decide who moves. Problems that need an engineering answer go to the engineer as RFIs.<sup class="fn"><a href="#s7">7</a></sup> On one large medical office building, each area ended with a clash workshop for all the trades and a sign-off date.<sup class="fn"><a href="#s6">6</a></sup> In the older light-table method, trades laid their drawings over each other in priority order and worked until all interferences were resolved.<sup class="fn"><a href="#s7">7</a></sup></p></div>
+<p class="who"><b>Owner</b>The general contractor runs the meeting. Each trade's detailer brings the fix for its own system.</p>
+<p class="mine yes"><b>My part</b>I took part in coordination meetings and coordinated MEP and structure as the licensed general contractor.</p></div>
+
+<div class="stage"><div><h3><span class="n">5</span>RFIs to the design team</h3><p class="what">When a fix changes the design (a beam penetration, a resized duct, a lowered ceiling) the trade cannot just move it. The question goes to the architect or engineer as an RFI, and the change waits for their approval.<sup class="fn"><a href="#s7">7</a>, <a href="#s8">8</a></sup></p></div>
+<p class="who"><b>Owner</b>The general contractor issues and tracks the RFI; the architect or engineer answers it.</p>
+<p class="mine yes"><b>My part</b>I kept the RFI log myself.</p></div>
+
+<div class="stage"><div><h3><span class="n">6</span>Shop drawings and submittals</h3><p class="what">Each trade turns the coordinated layout into shop drawings at fabrication detail (LOD 400). In the method Tatum and Korman describe, each trade signs off on the others' drawings and the set goes to the engineer for approval before fabrication.<sup class="fn"><a href="#s7">7</a></sup></p></div>
+<p class="who"><b>Owner</b>Trades produce the shop drawings; the general contractor reviews and submits them; the engineer approves.</p>
+<p class="mine yes"><b>My part</b>I kept the drawing and submittal logs myself.</p></div>
+
+<div class="stage"><div><h3><span class="n">7</span>Sequence and install</h3><p class="what">Workflow clashes get settled in the schedule: what goes in the slab before the pour, which floor coordinates first. In one published case study, the team built the coordination schedule backward from the date the slab inserts had to go in, so clash-free drawings reached the crews before the concrete was placed.<sup class="fn"><a href="#s6">6</a></sup></p></div>
+<p class="who"><b>Owner</b>The general contractor's project manager and superintendent own the schedule.</p>
+<p class="mine yes"><b>My part</b>I built and updated the critical-path schedules myself.</p></div>
+
+<div class="stage"><div><h3><span class="n">8</span>Inspect and close</h3><p class="what">Installed work is checked against the approved drawings before it gets covered up, by the building department and, on commercial work, by third-party and special inspectors.</p></div>
+<p class="who"><b>Owner</b>The general contractor schedules inspections; the inspectors sign off.</p>
+<p class="mine yes"><b>My part</b>I had third-party and special inspections on commercial jobs and passed building inspections in DC and Maryland as the licensed general contractor.</p></div>
+
+<div class="gkey"><span><i class="y"></i>My confirmed part</span><span><i class="d"></i>Outside my part</span></div>
+</div></section>
+
+<!-- B-3 Trade priority -->
+<style>
+.rules{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.ladder{list-style:none;margin:0;padding:0;counter-reset:r;border-top:2px solid var(--ink)}
+.rule{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,auto);gap:4px 12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);counter-increment:r}
+.rule::before{content:counter(r);font:700 20px var(--cond);color:var(--sig)}
+.rule b{font:600 17px/1.25 var(--cond)}
+.rule span{font:500 12.5px var(--mono);color:var(--mute);text-align:right}
+.rule p{grid-column:2/4;font-size:14px;margin:0;color:var(--mute)}
+.rnote h3{font-size:22px;margin-bottom:8px}
+.rnote p{font-size:15px}
+@media(max-width:820px){.rules{grid-template-columns:minmax(0,1fr)}.rule{grid-template-columns:32px minmax(0,1fr)}.rule span{grid-column:2;text-align:left}}
+</style>
+<section class="band sheet" id="rules"><div class="in">
+<div class="sh"><span class="code">B-3 · Trade priority</span><h2>Who moves first: the trade priority rules</h2>
+<p>When two systems want the same space, the one that is harder to move keeps it. Published orders differ a little, but they agree on the logic: structure stays, sloped gravity pipe keeps its slope, big duct is hard to reroute, and small pipe and conduit bend around everything else.</p></div>
+<div class="rules">
+<ol class="ladder" aria-label="Typical priority order, highest first">
+<li class="rule"><b>Structure</b><span>does not move</span><p>One contractor's published protocol puts it first: <q>The structure and partitions have the highest priority.</q><sup class="fn"><a href="#s8">8</a></sup></p></li>
+<li class="rule"><b>Equipment access and ceilings</b><span>keeps its space</span><p>Service clearance and the ceiling grid with its recessed lights come before the pipe and duct above them.<sup class="fn"><a href="#s8">8</a></sup></p></li>
+<li class="rule"><b>Gravity drain lines</b><span>keeps its slope</span><p>Sanitary and storm pipe run downhill at a set slope, so they cannot jog up and over.<sup class="fn"><a href="#s7">7</a>, <a href="#s8">8</a></sup></p></li>
+<li class="rule"><b>Large ductwork and pipe mains</b><span>hard to reroute</span><p>Tatum and Korman put HVAC duct first in their sequence because of its size.<sup class="fn"><a href="#s7">7</a></sup></p></li>
+<li class="rule"><b>Pressure piping</b><span>reroutes</span><p>Pumped water can rise and drop, so it is easier to move than drain pipe.<sup class="fn"><a href="#s7">7</a></sup></p></li>
+<li class="rule"><b>Fire protection</b><span>reroutes within its rules</span><p>Sprinkler mains and branch lines can move, but only within safety and architectural requirements.<sup class="fn"><a href="#s7">7</a>, <a href="#s8">8</a></sup></p></li>
+<li class="rule"><b>Small pipe, conduit, low voltage</b><span>moves first</span><p>Electrical has the <q>most flexible routing, especially small diameter conduit.</q><sup class="fn"><a href="#s7">7</a></sup></p></li>
+</ol>
+<div class="rnote">
+<h3>Where the sources differ</h3>
+<p>Tatum and Korman's 1999 study lays HVAC duct over the light table first and gravity plumbing third.<sup class="fn"><a href="#s7">7</a></sup> The contractor protocol puts gravity drains ahead of high-pressure duct.<sup class="fn"><a href="#s8">8</a></sup> A plumbing designer writing in a trade magazine says <q>coordination can be done in a lot of different sequences</q> depending on the project manager.<sup class="fn"><a href="#s9">9</a></sup> The order above is one common reading of those sources. On a real job, the BIM execution plan or the coordination spec sets the order.</p>
+<p>When the rule would force a design change (a hole through a beam, a lower ceiling) the trades stop and send an RFI. In Tatum and Korman's account, the general contractor steps in when a fix changes cost, and redesign is the last resort.<sup class="fn"><a href="#s7">7</a></sup></p>
+</div>
+</div>
+</div></section>
+
+<!-- B-4 Clash log -->
+<style>
+.samp{display:inline-block;font:600 12.5px var(--mono);color:var(--on);background:var(--sig);padding:2px 8px;letter-spacing:.04em}
+.cl-ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 14px}
+.cl-ctl .grp{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 13px/1.2 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--ink);padding:7px 11px;cursor:pointer;border-radius:0}
+button:hover{border-color:var(--sig);color:var(--sig)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button.go{background:var(--sig);border-color:var(--sig);color:var(--on)}
+button.go:hover{color:var(--on);filter:brightness(1.08)}
+button:disabled{opacity:.4;cursor:default}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ink);margin-bottom:14px}
+.tally div{padding:8px 10px;border-left:1px solid var(--line)}
+.tally div:first-child{border-left:0}
+.tally b{display:block;font:700 26px/1 var(--cond)}
+.tally span{font:500 12px var(--mono);color:var(--mute)}
+.cl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.rows{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rows li{border-bottom:1px solid var(--line)}
+.rows button{display:grid;grid-template-columns:52px minmax(0,1fr) 92px;gap:4px 12px;width:100%;text-align:left;border:0;background:transparent;padding:10px 8px;font:inherit;color:inherit}
+.rows button:hover{background:var(--plate);color:inherit}
+.rows button[aria-current=true]{background:var(--sigsoft);box-shadow:inset 3px 0 0 var(--sig)}
+.rows .id{font:500 13px var(--mono);color:var(--mute);padding-top:2px}
+.rows .t{font:600 16px/1.25 var(--cond)}
+.rows .meta{grid-column:2;font:500 12px var(--mono);color:var(--mute)}
+.pips{display:flex;gap:3px;grid-row:1/3;grid-column:3;align-self:center}
+.pips i{flex:1;height:10px;border:1px solid var(--ink);background:var(--bg)}
+.pips i.on{background:var(--ink)}
+.pips i.on.last{background:var(--sig);border-color:var(--sig)}
+.det{border:1px solid var(--ink);background:var(--plate);padding:16px 18px;position:sticky;top:12px}
+.det h3{font-size:22px;margin:4px 0 10px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 14px;padding:0;list-style:none;border:1px solid var(--ink)}
+.steps li{font:500 12px/1.2 var(--mono);padding:7px 6px;border-left:1px solid var(--line);color:var(--mute);text-align:center}
+.steps li:first-child{border-left:0}
+.steps li.done{background:var(--ink);color:var(--bg)}
+.steps li.now{background:var(--sig);color:var(--on)}
+.det dl{margin:0;display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:8px 12px;font-size:14.5px}
+.det dt{font:500 12.5px/1.6 var(--mono);color:var(--mute)}
+.det dd{margin:0}
+.det dd.hide{color:var(--mute);font-style:italic}
+.det .act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.cl-note{font-size:13.5px;color:var(--mute);max-width:80ch;margin-top:16px}
+@media(max-width:880px){.cl{grid-template-columns:minmax(0,1fr)}.det{position:static}}
+@media(max-width:480px){.rows button{grid-template-columns:44px minmax(0,1fr)}.pips{grid-row:auto;grid-column:2;margin-top:4px;max-width:140px}.tally b{font-size:22px}.det dl{grid-template-columns:minmax(0,1fr)}.det dt{margin-top:4px}}
+</style>
+<section class="band sheet" id="log"><div class="in">
+<div class="sh"><span class="code">B-4 · Clash log</span><h2>Clash log <span class="samp">SAMPLE</span></h2>
+<p>Eight made-up clashes on a made-up office floor, of the kinds a clash run turns up. None comes from my jobs. Pick a clash to see the rule applied and the RFI raised, then move it from Found to Closed, or run the coordination meeting to move every open clash one step.</p></div>
+<div class="cl-ctl">
+<div class="grp" role="group" aria-label="Filter by clash type"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="Hard" aria-pressed="false">Hard</button><button type="button" data-f="Soft" aria-pressed="false">Soft</button><button type="button" data-f="Workflow" aria-pressed="false">Workflow</button></div>
+<div class="grp"><button type="button" class="go" id="meet">Run the coordination meeting</button><button type="button" id="reset">Reset</button></div>
+</div>
+<div class="tally" aria-live="polite" id="tally"></div>
+<div class="cl">
+<ul class="rows" id="rows" aria-label="Sample clashes"></ul>
+<div class="det" id="det" aria-live="polite"></div>
+</div>
+<p class="cl-note">Sample only. Sizes, levels, RFI numbers and fixes are illustrations, not engineering. The four states are one common way to track the cycle: the clash run finds it, the meeting assigns it by the priority rule, the trade or the design team resolves it, and a clean rerun closes it.</p>
+</div></section>
+
+<!-- B-5 Glossary -->
+<style>
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,48px);border-top:2px solid var(--ink)}
+.gl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.gl dt{font:600 18px/1.2 var(--cond);margin-bottom:4px}
+.gl dt span{font:500 12.5px var(--mono);color:var(--mute);margin-left:8px}
+.gl dd{margin:0;font-size:15px}
+@media(max-width:700px){.gl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sheet" id="terms"><div class="in">
+<div class="sh"><span class="code">B-5 · Glossary</span><h2>Glossary, in plain words</h2>
+<p>The terms used for this work, said the way a builder would say them.</p></div>
+<dl class="gl">
+<div><dt>BIM <span>building information modeling</span></dt><dd>Building the job as a 3D computer model first, where every pipe, duct and beam carries its size, type and location.</dd></div>
+<div><dt>MEP <span>mechanical, electrical, plumbing</span></dt><dd>The systems that run through a building: heating and cooling ducts, power and lighting, water and drain pipe. Fire sprinklers often ride along as MEPF.</dd></div>
+<div><dt>Clash detection</dt><dd>Software that checks the combined model for places where two things hit (hard), crowd each other (soft or clearance), or are scheduled to collide (workflow).<sup class="fn"><a href="#s5">5</a></sup></dd></div>
+<div><dt>LOD <span>level of development</span></dt><dd>How far a model element has been worked out, and so how much others can rely on it. LOD 300 has a real size and place; 350 adds how it meets other systems; 400 is ready to fabricate.<sup class="fn"><a href="#s4">4</a></sup></dd></div>
+<div><dt>BEP <span>BIM execution plan</span></dt><dd>The job's written plan for BIM: what the models are for, who builds which one, to what LOD, and when the team meets.<sup class="fn"><a href="#s2">2</a></sup></dd></div>
+<div><dt>Coordination model <span>also federated model</span></dt><dd>The architect's and engineers' separate models stacked into one, so the clashes between them show up.<sup class="fn"><a href="#s1">1</a></sup></dd></div>
+<div><dt>RFI <span>request for information</span></dt><dd>A written question to the architect or engineer when the drawings conflict or a fix would change the design. The answer comes back in writing before the work changes.</dd></div>
+<div><dt>Submittal</dt><dd>What a trade sends for approval before it buys or builds: shop drawings, product data, samples. The engineer or architect approves it, or sends it back.</dd></div>
+</dl>
+</div></section>
+
+<!-- Sources -->
+<style>
+.foot{background:var(--plate);border-top:1px solid var(--line);font-size:14px}
+.foot h2{font-size:22px;margin-bottom:10px}
+.foot ol{margin:0;padding-left:22px;columns:2 340px;column-gap:40px}
+.foot li{margin:0 0 6px;break-inside:avoid}
+.foot .note{color:var(--mute);max-width:80ch;margin-top:16px}
+</style>
+<footer class="band foot"><div class="in">
+<h2>Sources</h2>
+<ol>
+<li id="s1"><a href="https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-3d-coordination/">Penn State Computer Integrated Construction, BIM Project Execution Planning Guide v3.0, Coordinate Design Models, 2021</a></li>
+<li id="s2"><a href="https://nibs.org/nbims/v4/bep/foreward/">National Institute of Building Sciences, NBIMS-US v4, Project BIM Execution Planning standard</a></li>
+<li id="s3"><a href="https://www.iso.org/standard/68078.html">ISO 19650-1, Information management using BIM: concepts and principles, 2018</a>; <a href="https://www.bsigroup.com/en-GB/iso-19650-BIM/">BSI overview of the ISO 19650 parts</a></li>
+<li id="s4"><a href="https://www.nibs.org/files/pdfs/nbimsv3/NBIMS-US_V3_2.7_LOD_Specification_2013.pdf">BIMForum, Level of Development Specification 2013, as printed in NBIMS-US v3</a></li>
+<li id="s5"><a href="https://www.designingbuildings.co.uk/wiki/Clash_Detection_in_3D_BIM_Models">Designing Buildings Wiki, Clash Detection in 3D BIM Models</a></li>
+<li id="s6"><a href="https://itcon.org/paper/2008/22">Khanzode, Fischer and Reed, Benefits and lessons learned of implementing building virtual design and construction (VDC) technologies for coordination of MEP systems on a large healthcare project, Journal of Information Technology in Construction, vol. 13, 2008</a></li>
+<li id="s7"><a href="https://swap.stanford.edu/was/20150619185847mp_/http://cife.stanford.edu/sites/default/files/WP054.pdf">Tatum and Korman, MEP Coordination in Building and Industrial Projects, Stanford CIFE Working Paper 54, 1999</a></li>
+<li id="s8"><a href="https://www.manula.com/manuals/carter-carter-constructio/c-c-policy-procedure-manual/1/en/topic/3-9-3-coordination-drawing-guidelines">Carter &amp; Carter Construction, Coordination Drawing Guidelines, policy manual 3.9.3</a></li>
+<li id="s9"><a href="https://www.phcppros.com/articles/6499-plumbing-coordination-and-clash-detection">PHCP Pros, Plumbing coordination and clash detection, 2017</a></li>
+</ol>
+<p class="note">Sources were opened and checked in 2026. The trade priority order is one common reading of sources that differ; a job's own BIM execution plan sets it. The clash log is a sample. My part is what is marked: I worked from models the architect and engineers sent, took part in clash detection and coordination meetings, and did not build the models.</p>
+<p class="note"><a href="../../index.html">Back to the portfolio</a></p>
+</div></footer>
+
+<script>
+(function(){
+var S=["Found","Assigned","Resolved","Closed"];
+var C=[
+{id:"C-01",type:"Hard",title:"Supply duct through a steel beam",where:"Level 3 corridor, grid C/4",sys:"24 x 14 in supply duct and a steel floor beam",rule:"Structure does not move. The duct is the lower priority, so it has to go under or change shape.",who:"Sheet metal detailer",rfi:"RFI-014 to the mechanical engineer: may the duct change to a flatter size with the same airflow?",fix:"Engineer approves a 34 x 10 in duct. Sheet metal updates its model.",close:"Rerun shows the duct clear of the beam."},
+{id:"C-02",type:"Hard",title:"Sprinkler main against a sanitary line",where:"Level 3 ceiling, grid D/2",sys:"4 in sanitary drain and a 4 in sprinkler main",rule:"Gravity drain keeps its slope. The sprinkler main is pressure pipe, so it offsets up and over.",who:"Fire protection detailer",rfi:"No RFI. The fix stays inside the fire protection layout.",fix:"Sprinkler main offsets above the drain; the sprinkler shop drawing is revised and resubmitted.",close:"Rerun clean; revised shop drawing logged."},
+{id:"C-03",type:"Soft",title:"Cable tray access space blocked",where:"Level 3 corridor, grid B/3",sys:"12 in cable tray and a 2 in domestic water line",rule:"The tray needs open space above it to pull cable. Small pressure pipe moves first.",who:"Plumbing detailer",rfi:"No RFI. Clearance comes from the electrical spec.",fix:"Water line drops below the tray and runs beside it.",close:"Rerun with the clearance zone shows no conflict."},
+{id:"C-04",type:"Hard",title:"Storm drain slope hits a transfer beam",where:"Level 2, grid F/5",sys:"6 in storm drain and a concrete transfer beam",rule:"Neither can give way: the beam cannot move and the drain cannot lose its slope. That forces a design question.",who:"Structural engineer, through the general contractor",rfi:"RFI-017 to the structural engineer: may the drain pass through the beam with a sleeve?",fix:"Engineer issues a sleeve location and reinforcing detail.",close:"Rerun clean; sleeve checked at the special inspection before the pour."},
+{id:"C-05",type:"Soft",title:"VAV box service space crowded by conduit",where:"Level 3 open office, grid C/6",sys:"VAV box access panel and a bank of four conduits",rule:"Equipment access ranks above small conduit. The conduit moves.",who:"Electrical detailer",rfi:"No RFI.",fix:"Conduit bank shifts 18 in to clear the access panel.",close:"Rerun with the service zone shows clear access."},
+{id:"C-06",type:"Workflow",title:"Slab conduit scheduled after the pour",where:"Level 4 slab, east half",sys:"In-slab conduit and sleeves against the concrete pour date",rule:"Work cast into concrete goes in before the pour. The schedule changes so the conduit goes in first.",who:"Project manager and superintendent",rfi:"No RFI. A schedule change.",fix:"Conduit and sleeve install moved ahead of the pour, with the rough-in inspection between.",close:"Updated critical-path schedule issued; rough-in passed before the pour."},
+{id:"C-07",type:"Hard",title:"Sprinkler heads on top of light fixtures",where:"Level 3 conference rooms",sys:"Sprinkler branch line drops and recessed light fixtures",rule:"The ceiling grid and light layout rank above fire protection. Heads move, inside their spacing rules.",who:"Fire protection detailer",rfi:"RFI-021 to the fire protection engineer: confirm the new head layout keeps coverage.",fix:"Engineer confirms the revised layout; the shop drawing is resubmitted.",close:"Rerun clean; resubmittal approved and logged."},
+{id:"C-08",type:"Soft",title:"Duct hangs below the finished ceiling",where:"Level 3 corridor, grid A/2",sys:"Main return duct and the 9 ft ceiling",rule:"Ceiling height ranks above duct. The architect lowers a ceiling only when nothing else works.",who:"Architect, through the general contractor",rfi:"RFI-023 to the architect: may the corridor take a soffit for 14 ft?",fix:"Architect approves a soffit; the ceiling plan is revised.",close:"Rerun clean against the revised ceiling."}
+];
+var st={},cur="C-01",filt="all";
+function init(){C.forEach(function(c){st[c.id]=0});}
+init();
+var rows=document.getElementById("rows"),det=document.getElementById("det"),tally=document.getElementById("tally");
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function pips(n){var h="";for(var i=0;i<4;i++){h+='<i class="'+(i<=n?"on":"")+(i<=n&&n===3&&i===3?" last":"")+'"></i>'}return h}
+function render(){
+ var list=C.filter(function(c){return filt==="all"||c.type===filt});
+ if(!list.some(function(c){return c.id===cur})&&list.length)cur=list[0].id;
+ rows.innerHTML=list.map(function(c){var n=st[c.id];return '<li><button type="button" data-id="'+c.id+'" aria-current="'+(c.id===cur)+'"><span class="id">'+c.id+'</span><span class="t">'+esc(c.title)+'</span><span class="pips" aria-hidden="true">'+pips(n)+'</span><span class="meta">'+c.type+' · '+S[n]+'</span></button></li>'}).join("");
+ var cnt=[0,0,0,0];C.forEach(function(c){cnt[st[c.id]]++});
+ tally.innerHTML=S.map(function(s,i){return '<div><b>'+cnt[i]+'</b><span>'+s+'</span></div>'}).join("");
+ var c=C.filter(function(x){return x.id===cur})[0],n=st[c.id];
+ var rowsHtml=[["Where",c.where],["Systems",c.sys]];
+ var later=[["Rule applied",c.rule,1],["Who moves",c.who,1],["RFI",c.rfi,1],["Fix",c.fix,2],["Close-out",c.close,3]];
+ det.innerHTML='<span class="code">'+c.id+' · '+c.type+' clash · SAMPLE</span><h3>'+esc(c.title)+'</h3><ol class="steps" aria-label="Status">'+S.map(function(s,i){return '<li class="'+(i<n?"done":i===n?"now":"")+'"'+(i===n?' aria-current="step"':'')+'>'+s+'</li>'}).join("")+'</ol><dl>'+rowsHtml.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join("")+later.map(function(r){var shown=n>=r[2];return '<dt>'+r[0]+'</dt><dd class="'+(shown?"":"hide")+'">'+(shown?esc(r[1]):"Shows at "+S[r[2]])+'</dd>'}).join("")+'</dl><div class="act"><button type="button" id="back"'+(n===0?" disabled":"")+'>Back</button><button type="button" class="go" id="adv"'+(n===3?" disabled":"")+'>'+(n===3?"Closed":"Move to "+S[n+1])+'</button></div>';
+}
+rows.addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(!b)return;cur=b.getAttribute("data-id");render();});
+det.addEventListener("click",function(e){if(e.target.id==="adv"&&st[cur]<3){st[cur]++;render();document.getElementById("adv").focus()}if(e.target.id==="back"&&st[cur]>0){st[cur]--;render();document.getElementById("back").focus()}});
+document.getElementById("meet").addEventListener("click",function(){C.forEach(function(c){if(st[c.id]<3)st[c.id]++});render();});
+document.getElementById("reset").addEventListener("click",function(){init();render();});
+document.querySelectorAll("[data-f]").forEach(function(b){b.addEventListener("click",function(){filt=b.getAttribute("data-f");document.querySelectorAll("[data-f]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});render();});});
+render();
+})();
+</script>
+</body>
+</html>
